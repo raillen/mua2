@@ -2,6 +2,7 @@
 """MUA2 VFX IGZ decoder: parses Alchemy v6 CFxTemplate and CFxPrimitiveTemplate structures."""
 import gzip
 import json
+import math
 import os
 import struct
 
@@ -156,6 +157,191 @@ def parse_igz_v6(data):
         'get_global_offset': get_global_offset,
     }
 
+RQ_EXTRA_SPECS = [
+    ('rqOffset', 112, None),
+    ('rqRotation', 144, None),
+    ('rqRotationRadius', 176, None),
+    ('rqChaos', 208, None),
+    ('rqAttenuation', 240, None),
+    ('rqStartArc', 272, None),
+    ('rqEndArc', 304, None),
+    ('rqSize2', 336, None),
+    ('rqUVScroll', 368, None),
+    ('rqUVScale', 400, (0.0, 0.0, 1.0, -10000.0, 10000.0, 0.0, 0.0, 0.0)),
+    ('lightIntensity', 432, (0.0, 0.0, 2.0, -10000.0, 10000.0, 0.0, 0.0, 0.0)),
+]
+
+RV_SPECS = [
+    ('rvOrigin', 464),
+    ('rvVelocity', 488),
+    ('rvAcceleration', 512),
+    ('rvRotationAxis', 536),
+    ('rvOrientAxis', 560),
+    ('rvOrigin2', 584),
+    ('rvVelocity2', 608),
+    ('rvAcceleration2', 632),
+    ('rvTransformRotation', 656),
+    ('rvStartVec', 680),
+    ('rvEndVec', 704),
+    ('havokAngularVelocity', 728),
+]
+
+RF_SPECS = [
+    ('delay', 752),
+    ('count', 760),
+    ('life', 768),
+    ('drag', 776),
+    ('gravity', 784),
+    ('radius', 792),
+    ('radius2', 800),
+    ('height', 808),
+    ('drag2', 816),
+    ('gravity2', 824),
+    ('particleTravelTime', 832),
+    ('particleSpawnTime', 840),
+]
+
+RENDER_BOOL_SPECS = [
+    ('animatedFrameEnable', 1254, 0),
+    ('show', 1255, 1),
+    ('actOnCollision', 1256, 0),
+    ('removeOnCollision', 1257, 0),
+    ('actOnTime', 1258, 0),
+    ('havokForceDebug', 1259, 0),
+    ('depthTest', 1260, 1),
+    ('shadowCaster', 1261, 1),
+    ('softParticle', 1262, 1),
+    ('forceBloom', 1263, 0),
+    ('completeBoltage', 1264, 0),
+    ('inheritAnimation', 1265, 0),
+    ('inheritModel', 1266, 0),
+    ('blendUsingDepth', 1267, 0),
+    ('removeHavokModelOnDeath', 1268, 0),
+    ('soundShouldFade', 1269, 1),
+    ('flareCollidesWithParent', 1270, 1),
+    ('useSize2', 1271, 0),
+    ('overrideOrientation', 1272, 0),
+    ('edgeGlowState', 1273, 0),
+]
+
+HAVOK_SHAPES = {0: 'Box', 1: 'Capsule', 2: 'Sphere', 3: 'List', 4: 'Undefined'}
+HAVOK_FORCE_DIRS = {0: 'Attract', 1: 'Repel', 2: 'Directional', 3: 'FrontFacing'}
+HAVOK_FORCE_TYPES = {0: 'Force', 1: 'Impulse', 2: 'Damage'}
+PARENT_ALPHA_TYPES = {0: 'None', 1: 'Source', 2: 'Add', 3: 'Subtract'}
+
+
+def _r4(val):
+    f = float(val)
+    return round(f, 4) if math.isfinite(f) else 0.0
+
+
+def _decode_parent_render(data, obj):
+    g = obj['g']
+    if g + 148 > len(data):
+        return None
+    sh = [_r4(x) for x in struct.unpack_from('<27f', data, g + 16)]
+    alpha_type = struct.unpack_from('<i', data, g + 124)[0]
+    sh_int, scene_key, bloom_cut = struct.unpack_from('<3f', data, g + 128)
+    flags = data[g + 140:g + 146]
+    out = {
+        'alphaType': PARENT_ALPHA_TYPES.get(alpha_type, str(alpha_type)),
+        'shIntensity': _r4(sh_int),
+        'sceneKey': _r4(scene_key),
+        'bloomCutoff': _r4(bloom_cut),
+        'useFullBright': bool(flags[0]),
+        'useTint': bool(flags[1]),
+        'useDrawSolid': bool(flags[2]),
+        'useSphericalHarmonics': bool(flags[3]),
+        'useHDR': bool(flags[4]),
+        'useParentAlpha': bool(flags[5]),
+    }
+    if any(abs(v) > 1e-6 for v in sh):
+        out['sphericalHarmonics'] = sh
+    return out
+
+
+def _decode_anim_data_list(data, objs, rofs_global, obj):
+    g = obj['g']
+    if g + 40 > len(data):
+        return None
+    count = struct.unpack_from('<I', data, g + 16)[0]
+    arr_off = obj['rofs'].get(32, 0)
+    if not count or not arr_off:
+        return None
+    entries = []
+    for i in range(count):
+        item_g = rofs_global.get(arr_off + i * 8, 0)
+        item = objs.get(item_g)
+        if not item or item['type'] != 'CFxMeshPrimitiveAnimationData' or item_g + 64 > len(data):
+            continue
+        name = item['rstt'].get(16, '')
+        speed, start_t, start_pct, pct_play, loop_t = struct.unpack_from('<5f', data, item_g + 24)
+        num_loops = struct.unpack_from('<i', data, item_g + 44)[0]
+        bflags = data[item_g + 48:item_g + 54]
+        bmode = struct.unpack_from('<i', data, item_g + 56)[0]
+        btime = struct.unpack_from('<f', data, item_g + 60)[0]
+        entries.append({
+            'name': name,
+            'speed': _r4(speed),
+            'startTime': _r4(start_t),
+            'startPercent': _r4(start_pct),
+            'percentToPlay': _r4(pct_play),
+            'loopTime': _r4(loop_t),
+            'numLoops': num_loops,
+            'lockTranslation': bool(bflags[0]),
+            'loopByCount': bool(bflags[1]),
+            'loopByTime': bool(bflags[2]),
+            'loopReverse': bool(bflags[3]),
+            'syncToEffectLifetime': bool(bflags[4]),
+            'blend': bool(bflags[5]),
+            'blendMode': bmode,
+            'blendTime': _r4(btime),
+        })
+    return entries or None
+
+
+def _decode_rigid_body(data, obj):
+    g = obj['g']
+    if g + 96 > len(data):
+        return None
+    shape = struct.unpack_from('<i', data, g + 16)[0]
+    bmin = [_r4(x) for x in struct.unpack_from('<3f', data, g + 48)]
+    bmax = [_r4(x) for x in struct.unpack_from('<3f', data, g + 60)]
+    mass, rest, max_vel, damp = struct.unpack_from('<4f', data, g + 72)
+    phantom = struct.unpack_from('<f', data, g + 88)[0]
+    return {
+        'shape': HAVOK_SHAPES.get(shape, str(shape)),
+        'boundsMin': bmin,
+        'boundsMax': bmax,
+        'mass': _r4(mass),
+        'restitution': _r4(rest),
+        'maxLinearVelocity': _r4(max_vel),
+        'linearDamping': _r4(damp),
+        'phantomCollision': _r4(phantom),
+    }
+
+
+def _decode_havok_force(data, obj):
+    g = obj['g']
+    if g + 88 > len(data):
+        return None
+    direction, force_type = struct.unpack_from('<2i', data, g + 16)
+    mag = struct.unpack_from('<f', data, g + 24)[0]
+    cflags = struct.unpack_from('<I', data, g + 28)[0]
+    params = [_r4(x) for x in struct.unpack_from('<7f', data, g + 40)]
+    pers, max_obj, var = struct.unpack_from('<fif', data, g + 72)
+    return {
+        'direction': HAVOK_FORCE_DIRS.get(direction, str(direction)),
+        'forceType': HAVOK_FORCE_TYPES.get(force_type, str(force_type)),
+        'magnitude': _r4(mag),
+        'collisionFlags': f'0x{cflags:08x}',
+        'params': params,
+        'persistenceTime': _r4(pers),
+        'maxObjects': max_obj,
+        'variation': _r4(var),
+    }
+
+
 def decode_effect_data(data, filepath=''):
     """Decode an effect file into contract-compliant definition and metadata."""
     parsed = parse_igz_v6(data)
@@ -191,31 +377,41 @@ def decode_effect_data(data, filepath=''):
             t_sz = mtsz[t_idx] if t_idx < len(mtsz) else 0
             objs[g] = {'type': t_name, 'size': t_sz, 'g': g, 'rofs': {}, 'rstt': {}}
 
+    rofs_global = {}
     for r in rofs:
+        if r + 4 > data_len:
+            continue
+        target_enc = struct.unpack_from('<I', data, r)[0]
+        target_g = get_g(target_enc) if target_enc != 0 else 0
+        rofs_global[r] = target_g
         for g, obj in objs.items():
             if g <= r < g + obj['size']:
-                target_enc = struct.unpack_from('<I', data, r)[0]
-                target_g = get_g(target_enc) if target_enc != 0 else 0
                 obj['rofs'][r - g] = target_g
                 break
 
     for r in rstt:
+        if r + 4 > data_len:
+            continue
+        s_idx = struct.unpack_from('<I', data, r)[0]
+        if s_idx >= len(tstr):
+            continue
         for g, obj in objs.items():
             if g <= r < g + obj['size']:
-                s_idx = struct.unpack_from('<I', data, r)[0]
-                if s_idx < len(tstr):
-                    obj['rstt'][r - g] = tstr[s_idx]
+                obj['rstt'][r - g] = tstr[s_idx]
                 break
 
     templates = [o for o in objs.values() if o['type'] == 'CFxTemplate']
-    primitives = [o for o in objs.values() if o['type'] == 'CFxPrimitiveTemplate']
+    primitives_by_g = {o['g']: o for o in objs.values() if o['type'] == 'CFxPrimitiveTemplate'}
 
-    if not templates and not primitives:
+    if not templates and not primitives_by_g:
         # ponytail: metadata-only status preserves all strings without inventing mock primitive trees
         return {'strings': tstr}, 'metadata-only', [], all_textures
 
     unsupported = []
     decoded_templates = []
+    ordered_prims = []
+    seen_prims = set()
+
     for t in templates:
         g = t['g']
         lt, rlt, pl, pid = struct.unpack_from('<ffii', data, g + 32)
@@ -223,17 +419,27 @@ def decode_effect_data(data, filepath=''):
         first_prim = t['rofs'].get(24, 0)
         decoded_templates.append({
             'fileName': fn,
-            'loopTime': round(lt, 4),
-            'randLoopTime': round(rlt, 4),
+            'loopTime': _r4(lt),
+            'randLoopTime': _r4(rlt),
             'persistLoop': pl,
             'poolID': pid,
             'firstPrimitiveOffset': first_prim,
         })
+        cur = first_prim
+        while cur and cur in primitives_by_g and cur not in seen_prims:
+            seen_prims.add(cur)
+            prim_obj = primitives_by_g[cur]
+            ordered_prims.append(prim_obj)
+            cur = prim_obj['rofs'].get(928, 0)
+
+    for g, prim_obj in primitives_by_g.items():
+        if g not in seen_prims:
+            ordered_prims.append(prim_obj)
 
     decoded_prims = []
-    for p in primitives:
+    for p in ordered_prims:
         g = p['g']
-        if g + 1028 > data_len:
+        if g + 1312 > data_len:
             unsupported.append(f'truncated_primitive_at_0x{g:X}')
             continue
 
@@ -243,99 +449,261 @@ def decode_effect_data(data, filepath=''):
             type_name = f'FXPRIM_TYPE_UNKNOWN_{ptype}'
             unsupported.append(f'unknown_primitive_type_{ptype}')
 
-        delay, count, life, drag, grav, r1, r2, h, drag2, grav2, p_travel, p_spawn, sv1, sv2, sv3 = struct.unpack_from(
-            '<15f', data, g + 752
-        )
-        rq_size = [round(x, 4) for x in struct.unpack_from('<5f', data, g + 16)]
-        rq_alpha = [round(x, 4) for x in struct.unpack_from('<5f', data, g + 48)]
-        rq_length = [round(x, 4) for x in struct.unpack_from('<5f', data, g + 80)]
-        shake_speed, shake_scale = struct.unpack_from('<2f', data, g + 1016)
-        shake_type = struct.unpack_from('<i', data, g + 1024)[0]
-        shader_name = p['rstt'].get(1064) or None
+        # 14 CRangedQuadraticMetaField (+16..+463)
+        rq_size_8 = [_r4(x) for x in struct.unpack_from('<8f', data, g + 16)]
+        rq_alpha_8 = [_r4(x) for x in struct.unpack_from('<8f', data, g + 48)]
+        rq_length_8 = [_r4(x) for x in struct.unpack_from('<8f', data, g + 80)]
+        rq_size = rq_size_8[:5]
+        rq_alpha = rq_alpha_8[:5]
+        rq_length = rq_length_8[:5]
+
+        extra_fields = {}
+        if any(abs(v) > 1e-6 for v in rq_size_8[5:]):
+            extra_fields['rqSizeVar'] = rq_size_8[5:]
+        if any(abs(v) > 1e-6 for v in rq_alpha_8[5:]):
+            extra_fields['rqAlphaVar'] = rq_alpha_8[5:]
+        if any(abs(v) > 1e-6 for v in rq_length_8[5:]):
+            extra_fields['rqLengthVar'] = rq_length_8[5:]
+
+        for rq_name, rq_off, rq_default in RQ_EXTRA_SPECS:
+            vals = [_r4(x) for x in struct.unpack_from('<8f', data, g + rq_off)]
+            if rq_default is not None:
+                if any(abs(vals[idx] - rq_default[idx]) > 1e-5 for idx in range(8)):
+                    extra_fields[rq_name] = vals
+            elif any(abs(v) > 1e-6 for v in vals[:3]) or any(abs(v) > 1e-6 for v in vals[5:]):
+                extra_fields[rq_name] = vals
+
+        # 12 CRangedVectorMetaField (+464..+751)
+        for rv_name, rv_off in RV_SPECS:
+            vals = [_r4(x) for x in struct.unpack_from('<6f', data, g + rv_off)]
+            if any(abs(v) > 1e-6 for v in vals):
+                extra_fields[rv_name] = vals
+
+        # 15 CRangedFloatMetaField (+752..+871)
+        rf_vals = {}
+        for rf_name, rf_off in RF_SPECS:
+            base_v, var_v = struct.unpack_from('<2f', data, g + rf_off)
+            rf_vals[rf_name] = _r4(base_v)
+            if abs(var_v) > 1e-6:
+                extra_fields[f'{rf_name}Var'] = _r4(var_v)
+
+        sv1, sv1v, sv2, sv2v, sv3, sv3v = struct.unpack_from('<6f', data, g + 848)
+        scroll_vel = [_r4(sv1), _r4(sv2), _r4(sv3)]
+        if any(abs(v) > 1e-6 for v in (sv1v, sv2v, sv3v)):
+            extra_fields['scrollVelocityVar'] = [_r4(sv1v), _r4(sv2v), _r4(sv3v)]
+
+        # Pre-flags tail (+872..+919)
+        flare_col_off = struct.unpack_from('<f', data, g + 880)[0]
+        playfield = struct.unpack_from('<i', data, g + 884)[0]
+        geom_loc = struct.unpack_from('<i', data, g + 896)[0]
+        eg_int, eg_min, eg_max = struct.unpack_from('<3f', data, g + 900)
+        if abs(flare_col_off) > 1e-6:
+            extra_fields['flareCollisionOffset'] = _r4(flare_col_off)
+        if playfield != 0:
+            extra_fields['playfield'] = playfield
+        if geom_loc != 0:
+            extra_fields['geometryLocation'] = geom_loc
+        if abs(eg_int - 1.0) > 1e-5 or abs(eg_min - 0.25) > 1e-5 or abs(eg_max - 0.75) > 1e-5:
+            extra_fields['edgeGlow'] = [_r4(eg_int), _r4(eg_min), _r4(eg_max)]
+
+        # Flags & post-flags (+936..+1027)
         f1, f2, sf = struct.unpack_from('<3I', data, g + 936)
+        interval = struct.unpack_from('<f', data, g + 968)[0]
+        costume_ovr, platform_ovr = struct.unpack_from('<2I', data, g + 972)
+        view_off = struct.unpack_from('<f', data, g + 980)[0]
         c_start1, c_mid1, c_end1, c_start2, c_mid2, c_end2 = struct.unpack_from('<6I', data, g + 984)
         bmode = struct.unpack_from('<i', data, g + 1008)[0]
+        life_scale = struct.unpack_from('<f', data, g + 1012)[0]
+        shake_speed, shake_scale = struct.unpack_from('<2f', data, g + 1016)
+        shake_type = struct.unpack_from('<i', data, g + 1024)[0]
 
-        lut = p['rstt'].get(1136)
-        shader_texs = [
-            p['rstt'][off].replace('\\', '/')
-            for off in (1168, 1176, 1184, 1192, 1200, 1208)
-            if off in p['rstt'] and p['rstt'][off].lower().endswith(('.tga', '.dds'))
-        ]
+        if abs(interval) > 1e-6:
+            extra_fields['interval'] = _r4(interval)
+        if costume_ovr:
+            extra_fields['costumeOverride'] = costume_ovr
+        if platform_ovr:
+            extra_fields['platformOverride'] = platform_ovr
+        if abs(view_off) > 1e-6:
+            extra_fields['viewOffset'] = _r4(view_off)
+        if abs(life_scale) > 1e-6:
+            extra_fields['particleLifeScale'] = _r4(life_scale)
+
+        time_to_act = struct.unpack_from('<f', data, g + 1048)[0]
+        phantom_col_type = struct.unpack_from('<i', data, g + 1052)[0]
+        if abs(time_to_act) > 1e-6:
+            extra_fields['timeToAct'] = _r4(time_to_act)
+        if phantom_col_type != 3:
+            extra_fields['phantomCollisionType'] = phantom_col_type
+
+        shader_name = p['rstt'].get(1064) or None
+        lut = p['rstt'].get(1136) or None
+        pp_fade_in, pp_fade_out = struct.unpack_from('<2f', data, g + 1144)
+        pp_prio = struct.unpack_from('<i', data, g + 1152)[0]
+        fade_in_rate, fade_out_rate = struct.unpack_from('<2f', data, g + 1156)
+        shader_flags = struct.unpack_from('<I', data, g + 1164)[0]
+        if abs(pp_fade_in - 0.5) > 1e-5:
+            extra_fields['postProcessFadeIn'] = _r4(pp_fade_in)
+        if abs(pp_fade_out - 0.5) > 1e-5:
+            extra_fields['postProcessFadeOut'] = _r4(pp_fade_out)
+        if pp_prio != 1:
+            extra_fields['postProcessPriority'] = pp_prio
+        if abs(fade_in_rate) > 1e-6:
+            extra_fields['fadeInRate'] = _r4(fade_in_rate)
+        if abs(fade_out_rate) > 1e-6:
+            extra_fields['fadeOutRate'] = _r4(fade_out_rate)
+        if shader_flags:
+            extra_fields['shaderFlags'] = f'0x{shader_flags:08x}'
+
+        # Shader textures (+1072..+1112) vs primary _modelOrTextureName (+1168)
+        slot_texs = {}
+        for slot_idx, off in enumerate((1072, 1080, 1088, 1096, 1104, 1112)):
+            val = (p['rstt'].get(off) or '').replace('\\', '/').strip()
+            if val and val.lower().endswith(('.tga', '.dds')):
+                slot_texs[str(slot_idx)] = val
+
+        primary_ref = (p['rstt'].get(1168) or '').replace('\\', '/').strip()
+        model_ref = None
+        if primary_ref and primary_ref.lower().endswith(('.igb', '.igz')):
+            model_ref = primary_ref
+        else:
+            for off, s in p['rstt'].items():
+                if s.lower().endswith(('.igb', '.igz')):
+                    model_ref = s.replace('\\', '/')
+                    break
+
+        shader_texs = []
+        mask_textures = []
+        if shader_name == '*UberShader':
+            shader_texs = [slot_texs[k] for k in sorted(slot_texs)]
+            if primary_ref.lower().endswith(('.tga', '.dds')) and 'fxt_default_d' not in primary_ref.lower():
+                if primary_ref not in shader_texs:
+                    shader_texs.append(primary_ref)
+        else:
+            if primary_ref and primary_ref.lower().endswith(('.tga', '.dds')):
+                shader_texs.append(primary_ref)
+            mask_textures = [slot_texs[k] for k in sorted(slot_texs)]
+
         other_texs = [
             s.replace('\\', '/')
             for off, s in p['rstt'].items()
-            if off not in (1136, 1168, 1176, 1184, 1192, 1200, 1208)
+            if off not in (1072, 1080, 1088, 1096, 1104, 1112, 1136, 1168, 1184, 1192, 1200, 1208)
             and s.lower().endswith(('.tga', '.dds'))
         ]
-        model_ref = None
-        for off, s in p['rstt'].items():
-            if s.lower().endswith(('.igb', '.igz')):
-                model_ref = s.replace('\\', '/')
-                break
+
+        entity_def = struct.unpack_from('<Q', data, g + 1176)[0]
+        if entity_def:
+            extra_fields['entityDef'] = f'0x{entity_def:016x}'
 
         sound_bank = None
         sound_name = None
         if ptype == 21:  # FXPRIM_TYPE_SOUND
             sb = p['rstt'].get(1184)
             sn = p['rstt'].get(1192)
+            sn2 = p['rstt'].get(1200)
+            sn3 = p['rstt'].get(1208)
             sound_bank = sb.replace('\\', '/') if sb else None
             sound_name = sn.replace('\\', '/') if sn else None
+            extra_sounds = [s.replace('\\', '/') for s in (sn2, sn3) if s]
+            if extra_sounds:
+                extra_fields['soundVariants'] = extra_sounds
 
-        # --- tail slots (offsets 872..1128) ---------------------------------
-        # The first decoder pass stopped at the shake struct (+1028) and dropped
-        # everything after it. These offsets are object/string references that
-        # the engine used to chain effects and to drive mesh/havok behaviour;
-        # they are emitted only when the file actually carries them so the
-        # schema stays identical for primitives that have none.
-        #   +872  ROFS -> CFxParentRender (render parent)
-        #   +952  RSTT -> spawned sub-effect (primary)
-        #   +960  RSTT -> spawned sub-effect (secondary: impact/trail)
-        #   +1032 RSTT -> effect set / combat bank name
-        #   +1040 ROFS -> CFxMeshPrimitiveAnimationDataList
-        #   +1072..+1112 RSTT -> distortion/decal/mask texture slots
-        #   +1120 ROFS -> CHavokRigidBodyInfo
-        #   +1128 ROFS -> CHavokForceInfo
+        decal_up, decal_down = struct.unpack_from('<2f', data, g + 1224)
+        if abs(decal_up - 10.0) > 1e-5 or abs(decal_down - 80.0) > 1e-5:
+            extra_fields['decalTraceOffsets'] = [_r4(decal_up), _r4(decal_down)]
+
+        light_style = struct.unpack_from('<i', data, g + 1236)[0]
+        ls_off, ls_on, ls_rand = struct.unpack_from('<3f', data, g + 1240)
+        if light_style or abs(ls_off) > 1e-6 or abs(ls_on) > 1e-6 or abs(ls_rand) > 1e-6:
+            extra_fields['lightStyle'] = {
+                'style': light_style,
+                'off': _r4(ls_off),
+                'on': _r4(ls_on),
+                'random': _r4(ls_rand),
+            }
+
+        num_segments = struct.unpack_from('<H', data, g + 1252)[0]
+        if num_segments:
+            extra_fields['numSegments'] = num_segments
+
+        render_flags = {}
+        for bname, boff, bdef in RENDER_BOOL_SPECS:
+            val = 1 if data[g + boff] else 0
+            if val != bdef:
+                render_flags[bname] = bool(val)
+        if render_flags:
+            extra_fields['renderFlags'] = render_flags
+
+        aw, ah, sf0, sf1, sp0, sp1, play_mode, play_dir = struct.unpack_from('<IIffffII', data, g + 1276)
+        if data[g + 1254] or aw or ah:
+            extra_fields['animatedFrame'] = {
+                'enabled': bool(data[g + 1254]),
+                'width': aw,
+                'height': ah,
+                'startFrame': _r4(sf0),
+                'startFrameVar': _r4(sf1),
+                'speed': _r4(sp0),
+                'speedVar': _r4(sp1),
+                'playMode': play_mode,
+                'playDirection': play_dir,
+            }
+
+        # Child effect triggers (+952 _deathFx, +960 _intervalFx)
         child_effects = []
-        for off in (952, 960):
-            ref = p['rstt'].get(off)
-            if ref and ref.strip():
-                ref = ref.replace('\\', '/')
-                if ref not in child_effects:
-                    child_effects.append(ref)
-        effect_set = (p['rstt'].get(1032) or '').replace('\\', '/').strip() or None
-        mask_textures = [
-            p['rstt'][off].replace('\\', '/')
-            for off in (1072, 1080, 1088, 1096, 1104, 1112)
-            if p['rstt'].get(off) and p['rstt'][off].lower().endswith(('.tga', '.dds'))
-        ]
+        death_fx = (p['rstt'].get(952) or '').replace('\\', '/').strip() or None
+        interval_fx = (p['rstt'].get(960) or '').replace('\\', '/').strip() or None
+        for ref in (death_fx, interval_fx):
+            if ref and ref not in child_effects:
+                child_effects.append(ref)
+        if death_fx:
+            extra_fields['deathFx'] = death_fx
+        if interval_fx:
+            extra_fields['intervalFx'] = interval_fx
+
+        anim_db = (p['rstt'].get(1032) or '').replace('\\', '/').strip() or None
+        parent_render_off = p['rofs'].get(872, 0)
+        anim_data_off = p['rofs'].get(1040, 0)
+        rb_off = p['rofs'].get(1120, 0)
+        force_off = p['rofs'].get(1128, 0)
+
         havok = {}
-        if p['rofs'].get(1120):
-            havok['rigidBodyOffset'] = p['rofs'][1120]
-        if p['rofs'].get(1128):
-            havok['forceOffset'] = p['rofs'][1128]
+        if rb_off:
+            havok['rigidBodyOffset'] = rb_off
+            if rb_off in objs and objs[rb_off]['type'] == 'CHavokRigidBodyInfo':
+                rb = _decode_rigid_body(data, objs[rb_off])
+                if rb:
+                    havok['rigidBody'] = rb
+        if force_off:
+            havok['forceOffset'] = force_off
+            if force_off in objs and objs[force_off]['type'] == 'CHavokForceInfo':
+                hf = _decode_havok_force(data, objs[force_off])
+                if hf:
+                    havok['force'] = hf
 
         tail = {}
-        if p['rofs'].get(872):
-            tail['parentRenderOffset'] = p['rofs'][872]
+        if parent_render_off:
+            tail['parentRenderOffset'] = parent_render_off
+            if parent_render_off in objs and objs[parent_render_off]['type'] == 'CFxParentRender':
+                pr = _decode_parent_render(data, objs[parent_render_off])
+                if pr:
+                    tail['parentRender'] = pr
         if child_effects:
             tail['childEffects'] = child_effects
-        if effect_set:
-            tail['effectSet'] = effect_set
-        if p['rofs'].get(1040):
-            tail['animationDataOffset'] = p['rofs'][1040]
+        if anim_db:
+            tail['animationDatabase'] = anim_db
+        if anim_data_off:
+            tail['animationDataOffset'] = anim_data_off
+            if anim_data_off in objs and objs[anim_data_off]['type'] == 'CFxMeshPrimitiveAnimationDataList':
+                anims = _decode_anim_data_list(data, objs, rofs_global, objs[anim_data_off])
+                if anims:
+                    tail['animations'] = anims
+        if slot_texs:
+            tail['shaderTextureSlots'] = slot_texs
         if mask_textures:
             tail['maskTextures'] = mask_textures
         if havok:
             tail['havok'] = havok
 
-        for tex in mask_textures:
-            if tex not in seen_tex:
-                seen_tex.add(tex)
-                all_textures.append(tex)
-
-        # Also add any primitive textures to all_textures
-        for tex in shader_texs + other_texs:
+        for tex in list(slot_texs.values()) + shader_texs + other_texs:
             if tex not in seen_tex:
                 seen_tex.add(tex)
                 all_textures.append(tex)
@@ -343,19 +711,8 @@ def decode_effect_data(data, filepath=''):
         decoded_prims.append({
             'type': ptype,
             'typeName': type_name,
-            'delay': round(delay, 4),
-            'count': round(count, 4),
-            'life': round(life, 4),
-            'drag': round(drag, 4),
-            'gravity': round(grav, 4),
-            'radius': round(r1, 4),
-            'radius2': round(r2, 4),
-            'height': round(h, 4),
-            'drag2': round(drag2, 4),
-            'gravity2': round(grav2, 4),
-            'particleTravelTime': round(p_travel, 4),
-            'particleSpawnTime': round(p_spawn, 4),
-            'scrollVelocity': [round(sv1, 4), round(sv2, 4), round(sv3, 4)],
+            **rf_vals,
+            'scrollVelocity': scroll_vel,
             'flags': {
                 'primitive': f'0x{f1:08x}',
                 'primitive2': f'0x{f2:08x}',
@@ -368,8 +725,8 @@ def decode_effect_data(data, filepath=''):
             'rqSize': rq_size,
             'rqAlpha': rq_alpha,
             'rqLength': rq_length,
-            'shakeSpeed': round(shake_speed, 4),
-            'shakeScale': round(shake_scale, 4),
+            'shakeSpeed': _r4(shake_speed),
+            'shakeScale': _r4(shake_scale),
             'shakeType': shake_type,
             'shaderName': shader_name,
             'soundBank': sound_bank,
@@ -380,6 +737,7 @@ def decode_effect_data(data, filepath=''):
             'otherTextures': other_texs,
             'modelRef': model_ref,
             'nextPrimitiveOffset': p['rofs'].get(928, 0),
+            **extra_fields,
             **tail,
         })
 
@@ -409,7 +767,7 @@ def load_effects_catalog(path):
 def write_effects_catalog(path, catalog):
     """Write the effects catalog compressed, minified, with a fixed mtime so a
     re-export that changed nothing is byte-identical."""
-    payload = json.dumps(catalog, separators=(',', ':')).encode('utf-8')
+    payload = json.dumps(catalog, separators=(',', ':'), allow_nan=False).encode('utf-8')
     with open(path, 'wb') as raw:
         with gzip.GzipFile(filename='', mode='wb', fileobj=raw, mtime=0) as gz:
             gz.write(payload)

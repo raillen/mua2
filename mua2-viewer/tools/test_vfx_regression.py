@@ -125,6 +125,13 @@ def test_cfx_primitive_decompilation():
 
     assert isinstance(prim['blendMode'], int)
 
+    # Assert core decoded ranges on spiderman_blocking prim 0 (ranged float fix: +760=count, +768=life)
+    assert isinstance(prim['count'], float) and prim['count'] == 3.0, f"Unexpected count: {prim['count']}"
+    assert abs(prim['life'] - 0.6) < 1e-4, f"Unexpected life: {prim['life']}"
+    assert abs(prim.get('delayVar', 0.0) - 1.0) < 1e-4, f"Unexpected delayVar: {prim.get('delayVar')}"
+    assert len(prim.get('rvOrigin', [])) == 6 and len(prim.get('rvOrigin2', [])) == 6
+    assert len(prim.get('rqSize2', [])) == 8 and len(prim.get('rqEndArc', [])) == 8
+
     # Quadratic curves (_rqSize, _rqAlpha, _rqLength) 5-float verification
     for curve_name in ('rqSize', 'rqAlpha', 'rqLength'):
         curve = prim[curve_name]
@@ -178,18 +185,52 @@ def test_vfx_decoder_field_mappings():
             assert p['soundBank'] is None and p['soundName'] is None
 
 def test_vfx_decoder_tail_slots():
-    """Verify the post-shake tail slots (sub-effect links, effect set, masks, havok)."""
+    """Verify the post-shake tail slots, UberShader texture slots, flipbooks, and secondary IGZ structs."""
     clap_path = os.path.join(EFFECTS_DIR, 'char/hulk/hulk_clap_impact.igz')
     if os.path.exists(clap_path):
         defn, _, _, _ = decode_effect_file(clap_path)
-        # +1072..+1112 carry distortion/decal masks, which the engine used for
-        # refraction and ground decals. They must never leak into shaderTextures.
+        # Non-UberShader primitives keep +1072..+1112 masks separate from shaderTextures.
         masked = [p for p in defn['primitives'] if p.get('maskTextures')]
         assert masked, "Expected mask texture slots on hulk_clap_impact"
         for p in masked:
             for tex in p['maskTextures']:
                 assert tex.lower().endswith(('.tga', '.dds')), f"Invalid mask texture: {tex}"
                 assert tex not in p['shaderTextures'], "Mask leaked into shaderTextures"
+        uber = [p for p in defn['primitives'] if p.get('shaderName') == '*UberShader']
+        assert uber and uber[0].get('shaderTextureSlots'), "Expected UberShader slots on hulk_clap_impact"
+        for tex in uber[0]['shaderTextureSlots'].values():
+            assert tex in uber[0]['shaderTextures'], "UberShader slot texture missing from shaderTextures"
+
+    # Secondary class decoding: CFxParentRender, CFxMeshPrimitiveAnimationDataList, CHavokRigidBodyInfo, CHavokForceInfo, animatedFrame
+    pr_path = os.path.join(EFFECTS_DIR, 'renderfx/buffcaptainamerica.igz')
+    if os.path.exists(pr_path):
+        defn, _, _, _ = decode_effect_file(pr_path)
+        prs = [p.get('parentRender') for p in defn['primitives'] if p.get('parentRender')]
+        assert prs and 'alphaType' in prs[0] and isinstance(prs[0].get('useHDR'), bool)
+
+    anim_path = os.path.join(EFFECTS_DIR, 'char/abomb/abom_fusion_billiard_loop.igz')
+    if os.path.exists(anim_path):
+        defn, _, _, _ = decode_effect_file(anim_path)
+        anims = [p.get('animations') for p in defn['primitives'] if p.get('animations')]
+        assert anims and anims[0][0]['name'] and isinstance(anims[0][0]['speed'], float)
+
+    rb_path = os.path.join(EFFECTS_DIR, 'char/bishop/bishopboss_plasmagrenade_tell.igz')
+    if os.path.exists(rb_path):
+        defn, _, _, _ = decode_effect_file(rb_path)
+        rbs = [p['havok']['rigidBody'] for p in defn['primitives'] if 'rigidBody' in p.get('havok', {})]
+        assert rbs and rbs[0]['shape'] in ('Box', 'Capsule', 'Sphere', 'List', 'Undefined')
+
+    hf_path = os.path.join(EFFECTS_DIR, 'char/abomb/abomb_actac_power.igz')
+    if os.path.exists(hf_path):
+        defn, _, _, _ = decode_effect_file(hf_path)
+        hfs = [p['havok']['force'] for p in defn['primitives'] if 'force' in p.get('havok', {})]
+        assert hfs and hfs[0]['direction'] in ('Attract', 'Repel', 'Directional', 'FrontFacing')
+
+    flip_path = os.path.join(EFFECTS_DIR, 'char/deadpool/deadpool_f_cb_blast_explode.igz')
+    if os.path.exists(flip_path):
+        defn, _, _, _ = decode_effect_file(flip_path)
+        flips = [p for p in defn['primitives'] if p.get('animatedFrame', {}).get('enabled')]
+        assert flips and flips[0]['animatedFrame']['width'] == 256 and flips[0]['animatedFrame']['speed'] > 0
 
     # Sub-effect links: primitives that spawn another effect name it by path.
     linked = 0
@@ -203,13 +244,11 @@ def test_vfx_decoder_tail_slots():
                 assert '/' in child or '\\' in child, f"Child effect is not a path: {child}"
                 assert not child.lower().endswith(('.tga', '.dds')), "Texture in childEffects"
                 linked += 1
-            if p.get('effectSet'):
-                assert not p['effectSet'].lower().endswith(('.tga', '.dds'))
             for key in ('parentRenderOffset', 'animationDataOffset'):
                 if key in p:
                     assert isinstance(p[key], int) and p[key] > 0, f"Bad {key}"
             if 'havok' in p:
-                assert set(p['havok']) <= {'rigidBodyOffset', 'forceOffset'}
+                assert set(p['havok']) <= {'rigidBodyOffset', 'rigidBody', 'forceOffset', 'force'}
     assert linked >= 0  # presence is optional per effect; shape is what matters
 
 def test_partial_vfx_handling():

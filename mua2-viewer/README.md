@@ -21,6 +21,7 @@ Controles:
 | Zoom | scroll |
 | Pan | botão direito / dois dedos |
 | Trocar personagem | clique na lista ou teclas `1`–`9` |
+| Trocar catálogo | abas **Personagens**, **Props / Armas**, **Cenários** e **VFX** |
 | Wireframe | `W` |
 | Texturas on/off | `T` |
 | Reset da câmera | `R` |
@@ -37,8 +38,12 @@ Controles:
   Tocha Humana, Ms. Marvel, Nick Fury, Luke Cage, Duende Verde,
   Mulher Invisível, She-Hulk, Colossus, Goliath, Hércules, O Coisa
   e outros. Use a busca da barra lateral para filtrar.
-- **Galeria VFX** com 54 efeitos e as texturas originais extraídas de
-  `effects_igx.bin` (`assets/vfx/effects_curated.json`).
+- **Galeria VFX** com 5.235 efeitos decodificados e intérprete nativo no
+  navegador para emissores, partículas, texturas, áudio e vínculos com atores.
+- **Props & Armas** com 71 modelos exportados em `assets/props/props.json`.
+- **Cenários & Arenas** com 2.857 GLBs exportados de 2.858 fontes,
+  incluindo mapas, chunks destrutíveis e assets de mundo em
+  `assets/scenery/scenery.json`.
 - **Esqueleto & Rig integrados**: cada modelo agora carrega sua
   hierarquia completa de ossos (`skins` glTF 2.0, `JOINTS_0` + `WEIGHTS_0`)
   extraída do `igSkeleton2` e `igSkeletonBoneList` da Alchemy 6.
@@ -79,18 +84,32 @@ Ferramentas em `tools/`:
 - `index_textures.py` — indexa hash → textura (DXT/ATI2).
 - `index_effects.py` — indexa os `effects_igx` e gera thumbnails.
 - `export_all.py` — exporta o lote de personagens.
+- `export_props.py` — exporta armas, acessórios, coletáveis e objetos comuns.
+- `export_scenery.py` — exporta mapas, arenas, chunks e assets de mundo.
+- `vfx_scan.py`, `vfx_decode.py` e `vfx_actions.py` — decompilam o catálogo VFX.
 - `extract.cpp` — decodifica o bloco FreeArc do instalador (4x4+LZ4+REP).
 
 Dependências Python: `numpy`, `scipy`, `Pillow`.
 O parser IGZ usa o projeto **[igb-blender](https://github.com/KaikoClanworth1/igb-blender)**
 (GPL-3.0) como dependência externa — veja `tools/README.md`.
 
+## Verificação
+
+```bash
+python3 mua2-viewer/tools/test_vfx_regression.py
+python3 mua2-viewer/tools/test_scenery_regression.py
+node mua2-viewer/tools/test_vfx_interpreter.mjs
+```
+
 ## Limitações conhecidas
 
 - **Bind pose**: os modelos são estáticos. O skeleton e as animações
   existem nos arquivos, mas ainda não foram exportados.
-- **VFX**: a galeria mostra as texturas e a definição dos efeitos; o grafo
-  de partículas original do jogo não é reproduzido.
+- **VFX**: o intérprete reproduz o catálogo decompilado, mas shaders e
+  comportamentos proprietários do motor Alchemy podem continuar aproximados.
+- **Cenários**: materiais são aproximados para PBR. Lightmaps, reflexos,
+  splats, física destrutível e spawn de entidades em tempo de execução não
+  são reconstruídos.
 - Alguns atlas têm regiões cinzas que aparecem como manchas em certos
   modelos (ex.: antebraço do Spider-Man); o inpainting reduz, mas não
   elimina 100%.

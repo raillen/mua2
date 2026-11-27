@@ -67,11 +67,18 @@ O script:
 - preenche o fundo cinza do atlas por *inpainting* (vizinho mais próximo);
 - grava um GLB com texturas embutidas, eixo Y para cima e escala normalizada.
 
-Para exportar o lote de 12 personagens:
+Para exportar o lote de personagens, props e cenários:
 
 ```bash
 python3 export_all.py
+python3 export_props.py
+python3 export_scenery.py
 ```
+
+`export_props.py` cobre armas, objetos comuns, coletáveis e acessórios.
+`export_scenery.py` cobre os 89 mapas e os demais assets de mundo, incluindo
+chunks destrutíveis. Veja `SCENERY_PROVENANCE.md` para o allocator multi-chunk,
+o esquema do catálogo e as limitações.
 
 ## 5. VFX
 
@@ -79,9 +86,10 @@ python3 export_all.py
 python3 index_effects.py     # lê igz_effects/**, gera thumbs e effects.json.gz
 ```
 
-A galeria usa `assets/vfx/effects_curated.json`. Cada efeito lista as
-texturas `.tga` referenciadas no IGZ; a animação no viewer é apenas um
-preview visual, não o grafo de partículas original.
+A galeria usa `assets/vfx/effects.json.gz`. O viewer decodifica o catálogo e
+interpreta emissores, partículas, texturas, áudio e vínculos com atores no
+navegador. A implementação e as evidências do formato estão em
+`VFX_PROVENANCE.md`.
 
 ## Dependência: parser IGZ
 

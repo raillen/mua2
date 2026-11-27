@@ -39,8 +39,11 @@ function modelPreview(entry, className) {
 }
 function deriveDisplayName(id = '', rawName = '') {
   const trimmed = typeof rawName === 'string' ? rawName.trim() : '';
-  const target = (trimmed && !trimmed.includes('/')) ? trimmed : (String(id).split('/').pop() || String(id));
-  const clean = target.replace(/\.[^.]+$/, '').replace(/^(?:wpn|prop|obj|scen|item)[_-]+/i, '');
+  const fromRawName = Boolean(trimmed && !trimmed.includes('/'));
+  const target = fromRawName ? trimmed : (String(id).split('/').pop() || String(id));
+  const clean = (fromRawName ? target : target.replace(/\.[^.]+$/, ''))
+    .replace(/^(?:wpn|prop|obj|scen|item)[_-]+/i, '');
+  if (fromRawName) return clean;
   const tokens = clean.split(/[_\-\s]+/).filter(Boolean);
   if (!tokens.length) return id || 'Prop';
   return tokens.map((tok) => {
@@ -162,9 +165,11 @@ const btnBloom = document.getElementById('btn-bloom');
 // Topbar Navigation (Requirement 7)
 const navBtnChars = document.getElementById('nav-btn-chars');
 const navBtnProps = document.getElementById('nav-btn-props');
+const navBtnScenery = document.getElementById('nav-btn-scenery');
 const navBtnVfx = document.getElementById('nav-btn-vfx');
 const navCharsCount = document.getElementById('nav-chars-count');
 const navPropsCount = document.getElementById('nav-props-count');
+const navSceneryCount = document.getElementById('nav-scenery-count');
 const navVfxCount = document.getElementById('nav-vfx-count');
 
 // Gallery Modal DOM (Requirement 2)
@@ -174,6 +179,8 @@ const galleryGrid = document.getElementById('gallery-grid');
 const gallerySearch = document.getElementById('gallery-search');
 const galleryCategorySelect = document.getElementById('gallery-category-select');
 const galleryStatsText = document.getElementById('gallery-stats-text');
+const gallerySubtitle = document.getElementById('gallery-subtitle');
+const modelPages = document.getElementById('model-pages');
 
 // VFX Modal DOM
 const vfxModal = document.getElementById('vfx-modal');
@@ -309,11 +316,22 @@ const loader = new GLTFLoader();
 const models = []; // Shared with VFX; never replace this array.
 const characterModels = [];
 const propModels = [];
+const sceneryModels = [];
 let modelCatalog = 'characters';
 let propsLoading = false;
 let propsError = '';
 let propsRequest = null;
-const catalogModels = () => modelCatalog === 'props' ? propModels : characterModels;
+let sceneryLoading = false;
+let sceneryError = '';
+let sceneryRequest = null;
+const SCENERY_PAGE_SIZE = 120;
+let sceneryVisibleCount = SCENERY_PAGE_SIZE;
+let sceneryGalleryVisibleCount = SCENERY_PAGE_SIZE;
+const catalogModels = () => ({
+  characters: characterModels,
+  props: propModels,
+  scenery: sceneryModels,
+}[modelCatalog]);
 let characterGroups = new Map(); // name -> { name, items: [], accent, thumb }
 let current = null;
 let currentEntry = null;
@@ -499,6 +517,12 @@ function frameModel(model) {
 
 function prepare(model, entry) {
   model.userData.catalogEntry = entry;
+  const sceneryEntry = entry.kind === 'map' || modelCatalog === 'scenery';
+  bloomPass.strength = sceneryEntry ? 0.12 : 0.9;
+  bloomPass.threshold = sceneryEntry ? 1.1 : 0.55;
+  bloomOn = sceneryEntry ? false : settings.bloom;
+  btnBloom.classList.toggle('active', bloomOn);
+  btnBloom.setAttribute('aria-pressed', String(bloomOn));
   model.traverse((o) => {
     if (o.isMesh) {
       o.castShadow = true;
@@ -692,7 +716,7 @@ function categoryForGroup(group) {
 }
 
 function categoryForModel(m) {
-  if (modelCatalog === 'props') return m.category;
+  if (modelCatalog !== 'characters') return m.category;
   const group = characterGroups.get(m.name);
   return group ? group.category : 'other';
 }
@@ -700,7 +724,7 @@ function categoryForModel(m) {
 function groupModels(list) {
   const groups = new Map();
   for (const m of list) {
-    const key = modelCatalog === 'props' ? m.id : m.name;
+    const key = modelCatalog === 'characters' ? m.name : m.id;
     if (!groups.has(key)) {
       groups.set(key, {
         name: m.name,
@@ -712,53 +736,65 @@ function groupModels(list) {
     groups.get(key).items.push(m);
   }
   groups.forEach((group) => {
-    group.category = modelCatalog === 'props' ? group.items[0].category : categoryForGroup(group);
+    group.category = modelCatalog === 'characters' ? categoryForGroup(group) : group.items[0].category;
   });
   return groups;
 }
 
 function catalogCategories() {
-  if (modelCatalog !== 'props') return CATEGORY_ORDER.map((id) => ({ id, ...CATEGORY_META[id] }));
-  return [...new Set(propModels.map((m) => m.category))].map((id) => {
-    const entry = propModels.find((m) => m.category === id);
+  if (modelCatalog === 'characters') return CATEGORY_ORDER.map((id) => ({ id, ...CATEGORY_META[id] }));
+  const entries = catalogModels();
+  return [...new Set(entries.map((m) => m.category))].map((id) => {
+    const entry = entries.find((m) => m.category === id);
     const label = entry?.costume || (id.charAt(0).toUpperCase() + id.slice(1).replace(/[_-]+/g, ' '));
     return {
       id,
       label,
-      icon: 'box',
+      icon: modelCatalog === 'scenery' ? 'map' : 'box',
     };
   });
 }
 
+function catalogEmptyMessage() {
+  if (modelCatalog === 'props') {
+    return propsLoading ? 'Carregando catálogo de props…' : (propsError || 'Nenhum prop encontrado.');
+  }
+  if (modelCatalog === 'scenery') {
+    return sceneryLoading ? 'Carregando catálogo de cenários…' : (sceneryError || 'Nenhum cenário encontrado.');
+  }
+  return 'Nenhum personagem encontrado.';
+}
+
 function buildList(filter = '') {
   listEl.innerHTML = '';
+  modelPages.hidden = true;
+  modelPages.innerHTML = '';
   const q = filter.trim().toLowerCase();
   const isCards = settings.sidebarView === 'cards';
   listEl.className = `model-list ${isCards ? 'view-cards' : 'view-list'}`;
 
-  let matchingGroupsCount = 0;
+  const matchingGroups = [];
   let matchingItemsCount = 0;
+  for (const group of characterGroups.values()) {
+    const groupMatches = q ? group.name.toLowerCase().includes(q) : true;
+    const matchingItems = group.items.filter((item) => {
+      if (!q) return true;
+      const hay = `${item.name} ${item.costume || ''} ${item.source || ''} ${item.id}`.toLowerCase();
+      return hay.includes(q);
+    });
+    if (q && !groupMatches && matchingItems.length === 0) continue;
+    matchingGroups.push({ group, matchingItems, groupMatches });
+    matchingItemsCount += q && !groupMatches ? matchingItems.length : group.items.length;
+  }
+
+  const visibleGroups = modelCatalog === 'scenery'
+    ? matchingGroups.slice(0, sceneryVisibleCount)
+    : matchingGroups;
 
   catalogCategories().forEach((meta) => {
-    const groupsInCategory = [...characterGroups.values()].filter((g) => g.category === meta.id);
+    const groupsInCategory = visibleGroups.filter(({ group }) => group.category === meta.id);
     if (!groupsInCategory.length) return;
 
-    const visibleGroups = [];
-    for (const group of groupsInCategory) {
-      const groupMatches = q ? group.name.toLowerCase().includes(q) : true;
-      const matchingItems = group.items.filter((item) => {
-        if (!q) return true;
-        const hay = `${item.name} ${item.costume || ''} ${item.source || ''} ${item.id}`.toLowerCase();
-        return hay.includes(q);
-      });
-      if (q && !groupMatches && matchingItems.length === 0) continue;
-      visibleGroups.push({ group, matchingItems, groupMatches });
-      matchingGroupsCount++;
-      matchingItemsCount += q && !groupMatches ? matchingItems.length : group.items.length;
-    }
-    if (!visibleGroups.length) return;
-
-    // Category section
     const section = document.createElement('section');
     section.className = 'category-section';
     section.dataset.category = meta.id;
@@ -771,7 +807,7 @@ function buildList(filter = '') {
       <span class="category-chevron" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
       <span class="category-icon" aria-hidden="true"><i data-lucide="${meta.icon}"></i></span>
       <span class="category-name">${meta.label}</span>
-      <span class="category-count">${visibleGroups.length}</span>
+      <span class="category-count">${groupsInCategory.length}</span>
     `;
     header.addEventListener('click', () => {
       const collapsed = section.classList.toggle('collapsed');
@@ -781,7 +817,7 @@ function buildList(filter = '') {
     const body = document.createElement('div');
     body.className = 'category-body';
 
-    visibleGroups.forEach(({ group, matchingItems, groupMatches }) => {
+    groupsInCategory.forEach(({ group, matchingItems, groupMatches }) => {
       const itemsToRender = q && !groupMatches ? matchingItems : group.items;
       appendGroup(group, itemsToRender, body, isCards, q);
     });
@@ -791,20 +827,30 @@ function buildList(filter = '') {
     listEl.appendChild(section);
   });
 
-  // Update counts
   if (q) {
     filterCountText.textContent = `${matchingItemsCount} modelo(s) encontrados`;
+  } else if (modelCatalog === 'characters') {
+    filterCountText.textContent = `${characterGroups.size} personagens · ${catalogModels().length} variações`;
   } else {
-    filterCountText.textContent = modelCatalog === 'props'
-      ? `${catalogModels().length} prop(s)`
-      : `${characterGroups.size} personagens · ${catalogModels().length} variações`;
+    const label = modelCatalog === 'props' ? 'prop(s)' : 'cenário(s)';
+    filterCountText.textContent = `${catalogModels().length} ${label}`;
   }
 
-  if (matchingGroupsCount === 0) {
-    const emptyMsg = propsLoading
-      ? 'Carregando catálogo de props…'
-      : (propsError || (modelCatalog === 'props' ? 'Nenhum prop encontrado.' : 'Nenhum personagem encontrado.'));
-    listEl.innerHTML = `<div class="vfx-empty" style="text-align:center; padding:24px 8px;">${emptyMsg}</div>`;
+  if (matchingGroups.length === 0) {
+    listEl.innerHTML = `<div class="vfx-empty" style="text-align:center; padding:24px 8px;">${catalogEmptyMessage()}</div>`;
+  }
+
+  if (modelCatalog === 'scenery' && visibleGroups.length < matchingGroups.length) {
+    modelPages.hidden = false;
+    const loadMore = document.createElement('button');
+    loadMore.type = 'button';
+    loadMore.className = 'vfx-load-more-btn';
+    loadMore.textContent = `Mostrar mais (${visibleGroups.length} de ${matchingGroups.length})`;
+    loadMore.addEventListener('click', () => {
+      sceneryVisibleCount += SCENERY_PAGE_SIZE;
+      buildList(searchEl.value);
+    });
+    modelPages.appendChild(loadMore);
   }
 
   refreshIcons();
@@ -943,11 +989,13 @@ btnViewList.addEventListener('click', () => {
 // Search input
 searchEl.addEventListener('input', () => {
   const val = searchEl.value;
+  sceneryVisibleCount = SCENERY_PAGE_SIZE;
   btnClearSearch.style.display = val ? 'block' : 'none';
   buildList(val);
 });
 btnClearSearch.addEventListener('click', () => {
   searchEl.value = '';
+  sceneryVisibleCount = SCENERY_PAGE_SIZE;
   btnClearSearch.style.display = 'none';
   buildList('');
   searchEl.focus();
@@ -1039,7 +1087,7 @@ function syncGalleryCategories() {
     opt.textContent = label;
     galleryCategorySelect.appendChild(opt);
   });
-  if (modelCatalog !== 'props') {
+  if (modelCatalog === 'characters') {
     const opt = document.createElement('option');
     opt.value = 'props';
     opt.textContent = 'Props & Acessórios';
@@ -1049,7 +1097,13 @@ function syncGalleryCategories() {
 
 function openGalleryModal() {
   const title = document.getElementById('gallery-title');
-  if (title) title.textContent = modelCatalog === 'props' ? 'Galeria de Props & Armas' : 'Galeria de Modelos 3D';
+  const copy = {
+    characters: ['Galeria de Modelos 3D', 'Explore todos os personagens, uniformes e variantes extraídos de MUA2.'],
+    props: ['Galeria de Props & Armas', 'Explore armas, acessórios, coletáveis e objetos comuns extraídos de MUA2.'],
+    scenery: ['Galeria de Cenários', 'Explore mapas, arenas, chunks e assets de mundo extraídos de MUA2.'],
+  }[modelCatalog];
+  if (title) title.textContent = copy[0];
+  if (gallerySubtitle) gallerySubtitle.textContent = copy[1];
   syncGalleryCategories();
   buildGalleryGrid();
   openModal(galleryModal, gallerySearch);
@@ -1066,13 +1120,11 @@ function buildGalleryGrid() {
 
   const entries = catalogModels();
   const filtered = entries.filter((m) => {
-    // Text search
     if (q) {
       const hay = `${m.name} ${m.costume || ''} ${m.source || ''} ${m.id}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
-    // Category filter (mirrors the sidebar sections)
-    if (modelCatalog !== 'props' && cat === 'props') {
+    if (modelCatalog === 'characters' && cat === 'props') {
       return ['baton', 'bola', 'staff', 'chain', 'waldos', 'webmace', 'tongue'].some((k) => m.id.toLowerCase().includes(k));
     }
     if (cat !== 'all') {
@@ -1081,9 +1133,14 @@ function buildGalleryGrid() {
     return true;
   });
 
-  galleryStatsText.textContent = `Exibindo ${filtered.length} de ${entries.length} modelos`;
+  const visible = modelCatalog === 'scenery'
+    ? filtered.slice(0, sceneryGalleryVisibleCount)
+    : filtered;
+  galleryStatsText.textContent = modelCatalog === 'scenery' && visible.length < filtered.length
+    ? `Exibindo ${visible.length} de ${filtered.length} filtrados · ${entries.length} no total`
+    : `Exibindo ${filtered.length} de ${entries.length} modelos`;
 
-  filtered.forEach((m) => {
+  visible.forEach((m) => {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'gallery-card';
@@ -1112,16 +1169,37 @@ function buildGalleryGrid() {
     galleryGrid.appendChild(card);
   });
 
+  if (modelCatalog === 'scenery' && visible.length < filtered.length) {
+    const loadMore = document.createElement('button');
+    loadMore.type = 'button';
+    loadMore.className = 'vfx-load-more-btn gallery-load-more';
+    loadMore.textContent = `Carregar mais (${visible.length} de ${filtered.length})`;
+    loadMore.addEventListener('click', () => {
+      sceneryGalleryVisibleCount += SCENERY_PAGE_SIZE;
+      buildGalleryGrid();
+    });
+    galleryGrid.appendChild(loadMore);
+  }
+
   if (filtered.length === 0) {
-    galleryGrid.innerHTML = '<div class="vfx-empty" style="grid-column:1/-1; text-align:center; padding:40px;">Nenhum modelo corresponde aos filtros aplicados.</div>';
+    const message = entries.length === 0
+      ? catalogEmptyMessage()
+      : 'Nenhum modelo corresponde aos filtros aplicados.';
+    galleryGrid.innerHTML = `<div class="vfx-empty" style="grid-column:1/-1; text-align:center; padding:40px;">${message}</div>`;
   }
   refreshIcons();
 }
 
 btnOpenGallery.addEventListener('click', openGalleryModal);
 galleryClose.addEventListener('click', closeGalleryModal);
-gallerySearch.addEventListener('input', buildGalleryGrid);
-galleryCategorySelect.addEventListener('change', buildGalleryGrid);
+gallerySearch.addEventListener('input', () => {
+  sceneryGalleryVisibleCount = SCENERY_PAGE_SIZE;
+  buildGalleryGrid();
+});
+galleryCategorySelect.addEventListener('change', () => {
+  sceneryGalleryVisibleCount = SCENERY_PAGE_SIZE;
+  buildGalleryGrid();
+});
 galleryModal.addEventListener('click', (e) => {
   if (e.target === galleryModal) closeGalleryModal();
 });
@@ -1169,25 +1247,47 @@ function switchSidebarTab(tab) {
   if (tab === 'vfx') {
     navBtnChars.classList.remove('active');
     navBtnProps.classList.remove('active');
+    navBtnScenery.classList.remove('active');
     navBtnVfx.classList.add('active');
+    navBtnChars.setAttribute('aria-pressed', 'false');
+    navBtnProps.setAttribute('aria-pressed', 'false');
+    navBtnScenery.setAttribute('aria-pressed', 'false');
+    navBtnVfx.setAttribute('aria-pressed', 'true');
     if (modelsCatalog) modelsCatalog.hidden = true;
     if (vfxCatalogPanel) {
       vfxCatalogPanel.hidden = false;
       if (vfxCatalog) vfxCatalog.activate();
     }
   } else {
-    modelCatalog = tab === 'props' ? 'props' : 'characters';
+    modelCatalog = ['props', 'scenery'].includes(tab) ? tab : 'characters';
     navBtnChars.classList.toggle('active', modelCatalog === 'characters');
     navBtnProps.classList.toggle('active', modelCatalog === 'props');
+    navBtnScenery.classList.toggle('active', modelCatalog === 'scenery');
     navBtnVfx.classList.remove('active');
+    navBtnChars.setAttribute('aria-pressed', String(modelCatalog === 'characters'));
+    navBtnProps.setAttribute('aria-pressed', String(modelCatalog === 'props'));
+    navBtnScenery.setAttribute('aria-pressed', String(modelCatalog === 'scenery'));
+    navBtnVfx.setAttribute('aria-pressed', 'false');
     if (modelsCatalog) modelsCatalog.hidden = false;
     if (vfxCatalogPanel) vfxCatalogPanel.hidden = true;
+    const labels = {
+      characters: 'MODELOS 3D',
+      props: 'PROPS / ARMAS',
+      scenery: 'CENÁRIOS / ARENAS',
+    };
+    const placeholders = {
+      characters: 'Filtrar por nome, traje ou ID…',
+      props: 'Filtrar por nome, categoria ou ID…',
+      scenery: 'Filtrar por mapa, arena, chunk ou ID…',
+    };
     const sidebarLabel = document.getElementById('catalog-sidebar-label');
-    if (sidebarLabel) sidebarLabel.textContent = modelCatalog === 'props' ? 'PROPS / ARMAS' : 'MODELOS 3D';
-    searchEl.placeholder = modelCatalog === 'props' ? 'Filtrar por nome, categoria ou ID…' : 'Filtrar por nome, traje ou ID…';
+    if (sidebarLabel) sidebarLabel.textContent = labels[modelCatalog];
+    searchEl.placeholder = placeholders[modelCatalog];
     gallerySearch.placeholder = searchEl.placeholder;
     searchEl.value = '';
     gallerySearch.value = '';
+    sceneryVisibleCount = SCENERY_PAGE_SIZE;
+    sceneryGalleryVisibleCount = SCENERY_PAGE_SIZE;
     btnClearSearch.style.display = 'none';
     characterGroups = groupModels(catalogModels());
     galleryLaunchCount.textContent = catalogModels().length;
@@ -1197,11 +1297,13 @@ function switchSidebarTab(tab) {
       buildGalleryGrid();
     }
     if (modelCatalog === 'props') loadPropsCatalog();
+    if (modelCatalog === 'scenery') loadSceneryCatalog();
   }
 }
 
 navBtnChars.addEventListener('click', () => switchSidebarTab('characters'));
 navBtnProps.addEventListener('click', () => switchSidebarTab('props'));
+navBtnScenery.addEventListener('click', () => switchSidebarTab('scenery'));
 
 navBtnVfx.addEventListener('click', () => {
   switchSidebarTab('vfx');
@@ -1408,11 +1510,13 @@ const speeds = [0.5, 1.0, 1.5, 2.0];
 if (btnAnimSpeed) {
   animSpeed = settings.animSpeed || 1.0;
   btnAnimSpeed.textContent = `${animSpeed.toFixed(1)}x`;
+  btnAnimSpeed.setAttribute('aria-label', `Velocidade da animação ${animSpeed.toFixed(1)}x`);
   btnAnimSpeed.addEventListener('click', () => {
     const next = speeds[(speeds.indexOf(animSpeed) + 1) % speeds.length];
     animSpeed = next;
     saveSetting('animSpeed', next);
     btnAnimSpeed.textContent = `${next.toFixed(1)}x`;
+    btnAnimSpeed.setAttribute('aria-label', `Velocidade da animação ${next.toFixed(1)}x`);
   });
 }
 
@@ -1611,6 +1715,64 @@ function loadPropsCatalog() {
       return [];
     });
   return propsRequest;
+}
+
+function loadSceneryCatalog() {
+  if (sceneryRequest) return sceneryRequest;
+  sceneryLoading = true;
+  if (modelCatalog === 'scenery') buildList(searchEl.value);
+  sceneryRequest = fetch('assets/scenery/scenery.json?v=' + Date.now())
+    .then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    })
+    .then((data) => {
+      sceneryLoading = false;
+      const items = Array.isArray(data?.models)
+        ? [...data.models].sort((a, b) => {
+          const kindOrder = Number(b.kind === 'map') - Number(a.kind === 'map');
+          return kindOrder || String(a.name || a.id).localeCompare(String(b.name || b.id), 'pt-BR');
+        })
+        : [];
+      sceneryModels.length = 0;
+      sceneryModels.push(...items.map((m) => {
+        const category = m.category || (m.id && m.id.includes('/') ? m.id.split('/')[0] : 'scenery');
+        return {
+          ...m,
+          name: deriveDisplayName(m.id, m.name),
+          category,
+          file: m.file || `assets/scenery/${m.id}.glb`,
+          costume: m.costume || (category.charAt(0).toUpperCase() + category.slice(1).replace(/[_-]+/g, ' ')),
+        };
+      }));
+      for (const entry of sceneryModels) {
+        if (!models.some((existing) => existing.id === entry.id)) models.push(entry);
+      }
+      sceneryError = '';
+      if (navSceneryCount) navSceneryCount.textContent = sceneryModels.length;
+      if (modelCatalog === 'scenery') {
+        characterGroups = groupModels(sceneryModels);
+        galleryLaunchCount.textContent = sceneryModels.length;
+        syncGalleryCategories();
+        buildList(searchEl.value);
+        if (galleryModal.classList.contains('open')) buildGalleryGrid();
+      }
+      return sceneryModels;
+    })
+    .catch(() => {
+      sceneryLoading = false;
+      sceneryError = 'Catálogo de cenários não encontrado ou ainda em exportação.';
+      if (navSceneryCount) navSceneryCount.textContent = '0';
+      if (modelCatalog === 'scenery') {
+        characterGroups = groupModels([]);
+        galleryLaunchCount.textContent = 0;
+        syncGalleryCategories();
+        buildList(searchEl.value);
+        if (galleryModal.classList.contains('open')) buildGalleryGrid();
+      }
+      return [];
+    });
+  return sceneryRequest;
 }
 
 // ========================================================

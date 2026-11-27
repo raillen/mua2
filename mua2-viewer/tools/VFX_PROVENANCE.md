@@ -142,7 +142,7 @@ Encoded 32-bit offsets reference specific chunk buffers:
 
 ### 4.2 CFxPrimitiveTemplate Layout
 
-`CFxPrimitiveTemplate` defines individual emitters, particles, ribbons, flashes, models, or lighting components. Total instance size is typically 1,216 bytes.
+`CFxPrimitiveTemplate` defines individual emitters, particles, ribbons, flashes, models, or lighting components. Total instance size is 1,312 bytes.
 
 #### Quadratic Curve Parameter Blocks (`CRangedQuadraticMetaField`)
 
@@ -162,15 +162,26 @@ Particle temporal evolution is modeled by `CRangedQuadraticMetaField` structures
 The deterministic curve trajectory at normalized particle progress $t = \frac{\text{localTime}}{\text{life}} \in [0, 1]$ evaluates as:
 $$y(t) = \text{clamp}\big((a \cdot t + b) \cdot t + c, \ \text{min}, \ \text{max}\big)$$
 
-When non-zero variance coefficients (`varA`, `varB`, `varC`) are present, each spawned particle perturbs the base polynomial by a randomized variance factor. The JavaScript viewer runtime (`vfx.js::evaluateQuadratic`) consumes the primary 5-float vector `[a, b, c, min, max]`.
+When non-zero variance coefficients (`varA`, `varB`, `varC`) are present, each spawned particle perturbs the base polynomial by a uniform random factor $u \in [0, 1]$ (`(a + u * varA) * t^2 + ...`).
 
-`CFxPrimitiveTemplate` contains three consecutive `CRangedQuadraticMetaField` instances:
+`CFxPrimitiveTemplate` contains 14 consecutive `CRangedQuadraticMetaField` instances (`+16..+463`):
 
 | Offset (dec) | Size (bytes) | Field Name | Target Property |
 |---|---|---|---|
-| +16 (`0x10`) | 32 | `_rqSize` | Particle diameter / scale curve over lifespan |
+| +16 (`0x10`) | 32 | `_rqSize` | Particle diameter / primary scale or cylinder start radius |
 | +48 (`0x30`) | 32 | `_rqAlpha` | Opacity / alpha curve over lifespan |
-| +80 (`0x50`) | 32 | `_rqLength` | Particle / ribbon elongation curve over lifespan |
+| +80 (`0x50`) | 32 | `_rqLength` | Spark / elongation curve over lifespan |
+| +112 (`0x70`) | 32 | `_rqOffset` | Position offset curve |
+| +144 (`0x90`) | 32 | `_rqRotation` | Sprite / arc rotation angle curve (radians) |
+| +176 (`0xB0`) | 32 | `_rqRotationRadius` | Orbital rotation radius curve |
+| +208 (`0xD0`) | 32 | `_rqChaos` | Chaos / turbulence / lightning jitter curve |
+| +240 (`0xF0`) | 32 | `_rqAttenuation` | Point light attenuation curve |
+| +272 (`0x110`) | 32 | `_rqStartArc` | Cylinder arc start angle (radians) |
+| +304 (`0x130`) | 32 | `_rqEndArc` | Cylinder arc end angle (radians) |
+| +336 (`0x150`) | 32 | `_rqSize2` | Secondary scale / cylinder end radius / oriented sprite width |
+| +368 (`0x170`) | 32 | `_rqUVScroll` | UV texture scroll offset curve |
+| +400 (`0x190`) | 32 | `_rqUVScale` | UV texture tiling / repeat scale curve |
+| +432 (`0x1B0`) | 32 | `_lightIntensity` | Point light intensity curve |
 
 #### Runtime unit normalization (`vfx.js`)
 
@@ -206,86 +217,86 @@ one-shot finish, play restart, loop restart) uses it, so a rigid body spawned
 raw curve value instead of multiplying it by the rig scale. Applying the rig
 scale there would shrink a full character or prop to roughly 1/50 of its size.
 
-#### Continuous Float Parameter Block (Offset +752 to +812)
+#### Ranged Vector Parameter Block (`CRangedVectorMetaField`, Offset +464 to +751)
+
+Each `CRangedVectorMetaField` occupies 24 bytes (6 contiguous 32-bit floats: `[baseX, baseY, baseZ, varX, varY, varZ]`):
+
+| Offset (dec) | Size (bytes) | Field Name | Description |
+|---|---|---|---|
+| +464 | 24 | `_rvOrigin` | Primary emission origin offset `(x, y, z) + variance` (Alchemy Z-up inches) |
+| +488 | 24 | `_rvVelocity` | Primary velocity vector |
+| +512 | 24 | `_rvAcceleration` | Primary acceleration vector |
+| +536 | 24 | `_rvRotationAxis` | Sprite/mesh rotation axis |
+| +560 | 24 | `_rvOrientAxis` | Oriented sprite normal axis |
+| +584 | 24 | `_rvOrigin2` | Secondary endpoint (`LINE`/`LIGHTNING`/`CYLINDER`/`BEZIER`) |
+| +608 | 24 | `_rvVelocity2` | Secondary endpoint velocity |
+| +632 | 24 | `_rvAcceleration2` | Secondary endpoint acceleration |
+| +656 | 24 | `_rvTransformRotation` | Emitter transform Euler rotation |
+| +680 | 24 | `_rvStartVec` | Start tangent vector (`BEZIER`/`LIGHTNING`) |
+| +704 | 24 | `_rvEndVec` | End tangent vector (`BEZIER`/`LIGHTNING`) |
+| +728 | 24 | `_havokAngularVelocity` | Havok angular velocity vector + variance |
+
+#### Ranged Float Parameter Block (`CRangedFloatMetaField`, Offset +752 to +871)
+
+Each `CRangedFloatMetaField` occupies 8 bytes (`<2f`: `[base, variance]`):
 
 | Offset (dec) | Type | Field Name | Description |
 |---|---|---|---|
-| +752 | `float` | `_spawnDelay` | Delay before first particle emission (seconds) |
-| +756 | `float` | `_spawnCount` | Number of particles spawned per emission cycle |
-| +760 | `float` | `_life` | Particle lifespan duration (seconds) |
-| +764 | `float` | `_drag` | Primary linear drag coefficient |
-| +768 | `float` | `_gravity` | Gravity acceleration vector multiplier |
-| +772 | `float` | `_radius` | Primary radius / particle dimension |
-| +776 | `float` | `_radius2` | Secondary radius / outer extent |
-| +780 | `float` | `_height` | Cylinder / ribbon emitter height |
-| +784 | `float` | `_drag2` | Secondary drag coefficient |
-| +788 | `float` | `_gravity2` | Secondary gravity acceleration coefficient |
-| +792 | `float` | `_particleTravelTime` | Travel time along spline or velocity path |
-| +796 | `float` | `_particleSpawnTime` | Spawn interval between successive emissions |
-| +800 | `float` | `_scrollVelocity[0]` | UV texture animation U-speed |
-| +804 | `float` | `_scrollVelocity[1]` | UV texture animation V-speed |
-| +808 | `float` | `_scrollVelocity[2]` | UV texture animation W / rotation-speed |
+| +752 | `CRangedFloat` | `_delay` / `_delayVar` | Delay before first particle emission (seconds) |
+| +760 | `CRangedFloat` | `_count` / `_countVar` | Number of particles / spawns per cycle |
+| +768 | `CRangedFloat` | `_life` / `_lifeVar` | Primitive / emitter lifespan duration (seconds) |
+| +776 | `CRangedFloat` | `_drag` / `_dragVar` | Primary linear drag coefficient |
+| +784 | `CRangedFloat` | `_gravity` / `_gravityVar` | Primary gravity acceleration coefficient |
+| +792 | `CRangedFloat` | `_radius` / `_radiusVar` | Primary radius dimension |
+| +800 | `CRangedFloat` | `_radius2` / `_radius2Var` | Secondary radius / outer extent |
+| +808 | `CRangedFloat` | `_height` / `_heightVar` | Cylinder / ribbon emitter height |
+| +816 | `CRangedFloat` | `_drag2` / `_drag2Var` | Secondary endpoint drag coefficient |
+| +824 | `CRangedFloat` | `_gravity2` / `_gravity2Var` | Secondary endpoint gravity coefficient |
+| +832 | `CRangedFloat` | `_particleTravelTime` (+Var) | Individual particle lifetime inside clouds |
+| +840 | `CRangedFloat` | `_particleSpawnTime` (+Var) | Continuous spawn duration for particle clouds |
+| +848 | `CRangedFloat[3]` | `_scrollVelocity[0..2]` (+Var) | UV texture scroll U/V/W velocities (`+848`, `+856`, `+864`) |
 
-#### Control Flags & Primitive Classification
+#### Flags, Colors, Shader Slots, Render Bools & Flipbook (Offset +872 to +1311)
 
 | Offset (dec) | Type | Field Name | Description |
 |---|---|---|---|
-| +920 | `int32` | `_primitiveType` | Enum value (0-26) matching `PRIM_TYPES` table |
-| +928 | `uint32` | `nextPrimitive` | Reference fixup (`ROFS`) to linked sibling primitive |
-| +936 | `uint32` | `_flags` | Primary primitive bitmask (billboard, lighting, blend flags) |
-| +940 | `uint32` | `_flags2` | Secondary primitive bitmask |
-| +944 | `uint32` | `_spawnFlags` | Particle emission spawn mode bitmask |
+| +872 | `ROFS` | `parentRender` | Reference to `CFxParentRender` object |
+| +880 | `float` | `_flareCollisionOffset` | Flare depth offset |
+| +884 / +896 | `int32` | `_playfield` / `_geometryLocation` | Emitter space / geometry anchor enum |
+| +900..+911 | `3f` | `_edgeGlow` | Edge glow intensity, min, max (`[1.0, 0.25, 0.75]` default) |
+| +920 | `int32` | `_primitiveType` | Enum value (`0..26`) matching `PRIM_TYPES` |
+| +928 | `ROFS` | `nextPrimitive` | Linked-list pointer to next `CFxPrimitiveTemplate` |
+| +936..+947 | `uint32[3]` | `_flags`, `_flags2`, `_spawnFlags` | Primitive bitmasks (bits `24..31` of `_flags` = inverted `mFxLevel` mask) |
+| +952 / +960 | `RSTT` | `_deathFx` / `_intervalFx` | Child effect paths spawned on death or timer interval |
+| +968 | `float` | `_interval` | Spawn interval for `_intervalFx` |
+| +972 / +976 | `uint32` | `_costumeOverride` / `_platformOverride` | Costume/platform override masks |
+| +980 | `float` | `_viewOffset` | Camera view-plane bias |
+| +984..+1007 | `uint32[6]` | `_colorStart1/Mid1/End1`, `Start2/Mid2/End2` | Dual ARGB color gradients |
+| +1008 | `int32` | `_blendMode` | Blend mode (`0`=Alpha, `1`=Add, `2`=Multiply, `3`=AddAlpha, `4..5`=Distort) |
+| +1012 | `float` | `_particleLifeScale` | Particle lifetime scale factor |
+| +1016..+1027 | `f, f, i` | `_shakeSpeed`, `_shakeScale`, `_shakeType` | Camera shake parameters |
+| +1032 / +1040 | `RSTT` / `ROFS` | `_animationDatabase` / `animationData` | Reference to `CFxMeshPrimitiveAnimationDataList` |
+| +1048 / +1052 | `f, i` | `_timeToAct` / `_phantomCollisionType` | Collision/timing trigger fields |
+| +1064 | `RSTT` | `_shaderName` | Material shader identifier (`'ScreenDistortion'`, `'*UberShader'`, etc.) |
+| +1072..+1119 | `RSTT[6]` | `_shaderTexture0.._shaderTexture5` | Shader material texture slots (diffuse/normal/spec for `*UberShader`, distortion masks otherwise) |
+| +1120 / +1128 | `ROFS` | `rigidBodyInfo` / `havokForceInfo` | Pointers to `CHavokRigidBodyInfo` / `CHavokForceInfo` |
+| +1136..+1167 | `RSTT, 2f, i, 2f, I` | `_postProcess*`, `fadeIn/OutRate`, `shaderFlags` | Post-process LUT, fade timings, shader bitflags |
+| +1168 / +1176 | `RSTT` / `uint64` | `_modelOrTextureName` / `_entityDef` | Primary particle texture (`.tga`/`.dds`) or model (`.igb`/`.igz`); audio bank starts at `+1184` when `_primitiveType == 21` |
+| +1224..+1251 | `2f, -, i, 3f` | `decalTraceOffsets`, `lightStyle` | Ground decal trace bounds and light flicker parameters |
+| +1252 | `uint16` | `_numSegments` | Subdivision count (cloud particle budget / cylinder / lightning segments) |
+| +1254..+1273 | `uint8[20]` | Render booleans | `animatedFrameEnable`, `show`, `actOnCollision`, `removeOnCollision`, `actOnTime`, `havokForceDebug`, `depthTest`, `shadowCaster`, `softParticle`, `forceBloom`, `completeBoltage`, `inheritAnimation`, `inheritModel`, `blendUsingDepth`, `removeHavokModelOnDeath`, `soundShouldFade`, `flareCollidesWithParent`, `useSize2`, `overrideOrientation`, `edgeGlowState` |
+| +1276..+1307 | `2I, 4f, 2I` | `animatedFrame` | Flipbook sprite sheet cell `width`/`height` (`px`), `startFrame(+Var)`, `speed(+Var)`, `playMode`, `playDirection` |
 
-#### Color Gradients & Blend Mode
+##### Visual vs. Audio Multiplexing (`+1168..+1215`)
 
-| Offset (dec) | Type | Field Name | Description |
-|---|---|---|---|
-| +984 | `uint32` | `_colorStart1` | Primary color gradient start (ARGB) |
-| +988 | `uint32` | `_colorMid1` | Primary color gradient midpoint (ARGB) |
-| +992 | `uint32` | `_colorEnd1` | Primary color gradient end (ARGB) |
-| +996 | `uint32` | `_colorStart2` | Secondary color gradient start (ARGB) |
-| +1000 | `uint32` | `_colorMid2` | Secondary color gradient midpoint (ARGB) |
-| +1004 | `uint32` | `_colorEnd2` | Secondary color gradient end (ARGB) |
-| +1008 | `int32` | `_blendMode` | Blend mode integer (0 = Opaque, 1 = Additive, 2 = Alpha Blend, etc.) |
+All texture paths resolved from `+1072..+1112` and `+1168` are strictly filtered for `.tga` and `.dds` extensions (`.igb`/`.igz` on `+1168` populates `modelRef`). For `*UberShader` primitives, `_shaderTexture0..5` populate `shaderTextures` (plus `+1168` if non-default); otherwise `+1072..+1112` populate `maskTextures` cleanly isolated from `shaderTextures`. When `_primitiveType == 21` (`FXPRIM_TYPE_SOUND`), `+1184` (`_audioBankName`), `+1192` (`_soundName1`), and `+1200`/`+1208` (`soundVariants`) encode FMOD audio metadata instead of textures.
 
-#### Camera Shake & Shader Identifier (Offset +1016 to +1064)
+##### Secondary IGZ Classes
 
-| Offset (dec) | Type | Field Name | Description |
-|---|---|---|---|
-| +1016 | `float` | `_shakeSpeed` | Camera shake frequency / oscillation speed |
-| +1020 | `float` | `_shakeScale` | Camera shake amplitude / displacement magnitude |
-| +1024 | `int32` | `_shakeType` | Camera shake profile enumeration |
-| +1064 | `RSTT` | `_shaderName` | Specialized material shader identifier (`'ScreenDistortion'`, `'*UberShader'`, or null) |
-
-#### String Resource Pointers (`RSTT` Fixups) & Primitive Disambiguation
-
-String fixups reference zero-based string indices in the file's `TSTR` pool. Offsets +1168 through +1208 are multiplexed depending on `_primitiveType`:
-
-##### Visual / Rendering Primitives (`_primitiveType != 21`)
-
-| Offset (dec) | Field Name | Target Description |
-|---|---|---|
-| +1064 | `_shaderName` | Specialized material shader identifier (`'ScreenDistortion'`, `'*UberShader'`) |
-| +1136 | `_postProcessLutTexture` | Lookup Table (`LUT`) color grading texture path (e.g. `'textures/luts/lut_blank'`) |
-| +1168 | `_shaderTexture0` | Primary diffuse / particle texture path |
-| +1176 | `_shaderTexture1` | Normal / bump map texture path |
-| +1184 | `_shaderTexture2` | Secondary / detail texture path |
-| +1192 | `_shaderTexture3` | Mask / alpha texture path |
-| +1200 | `_shaderTexture4` | Distortion / displacement texture path |
-| +1208 | `_shaderTexture5` | Specular / environment map texture path |
-
-All texture paths resolved from `_shaderTexture0` through `_shaderTexture5` must be filtered strictly for `.tga` and `.dds` file extensions. For non-sound primitives, `soundBank` and `soundName` must always resolve to `null`.
-
-##### Audio Emitter Primitives (`_primitiveType == 21` / `FXPRIM_TYPE_SOUND`)
-
-When `_primitiveType == 21`, offsets +1184 through +1208 map to audio metadata rather than visual shader textures:
-
-| Offset (dec) | Field Name | Target Description |
-|---|---|---|
-| +1184 | `_audioBankName` | FMOD audio bank name (e.g. `'FX_explosion_container_bank'`) |
-| +1192 | `_soundName1` | Primary sound event name (e.g. `'ENV_Cap_Arena_Pipe_Break'`) |
-| +1200 | `_soundName2` | Secondary sound event variant name |
-| +1208 | `_soundName3` | Tertiary sound event variant name |
+- `CFxParentRender`: SH probes (`+16`, `27f`), `alphaType` (`+124`), `shIntensity`/`sceneKey`/`bloomCutoff` (`+128..+139`), boolean flags (`+140..+145`).
+- `CFxMeshPrimitiveAnimationDataList` -> `CFxMeshPrimitiveAnimationData`: clip `name` (`+16`), timings (`+24..+47`), loop/sync/blend booleans (`+48..+53`), `blendMode`/`blendTime` (`+56..+63`).
+- `CHavokRigidBodyInfo`: `shape` (`+16`), AABB bounds (`+48..+71`), `mass`/`restitution`/`maxLinearVelocity`/`linearDamping` (`+72..+87`), `phantomCollision` (`+88`).
+- `CHavokForceInfo`: `direction`/`forceType` (`+16`), `magnitude`/`collisionFlags` (`+24..+31`), force `params[7]` (`+40..+67`), `persistenceTime`/`maxObjects`/`variation` (`+72..+83`).
 
 #### Primitive Type Enumeration
 

@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Viewer 3D de modelos, props, cenários e efeitos extraídos de Marvel: Ultimate Alliance 2.">
   <title>MUA2 // Alchemy Asset Viewer</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="src/style.css?v=9">
+  <link rel="stylesheet" href="src/style.css?v=12">
   <script src="vendor/lucide.min.js"></script>
   <script type="importmap">
     {
@@ -28,24 +29,29 @@
           <span class="brand-mark">MUA<span>2</span></span>
           <div class="brand-text">
             <strong>Alchemy Asset Viewer</strong>
-            <span>Modelos, texturas e VFX extraídos do jogo</span>
+            <span>Modelos, cenários e VFX extraídos do jogo</span>
           </div>
         </div>
       </div>
 
       <!-- Navigation Menus (Requirement 7) -->
       <nav class="topbar-nav" aria-label="Navegação de assets">
-        <button id="nav-btn-chars" class="topbar-nav-btn active" data-tab="characters">
+        <button id="nav-btn-chars" class="topbar-nav-btn active" data-tab="characters" aria-pressed="true">
           <i data-lucide="users" class="nav-icon"></i>
           <span class="nav-label">Personagens</span>
           <span class="nav-badge" id="nav-chars-count">184</span>
         </button>
-        <button id="nav-btn-props" class="topbar-nav-btn" data-tab="props">
+        <button id="nav-btn-props" class="topbar-nav-btn" data-tab="props" aria-pressed="false">
           <i data-lucide="box" class="nav-icon"></i>
           <span class="nav-label">Props / Armas</span>
           <span class="nav-badge" id="nav-props-count">—</span>
         </button>
-        <button id="nav-btn-vfx" class="topbar-nav-btn" data-tab="vfx">
+        <button id="nav-btn-scenery" class="topbar-nav-btn" data-tab="scenery" aria-pressed="false">
+          <i data-lucide="map" class="nav-icon"></i>
+          <span class="nav-label">Cenários</span>
+          <span class="nav-badge" id="nav-scenery-count">—</span>
+        </button>
+        <button id="nav-btn-vfx" class="topbar-nav-btn" data-tab="vfx" aria-pressed="false">
           <i data-lucide="sparkles" class="nav-icon"></i>
           <span class="nav-label">VFX</span>
           <span class="nav-badge" id="nav-vfx-count">—</span>
@@ -105,13 +111,14 @@
         </div>
 
         <div class="filter-summary">
-          <span id="filter-count-text">103 personagens · 184 variações</span>
+          <span id="filter-count-text" role="status" aria-live="polite">103 personagens · 184 variações</span>
           <button id="btn-collapse-all" class="collapse-all-btn" title="Recolher / Expandir todos">Recolher todos</button>
         </div>
       </div>
 
       <!-- Accordion list (Requirement 1 & 3) -->
       <nav id="model-list" class="model-list view-cards" aria-label="Lista de modelos"></nav>
+      <div id="model-pages" class="vfx-pages" hidden></div>
 
       <div class="sidebar-footer">
         <div class="sidebar-label">SOBRE OS ASSETS</div>
@@ -139,11 +146,7 @@
       <section id="vfx-catalog" class="catalog-panel vfx-catalog" hidden aria-label="Catálogo de VFX">
         <div class="sidebar-header">
           <div class="sidebar-title-row">
-            <span class="sidebar-label">CATÁLOGO VFX</span>
-            <div class="view-mode-toggle" role="group" aria-label="Exibição de VFX">
-              <button id="vfx-view-cards" class="view-toggle-chip" aria-pressed="true"><i data-lucide="layout-grid"></i> Cards</button>
-              <button id="vfx-view-list" class="view-toggle-chip" aria-pressed="false"><i data-lucide="list"></i> Lista</button>
-            </div>
+            <span class="sidebar-label">PERSONAGENS VFX</span>
           </div>
           <button id="vfx-open-gallery" class="gallery-launch-btn" aria-haspopup="dialog">
             <div class="gallery-launch-inner">
@@ -155,7 +158,7 @@
           <nav id="vfx-sidebar-navigation" class="vfx-navigation" aria-label="Navegação do catálogo VFX"></nav>
           <div class="search-box">
             <i data-lucide="search" class="search-icon"></i>
-            <input id="vfx-search" class="model-search" type="search" placeholder="Filtrar por nome, pasta ou textura…" autocomplete="off" aria-label="Buscar efeito VFX">
+            <input id="vfx-search" class="model-search" type="search" placeholder="Filtrar personagem ou animação…" autocomplete="off" aria-label="Buscar personagem ou animação VFX">
             <button id="btn-clear-vfx-search" class="search-clear-btn" title="Limpar busca" style="display:none;" aria-label="Limpar busca">
               <i data-lucide="x"></i>
             </button>
@@ -183,13 +186,33 @@
               </select>
             </div>
           </div>
+          <div class="vfx-playback-bar" id="vfx-sidebar-playback" role="group" aria-label="Controles de reprodução VFX">
+            <div class="vfx-now-playing">
+              <span class="vfx-now-playing-dot" aria-hidden="true"></span>
+              <span data-vfx-now-playing>Selecione uma animação</span>
+            </div>
+            <div class="vfx-playback-actions">
+              <button type="button" class="vfx-playback-btn" data-vfx-action="play" title="Reproduzir animação" aria-label="Reproduzir animação" disabled>
+                <i data-lucide="play"></i><span>Play</span>
+              </button>
+              <button type="button" class="vfx-playback-btn" data-vfx-action="pause" title="Pausar animação" aria-label="Pausar animação" disabled>
+                <i data-lucide="pause"></i><span>Pause</span>
+              </button>
+              <button type="button" class="vfx-playback-btn" data-vfx-action="reverse" title="Reverter reprodução" aria-label="Reverter reprodução" aria-pressed="false" disabled>
+                <i data-lucide="rewind"></i><span>Reverse</span>
+              </button>
+              <button type="button" class="vfx-playback-btn" data-vfx-action="loop" title="Alternar repetição contínua" aria-label="Repetição contínua" aria-pressed="true" disabled>
+                <i data-lucide="repeat"></i><span>Loop</span>
+              </button>
+            </div>
+          </div>
           <div class="filter-summary">
             <span id="vfx-results" role="status">Carregando catálogo de VFX…</span>
             <button id="vfx-reload-btn" class="collapse-all-btn" title="Recarregar catálogo">Recarregar</button>
           </div>
         </div>
         <div class="vfx-catalog-scroll">
-          <nav id="vfx-sidebar-list" class="vfx-sidebar-list view-cards" aria-label="Lista de efeitos VFX"></nav>
+          <nav id="vfx-sidebar-list" class="vfx-character-list" aria-label="Personagens e animações VFX"></nav>
           <div id="vfx-sidebar-pages" class="vfx-pages" hidden></div>
         </div>
         <section id="vfx-sidebar-detail" class="vfx-selection" aria-label="Detalhes do efeito selecionado" hidden></section>
@@ -197,7 +220,7 @@
           <div class="sidebar-label">SOBRE OS EFEITOS</div>
           <p class="about">
             Efeitos extraídos de <code>effects_igx.bin</code>.
-            Reprodução de emissores aguarda decodificação do motor Alchemy.
+            O catálogo é interpretado no navegador com emissores, partículas e vínculos autênticos.
           </p>
         </div>
       </section>
@@ -291,12 +314,12 @@
           <div class="modal-head-title">
             <div class="sidebar-label">CATÁLOGO ALCHEMY 6</div>
             <h2 id="gallery-title">Galeria de Modelos 3D</h2>
-            <p class="modal-sub">Explore todos os personagens, uniformes e variantes extraídos de MUA2.</p>
+            <p class="modal-sub" id="gallery-subtitle">Explore todos os personagens, uniformes e variantes extraídos de MUA2.</p>
           </div>
           <div class="modal-head-controls">
             <div class="gallery-search-wrap">
               <i data-lucide="search" class="search-icon"></i>
-              <input id="gallery-search" class="gallery-search-input" type="search" placeholder="Buscar personagem, traje, ID..." autocomplete="off">
+              <input id="gallery-search" class="gallery-search-input" type="search" placeholder="Buscar personagem, traje, ID..." autocomplete="off" aria-label="Buscar na galeria">
             </div>
             <select id="gallery-category-select" class="gallery-filter-select" aria-label="Filtrar por categoria">
               <option value="all">Todas as Categorias</option>
@@ -330,7 +353,7 @@
           <div>
             <div class="sidebar-label">Efeitos extraídos de <code>effects_igx.bin</code></div>
             <h2 id="vfx-title">Galeria de VFX</h2>
-            <p class="modal-sub">Texturas e metadados dos efeitos do jogo. Clique em um card para inspecionar.</p>
+            <p class="modal-sub">Texturas, metadados e reprodução dos efeitos do jogo. Clique em um card para inspecionar.</p>
           </div>
           <button class="modal-close" id="vfx-close" title="Fechar galeria de VFX" aria-label="Fechar">
             <i data-lucide="x"></i>
@@ -366,6 +389,26 @@
                 <option value="with-prop">Com props / armas</option>
                 <option value="loaded">Modelo carregado</option>
               </select>
+            </div>
+          </div>
+          <div class="vfx-playback-bar" id="vfx-modal-playback" role="group" aria-label="Controles de reprodução VFX">
+            <div class="vfx-now-playing">
+              <span class="vfx-now-playing-dot" aria-hidden="true"></span>
+              <span data-vfx-now-playing>Selecione uma animação</span>
+            </div>
+            <div class="vfx-playback-actions">
+              <button type="button" class="vfx-playback-btn" data-vfx-action="play" title="Reproduzir animação" aria-label="Reproduzir animação" disabled>
+                <i data-lucide="play"></i><span>Play</span>
+              </button>
+              <button type="button" class="vfx-playback-btn" data-vfx-action="pause" title="Pausar animação" aria-label="Pausar animação" disabled>
+                <i data-lucide="pause"></i><span>Pause</span>
+              </button>
+              <button type="button" class="vfx-playback-btn" data-vfx-action="reverse" title="Reverter reprodução" aria-label="Reverter reprodução" aria-pressed="false" disabled>
+                <i data-lucide="rewind"></i><span>Reverse</span>
+              </button>
+              <button type="button" class="vfx-playback-btn" data-vfx-action="loop" title="Alternar repetição contínua" aria-label="Repetição contínua" aria-pressed="true" disabled>
+                <i data-lucide="repeat"></i><span>Loop</span>
+              </button>
             </div>
           </div>
           <span id="vfx-modal-stats" class="gallery-stats" role="status"></span>
@@ -649,6 +692,6 @@
     </div>
   </div>
 
-  <script type="module" src="src/main.js?v=8"></script>
+  <script type="module" src="src/main.js?v=10"></script>
 </body>
 </html>

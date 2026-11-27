@@ -169,7 +169,9 @@ ORIGIN_BOLTS = {
     'EBOLT_BOLTBASE', 'EBOLT_BOLTEND', 'EBOLTON_NONE', 'EBOLTON_MAX',
 }
 
-OBJECT_RE = re.compile(r'<object\s+refname="([^"]+)"[^>]*?type="([^"]+)"\s*(?:/>|>(.*?)</object>)', re.S)
+OBJECT_RE = re.compile(r'<object\s+([^>]*?)(?:/>|>(.*?)</object>)', re.S)
+ATTR_REFNAME_RE = re.compile(r'\brefname="([^"]+)"')
+ATTR_TYPE_RE = re.compile(r'\btype="([^"]+)"')
 VAR_RE = re.compile(r'<var\s+name="([^"]+)"\s+(?:(?:value="([^"]*)")|(?:ref="([^"]*)"))')
 LIST_RE = re.compile(r'<listitem\s+ref="([^"]+)"')
 
@@ -186,7 +188,12 @@ def parse_objects(text: str) -> dict[str, dict[str, Any]]:
     """Parse every <object> in a .muc file.  Game names are case-insensitive."""
     objects: dict[str, dict[str, Any]] = {}
     for match in OBJECT_RE.finditer(text):
-        refname, type_name, body = match.group(1), match.group(2), match.group(3) or ''
+        attrs_raw, body = match.group(1), match.group(2) or ''
+        ref_m = ATTR_REFNAME_RE.search(attrs_raw)
+        type_m = ATTR_TYPE_RE.search(attrs_raw)
+        if not ref_m or not type_m:
+            continue
+        refname, type_name = ref_m.group(1), type_m.group(1)
         variables: dict[str, str] = {}
         for var in VAR_RE.finditer(body):
             name = var.group(1)
@@ -446,11 +453,14 @@ def collect_effect_refs(
                 bolt: str | None = None, bolt2: str | None = None) -> None:
             effect = normalize_effect_name(values.get(field))
             if effect and not effect.startswith('@'):
+                fx_lvl_raw = values.get('mFxLevel')
+                fx_lvl = int(fx_lvl_raw) if isinstance(fx_lvl_raw, str) and fx_lvl_raw.isdigit() else None
                 refs.append({
                     'fx': effect, 'kind': kind, 'recipient': target, 'timing': when,
                     'bolt': resolve_bolt_value(bolt, owner, namespaces) if bolt else None,
                     'bolt2': resolve_bolt_value(bolt2, owner, namespaces) if bolt2 else None,
-                    'how': values.get('mHowFxIsUsed'), 'object': obj['refname'],
+                    'how': values.get('mHowFxIsUsed'), 'fxLevel': fx_lvl,
+                    'object': obj['refname'],
                     'field': field, 'sourcePath': owner['sourcePath'],
                     'sourceSha256': owner['sourceSha256'],
                 })
@@ -458,7 +468,10 @@ def collect_effect_refs(
         def follow(value: str | None, target: str = who, as_entity: bool = entity,
                    when: str = timing, bolt: str | None = None) -> None:
             found = resolve_object(value, owner, namespaces)
-            if found and (not as_entity or found[1] is owner):
+            if not found:
+                return
+            is_ent_ns = found[1]['sourcePath'].startswith(('entities/', 'effects_ents/'))
+            if not as_entity or found[1] is owner or is_ent_ns:
                 walk(found[0], found[1], target, as_entity, when, bolt)
 
         if type_name in ('CCEEffectFile', 'CCEEffectTrail', 'CCEEffectSound'):
@@ -467,34 +480,59 @@ def collect_effect_refs(
             for field, kind in (('mBeamEffectName', 'beam'), ('mLoopEffectName', 'beam_loop'),
                                 ('mTrailEffectName', 'beam_trail'), ('mSpawnEffectName', 'beam_spawn')):
                 add(field, kind, bolt=values.get('mBeamBolt'), bolt2=values.get('mBeamBolt2'))
-        elif type_name == 'CCEAtkSpawnProjectile':
-            follow(values.get('mSpawnData'), as_entity=True, bolt=values.get('mActorBolt'))
-        elif type_name == 'CProjSpawnDataVal':
+        elif type_name in ('CCEAtkSpawnProjectile', 'CCEAtkSpawnRelative', 'CCEAtkSpawn', 'CCEAtkSpawnGrenade', 'CCEAtkSpawnSentry'):
+            follow(values.get('mSpawnData') or values.get('mSentrySpawnData'), as_entity=True, bolt=values.get('mActorBolt'))
+            add('mEffectName', 'effect', bolt=values.get('mActorBolt'))
+        elif type_name in ('CProjSpawnDataVal', 'CProjSpawnData', 'CSentrySpawnData'):
             add('mSpawnEffectName', 'projectile_spawn', bolt=values.get('mBolt') or bolt_ctx)
             follow(values.get('mEntityDef'), 'projectile', True)
         elif type_name == 'CEntityDef' and entity:
             follow(values.get('mEntity'), 'projectile', True)
         elif entity and type_name.endswith('Entity'):
             for field, kind in (('_loopFx', 'entity_loop'), ('_trailFx', 'entity_trail'),
-                                ('_spawnFx', 'entity_spawn')):
+                                ('_spawnFx', 'entity_spawn'), ('_scaledFx', 'entity_loop'),
+                                ('_scaledFxLockOn', 'entity_loop'), ('_hitEffect', 'attack_hit')):
                 add(field, kind, 'projectile', 'entity_event')
             for field in ('mSpawnBundle', 'mDeathBundle', 'mActBundle', 'mPainBundle'):
                 follow(values.get(field), 'projectile', True, 'entity_event')
-        elif type_name == 'CEventBundle' and entity:
-            add('_effect', 'entity_bundle', 'projectile', 'entity_event')
+        elif type_name == 'CEventBundle':
+            target_who = 'projectile' if entity else who
+            target_when = 'entity_event' if entity else timing
+            add('_effect', 'entity_bundle', target_who, target_when)
+            add('mEffectName', 'entity_bundle', target_who, target_when)
+            add('_loopFx', 'entity_loop', target_who, target_when)
         elif type_name == 'CFxCoreData':
             for field in ('_fxName', 'mFxName'):
                 add(field, 'fx_core', bolt=values.get('_bolt') or values.get('mFxBolt'),
                     bolt2=values.get('_bolt2'))
-        elif type_name == 'CCEPowerup' or type_name == 'CPowerup' or type_name.startswith('CPU'):
-            add('_effect', 'powerup')
+        elif type_name in ('CFusionTimelineEventFx', 'CCEFusionTimelinePhase'):
+            add('_filename', 'fusion_fx', bolt=values.get('mBolt'))
+            add('mEffectName', 'fusion_fx', bolt=values.get('mBolt'))
+            add('mBeamEffectName', 'beam', bolt=values.get('mBeamBolt'), bolt2=values.get('mBeamBolt2'))
+            add('mLoopEffectName', 'beam_loop', bolt=values.get('mBeamBolt'), bolt2=values.get('mBeamBolt2'))
+        elif type_name in ('CCECharge', 'CCEChargeInit', 'CCEStopMovement', 'CCEInvulnerable',
+                           'CRenderFx', 'CCombatDamageTypeFxData', 'CCombatBaseFxData'):
+            for field, kind in (('mEffectName', 'effect'), ('_effectName', 'effect'),
+                                ('_damageEffectName', 'effect'), ('mBeamEffectName', 'beam'),
+                                ('mLoopEffectName', 'beam_loop')):
+                add(field, kind, bolt=values.get('mBolt') or values.get('mBeamBolt'))
+        elif (type_name in ('CCEPowerup', 'CPowerup', 'IPowerupBoltOnList', 'CPowerupParameterList', 'IAffecterList', 'CAffecter')
+              or type_name.startswith('CPU')):
+            for field, kind in (('_effect', 'powerup'), ('mEffectName', 'powerup'),
+                                ('mBeamEffectName', 'beam'), ('mLoopEffectName', 'beam_loop'),
+                                ('mTrailEffectName', 'beam_trail'), ('_loopFx', 'powerup'),
+                                ('_fxName', 'fx_core')):
+                add(field, kind, bolt=values.get('_bolt') or values.get('mBolt'))
             for value in values.values():
                 if value.startswith('@'):
                     found = resolve_object(value, owner, namespaces)
-                    if found and (found[0]['type'] in ('CPowerup', 'CFxCoreData')
-                                  or found[0]['type'].startswith('CPU')
+                    if found and (found[0]['type'] in ('CPowerup', 'CFxCoreData', 'CAffecter', 'CEventBundle')
+                                  or found[0]['type'].startswith(('CPU', 'CRender'))
                                   or found[0]['type'].endswith('List')):
                         follow(value)
+        elif type_name.startswith('CCEAtk'):
+            add('mEffectName', 'effect', bolt=values.get('mBolt') or values.get('mActorBolt'))
+            add('mTrailEffectName', 'effect', bolt=values.get('mBolt') or values.get('mActorBolt'))
         if obj['items']:
             for item in obj['items']:
                 follow(item)
@@ -747,6 +785,8 @@ def build_action_map(
                         entry.update(bolt2=bolt2['raw'], bone2=bolt2['bone'], bone2Candidates=bolt2['candidates'])
                     if ref.get('how'):
                         entry['how'] = ref['how']
+                    if ref.get('fxLevel') is not None:
+                        entry['fxLevel'] = ref['fxLevel']
                     dedupe_key = (effect_id, json.dumps(entry, sort_keys=True))
                     if dedupe_key in seen:
                         continue

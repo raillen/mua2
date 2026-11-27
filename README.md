@@ -27,8 +27,9 @@ cd mua2-viewer
 
 O viewer inclui **184 personagens, variantes, NPCs e props** em glTF 2.0 com diffuse + normal map
 (Spider-Man, Iron Man, Wolverine, Capitão América, Hulk, Deadpool, Thor,
-Venom, Magneto, Storm, Psylocke e Sr. Fantástico) e uma **galeria VFX**
-com 54 efeitos e suas texturas originais.
+Venom, Magneto, Storm, Psylocke e Sr. Fantástico), **71 props e armas**,
+uma **galeria VFX com 5.235 efeitos decodificados** e **2.857 cenários,
+arenas, chunks e assets de mundo** em GLB.
 
 ## Pipeline
 
@@ -42,8 +43,10 @@ Detalhes e ferramentas: [`mua2-viewer/tools/README.md`](mua2-viewer/tools/README
 ## Limitações
 
 - Modelos com **esqueleto e skinning completos** (glTF `skins` com hierarquia de ossos e pesos de 4 influências por vértice). Animações do jogo catalogadas em Havok `.hkx` (447 arquivos).
-- VFX: a galeria mostra as texturas e definições; o grafo de partículas
-  original ainda não é simulado.
+- VFX: o viewer interpreta o catálogo decompilado; shaders e comportamentos
+  proprietários do motor Alchemy podem continuar aproximados.
+- Cenários: materiais são aproximados para PBR. Lightmaps, reflexos, splats,
+  física destrutível e spawn de entidades em tempo de execução não são reconstruídos.
 - Texturas corrigidas: o `data_off` do pixel buffer estava adiantado em
   23 blocos DXT por causa do cálculo da cadeia de mips, o que deslocava
   toda textura 92 texels de lado e desalinhava as ilhas UV da arte.

@@ -1,5 +1,3 @@
-import { createNativeEffect, isNativeEffect } from './vfx-native.js';
-
 const PAGE_SIZE = 100;
 const PLAYBACK_NOTICE = 'Reprodução indisponível: emissor ainda não decodificado';
 const STATUS_LABELS = { decoded: 'Decodificado', partial: 'Parcial', 'metadata-only': 'Metadados', error: 'Erro' };
@@ -34,7 +32,7 @@ export function normalizeEffect(raw) {
     category: typeof raw.category === 'string' && raw.category.trim() ? raw.category.trim() : path.split('/')[0] || 'other',
     character,
     // No path/name guessing for model associations, including curated fallback entries.
-    modelIds: Array.isArray(raw.modelIds) ? raw.modelIds.filter((id) => typeof id === 'string' && id) : [],
+    modelIds: Array.isArray(raw.modelIds) ? raw.modelIds.filter((item) => typeof item === 'string' && item) : [],
     textures: Array.isArray(raw.textures) ? raw.textures.filter((item) => typeof item === 'string') : [],
     thumb: textureUrl(raw.thumb) || textureUrl(typeof raw.preview === 'string' ? `assets/vfx/thumbs/${raw.preview}` : null),
     definition: raw.definition && typeof raw.definition === 'object' ? raw.definition : null,
@@ -50,15 +48,75 @@ export function matches(effect, query, category, character) {
 }
 
 export function badge(effect) {
-  const native = isNativeEffect(effect?.id)
-    ? '<span class="vfx-badge status-decoded" title="Simulação recriada em Three.js com os valores autênticos do .igz">Nativo</span>'
-    : '';
-  return `<span class="vfx-badge status-${effect.status}">${STATUS_LABELS[effect.status]}</span>${native}`;
+  return `<span class="vfx-badge status-${effect.status}">${STATUS_LABELS[effect.status]}</span>`;
+}
+
+const CATEGORY_LABELS = {
+  char: 'Personagens',
+  base: 'Efeitos base',
+  common: 'Efeitos comuns',
+  flares: 'Flares',
+  map: 'Cenários',
+  menu: 'Menu',
+  renderfx: 'Render FX',
+  test: 'Testes',
+  other: 'Outros efeitos',
+};
+
+export function effectDisplayName(effect) {
+  const raw = String(effect?.name || effect?.id || 'Efeito').replace(/_/g, ' ').trim();
+  const character = String(effect?.character || '').replace(/_/g, ' ').trim();
+  if (character && raw.toLowerCase().startsWith(`${character.toLowerCase()} `)) {
+    return raw.slice(character.length).trim() || raw;
+  }
+  return raw;
+}
+
+export function effectDurationLabel(effect) {
+  const templateDuration = Number(effect?.definition?.templates?.[0]?.loopTime);
+  if (Number.isFinite(templateDuration) && templateDuration > 0) return `${templateDuration.toFixed(1)}s`;
+  const primitiveDuration = (effect?.definition?.primitives || []).reduce((max, primitive) => {
+    const end = (Number(primitive?.delay) || 0) + (Number(primitive?.life) || 1);
+    return Math.max(max, end);
+  }, 0);
+  return primitiveDuration > 0 ? `${primitiveDuration.toFixed(1)}s` : '';
 }
 
 // ========================================================
-// COLOR RAMPS & BLEND MODES (Alchemy CFxPrimitiveTemplate)
+// ALCHEMY COORDINATE, CURVE, COLOR RAMPS & BLEND MODES
 // ========================================================
+
+export function alchemyToThree(vec, scale = 1, out = null) {
+  const ax = Number(vec?.[0]) || 0;
+  const ay = Number(vec?.[1]) || 0;
+  const az = Number(vec?.[2]) || 0;
+  // Alchemy Z-up (+X forward, +Y left, +Z up) -> Three.js Y-up (+X forward, +Y up, -Z left)
+  const x = ax * scale;
+  const y = az * scale;
+  const z = -ay * scale;
+  if (out) {
+    out[0] = x;
+    out[1] = y;
+    out[2] = z;
+    return out;
+  }
+  return [x, y, z];
+}
+
+export function sampleRangedFloat(base = 0, variance = 0, rng = Math.random) {
+  const u = typeof rng === 'function' ? rng() : Number(rng) || 0;
+  return (Number(base) || 0) + u * (Number(variance) || 0);
+}
+
+export function sampleRangedVec(rv, rng = Math.random) {
+  if (!Array.isArray(rv) || rv.length < 3) return [0, 0, 0];
+  const next = typeof rng === 'function' ? rng : () => (Number(rng) || 0);
+  return [
+    (Number(rv[0]) || 0) + next() * (Number(rv[3]) || 0),
+    (Number(rv[1]) || 0) + next() * (Number(rv[4]) || 0),
+    (Number(rv[2]) || 0) + next() * (Number(rv[5]) || 0),
+  ];
+}
 
 export function parseHexColor(hex) {
   if (!hex || typeof hex !== 'string') return { r: 1, g: 1, b: 1, a: 1 };
@@ -97,10 +155,24 @@ export function evaluateColorRamp(colors, t) {
     b = lerp(mid.b, end.b, u);
     a = lerp(mid.a, end.a, u);
   }
-  // Alpha is authored by the primitive's rqAlpha curve; the colour ramp only
-  // supplies the channel fallback. No synthetic envelope: the decoded curve
-  // already contains the authentic fade in/out (a second envelope double-fades).
   return { r, g, b, a: Math.min(1.0, Math.max(0.0, a)) };
+}
+
+export function evaluateDualColorRamp(colors, t, mix2 = 0) {
+  const c1 = evaluateColorRamp(colors, t);
+  if (!mix2 || !colors?.start2) return c1;
+  const c2 = evaluateColorRamp({
+    start1: colors.start2,
+    mid1: colors.mid2 || colors.start2,
+    end1: colors.end2 || colors.mid2 || colors.start2,
+  }, t);
+  const m = Math.max(0, Math.min(1, mix2));
+  return {
+    r: lerp(c1.r, c2.r, m),
+    g: lerp(c1.g, c2.g, m),
+    b: lerp(c1.b, c2.b, m),
+    a: lerp(c1.a, c2.a, m),
+  };
 }
 
 export function evaluateQuadratic(curve, t, fallback = 0) {
@@ -109,6 +181,24 @@ export function evaluateQuadratic(curve, t, fallback = 0) {
   if (min > max) return fallback;
   if (a === 0 && b === 0 && c === 0) return fallback;
   return Math.max(min, Math.min(max, (a * t + b) * t + c));
+}
+
+export function evaluateRangedQuadratic(curve, t, fallback = 0, varVec = null, u = 0.5) {
+  if (!Array.isArray(curve) || (curve.length !== 5 && curve.length !== 8)) return fallback;
+  const a = Number(curve[0]) || 0;
+  const b = Number(curve[1]) || 0;
+  const c = Number(curve[2]) || 0;
+  const min = Number(curve[3]);
+  const max = Number(curve[4]);
+  if (!Number.isFinite(min) || !Number.isFinite(max) || min > max) return fallback;
+  const va = curve.length === 8 ? (Number(curve[5]) || 0) : (Number(varVec?.[0]) || 0);
+  const vb = curve.length === 8 ? (Number(curve[6]) || 0) : (Number(varVec?.[1]) || 0);
+  const vc = curve.length === 8 ? (Number(curve[7]) || 0) : (Number(varVec?.[2]) || 0);
+  if (a === 0 && b === 0 && c === 0 && va === 0 && vb === 0 && vc === 0) return fallback;
+  const ca = a + u * va;
+  const cb = b + u * vb;
+  const cc = c + u * vc;
+  return Math.max(min, Math.min(max, (ca * t + cb) * t + cc));
 }
 
 export function resolveBlendMode(mode, THREE, shaderName = null) {
@@ -346,6 +436,7 @@ export function planEffectBinding(effect, {
     scenery: false,
     clipAvailable: null,
     recipient: 'caster',
+    fxLevel: null,
   };
   if (!effect) return base;
 
@@ -469,6 +560,7 @@ export function planEffectBinding(effect, {
     hasAction: Boolean(entry),
     scenery,
     clipAvailable: null,
+    fxLevel: entry?.fxLevel ?? null,
   };
 }
 
@@ -497,15 +589,92 @@ function createFallbackGlowTexture(THREE) {
 // PRIMITIVE RUNNER (WebGL Alchemy Interpreter)
 // ========================================================
 
+export function filterEffectPrimitives(prims, binding = null) {
+  if (!Array.isArray(prims) || !prims.length) return [];
+  const visible = prims.filter((p) => p && p.renderFlags?.show !== false);
+  const fxLevel = Number(binding?.fxLevel);
+  if (Number.isInteger(fxLevel) && fxLevel >= 1 && fxLevel <= 8) {
+    const bit = 1 << (fxLevel - 1);
+    const matching = visible.filter((p) => {
+      const f1 = parseInt(p?.flags?.primitive || '0', 16) >>> 0;
+      const mask = (f1 >>> 24) & 0xff;
+      return mask === 0 || (mask & bit) === 0;
+    });
+    if (matching.length > 0) return matching;
+  }
+  return visible;
+}
+
+function makeRng(seed) {
+  let s = (Math.floor(seed * 2147483647) || 1234567) >>> 0;
+  return () => {
+    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+function computeKinematicPosition(inst, age, endpoint2, outPos, outVel = null) {
+  const ox = endpoint2 ? inst.ox2 : inst.ox;
+  const oy = endpoint2 ? inst.oy2 : inst.oy;
+  const oz = endpoint2 ? inst.oz2 : inst.oz;
+  const vx = endpoint2 ? inst.vx2 : inst.vx;
+  const vy = endpoint2 ? inst.vy2 : inst.vy;
+  const vz = endpoint2 ? inst.vz2 : inst.vz;
+  const ax = endpoint2 ? inst.ax2 : inst.ax;
+  const ay = endpoint2 ? inst.ay2 : inst.ay;
+  const az = endpoint2 ? inst.az2 : inst.az;
+  const d = Math.max(0, endpoint2 ? inst.drag2 : inst.drag);
+  const t = Math.max(0, age);
+
+  if (d > 1e-4) {
+    const expD = Math.exp(-d * t);
+    const k1 = (1 - expD) / d;
+    const invD = 1 / d;
+    outPos.set(
+      ox + (vx - ax * invD) * k1 + ax * invD * t,
+      oy + (vy - ay * invD) * k1 + ay * invD * t,
+      oz + (vz - az * invD) * k1 + az * invD * t,
+    );
+    if (outVel) {
+      outVel.set(
+        vx * expD + ax * k1,
+        vy * expD + ay * k1,
+        vz * expD + az * k1,
+      );
+    }
+  } else {
+    const halfT2 = 0.5 * t * t;
+    outPos.set(
+      ox + vx * t + ax * halfT2,
+      oy + vy * t + ay * halfT2,
+      oz + vz * t + az * halfT2,
+    );
+    if (outVel) {
+      outVel.set(vx + ax * t, vy + ay * t, vz + az * t);
+    }
+  }
+}
+
 class VfxPrimitiveRunner {
-  constructor(primitive, runtime, effectThumb) {
+  constructor(primitive, runtime, effectThumb, depth = 0) {
     this.primitive = primitive;
     this.runtime = runtime;
     this.THREE = runtime.THREE;
+    this.depth = depth;
     this.delay = Math.max(0, primitive.delay || 0);
+    this.delayVar = Math.max(0, primitive.delayVar || 0);
     this.life = Math.max(0.1, primitive.life > 0 ? primitive.life : runtime.loopTime);
+    this.lifeVar = Number(primitive.lifeVar) || 0;
+    this.particleSpawnTime = Math.max(0, Number(primitive.particleSpawnTime) || 0);
+    this.particleTravelTime = Math.max(0, Number(primitive.particleTravelTime) || 0);
+    this.particleLifeScale = Number(primitive.particleLifeScale) > 0 ? Number(primitive.particleLifeScale) : 1.0;
+
     this.mesh = null;
     this.particles = null;
+    this.instances = [];
+    this.subMeshes = [];
+    this.renderMode = 'none';
+    this.maxInstances = 1;
     this.soundPlayed = false;
     this.shakeTriggered = false;
     this.ownedTexture = null;
@@ -513,55 +682,391 @@ class VfxPrimitiveRunner {
     this.ownedGeometries = [];
     this.ownedMaterials = [];
     this.trail = null;
+    this.childRunners = [];
+    this.childDeathSpawned = false;
+    this.childIntervalTimer = 0;
     this.isScreenFlash = false;
     this.screenSpace = false;
 
     if (!this.THREE) return;
 
-    const texPath = runtime.resolveTexturePath(primitive.shaderTextures, effectThumb);
+    this.isDistortion = primitive.shaderName === 'ScreenDistortion';
+    const shaderTexs = Array.isArray(primitive.shaderTextures) ? primitive.shaderTextures : [];
+    const masks = Array.isArray(primitive.maskTextures) ? primitive.maskTextures : [];
+    let texCandidates = shaderTexs;
+    if (
+      this.isDistortion &&
+      masks.length > 0 &&
+      (!shaderTexs.length || String(shaderTexs[0]).toLowerCase().includes('fxt_default_d'))
+    ) {
+      texCandidates = [...masks].reverse().concat(shaderTexs);
+    }
+
+    const texPath = runtime.resolveTexturePath(texCandidates, effectThumb);
     this.texture = runtime.loadTexture(texPath);
     const scroll = primitive.scrollVelocity || [0, 0, 0];
-    if (this.texture && (scroll[0] !== 0 || scroll[1] !== 0)) {
-      this.texture = this.texture.clone();
-      this.texture.needsUpdate = true;
-      this.ownedTexture = this.texture;
+    if (this.texture && !primitive.animatedFrame?.enabled && (scroll[0] !== 0 || scroll[1] !== 0 || primitive.rqUVScroll || primitive.rqUVScale)) {
+      this.texture = typeof this.texture.clone === 'function' ? this.texture.clone() : this.texture;
+      if (this.texture) {
+        this.texture.needsUpdate = true;
+        this.ownedTexture = this.texture;
+      }
     }
-    this.isDistortion = primitive.shaderName === 'ScreenDistortion';
     this.blendMode = resolveBlendMode(primitive.blendMode, this.THREE, primitive.shaderName);
 
     this._createMesh();
+    this._setupChildren();
+  }
+
+  _setupChildren() {
+    if (this.depth >= 1 || !this.runtime.effectsById || !this.primitive) return;
+    const childIds = [this.primitive.deathFx, this.primitive.intervalFx].filter(Boolean);
+    for (const cid of childIds) {
+      const target = this.runtime.effectsById.get(cid);
+      if (!target?.definition?.primitives?.length) continue;
+      for (const cp of filterEffectPrimitives(target.definition.primitives, this.runtime.binding)) {
+        const cr = new VfxPrimitiveRunner(cp, this.runtime, target.thumb, this.depth + 1);
+        this.childRunners.push({
+          trigger: cid === this.primitive.deathFx ? 'death' : 'interval',
+          runner: cr,
+          activeSince: -Infinity,
+        });
+      }
+    }
+  }
+
+  _buildInstanceList(count, isCloud = false) {
+    const p = this.primitive;
+    const scale = this.runtime.worldScale || WORLD_UNIT_METERS;
+    const rng = makeRng((p.type || 1) * 131 + (p.life || 1) * 97 + count * 17);
+    const list = [];
+    const span = isCloud
+      ? this.particleSpawnTime
+      : (count > 1 ? this.delayVar : 0);
+
+    for (let i = 0; i < count; i += 1) {
+      const frac = count > 1 ? i / count : 0;
+      const o1 = alchemyToThree(sampleRangedVec(p.rvOrigin, rng), scale);
+      const v1 = alchemyToThree(sampleRangedVec(p.rvVelocity, rng), scale);
+      const a1 = alchemyToThree(sampleRangedVec(p.rvAcceleration, rng), scale);
+      const g1 = sampleRangedFloat(p.gravity, p.gravityVar, rng) * scale;
+      a1[1] += g1;
+
+      const hasOrigin2 = Boolean(p.rvOrigin2 || p.rvVelocity2 || p.rvAcceleration2 || p.gravity2);
+      const o2 = hasOrigin2 ? alchemyToThree(sampleRangedVec(p.rvOrigin2, rng), scale) : [...o1];
+      const v2 = hasOrigin2 ? alchemyToThree(sampleRangedVec(p.rvVelocity2, rng), scale) : [0, 0, 0];
+      const a2 = hasOrigin2 ? alchemyToThree(sampleRangedVec(p.rvAcceleration2, rng), scale) : [0, 0, 0];
+      const g2 = sampleRangedFloat(p.gravity2, p.gravity2Var, rng) * scale;
+      a2[1] += g2;
+
+      // Fall back to small outward sphere scatter only for clouds that have no motion vectors.
+      if (isCloud && !p.rvVelocity && !p.rvAcceleration && !g1 && !p.rvOrigin) {
+        const theta = rng() * Math.PI * 2;
+        const phi = Math.acos(2 * rng() - 1);
+        const radiusIn = Number(p.radius) > 0 ? Number(p.radius) * METERS_TO_INCHES : 12;
+        const speed = (0.4 + rng() * 0.8) * Math.max(0.3, radiusIn * 0.5) * scale;
+        v1[0] = Math.sin(phi) * Math.cos(theta) * speed;
+        v1[1] = Math.cos(phi) * speed + 0.1 * scale;
+        v1[2] = Math.sin(phi) * Math.sin(theta) * speed;
+      }
+
+      const startVec = alchemyToThree(sampleRangedVec(p.rvStartVec, rng), scale);
+      const endVec = alchemyToThree(sampleRangedVec(p.rvEndVec, rng), scale);
+      const orientAxis = alchemyToThree(sampleRangedVec(p.rvOrientAxis, rng), 1);
+      const rotAxis = alchemyToThree(sampleRangedVec(p.rvRotationAxis, rng), 1);
+      const tfRot = alchemyToThree(sampleRangedVec(p.rvTransformRotation, rng), 1);
+      const angVel = alchemyToThree(sampleRangedVec(p.havokAngularVelocity, rng), 1);
+
+      let instSpawnOffset = 0;
+      if (span > 0) {
+        instSpawnOffset = isCloud
+          ? (frac + rng() * (1 / Math.max(1, count))) * span
+          : (count > 1 ? frac * span + rng() * (span / count) * 0.35 : 0);
+      }
+
+      const rawBaseLife = isCloud && this.particleTravelTime > 0
+        ? this.particleTravelTime
+        : this.life;
+      const instLife = Math.max(0.05, sampleRangedFloat(rawBaseLife, this.lifeVar, rng) * (isCloud ? this.particleLifeScale : 1));
+
+      list.push({
+        spawnOffset: Math.min(span || 0, Math.max(0, instSpawnOffset)),
+        life: instLife,
+        drag: Math.max(0, sampleRangedFloat(p.drag, p.dragVar, rng)),
+        drag2: Math.max(0, sampleRangedFloat(p.drag2, p.drag2Var, rng)),
+        ox: o1[0], oy: o1[1], oz: o1[2],
+        vx: v1[0], vy: v1[1], vz: v1[2],
+        ax: a1[0], ay: a1[1], az: a1[2],
+        ox2: o2[0], oy2: o2[1], oz2: o2[2],
+        vx2: v2[0], vy2: v2[1], vz2: v2[2],
+        ax2: a2[0], ay2: a2[1], az2: a2[2],
+        startVec,
+        endVec,
+        orientAxis,
+        rotAxis,
+        tfRot,
+        angVel,
+        uSize: rng(),
+        uAlpha: rng(),
+        uRot: rng(),
+        uColor2: p.colors?.start2 && p.colors.start2 !== p.colors.start1 ? rng() : 0,
+        uFrameStart: rng(),
+        uFrameSpeed: rng(),
+        jitterSeed: rng() * 1000,
+        lastJitterBucket: -1,
+        jitterPoints: null,
+      });
+    }
+    return list;
+  }
+
+  _initQuadPool(count, isOriented = false) {
+    const THREE = this.THREE;
+    const p = this.primitive;
+    const verts = count * 4;
+    const geom = new THREE.BufferGeometry();
+    const positions = new Float32Array(verts * 3);
+    const uvs = new Float32Array(verts * 2);
+    const colors = new Float32Array(verts * 4);
+    const indices = [];
+    for (let i = 0; i < count; i += 1) {
+      const b = i * 4;
+      indices.push(b, b + 1, b + 2, b, b + 2, b + 3);
+      uvs[i * 8 + 0] = 0; uvs[i * 8 + 1] = 0;
+      uvs[i * 8 + 2] = 1; uvs[i * 8 + 3] = 0;
+      uvs[i * 8 + 4] = 1; uvs[i * 8 + 5] = 1;
+      uvs[i * 8 + 6] = 0; uvs[i * 8 + 7] = 1;
+    }
+    geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+    geom.setAttribute('color', new THREE.BufferAttribute(colors, 4));
+    geom.setIndex(indices);
+    geom.setDrawRange(0, 0);
+
+    const depthTest = p.renderFlags?.depthTest !== false;
+    const mat = new THREE.MeshBasicMaterial({
+      map: this.texture,
+      vertexColors: true,
+      transparent: true,
+      blending: this.blendMode,
+      depthTest,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    this.ownedGeometries.push(geom);
+    this.ownedMaterials.push(mat);
+    this.mesh = new THREE.Mesh(geom, mat);
+    this.mesh.frustumCulled = false;
+    this.renderMode = isOriented ? 'oriented_pool' : 'quad_pool';
   }
 
   _createMesh() {
     const THREE = this.THREE;
     const p = this.primitive;
     const baseSize = this._fallbackSize();
+    const canBufferMesh = Boolean(THREE.BufferGeometry && THREE.BufferAttribute && THREE.MeshBasicMaterial && THREE.Mesh);
+    const rawCount = Math.max(1, Math.round(Number(p.count) || 1));
 
     switch (p.typeName) {
+      case 'FXPRIM_TYPE_PARTICLE_CLOUD':
+      case 'FXPRIM_TYPE_WEATHERFX':
+      case 'FXPRIM_TYPE_SPARK': {
+        const isCloud = p.typeName !== 'FXPRIM_TYPE_SPARK';
+        const segs = Number(p.numSegments) || 0;
+        const poolCount = isCloud
+          ? (segs > 0 ? Math.min(160, Math.max(4, segs)) : Math.min(120, Math.max(12, rawCount * 12)))
+          : Math.min(64, Math.max(4, segs > 0 ? segs : rawCount));
+        this.maxInstances = poolCount;
+        this.instances = this._buildInstanceList(poolCount, isCloud);
+
+        if (canBufferMesh) {
+          this._initQuadPool(poolCount, false);
+          this.particles = this.instances;
+        } else if (THREE.PointsMaterial && THREE.Points) {
+          const geom = new THREE.BufferGeometry();
+          geom.setAttribute('position', new THREE.BufferAttribute(new Float32Array(poolCount * 3), 3));
+          geom.setAttribute('color', new THREE.BufferAttribute(new Float32Array(poolCount * 3), 3));
+          const mat = new THREE.PointsMaterial({
+            size: Math.max(this.runtime.worldScale * 0.3, baseSize * 0.18),
+            map: this.texture,
+            vertexColors: true,
+            transparent: true,
+            blending: this.blendMode,
+            depthWrite: false,
+          });
+          this.ownedGeometries.push(geom);
+          this.ownedMaterials.push(mat);
+          this.mesh = new THREE.Points(geom, mat);
+          this.renderMode = 'legacy_points';
+          this.particles = this.instances;
+        }
+        break;
+      }
+
       case 'FXPRIM_TYPE_SPRITE':
       case 'FXPRIM_TYPE_FLARE':
       case 'FXPRIM_TYPE_SCREEN_SPRITE':
       case 'FXPRIM_TYPE_HAVOK_SPRITE':
       case 'FXPRIM_TYPE_ENTITY': {
-        const mat = new THREE.SpriteMaterial({
-          map: this.texture,
-          transparent: true,
-          blending: this.blendMode,
-          depthWrite: false,
-        });
-        this.ownedMaterials.push(mat);
-        this.mesh = new THREE.Sprite(mat);
-        this.mesh.scale.set(baseSize, baseSize, 1);
+        const count = Math.min(32, rawCount);
+        this.maxInstances = count;
+        this.instances = this._buildInstanceList(count, false);
+        const needsQuadPool = canBufferMesh && (
+          count > 1 ||
+          Boolean(p.animatedFrame?.enabled) ||
+          Boolean(p.renderFlags?.useSize2) ||
+          Boolean(p.rqRotation) ||
+          Boolean(p.rvVelocity) ||
+          Boolean(p.rvOrigin) ||
+          Boolean(p.rvAcceleration) ||
+          Boolean(p.gravity) ||
+          p.typeName !== 'FXPRIM_TYPE_SPRITE'
+        );
+        if (needsQuadPool) {
+          this._initQuadPool(count, false);
+        } else if (THREE.SpriteMaterial && THREE.Sprite) {
+          const mat = new THREE.SpriteMaterial({
+            map: this.texture,
+            transparent: true,
+            blending: this.blendMode,
+            depthTest: p.renderFlags?.depthTest !== false,
+            depthWrite: false,
+          });
+          this.ownedMaterials.push(mat);
+          this.mesh = new THREE.Sprite(mat);
+          this.mesh.scale.set(baseSize, baseSize, 1);
+          this.renderMode = 'single_sprite';
+        }
+        break;
+      }
+
+      case 'FXPRIM_TYPE_ORIENTED_SPRITE': {
+        const count = Math.min(32, rawCount);
+        this.maxInstances = count;
+        this.instances = this._buildInstanceList(count, false);
+        if (canBufferMesh) {
+          this._initQuadPool(count, true);
+        } else if (THREE.PlaneGeometry && THREE.MeshBasicMaterial) {
+          const geom = new THREE.PlaneGeometry(1, 1);
+          const mat = new THREE.MeshBasicMaterial({
+            map: this.texture,
+            transparent: true,
+            blending: this.blendMode,
+            depthTest: p.renderFlags?.depthTest !== false,
+            depthWrite: false,
+            side: THREE.DoubleSide,
+          });
+          this.ownedGeometries.push(geom);
+          this.ownedMaterials.push(mat);
+          this.mesh = new THREE.Mesh(geom, mat);
+          this.renderMode = 'legacy_oriented';
+        }
+        break;
+      }
+
+      case 'FXPRIM_TYPE_CYLINDER': {
+        const count = Math.min(16, rawCount);
+        const segs = Math.min(48, Math.max(6, Number(p.numSegments) || 24));
+        this.maxInstances = count;
+        this.cylSegs = segs;
+        this.instances = this._buildInstanceList(count, false);
+        const group = new THREE.Group();
+        this.mesh = group;
+        this.renderMode = 'cylinder';
+        this.subMeshes = [];
+
+        if (canBufferMesh) {
+          const verts = (segs + 1) * 2;
+          const indices = [];
+          for (let s = 0; s < segs; s += 1) {
+            const a = s * 2;
+            indices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+          }
+          for (let i = 0; i < count; i += 1) {
+            const geom = new THREE.BufferGeometry();
+            geom.setAttribute('position', new THREE.BufferAttribute(new Float32Array(verts * 3), 3));
+            const uvs = new Float32Array(verts * 2);
+            for (let s = 0; s <= segs; s += 1) {
+              const u = s / segs;
+              uvs[s * 4 + 0] = u; uvs[s * 4 + 1] = 0;
+              uvs[s * 4 + 2] = u; uvs[s * 4 + 3] = 1;
+            }
+            geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+            geom.setIndex(indices);
+            const mat = new THREE.MeshBasicMaterial({
+              map: this.texture,
+              transparent: true,
+              blending: this.blendMode,
+              depthTest: p.renderFlags?.depthTest !== false,
+              depthWrite: false,
+              side: THREE.DoubleSide,
+            });
+            this.ownedGeometries.push(geom);
+            this.ownedMaterials.push(mat);
+            const sub = new THREE.Mesh(geom, mat);
+            sub.frustumCulled = false;
+            sub.visible = false;
+            group.add(sub);
+            this.subMeshes.push(sub);
+          }
+        }
+        break;
+      }
+
+      case 'FXPRIM_TYPE_LINE':
+      case 'FXPRIM_TYPE_LIGHTNING':
+      case 'FXPRIM_TYPE_BEZIER': {
+        const count = Math.min(24, rawCount);
+        const segs = Math.min(48, Math.max(4, Number(p.numSegments) || (p.typeName === 'FXPRIM_TYPE_LIGHTNING' ? 16 : 12)));
+        this.maxInstances = count;
+        this.ribbonSegs = segs;
+        this.instances = this._buildInstanceList(count, false);
+        const group = new THREE.Group();
+        this.mesh = group;
+        this.renderMode = 'ribbon';
+        this.subMeshes = [];
+
+        if (canBufferMesh) {
+          const verts = (segs + 1) * 2;
+          const indices = [];
+          for (let s = 0; s < segs; s += 1) {
+            const a = s * 2;
+            indices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+          }
+          for (let i = 0; i < count; i += 1) {
+            const geom = new THREE.BufferGeometry();
+            geom.setAttribute('position', new THREE.BufferAttribute(new Float32Array(verts * 3), 3));
+            const uvs = new Float32Array(verts * 2);
+            for (let s = 0; s <= segs; s += 1) {
+              const v = s / segs;
+              uvs[s * 4 + 0] = 0; uvs[s * 4 + 1] = v;
+              uvs[s * 4 + 2] = 1; uvs[s * 4 + 3] = v;
+            }
+            geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+            geom.setIndex(indices);
+            const mat = new THREE.MeshBasicMaterial({
+              map: this.texture,
+              transparent: true,
+              blending: this.blendMode,
+              depthTest: p.renderFlags?.depthTest !== false,
+              depthWrite: false,
+              side: THREE.DoubleSide,
+            });
+            this.ownedGeometries.push(geom);
+            this.ownedMaterials.push(mat);
+            const sub = new THREE.Mesh(geom, mat);
+            sub.frustumCulled = false;
+            sub.visible = false;
+            group.add(sub);
+            this.subMeshes.push(sub);
+          }
+        }
         break;
       }
 
       case 'FXPRIM_TYPE_TRAIL': {
-        // Ribbons are built from the anchor's world-space history so they
-        // follow the animation instead of staying glued to the bone. The
-        // buffer covers one second at the 30 Hz sample rate; the history
-        // window comes from the authentic primitive life (clamped so a 12 s
-        // web strand does not turn into a two-second motion smear).
         const count = 64;
+        this.instances = this._buildInstanceList(1, false);
         const geom = new THREE.BufferGeometry();
         const positions = new Float32Array(count * 2 * 3);
         const uvs = new Float32Array(count * 2 * 2);
@@ -594,13 +1099,15 @@ class VfxPrimitiveRunner {
         this.mesh.frustumCulled = false;
         this.mesh.renderOrder = 10;
         this.screenSpace = true;
+        this.renderMode = 'trail';
         this.trail = {
           points: [],
           maxPoints: count,
           width: baseSize,
-          history: Math.max(0.15, Math.min(1, Number(p.life) || TRAIL_HISTORY_SECONDS)),
+          history: Math.max(0.15, Math.min(1.2, Number(p.life) || TRAIL_HISTORY_SECONDS)),
           clock: 0,
           anchor: new THREE.Vector3(),
+          offset: new THREE.Vector3(),
           tangent: new THREE.Vector3(),
           side: new THREE.Vector3(),
           toCamera: new THREE.Vector3(),
@@ -627,159 +1134,59 @@ class VfxPrimitiveRunner {
         this.mesh.renderOrder = 9999;
         this.screenSpace = true;
         this.isScreenFlash = true;
-        break;
-      }
-
-      case 'FXPRIM_TYPE_ORIENTED_SPRITE': {
-        const geom = new THREE.PlaneGeometry(1, 1);
-        const mat = new THREE.MeshBasicMaterial({
-          map: this.texture,
-          transparent: true,
-          blending: this.blendMode,
-          depthWrite: false,
-          side: THREE.DoubleSide,
-        });
-        this.ownedGeometries.push(geom);
-        this.ownedMaterials.push(mat);
-        this.mesh = new THREE.Mesh(geom, mat);
-        break;
-      }
-
-      case 'FXPRIM_TYPE_CYLINDER': {
-        const geom = new THREE.CylinderGeometry(0.5, 0.5, 1, 24, 1, true);
-        const mat = new THREE.MeshBasicMaterial({
-          map: this.texture,
-          transparent: true,
-          blending: this.isDistortion ? THREE.AdditiveBlending : (this.blendMode === THREE.NormalBlending ? THREE.AdditiveBlending : this.blendMode),
-          depthWrite: false,
-          side: THREE.DoubleSide,
-        });
-        this.ownedGeometries.push(geom);
-        this.ownedMaterials.push(mat);
-        this.mesh = new THREE.Mesh(geom, mat);
-        this.mesh.rotation.x = Math.PI / 2;
-        break;
-      }
-
-      case 'FXPRIM_TYPE_PARTICLE_CLOUD':
-      case 'FXPRIM_TYPE_SPARK':
-      case 'FXPRIM_TYPE_WEATHERFX': {
-        const count = Math.min(48, Math.max(6, Math.round(p.count || 16)));
-        const geom = new THREE.BufferGeometry();
-        const positions = new Float32Array(count * 3);
-        const colors = new Float32Array(count * 3);
-        this.particles = [];
-
-        for (let i = 0; i < count; i++) {
-          const theta = Math.random() * Math.PI * 2;
-          const phi = (Math.random() - 0.5) * Math.PI;
-          const dist = Math.random() * (baseSize * 0.5);
-          const px = Math.cos(phi) * Math.cos(theta) * dist;
-          const py = Math.sin(phi) * dist;
-          const pz = Math.cos(phi) * Math.sin(theta) * dist;
-
-          const speed = (0.5 + Math.random()) * Math.max(0.5, baseSize * 0.4);
-          this.particles.push({
-            pos: new THREE.Vector3(px, py, pz),
-            basePos: new THREE.Vector3(px, py, pz),
-            vel: new THREE.Vector3(px, py + 0.2, pz).normalize().multiplyScalar(speed),
-            seed: Math.random(),
-          });
-
-          positions[i * 3] = px;
-          positions[i * 3 + 1] = py;
-          positions[i * 3 + 2] = pz;
-          colors[i * 3] = 1;
-          colors[i * 3 + 1] = 1;
-          colors[i * 3 + 2] = 1;
-        }
-
-        geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-        const mat = new THREE.PointsMaterial({
-          size: Math.max(this.runtime.worldScale * 0.3, baseSize * 0.18),
-          map: this.texture,
-          vertexColors: true,
-          transparent: true,
-          blending: this.blendMode,
-          depthWrite: false,
-          sizeAttenuation: true,
-        });
-        this.ownedGeometries.push(geom);
-        this.ownedMaterials.push(mat);
-        this.mesh = new THREE.Points(geom, mat);
-        break;
-      }
-
-      case 'FXPRIM_TYPE_LINE':
-      case 'FXPRIM_TYPE_LIGHTNING':
-      case 'FXPRIM_TYPE_BEZIER': {
-        const segCount = 10;
-        const geom = new THREE.BufferGeometry();
-        const positions = new Float32Array(segCount * 3);
-
-        for (let i = 0; i < segCount; i++) {
-          positions[i * 3] = 0;
-          positions[i * 3 + 1] = 0;
-          positions[i * 3 + 2] = i / (segCount - 1);
-        }
-        geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-
-        const mat = new THREE.LineBasicMaterial({
-          color: 0xffffff,
-          transparent: true,
-          blending: this.blendMode,
-          linewidth: 2,
-        });
-        this.ownedGeometries.push(geom);
-        this.ownedMaterials.push(mat);
-        this.mesh = new THREE.Line(geom, mat);
+        this.renderMode = 'screenflash';
         break;
       }
 
       case 'FXPRIM_TYPE_LIGHT': {
+        this.instances = this._buildInstanceList(1, false);
         const color = parseHexColor(p.colors?.start1);
         const light = new THREE.PointLight(
           new THREE.Color(color.r, color.g, color.b),
           1.5,
-          Math.max(this.runtime.worldScale * 24, baseSize * 5)
+          Math.max(this.runtime.worldScale * 24, baseSize * 5),
         );
+        const inst = this.instances[0];
+        if (inst) light.position.set(inst.ox, inst.oy, inst.oz);
         this.mesh = light;
+        this.renderMode = 'light';
         break;
       }
 
       case 'FXPRIM_TYPE_HAVOKMODEL':
       case 'FXPRIM_TYPE_MODEL': {
+        const count = Math.min(16, rawCount);
+        this.maxInstances = count;
+        this.instances = this._buildInstanceList(count, false);
         const group = new THREE.Group();
         this.mesh = group;
+        this.subMeshes = [];
+        this.renderMode = 'model';
 
         if (p.modelRef && typeof this.runtime.loadVfxModel === 'function') {
           this.runtime.loadVfxModel(p.modelRef, (clonedScene) => {
             if (this.disposed || !this.mesh) return;
-            const prev = group.getObjectByName('_vfx_fallback');
-            if (prev) {
-              group.remove(prev);
-              if (prev.geometry) prev.geometry.dispose();
-              if (prev.material) prev.material.dispose();
+            for (let i = 0; i < count; i += 1) {
+              const instScene = i === 0 ? clonedScene : clonedScene.clone(true);
+              instScene.traverse((obj) => {
+                if (obj.isMesh && obj.material) {
+                  const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+                  const cloned = mats.map((m) => {
+                    const cm = m.clone();
+                    this.ownedMaterials.push(cm);
+                    cm.transparent = true;
+                    cm.depthWrite = false;
+                    if (this.blendMode !== THREE.NormalBlending) {
+                      cm.blending = this.blendMode;
+                    }
+                    return cm;
+                  });
+                  obj.material = Array.isArray(obj.material) ? cloned : cloned[0];
+                }
+              });
+              group.add(instScene);
+              this.subMeshes.push(instScene);
             }
-            clonedScene.traverse((obj) => {
-              if (obj.isMesh && obj.material) {
-                const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-                const cloned = mats.map((m) => {
-                  const cm = m.clone();
-                  this.ownedMaterials.push(cm);
-                  cm.transparent = true;
-                  cm.depthWrite = false;
-                  if (this.blendMode !== THREE.NormalBlending) {
-                    cm.blending = this.blendMode;
-                  }
-                  return cm;
-                });
-                obj.material = Array.isArray(obj.material) ? cloned : cloned[0];
-              }
-            });
-            group.add(clonedScene);
           });
         }
         break;
@@ -788,216 +1195,773 @@ class VfxPrimitiveRunner {
       case 'FXPRIM_TYPE_CAMERA_SHAKE':
       case 'FXPRIM_TYPE_SOUND':
       default:
-        // Unsupported renderers stay invisible; never substitute invented meshes.
         break;
     }
 
     if (this.mesh) {
       this.mesh.visible = false;
       const parent = this.screenSpace && this.runtime.scene ? this.runtime.scene : this.runtime.root;
-      parent.add(this.mesh);
+      if (parent && typeof parent.add === 'function') parent.add(this.mesh);
     }
   }
 
   _fallbackSize() {
-    // rqSize is authoritative. Radius is only a last-resort authored fallback
-    // and is stored in metres by Alchemy, hence the conversion to local units
-    // before the measured rig scale turns it back into metres.
     const radius = Number(this.primitive.radius) || 0;
     const local = radius > 0 ? radius * METERS_TO_INCHES : DEFAULT_PRIMITIVE_SIZE_IN;
     return local * this.runtime.worldScale;
   }
 
-  _curveSize(progress) {
-    const curve = evaluateQuadratic(this.primitive.rqSize, progress, null);
+  _curveSize(progress, u = 0.5) {
+    const p = this.primitive;
+    const curve = p.rqSizeVar && p.rqSize?.length === 5
+      ? evaluateRangedQuadratic(p.rqSize, progress, null, p.rqSizeVar, u)
+      : evaluateQuadratic(p.rqSize, progress, null);
     return curve === null ? null : Math.abs(curve) * this.runtime.worldScale;
   }
 
-  _lengthFactor(progress) {
-    const curve = evaluateQuadratic(this.primitive.rqLength, progress, null);
+  _curveSize2(progress, u = 0.5) {
+    const val = evaluateRangedQuadratic(this.primitive.rqSize2, progress, null, null, u);
+    return val === null ? null : Math.abs(val) * this.runtime.worldScale;
+  }
+
+  _lengthFactor(progress, u = 0.5) {
+    const p = this.primitive;
+    const curve = p.rqLengthVar && p.rqLength?.length === 5
+      ? evaluateRangedQuadratic(p.rqLength, progress, null, p.rqLengthVar, u)
+      : evaluateQuadratic(p.rqLength, progress, null);
     return curve !== null && curve > 0 ? curve : 1;
   }
 
+  _evalAlpha(progress, fallbackAlpha, u = 0.5) {
+    const p = this.primitive;
+    const raw = p.rqAlphaVar && p.rqAlpha?.length === 5
+      ? evaluateRangedQuadratic(p.rqAlpha, progress, fallbackAlpha, p.rqAlphaVar, u)
+      : evaluateQuadratic(p.rqAlpha, progress, fallbackAlpha);
+    return this.isDistortion
+      ? Math.max(0, Math.min(raw, 0.25))
+      : Math.max(0, Math.min(1, raw));
+  }
+
+  _resolveFlipbookUV(age, inst) {
+    const af = this.primitive.animatedFrame;
+    if (!af?.enabled) return [0, 0, 1, 1];
+    const cols = Math.max(1, Number(af.cols) || 1);
+    const rows = Math.max(1, Number(af.rows) || 1);
+    const total = cols * rows;
+    if (total <= 1) return [0, 0, 1, 1];
+
+    const start = sampleRangedFloat(af.startFrame, af.startFrameVar, () => inst.uFrameStart);
+    const speed = sampleRangedFloat(af.speed, af.speedVar, () => inst.uFrameSpeed);
+    const signedSpeed = af.playDirection === 1 ? -speed : speed;
+    const raw = start + age * signedSpeed;
+    let frameIdx;
+    if (af.playMode === 2) {
+      frameIdx = Math.max(0, Math.min(total - 1, Math.floor(raw)));
+    } else if (af.playMode === 1 && total > 1) {
+      const span = (total - 1) * 2;
+      const m = ((Math.floor(raw) % span) + span) % span;
+      frameIdx = m < total ? m : span - m;
+    } else {
+      frameIdx = ((Math.floor(raw) % total) + total) % total;
+    }
+    const col = frameIdx % cols;
+    const row = Math.floor(frameIdx / cols);
+    const u0 = col / cols;
+    const u1 = (col + 1) / cols;
+    const v0 = 1 - (row + 1) / rows;
+    const v1 = 1 - row / rows;
+    return [u0, v0, u1, v1];
+  }
+
+  _computeLocalCameraAxes() {
+    const THREE = this.THREE;
+    const cam = this.runtime.camera;
+    const parent = this.mesh?.parent;
+    const right = this._camRight || (this._camRight = new THREE.Vector3(1, 0, 0));
+    const up = this._camUp || (this._camUp = new THREE.Vector3(0, 1, 0));
+    const view = this._camView || (this._camView = new THREE.Vector3(0, 0, 1));
+    right.set(1, 0, 0);
+    up.set(0, 1, 0);
+    view.set(0, 0, 1);
+
+    if (cam?.quaternion && typeof right.applyQuaternion === 'function') {
+      right.applyQuaternion(cam.quaternion);
+      up.applyQuaternion(cam.quaternion);
+      view.applyQuaternion(cam.quaternion);
+    }
+    if (parent && THREE.Quaternion) {
+      const inv = this._invParentQ || (this._invParentQ = new THREE.Quaternion());
+      if (typeof parent.getWorldQuaternion === 'function') {
+        parent.getWorldQuaternion(inv);
+      } else if (parent.quaternion) {
+        inv.copy(parent.quaternion);
+      } else {
+        inv.identity();
+      }
+      inv.invert();
+      if (typeof right.applyQuaternion === 'function') {
+        right.applyQuaternion(inv);
+        up.applyQuaternion(inv);
+        view.applyQuaternion(inv);
+      }
+    }
+    right.normalize();
+    up.normalize();
+    view.normalize();
+    return { right, up, view };
+  }
+
+  _updateChildren(cycleTime, delta, emitterEnded) {
+    if (!this.childRunners?.length) return;
+    for (const ch of this.childRunners) {
+      if (ch.trigger === 'death' && emitterEnded) {
+        if (!Number.isFinite(ch.activeSince)) ch.activeSince = cycleTime;
+        ch.runner.update(cycleTime - ch.activeSince, delta);
+      } else if (ch.trigger === 'interval' && !emitterEnded && cycleTime >= this.delay) {
+        const iv = Math.max(0.05, Number(this.primitive.interval) || 0.25);
+        const mod = (cycleTime - this.delay) % iv;
+        if (mod < delta * 1.5 && ch.activeSince !== Math.floor((cycleTime - this.delay) / iv)) {
+          ch.activeSince = Math.floor((cycleTime - this.delay) / iv);
+          ch.runner.reset();
+        }
+        ch.runner.update(mod, delta);
+      } else {
+        ch.runner.update(-1, delta);
+      }
+    }
+  }
+
   update(cycleTime, delta) {
+    const p = this.primitive;
+    const isCloud = p.typeName === 'FXPRIM_TYPE_PARTICLE_CLOUD' || p.typeName === 'FXPRIM_TYPE_WEATHERFX';
+    const maxInstLife = this.instances?.length
+      ? this.instances.reduce((m, inst) => Math.max(m, inst.spawnOffset + inst.life), this.life)
+      : this.life;
+    const totalWindow = Math.max(this.life, isCloud ? maxInstLife : Math.max(this.life, (this.delayVar || 0) + this.life));
     const localTime = cycleTime - this.delay;
-    if (localTime < 0 || localTime >= this.life) {
+
+    if (localTime < 0 || localTime >= totalWindow) {
       if (this.mesh) this.mesh.visible = false;
+      this._updateChildren(cycleTime, delta, localTime >= totalWindow);
       return;
     }
 
-    const p = this.primitive;
-
-    // Audio playback trigger at start of active window
     if (!this.soundPlayed && (p.soundBank || p.soundName)) {
       this.soundPlayed = true;
       this.runtime.playSound(p.soundBank, p.soundName);
     }
-
-    // Camera shake trigger
     if (!this.shakeTriggered && p.shakeScale > 0) {
       this.shakeTriggered = true;
       this.runtime.triggerCameraShake(p.shakeSpeed, p.shakeScale, p.shakeType);
     }
 
+    this._updateChildren(cycleTime, delta, false);
     if (!this.mesh) return;
     this.mesh.visible = true;
 
     const progress = Math.max(0, Math.min(1, localTime / this.life));
-    const color = evaluateColorRamp(this.primitive.colors, progress);
-    const scroll = this.primitive.scrollVelocity || [0, 0, 0];
+    const color = evaluateColorRamp(p.colors, progress);
+    const scroll = p.scrollVelocity || [0, 0, 0];
+    const curAlpha = this._evalAlpha(progress, color.a, 0.5);
 
-    // Authentic quadratic curve evaluation for size, length, and alpha
-    const curAlphaVal = evaluateQuadratic(p.rqAlpha, progress, color.a);
-    const curAlpha = this.isDistortion ? Math.min(curAlphaVal, 0.25) : Math.max(0, Math.min(1, curAlphaVal));
-
-    // Texture UV scrolling
-    if (this.ownedTexture?.offset && (scroll[0] !== 0 || scroll[1] !== 0)) {
-      this.ownedTexture.offset.x = (this.ownedTexture.offset.x + scroll[0] * delta) % 1.0;
-      this.ownedTexture.offset.y = (this.ownedTexture.offset.y + scroll[1] * delta) % 1.0;
+    if (this.ownedTexture?.offset) {
+      if (scroll[0] !== 0 || scroll[1] !== 0) {
+        this.ownedTexture.offset.x = (this.ownedTexture.offset.x + scroll[0] * delta) % 1.0;
+        this.ownedTexture.offset.y = (this.ownedTexture.offset.y + scroll[1] * delta) % 1.0;
+      } else if (p.rqUVScroll) {
+        const sVal = evaluateRangedQuadratic(p.rqUVScroll, progress, 0);
+        this.ownedTexture.offset.x = sVal % 1.0;
+      }
+      if (p.rqUVScale && this.ownedTexture.repeat?.set) {
+        const rep = evaluateRangedQuadratic(p.rqUVScale, progress, 1);
+        const r = Math.abs(rep) > 1e-3 ? rep : 1;
+        this.ownedTexture.repeat.set(r, r);
+      }
     }
 
     const baseSize = this._fallbackSize();
-    const sizeCurve = this._curveSize(progress);
+    const sizeCurve = this._curveSize(progress, 0.5);
     const size = sizeCurve !== null ? Math.max(0.001, sizeCurve) : baseSize;
-    const lengthFactor = this._lengthFactor(progress);
+    const lengthFactor = this._lengthFactor(progress, 0.5);
     const height = Math.max(0.001, size * lengthFactor);
 
-    switch (p.typeName) {
-      case 'FXPRIM_TYPE_SPRITE':
-      case 'FXPRIM_TYPE_FLARE':
-      case 'FXPRIM_TYPE_SCREEN_SPRITE':
-      case 'FXPRIM_TYPE_HAVOK_SPRITE':
-      case 'FXPRIM_TYPE_ENTITY': {
+    // Lightweight fallback path when update() is exercised on bare mocks (selfCheckVfxCatalog).
+    if (!this.instances || !this.instances.length) {
+      if (p.typeName === 'FXPRIM_TYPE_SCREENFLASH') {
+        this._updateScreenFlash(curAlpha, color);
+      } else if (p.typeName === 'FXPRIM_TYPE_HAVOKMODEL' || p.typeName === 'FXPRIM_TYPE_MODEL') {
+        const rawSize = evaluateQuadratic(p.rqSize, progress, null);
+        const curScale = rawSize !== null && Math.abs(rawSize) > 1e-6 ? Math.abs(rawSize) : 1.0;
+        this.mesh.scale?.set(curScale, curScale, curScale);
+        if (typeof this.mesh.traverse === 'function') {
+          this.mesh.traverse((obj) => {
+            if (obj.isMesh && obj.material) {
+              const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+              for (const mat of mats) {
+                if (mat.color) mat.color.setRGB(color.r, color.g, color.b);
+                mat.opacity = curAlpha;
+              }
+            }
+          });
+        }
+      }
+      return;
+    }
+
+    switch (this.renderMode) {
+      case 'quad_pool':
+        this._updateQuadPool(localTime, delta, size, baseSize);
+        break;
+      case 'oriented_pool':
+        this._updateOrientedPool(localTime, baseSize);
+        break;
+      case 'single_sprite':
         this.mesh.scale.set(size, size, 1);
         this.mesh.material.color.setRGB(color.r, color.g, color.b);
         this.mesh.material.opacity = curAlpha;
         break;
-      }
-
-      case 'FXPRIM_TYPE_TRAIL': {
-        this._updateTrail(size, curAlpha, color, delta);
-        break;
-      }
-
-      case 'FXPRIM_TYPE_SCREENFLASH': {
-        this._updateScreenFlash(curAlpha, color);
-        break;
-      }
-
-      case 'FXPRIM_TYPE_ORIENTED_SPRITE': {
+      case 'legacy_oriented':
         this.mesh.scale.set(size, height, 1);
         this.mesh.material.color.setRGB(color.r, color.g, color.b);
         this.mesh.material.opacity = curAlpha;
         if (scroll[2]) this.mesh.rotation.z += scroll[2] * delta;
         break;
-      }
-
-      case 'FXPRIM_TYPE_CYLINDER': {
-        this.mesh.scale.set(size, height, size);
-        this.mesh.material.color.setRGB(color.r, color.g, color.b);
-        this.mesh.material.opacity = curAlpha;
+      case 'cylinder':
+        this._updateCylinders(localTime, baseSize);
         break;
-      }
-
-      case 'FXPRIM_TYPE_PARTICLE_CLOUD':
-      case 'FXPRIM_TYPE_SPARK':
-      case 'FXPRIM_TYPE_WEATHERFX': {
-        if (!this.particles) break;
-        this.mesh.scale.setScalar(Math.max(0.001, size / Math.max(0.001, baseSize)));
-        if (this.mesh.material) {
-          this.mesh.material.size = Math.max(this.runtime.worldScale * 0.3, size * 0.18);
-        }
-        const geom = this.mesh.geometry;
-        const posAttr = geom.attributes.position;
-        const colAttr = geom.attributes.color;
-        const positions = posAttr.array;
-        const colors = colAttr.array;
-        const grav = p.gravity || 0;
-        const drag = p.drag || 0;
-
-        for (let i = 0; i < this.particles.length; i++) {
-          const pt = this.particles[i];
-          pt.vel.y -= grav * 3.0 * delta;
-          pt.vel.multiplyScalar(Math.max(0, 1.0 - drag * delta * 1.5));
-          pt.pos.addScaledVector(pt.vel, delta);
-
-          positions[i * 3] = pt.pos.x;
-          positions[i * 3 + 1] = pt.pos.y;
-          positions[i * 3 + 2] = pt.pos.z;
-
-          colors[i * 3] = color.r;
-          colors[i * 3 + 1] = color.g;
-          colors[i * 3 + 2] = color.b;
-        }
-
-        posAttr.needsUpdate = true;
-        colAttr.needsUpdate = true;
-        this.mesh.material.opacity = curAlpha;
+      case 'ribbon':
+        this._updateRibbons(localTime, baseSize);
         break;
-      }
-
-      case 'FXPRIM_TYPE_LINE':
-      case 'FXPRIM_TYPE_LIGHTNING':
-      case 'FXPRIM_TYPE_BEZIER': {
-        const posAttr = this.mesh.geometry.attributes.position;
-        const positions = posAttr.array;
-        const segCount = positions.length / 3;
-        const isLightning = p.typeName === 'FXPRIM_TYPE_LIGHTNING';
-        const length = size * (lengthFactor > 1 ? lengthFactor : 3);
-
-        for (let i = 1; i < segCount - 1; i++) {
-          if (isLightning) {
-            positions[i * 3] = (Math.random() - 0.5) * 0.05 * size;
-            positions[i * 3 + 1] = (Math.random() - 0.5) * 0.05 * size;
-          }
-        }
-        posAttr.needsUpdate = true;
-        this.mesh.scale.set(1, 1, length);
-        this.mesh.material.color.setRGB(color.r, color.g, color.b);
-        this.mesh.material.opacity = curAlpha;
+      case 'trail':
+        this._updateTrail(size, curAlpha, color, delta, progress);
         break;
-      }
-
-      case 'FXPRIM_TYPE_LIGHT': {
-        this.mesh.color.setRGB(color.r, color.g, color.b);
-        this.mesh.intensity = curAlpha * 2.0;
-        this.mesh.distance = Math.max(this.runtime.worldScale * 24, size * 5);
+      case 'screenflash':
+        this._updateScreenFlash(curAlpha, color);
         break;
-      }
-
-      case 'FXPRIM_TYPE_HAVOKMODEL':
-      case 'FXPRIM_TYPE_MODEL': {
-        // A model's rqSize is a dimensionless multiplier of its exported
-        // native size (1747 of 2380 primitives author exactly 1.0 = as-is).
-        // Applying the rig world scale here would shrink every prop to 1/50.
-        const rawSize = evaluateQuadratic(p.rqSize, progress, null);
-        const curScale = rawSize !== null && Math.abs(rawSize) > 1e-6 ? Math.abs(rawSize) : 1.0;
-        this.mesh.scale.set(curScale, curScale, curScale);
-        this.mesh.traverse((obj) => {
-          if (obj.isMesh && obj.material) {
-            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-            for (const mat of mats) {
-              if (mat.color) mat.color.setRGB(color.r, color.g, color.b);
-              mat.opacity = curAlpha;
-            }
-          }
-        });
+      case 'light':
+        this._updateLight(localTime, progress, color, curAlpha, size);
         break;
-      }
-
-      default: {
-        const curScale = sizeCurve !== null && sizeCurve > 0 ? sizeCurve : size;
-        this.mesh.scale.set(curScale, curScale, curScale);
-        if (this.mesh.material) {
-          this.mesh.material.color.setRGB(color.r, color.g, color.b);
-          this.mesh.material.opacity = curAlpha * (1.0 - progress);
-        }
+      case 'model':
+        this._updateModels(localTime, progress, color, curAlpha);
         break;
-      }
+      default:
+        break;
     }
   }
 
-  _updateTrail(size, alpha, color, delta) {
+  _updateQuadPool(localTime, delta, fallbackSize, baseSize) {
+    const THREE = this.THREE;
+    const p = this.primitive;
+    const scale = this.runtime.worldScale || WORLD_UNIT_METERS;
+    const isSpark = p.typeName === 'FXPRIM_TYPE_SPARK';
+    const hasSize2 = Boolean(p.renderFlags?.useSize2 && p.rqSize2);
+    const { right, up, view } = this._computeLocalCameraAxes();
+
+    const posAttr = this.mesh.geometry.attributes.position;
+    const uvAttr = this.mesh.geometry.attributes.uv;
+    const colAttr = this.mesh.geometry.attributes.color;
+    const positions = posAttr.array;
+    const uvs = uvAttr.array;
+    const colors = colAttr.array;
+
+    const tmpPos = this._tmpPos || (this._tmpPos = new THREE.Vector3());
+    const tmpVel = this._tmpVel || (this._tmpVel = new THREE.Vector3());
+    const axX = this._tmpAx || (this._tmpAx = new THREE.Vector3());
+    const axY = this._tmpAy || (this._tmpAy = new THREE.Vector3());
+    const sparkDir = this._tmpSDir || (this._tmpSDir = new THREE.Vector3());
+
+    let written = 0;
+    for (let i = 0; i < this.instances.length; i += 1) {
+      const inst = this.instances[i];
+      const age = localTime - inst.spawnOffset;
+      if (age < 0 || age >= inst.life) continue;
+
+      const t = Math.max(0, Math.min(1, age / inst.life));
+      const c = evaluateDualColorRamp(p.colors, t, inst.uColor2);
+      const alpha = this._evalAlpha(t, c.a, inst.uAlpha);
+      if (alpha <= 0.002) continue;
+
+      const s1 = this._curveSize(t, inst.uSize);
+      const width = s1 !== null ? Math.max(0.001, s1) : fallbackSize;
+      const s2 = hasSize2 ? this._curveSize2(t, inst.uSize) : null;
+      const lFac = this._lengthFactor(t, inst.uSize);
+      const quadH = s2 !== null ? Math.max(0.001, s2) : Math.max(0.001, width * lFac);
+
+      computeKinematicPosition(inst, age, false, tmpPos, isSpark ? tmpVel : null);
+      if (p.rqOffset) {
+        const off = evaluateRangedQuadratic(p.rqOffset, t, 0, null, inst.uSize) * scale;
+        tmpPos.y += off;
+      }
+
+      const rot = evaluateRangedQuadratic(p.rqRotation, t, 0, null, inst.uRot)
+        + (p.scrollVelocity?.[2] || 0) * age;
+      const cr = Math.cos(rot);
+      const sr = Math.sin(rot);
+
+      let halfW = width * 0.5;
+      let halfH = quadH * 0.5;
+
+      if (isSpark) {
+        sparkDir.copy(tmpVel);
+        const dotView = sparkDir.dot(view);
+        sparkDir.addScaledVector(view, -dotView);
+        const speedLen = tmpVel.length();
+        if (sparkDir.lengthSq() > 1e-8) {
+          axY.copy(sparkDir).normalize();
+          axX.crossVectors(axY, view);
+          if (axX.lengthSq() < 1e-8) axX.copy(right);
+          axX.normalize();
+          halfH = Math.max(halfW, speedLen * 0.09 * Math.max(0.5, lFac));
+        } else {
+          axX.set(right.x * cr + up.x * sr, right.y * cr + up.y * sr, right.z * cr + up.z * sr);
+          axY.set(up.x * cr - right.x * sr, up.y * cr - right.y * sr, up.z * cr - right.z * sr);
+        }
+      } else {
+        axX.set(right.x * cr + up.x * sr, right.y * cr + up.y * sr, right.z * cr + up.z * sr);
+        axY.set(up.x * cr - right.x * sr, up.y * cr - right.y * sr, up.z * cr - right.z * sr);
+      }
+
+      const vBase = written * 12;
+      positions[vBase + 0] = tmpPos.x - axX.x * halfW - axY.x * halfH;
+      positions[vBase + 1] = tmpPos.y - axX.y * halfW - axY.y * halfH;
+      positions[vBase + 2] = tmpPos.z - axX.z * halfW - axY.z * halfH;
+
+      positions[vBase + 3] = tmpPos.x + axX.x * halfW - axY.x * halfH;
+      positions[vBase + 4] = tmpPos.y + axX.y * halfW - axY.y * halfH;
+      positions[vBase + 5] = tmpPos.z + axX.z * halfW - axY.z * halfH;
+
+      positions[vBase + 6] = tmpPos.x + axX.x * halfW + axY.x * halfH;
+      positions[vBase + 7] = tmpPos.y + axX.y * halfW + axY.y * halfH;
+      positions[vBase + 8] = tmpPos.z + axX.z * halfW + axY.z * halfH;
+
+      positions[vBase + 9] = tmpPos.x - axX.x * halfW + axY.x * halfH;
+      positions[vBase + 10] = tmpPos.y - axX.y * halfW + axY.y * halfH;
+      positions[vBase + 11] = tmpPos.z - axX.z * halfW + axY.z * halfH;
+
+      const [u0, v0, u1, v1] = this._resolveFlipbookUV(age, inst);
+      const uvBase = written * 8;
+      uvs[uvBase + 0] = u0; uvs[uvBase + 1] = v0;
+      uvs[uvBase + 2] = u1; uvs[uvBase + 3] = v0;
+      uvs[uvBase + 4] = u1; uvs[uvBase + 5] = v1;
+      uvs[uvBase + 6] = u0; uvs[uvBase + 7] = v1;
+
+      const cBase = written * 16;
+      for (let k = 0; k < 4; k += 1) {
+        colors[cBase + k * 4 + 0] = c.r;
+        colors[cBase + k * 4 + 1] = c.g;
+        colors[cBase + k * 4 + 2] = c.b;
+        colors[cBase + k * 4 + 3] = alpha;
+      }
+      written += 1;
+    }
+
+    posAttr.needsUpdate = true;
+    uvAttr.needsUpdate = true;
+    colAttr.needsUpdate = true;
+    this.mesh.geometry.setDrawRange(0, written * 6);
+    this.mesh.visible = written > 0;
+    void baseSize;
+    void delta;
+  }
+
+  _updateOrientedPool(localTime, baseSize) {
+    const THREE = this.THREE;
+    const p = this.primitive;
+    const hasSize2 = Boolean(p.renderFlags?.useSize2 && p.rqSize2);
+    const posAttr = this.mesh.geometry.attributes.position;
+    const uvAttr = this.mesh.geometry.attributes.uv;
+    const colAttr = this.mesh.geometry.attributes.color;
+    const positions = posAttr.array;
+    const uvs = uvAttr.array;
+    const colors = colAttr.array;
+
+    const tmpPos = this._tmpPos || (this._tmpPos = new THREE.Vector3());
+    const nrm = this._tmpNrm || (this._tmpNrm = new THREE.Vector3());
+    const u0 = this._tmpU0 || (this._tmpU0 = new THREE.Vector3());
+    const v0 = this._tmpV0 || (this._tmpV0 = new THREE.Vector3());
+    const axX = this._tmpAx || (this._tmpAx = new THREE.Vector3());
+    const axY = this._tmpAy || (this._tmpAy = new THREE.Vector3());
+
+    let written = 0;
+    for (let i = 0; i < this.instances.length; i += 1) {
+      const inst = this.instances[i];
+      const age = localTime - inst.spawnOffset;
+      if (age < 0 || age >= inst.life) continue;
+
+      const t = Math.max(0, Math.min(1, age / inst.life));
+      const c = evaluateDualColorRamp(p.colors, t, inst.uColor2);
+      const alpha = this._evalAlpha(t, c.a, inst.uAlpha);
+      if (alpha <= 0.002) continue;
+
+      const s1 = this._curveSize(t, inst.uSize);
+      const w = s1 !== null ? Math.max(0.001, s1) : baseSize;
+      const s2 = hasSize2 ? this._curveSize2(t, inst.uSize) : null;
+      const lFac = this._lengthFactor(t, inst.uSize);
+      const h = s2 !== null ? Math.max(0.001, s2) : Math.max(0.001, w * lFac);
+
+      computeKinematicPosition(inst, age, false, tmpPos);
+      nrm.set(inst.orientAxis[0], inst.orientAxis[1], inst.orientAxis[2]);
+      if (nrm.lengthSq() < 1e-6) nrm.set(0, 1, 0);
+      nrm.normalize();
+
+      if (Math.abs(nrm.y) > 0.9) u0.set(1, 0, 0);
+      else u0.set(0, 1, 0);
+      v0.crossVectors(nrm, u0).normalize();
+      u0.crossVectors(v0, nrm).normalize();
+
+      const rot = evaluateRangedQuadratic(p.rqRotation, t, 0, null, inst.uRot)
+        + (p.scrollVelocity?.[2] || 0) * age;
+      const cr = Math.cos(rot);
+      const sr = Math.sin(rot);
+      axX.set(u0.x * cr + v0.x * sr, u0.y * cr + v0.y * sr, u0.z * cr + v0.z * sr);
+      axY.set(v0.x * cr - u0.x * sr, v0.y * cr - u0.y * sr, v0.z * cr - u0.z * sr);
+
+      const halfW = w * 0.5;
+      const halfH = h * 0.5;
+      const vBase = written * 12;
+      positions[vBase + 0] = tmpPos.x - axX.x * halfW - axY.x * halfH;
+      positions[vBase + 1] = tmpPos.y - axX.y * halfW - axY.y * halfH;
+      positions[vBase + 2] = tmpPos.z - axX.z * halfW - axY.z * halfH;
+
+      positions[vBase + 3] = tmpPos.x + axX.x * halfW - axY.x * halfH;
+      positions[vBase + 4] = tmpPos.y + axX.y * halfW - axY.y * halfH;
+      positions[vBase + 5] = tmpPos.z + axX.z * halfW - axY.z * halfH;
+
+      positions[vBase + 6] = tmpPos.x + axX.x * halfW + axY.x * halfH;
+      positions[vBase + 7] = tmpPos.y + axX.y * halfW + axY.y * halfH;
+      positions[vBase + 8] = tmpPos.z + axX.z * halfW + axY.z * halfH;
+
+      positions[vBase + 9] = tmpPos.x - axX.x * halfW + axY.x * halfH;
+      positions[vBase + 10] = tmpPos.y - axX.y * halfW + axY.y * halfH;
+      positions[vBase + 11] = tmpPos.z - axX.z * halfW + axY.z * halfH;
+
+      const [fu0, fv0, fu1, fv1] = this._resolveFlipbookUV(age, inst);
+      const uvBase = written * 8;
+      uvs[uvBase + 0] = fu0; uvs[uvBase + 1] = fv0;
+      uvs[uvBase + 2] = fu1; uvs[uvBase + 3] = fv0;
+      uvs[uvBase + 4] = fu1; uvs[uvBase + 5] = fv1;
+      uvs[uvBase + 6] = fu0; uvs[uvBase + 7] = fv1;
+
+      const cBase = written * 16;
+      for (let k = 0; k < 4; k += 1) {
+        colors[cBase + k * 4 + 0] = c.r;
+        colors[cBase + k * 4 + 1] = c.g;
+        colors[cBase + k * 4 + 2] = c.b;
+        colors[cBase + k * 4 + 3] = alpha;
+      }
+      written += 1;
+    }
+
+    posAttr.needsUpdate = true;
+    uvAttr.needsUpdate = true;
+    colAttr.needsUpdate = true;
+    this.mesh.geometry.setDrawRange(0, written * 6);
+    this.mesh.visible = written > 0;
+  }
+
+  _updateCylinders(localTime, baseSize) {
+    const THREE = this.THREE;
+    const p = this.primitive;
+    const scale = this.runtime.worldScale || WORLD_UNIT_METERS;
+    const segs = this.cylSegs || 24;
+    const p1 = this._tmpPos || (this._tmpPos = new THREE.Vector3());
+    const p2 = this._tmpP2 || (this._tmpP2 = new THREE.Vector3());
+    const axis = this._tmpAx || (this._tmpAx = new THREE.Vector3());
+    const uAxis = this._tmpU0 || (this._tmpU0 = new THREE.Vector3());
+    const vAxis = this._tmpV0 || (this._tmpV0 = new THREE.Vector3());
+    const hasArcSpec = Boolean(p.rqStartArc || p.rqEndArc);
+    let anyVisible = false;
+
+    for (let i = 0; i < this.subMeshes.length; i += 1) {
+      const sub = this.subMeshes[i];
+      const inst = this.instances[i];
+      const age = localTime - inst.spawnOffset;
+      if (age < 0 || age >= inst.life) {
+        sub.visible = false;
+        continue;
+      }
+
+      const t = Math.max(0, Math.min(1, age / inst.life));
+      const c = evaluateDualColorRamp(p.colors, t, inst.uColor2);
+      const alpha = this._evalAlpha(t, c.a, inst.uAlpha);
+      if (alpha <= 0.002) {
+        sub.visible = false;
+        continue;
+      }
+
+      computeKinematicPosition(inst, age, false, p1);
+      computeKinematicPosition(inst, age, true, p2);
+      axis.copy(p2).sub(p1);
+      if (axis.lengthSq() < 1e-8) {
+        const hVal = Math.max(0.02, (Math.abs(Number(p.height)) || baseSize / scale) * scale);
+        p2.set(p1.x, p1.y + hVal, p1.z);
+        axis.set(0, hVal, 0);
+      }
+      axis.normalize();
+
+      if (Math.abs(axis.y) > 0.9) uAxis.set(1, 0, 0);
+      else uAxis.set(0, 1, 0);
+      vAxis.crossVectors(axis, uAxis).normalize();
+      uAxis.crossVectors(vAxis, axis).normalize();
+
+      const s1 = this._curveSize(t, inst.uSize);
+      const s2 = p.rqSize2 ? this._curveSize2(t, inst.uSize) : null;
+      const r1 = s1 !== null ? Math.max(0, s1) : (s2 !== null ? 0 : baseSize);
+      const r2 = s2 !== null ? Math.max(0, s2) : (s1 !== null ? r1 : baseSize);
+
+      const rot = evaluateRangedQuadratic(p.rqRotation, t, 0, null, inst.uRot);
+      const sa = evaluateRangedQuadratic(p.rqStartArc, t, 0, null, inst.uRot);
+      const eaRaw = evaluateRangedQuadratic(p.rqEndArc, t, hasArcSpec ? 0 : Math.PI * 2, null, inst.uRot);
+      let a0 = rot + sa;
+      let a1 = rot + eaRaw;
+      if (Math.abs(a1 - a0) < 1e-4) a1 = a0 + Math.PI * 2;
+
+      const posAttr = sub.geometry.attributes.position;
+      const positions = posAttr.array;
+      for (let s = 0; s <= segs; s += 1) {
+        const frac = s / segs;
+        const ang = a0 + (a1 - a0) * frac;
+        const ca = Math.cos(ang);
+        const saSin = Math.sin(ang);
+        const nx = uAxis.x * ca + vAxis.x * saSin;
+        const ny = uAxis.y * ca + vAxis.y * saSin;
+        const nz = uAxis.z * ca + vAxis.z * saSin;
+
+        const base = s * 6;
+        positions[base + 0] = p1.x + nx * r1;
+        positions[base + 1] = p1.y + ny * r1;
+        positions[base + 2] = p1.z + nz * r1;
+        positions[base + 3] = p2.x + nx * r2;
+        positions[base + 4] = p2.y + ny * r2;
+        positions[base + 5] = p2.z + nz * r2;
+      }
+      posAttr.needsUpdate = true;
+
+      sub.material.color.setRGB(c.r, c.g, c.b);
+      sub.material.opacity = alpha;
+      sub.visible = true;
+      anyVisible = true;
+    }
+    this.mesh.visible = anyVisible;
+  }
+
+  _updateRibbons(localTime, baseSize) {
+    const THREE = this.THREE;
+    const p = this.primitive;
+    const scale = this.runtime.worldScale || WORLD_UNIT_METERS;
+    const segs = this.ribbonSegs || 16;
+    const isLightning = p.typeName === 'FXPRIM_TYPE_LIGHTNING';
+    const isBezier = p.typeName === 'FXPRIM_TYPE_BEZIER';
+    const { right, up, view } = this._computeLocalCameraAxes();
+
+    const p1 = this._tmpPos || (this._tmpPos = new THREE.Vector3());
+    const p2 = this._tmpP2 || (this._tmpP2 = new THREE.Vector3());
+    const pt = this._tmpPt || (this._tmpPt = new THREE.Vector3());
+    const prevPt = this._tmpPrev || (this._tmpPrev = new THREE.Vector3());
+    const tangent = this._tmpTan || (this._tmpTan = new THREE.Vector3());
+    const side = this._tmpSide || (this._tmpSide = new THREE.Vector3());
+    let anyVisible = false;
+
+    for (let i = 0; i < this.subMeshes.length; i += 1) {
+      const sub = this.subMeshes[i];
+      const inst = this.instances[i];
+      const age = localTime - inst.spawnOffset;
+      if (age < 0 || age >= inst.life) {
+        sub.visible = false;
+        continue;
+      }
+
+      const t = Math.max(0, Math.min(1, age / inst.life));
+      const c = evaluateDualColorRamp(p.colors, t, inst.uColor2);
+      const alpha = this._evalAlpha(t, c.a, inst.uAlpha);
+      if (alpha <= 0.002) {
+        sub.visible = false;
+        continue;
+      }
+
+      computeKinematicPosition(inst, age, false, p1);
+      computeKinematicPosition(inst, age, true, p2);
+      const sVec = inst.startVec;
+      const eVec = inst.endVec;
+      if (p1.distanceToSquared(p2) < 1e-7) {
+        if (Math.hypot(eVec[0], eVec[1], eVec[2]) > 1e-5) {
+          if (Math.hypot(sVec[0], sVec[1], sVec[2]) > 1e-5 && isLightning) {
+            p1.x += sVec[0] * 0.15;
+            p1.y += sVec[1] * 0.15;
+            p1.z += sVec[2] * 0.15;
+          }
+          p2.set(p1.x + eVec[0], p1.y + eVec[1], p1.z + eVec[2]);
+        } else {
+          const fallbackLen = Math.max(baseSize * 2, (this._lengthFactor(t, inst.uSize) || 1) * baseSize * 2);
+          p2.set(p1.x + fallbackLen, p1.y, p1.z);
+        }
+      }
+
+      const s1 = this._curveSize(t, inst.uSize);
+      const w1 = s1 !== null ? Math.max(0.004, s1 * 0.3) : baseSize * 0.3;
+      const s2 = p.rqSize2 ? this._curveSize2(t, inst.uSize) : null;
+      const w2 = s2 !== null ? Math.max(0.004, s2 * 0.3) : w1;
+      const chaos = evaluateRangedQuadratic(p.rqChaos, t, isLightning ? 0.5 : 0, null, inst.uRot);
+
+      if (isLightning) {
+        const bucket = Math.floor(age / 0.045);
+        if (!inst.jitterPoints || inst.lastJitterBucket !== bucket) {
+          inst.lastJitterBucket = bucket;
+          const jRng = makeRng(inst.jitterSeed + bucket * 31);
+          inst.jitterPoints = Array.from({ length: segs + 1 }, () => [jRng() - 0.5, jRng() - 0.5]);
+        }
+      }
+
+      const posAttr = sub.geometry.attributes.position;
+      const positions = posAttr.array;
+
+      const c1x = p1.x + sVec[0] * 0.5;
+      const c1y = p1.y + sVec[1] * 0.5;
+      const c1z = p1.z + sVec[2] * 0.5;
+      const c2x = p2.x + eVec[0] * 0.5;
+      const c2y = p2.y + eVec[1] * 0.5;
+      const c2z = p2.z + eVec[2] * 0.5;
+
+      for (let s = 0; s <= segs; s += 1) {
+        const f = s / segs;
+        if (isBezier) {
+          const mf = 1 - f;
+          const b0 = mf * mf * mf;
+          const b1 = 3 * mf * mf * f;
+          const b2 = 3 * mf * f * f;
+          const b3 = f * f * f;
+          pt.set(
+            b0 * p1.x + b1 * c1x + b2 * c2x + b3 * p2.x,
+            b0 * p1.y + b1 * c1y + b2 * c2y + b3 * p2.y,
+            b0 * p1.z + b1 * c1z + b2 * c2z + b3 * p2.z,
+          );
+        } else {
+          pt.lerpVectors(p1, p2, f);
+          if (isLightning && inst.jitterPoints && s > 0 && s < segs) {
+            const amp = Math.max(w1, w2, 8 * scale) * Math.max(0.2, chaos) * Math.sin(f * Math.PI);
+            const [jx, jy] = inst.jitterPoints[s];
+            pt.addScaledVector(right, jx * amp * 1.4);
+            pt.addScaledVector(up, jy * amp * 1.4);
+          }
+        }
+
+        if (s === 0) {
+          tangent.copy(p2).sub(p1);
+        } else {
+          tangent.copy(pt).sub(prevPt);
+        }
+        prevPt.copy(pt);
+        if (tangent.lengthSq() < 1e-8) tangent.set(1, 0, 0);
+        side.crossVectors(tangent, view);
+        if (side.lengthSq() < 1e-8) side.copy(right);
+        side.normalize();
+
+        const halfW = 0.5 * lerp(w1, w2, f);
+        const base = s * 6;
+        positions[base + 0] = pt.x - side.x * halfW;
+        positions[base + 1] = pt.y - side.y * halfW;
+        positions[base + 2] = pt.z - side.z * halfW;
+        positions[base + 3] = pt.x + side.x * halfW;
+        positions[base + 4] = pt.y + side.y * halfW;
+        positions[base + 5] = pt.z + side.z * halfW;
+      }
+      posAttr.needsUpdate = true;
+
+      sub.material.color.setRGB(c.r, c.g, c.b);
+      sub.material.opacity = alpha;
+      sub.visible = true;
+      anyVisible = true;
+    }
+    this.mesh.visible = anyVisible;
+  }
+
+  _updateLight(localTime, progress, color, curAlpha, size) {
+    const p = this.primitive;
+    const inst = this.instances[0];
+    const scale = this.runtime.worldScale || WORLD_UNIT_METERS;
+    const tmpPos = this._tmpPos || (this._tmpPos = new this.THREE.Vector3());
+    if (inst) {
+      computeKinematicPosition(inst, localTime, false, tmpPos);
+      this.mesh.position.copy(tmpPos);
+    }
+    let intensity = p.lightIntensity
+      ? evaluateRangedQuadratic(p.lightIntensity, progress, curAlpha * 2.0, null, inst?.uAlpha ?? 0.5)
+      : curAlpha * 2.0;
+    const ls = p.lightStyle;
+    if (ls && (ls.on > 0 || ls.off > 0)) {
+      const period = Math.max(0.02, (ls.on || 0.05) + (ls.off || 0.02));
+      if ((localTime % period) > (ls.on || period)) intensity *= 0.1;
+    }
+    const atten = p.rqAttenuation
+      ? Math.abs(evaluateRangedQuadratic(p.rqAttenuation, progress, 0)) * scale
+      : 0;
+    this.mesh.color.setRGB(color.r, color.g, color.b);
+    this.mesh.intensity = Math.max(0, intensity);
+    this.mesh.distance = atten > 0.05 ? atten : Math.max(scale * 24, size * 5);
+  }
+
+  _updateModels(localTime, progress, color, curAlpha) {
+    const THREE = this.THREE;
+    const p = this.primitive;
+    const rawSize = evaluateQuadratic(p.rqSize, progress, null);
+    const curScale = rawSize !== null && Math.abs(rawSize) > 1e-6 ? Math.abs(rawSize) : 1.0;
+
+    if (!this.subMeshes.length) {
+      this.mesh.scale.set(curScale, curScale, curScale);
+      this.mesh.traverse((obj) => {
+        if (obj.isMesh && obj.material) {
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          for (const mat of mats) {
+            if (mat.color) mat.color.setRGB(color.r, color.g, color.b);
+            mat.opacity = curAlpha;
+          }
+        }
+      });
+      return;
+    }
+
+    const tmpPos = this._tmpPos || (this._tmpPos = new THREE.Vector3());
+    let anyVisible = false;
+    for (let i = 0; i < this.subMeshes.length; i += 1) {
+      const sub = this.subMeshes[i];
+      const inst = this.instances[i];
+      const age = localTime - inst.spawnOffset;
+      if (age < 0 || age >= inst.life) {
+        sub.visible = false;
+        continue;
+      }
+      const t = Math.max(0, Math.min(1, age / inst.life));
+      const rs = evaluateRangedQuadratic(p.rqSize, t, null, p.rqSizeVar, inst.uSize);
+      const s = rs !== null && Math.abs(rs) > 1e-6 ? Math.abs(rs) : 1.0;
+      const c = evaluateDualColorRamp(p.colors, t, inst.uColor2);
+      const a = this._evalAlpha(t, c.a, inst.uAlpha);
+
+      computeKinematicPosition(inst, age, false, tmpPos);
+      if (p.renderFlags?.actOnCollision && tmpPos.y < 0) tmpPos.y = 0;
+      sub.position.copy(tmpPos);
+      sub.scale.set(s, s, s);
+      const rot = evaluateRangedQuadratic(p.rqRotation, t, 0, null, inst.uRot);
+      sub.rotation.set(
+        inst.tfRot[0] + inst.angVel[0] * age,
+        inst.tfRot[1] + inst.angVel[1] * age + rot,
+        inst.tfRot[2] + inst.angVel[2] * age,
+      );
+      sub.traverse((obj) => {
+        if (obj.isMesh && obj.material) {
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          for (const mat of mats) {
+            if (mat.color) mat.color.setRGB(c.r, c.g, c.b);
+            mat.opacity = a;
+          }
+        }
+      });
+      sub.visible = a > 0.002;
+      if (sub.visible) anyVisible = true;
+    }
+    this.mesh.visible = anyVisible;
+  }
+
+  _updateTrail(size, alpha, color, delta, progress = 0) {
     const trail = this.trail;
     if (!trail || !this.mesh) return;
     trail.clock += delta;
@@ -1009,11 +1973,25 @@ class VfxPrimitiveRunner {
       trail.anchor.set(0, 0, 0);
     }
 
+    const inst = this.instances?.[0];
+    const p = this.primitive;
+    const scale = this.runtime.worldScale || WORLD_UNIT_METERS;
+    if (inst) {
+      trail.offset.set(inst.ox, inst.oy, inst.oz);
+      if (p.rqRotationRadius && p.rqRotation) {
+        const orbitR = evaluateRangedQuadratic(p.rqRotationRadius, progress, 0, null, inst.uSize) * scale;
+        const ang = evaluateRangedQuadratic(p.rqRotation, progress, 0, null, inst.uRot);
+        trail.offset.x += Math.cos(ang) * orbitR;
+        trail.offset.z += Math.sin(ang) * orbitR;
+      }
+      if (root?.quaternion && typeof trail.offset.applyQuaternion === 'function') {
+        trail.offset.applyQuaternion(root.quaternion);
+      }
+      trail.anchor.add(trail.offset);
+    }
+
     const points = trail.points;
     const last = points[points.length - 1];
-    // Sample at a fixed cadence so the ribbon length does not depend on the
-    // frame rate, and skip stationary frames so an idle anchor collapses
-    // instead of stacking points on top of each other.
     const due = !last || trail.clock - last.t >= TRAIL_SAMPLE_INTERVAL;
     const moved = !last || last.pos.distanceToSquared(trail.anchor) > 1e-4;
     if (due && moved) {
@@ -1041,7 +2019,6 @@ class VfxPrimitiveRunner {
     const side = trail.side;
     const tangent = trail.tangent;
     const toCamera = trail.toCamera;
-    // Half a metre is the floor in local units, scaled like every other size.
     const halfWidth = Math.max(this.runtime.worldScale * 0.5, size * 0.5);
 
     for (let i = 0; i < count; i += 1) {
@@ -1052,8 +2029,6 @@ class VfxPrimitiveRunner {
       if (tangent.lengthSq() < 1e-8) tangent.set(0, 1, 0);
       if (camera?.position) toCamera.copy(camera.position).sub(point);
       else toCamera.set(0, 0, 1);
-      // Billboard the ribbon: the width axis is perpendicular to both the
-      // path and the view ray, so the trail stays visible from any angle.
       side.copy(tangent).cross(toCamera);
       if (side.lengthSq() < 1e-8) side.set(0, 0, 1).cross(tangent);
       side.normalize();
@@ -1102,8 +2077,6 @@ class VfxPrimitiveRunner {
     if (typeof camera.getWorldDirection === 'function') camera.getWorldDirection(direction);
     else direction.set(0, 0, -1);
 
-    // Sit just in front of the camera and match the view frustum at that
-    // distance, so the flash covers the screen without being clipped.
     const distance = 10;
     this.mesh.position.copy(camera.position).addScaledVector(direction, distance);
     this.mesh.quaternion.copy(camera.quaternion);
@@ -1117,6 +2090,12 @@ class VfxPrimitiveRunner {
   reset() {
     this.soundPlayed = false;
     this.shakeTriggered = false;
+    this.childDeathSpawned = false;
+    this.childIntervalTimer = 0;
+    for (const ch of this.childRunners) {
+      ch.activeSince = -Infinity;
+      ch.runner.reset();
+    }
     if (this.ownedTexture?.offset) {
       this.ownedTexture.offset.set(0, 0);
     }
@@ -1128,29 +2107,15 @@ class VfxPrimitiveRunner {
       }
       if (this.mesh) this.mesh.visible = false;
     }
-    if (!this.particles) return;
-    const geom = this.mesh?.geometry;
-    if (!geom) return;
-    const posAttr = geom.attributes.position;
-    const positions = posAttr.array;
-
-    for (let i = 0; i < this.particles.length; i++) {
-      const pt = this.particles[i];
-      pt.pos.copy(pt.basePos);
-      const speed = (0.5 + Math.random()) * Math.max(0.5, (this.primitive.radius || 0.4) * 2.0);
-      pt.vel.set(pt.basePos.x, pt.basePos.y + 0.2, pt.basePos.z).normalize().multiplyScalar(speed);
-
-      positions[i * 3] = pt.pos.x;
-      positions[i * 3 + 1] = pt.pos.y;
-      positions[i * 3 + 2] = pt.pos.z;
+    if (this.mesh && (this.renderMode === 'quad_pool' || this.renderMode === 'oriented_pool')) {
+      this.mesh.geometry?.setDrawRange?.(0, 0);
+      this.mesh.visible = false;
     }
-    posAttr.needsUpdate = true;
+    for (const sub of this.subMeshes) {
+      if (sub) sub.visible = false;
+    }
   }
 
-  // Loop restart. A trail keeps its ribbon across cycles: the trail's own life
-  // (often 1 s) outlives the template's loopTime (0.3 s), so clearing the
-  // points on every wrap would leave the strip permanently at one or two
-  // samples. Everything else restarts from scratch like a normal reset.
   resetCycle() {
     if (!this.trail) {
       this.reset();
@@ -1165,6 +2130,10 @@ class VfxPrimitiveRunner {
 
   dispose() {
     this.disposed = true;
+    for (const ch of this.childRunners) {
+      ch.runner.dispose();
+    }
+    this.childRunners = [];
     if (this.mesh && this.mesh.parent) {
       this.mesh.parent.remove(this.mesh);
     }
@@ -1182,6 +2151,8 @@ class VfxPrimitiveRunner {
     }
     this.mesh = null;
     this.particles = null;
+    this.instances = [];
+    this.subMeshes = [];
     this.trail = null;
   }
 }
@@ -1228,9 +2199,11 @@ export class VfxRuntime {
     this.activeEffect = null;
     this.primitives = [];
     this.runners = [];
+    this.effectsById = null;
     this.nativeEffect = null;
     this.isPlaying = false;
     this.isLooping = true;
+    this.isReversed = false;
     this.speed = 1.0;
     this.elapsed = 0.0;
     this.loopTime = 1.0;
@@ -1488,7 +2461,8 @@ export class VfxRuntime {
     }
 
     const tmpl = effect.definition.templates?.[0];
-    const prims = Array.isArray(effect.definition.primitives) ? effect.definition.primitives : [];
+    const rawPrims = Array.isArray(effect.definition.primitives) ? effect.definition.primitives : [];
+    const prims = filterEffectPrimitives(rawPrims, binding);
     this.primitives = prims;
 
     let loopTime = tmpl && typeof tmpl.loopTime === 'number' && tmpl.loopTime > 0 ? tmpl.loopTime : 0;
@@ -1496,10 +2470,12 @@ export class VfxRuntime {
       loopTime = prims.reduce((max, p) => Math.max(max, (p.delay || 0) + (p.life || 1.0)), 1.0);
     }
     this.loopTime = Math.max(0.2, loopTime);
-    this.duration = prims.reduce(
-      (max, p) => Math.max(max, (p.delay || 0) + (p.life > 0 ? p.life : this.loopTime)),
-      0,
-    );
+    this.duration = prims.reduce((max, p) => {
+      const span = p.life > 0
+        ? Math.max(p.life + (p.delayVar || 0), (p.particleSpawnTime || 0) + (p.particleTravelTime || 0))
+        : this.loopTime;
+      return Math.max(max, (p.delay || 0) + span);
+    }, 0);
     this.isLooping = tmpl ? tmpl.persistLoop !== 0 : true;
     // Authentic bindings win over the name/texture heuristic. The heuristic is
     // only consulted for effects with no powerstyle entry at all.
@@ -1520,32 +2496,16 @@ export class VfxRuntime {
     this.lastSyncLocal = null;
     this.rebindAttachment();
 
-    // Instantiate primitive runners. Native recreations bypass the generic
-    // runner: they build their own emitters from the same decoded values and
-    // register as a runner so every timeline path (update/reset/dispose) works.
-    if (effect && this.root && this.THREE) {
-      const native = createNativeEffect(effect, this);
-      if (native) {
-        this.nativeEffect = native;
-        this.runners.push(native);
-      }
-    }
-    if (!this.nativeEffect && this.root && this.THREE) {
+    this.nativeEffect = null;
+    if (this.root && this.THREE) {
       for (const p of prims) {
         const runner = new VfxPrimitiveRunner(p, this, effect.thumb);
         this.runners.push(runner);
       }
     }
 
-    if (this.nativeEffect) {
-      // Native presets declare their own editorial duration; the timeline is
-      // still the decoded primitive span, so nothing is cut off or invented.
-      this.duration = Math.max(this.duration, this.nativeEffect.duration);
-      this.isLooping = this.nativeEffect.loop;
-    }
-
     this.elapsed = 0.0;
-    this.isPlaying = Boolean(this.nativeEffect) || (prims.length > 0 && this.runners.length > 0);
+    this.isPlaying = prims.length > 0 && this.runners.length > 0;
   }
 
   measureWorldScale() {
@@ -1657,13 +2617,24 @@ export class VfxRuntime {
     // Update root anchor transform
     const model = this.getModel();
     if (model && typeof model.updateWorldMatrix === 'function') {
-      model.updateWorldMatrix(true, false);
+      model.updateWorldMatrix(true, true);
     }
+    const useBoneQuat = Boolean(
+      this.attachmentBone &&
+      this.runners.some((r) => r.primitive?.renderFlags?.overrideOrientation),
+    );
     if (this.attachmentBone) {
       this.attachmentBone.getWorldPosition(this._tempPos);
-      this.attachmentBone.getWorldQuaternion(this._tempQuat);
       this.root.position.copy(this._tempPos);
-      this.root.quaternion.copy(this._tempQuat);
+      if (useBoneQuat && typeof this.attachmentBone.getWorldQuaternion === 'function') {
+        this.attachmentBone.getWorldQuaternion(this._tempQuat);
+        this.root.quaternion.copy(this._tempQuat);
+      } else if (model && typeof model.getWorldQuaternion === 'function') {
+        model.getWorldQuaternion(this._tempQuat);
+        this.root.quaternion.copy(this._tempQuat);
+      } else {
+        this.root.quaternion.identity();
+      }
     } else if (this.anchorMode === 'origin' || !model) {
       // Scenery/base effects with no authentic link stay at the world origin.
       this.root.position.set(0, this.isGroundTarget ? 0.02 : 0, 0);
@@ -1672,7 +2643,12 @@ export class VfxRuntime {
       // Model roots already sit at the character's feet (world unit = inch).
       model.getWorldPosition(this._tempPos);
       this.root.position.copy(this._tempPos);
-      this.root.quaternion.identity();
+      if (typeof model.getWorldQuaternion === 'function') {
+        model.getWorldQuaternion(this._tempQuat);
+        this.root.quaternion.copy(this._tempQuat);
+      } else {
+        this.root.quaternion.identity();
+      }
     }
 
     // Step cycle: authentic clip + trigger time (_time from the powerstyle).
@@ -1680,7 +2656,9 @@ export class VfxRuntime {
     // without one keep the legacy "sync to the current clip" behaviour, and
     // effects whose clip is absent from this rig free-run instead of hiding.
     let action = null;
-    if (this.syncAnimation && typeof this.getCurrentAction === 'function') {
+    // Reverse is a review control for the effect timeline. Following the model
+    // clip here would immediately overwrite the reversed time on the next frame.
+    if (this.syncAnimation && !this.isReversed && typeof this.getCurrentAction === 'function') {
       action = this.getCurrentAction();
     }
     const clip = action && typeof action.getClip === 'function' ? action.getClip() : null;
@@ -1693,7 +2671,7 @@ export class VfxRuntime {
     const clipMatches = !expectedClip || Boolean(clip && clip.name === expectedClip);
     const animPlaying = typeof this.getAnimPlaying === 'function' ? this.getAnimPlaying() : true;
 
-    this.waitingForClip = Boolean(this.syncAnimation && expectedClip && !clipMatches);
+    this.waitingForClip = Boolean(!this.isReversed && this.syncAnimation && expectedClip && !clipMatches);
     if (this.waitingForClip) {
       this._hideRunners();
       return;
@@ -1749,10 +2727,20 @@ export class VfxRuntime {
     } else {
       this.lastSyncTime = null;
       this.lastSyncLocal = null;
-      this.elapsed += delta * this.speed;
+      this.elapsed += delta * this.speed * (this.isReversed ? -1 : 1);
       if (this.elapsed >= this.playDuration) {
         if (this.isLooping) {
-          this.elapsed = this.elapsed % this.playDuration;
+          this.elapsed %= this.playDuration;
+          for (const runner of this.runners) {
+            runner.resetCycle();
+          }
+        } else {
+          this._finishOneShot();
+          return;
+        }
+      } else if (this.elapsed < 0) {
+        if (this.isLooping) {
+          this.elapsed = this.playDuration - ((-this.elapsed) % this.playDuration);
           for (const runner of this.runners) {
             runner.resetCycle();
           }
@@ -1797,7 +2785,10 @@ export class VfxRuntime {
   play() {
     if (this.runners.length > 0) {
       this.isPlaying = true;
-      if (this.elapsed >= this.playDuration) {
+      if (this.isReversed && this.elapsed <= 0) {
+        this.elapsed = this.playDuration;
+        for (const runner of this.runners) runner.reset();
+      } else if (!this.isReversed && this.elapsed >= this.playDuration) {
         this.elapsed = 0.0;
         for (const runner of this.runners) runner.reset();
       }
@@ -1829,11 +2820,11 @@ export class VfxRuntime {
       try { audio.pause(); } catch {}
     }
     this.activeAudio = [];
-    this.elapsed = 0.0;
+    this.elapsed = this.isReversed ? this.playDuration : 0.0;
     this.lastSyncTime = null;
     this.lastSyncLocal = null;
     this.waitingForTrigger = false;
-    this.isPlaying = true;
+    this.isPlaying = this.runners.length > 0;
     for (const runner of this.runners) {
       runner.reset();
     }
@@ -1877,6 +2868,18 @@ export class VfxRuntime {
       this.replay();
     }
   }
+
+  setReversed(reversed) {
+    this.isReversed = Boolean(reversed);
+    this.lastSyncTime = null;
+    this.lastSyncLocal = null;
+    this.waitingForTrigger = false;
+    this.waitingForClip = false;
+    // Start from the useful end of the timeline when direction changes at a
+    // boundary; otherwise preserve the current frame.
+    if (this.isReversed && this.elapsed <= 0) this.elapsed = this.playDuration;
+    if (!this.isReversed && this.elapsed >= this.playDuration) this.elapsed = 0.0;
+  }
 }
 
 // ========================================================
@@ -1907,7 +2910,8 @@ export class VfxCatalogController {
     Object.assign(this, { models, loadModel, openModal, closeModal, refreshIcons });
     this.effects = [];
     this.selectedEffect = null;
-    this.viewMode = 'cards';
+    this.expandedCharacters = new Set();
+    this.playbackStateSignature = '';
     this.hasLoaded = false;
     this.loading = null;
     this.surfaces = {};
@@ -1953,12 +2957,22 @@ export class VfxCatalogController {
     const get = (id) => document.getElementById(id);
     this.modal = get('vfx-modal');
     this.surfaces = {
-      sidebar: { search: get('vfx-search'), clear: get('btn-clear-vfx-search'), category: get('vfx-category-select'), character: get('vfx-character-select'), list: get('vfx-sidebar-list'), pages: get('vfx-sidebar-pages'), count: get('vfx-results'), detail: get('vfx-sidebar-detail'), page: 0 },
-      modal: { search: get('vfx-modal-search'), clear: get('btn-clear-vfx-modal-search'), category: get('vfx-modal-category-select'), character: get('vfx-modal-character-select'), list: get('vfx-grid'), pages: get('vfx-modal-pages'), count: get('vfx-modal-stats'), detail: get('vfx-detail'), page: 0 },
+      sidebar: { search: get('vfx-search'), clear: get('btn-clear-vfx-search'), category: get('vfx-category-select'), character: get('vfx-character-select'), list: get('vfx-sidebar-list'), pages: get('vfx-sidebar-pages'), count: get('vfx-results'), detail: get('vfx-sidebar-detail'), playback: get('vfx-sidebar-playback'), page: 0 },
+      modal: { search: get('vfx-modal-search'), clear: get('btn-clear-vfx-modal-search'), category: get('vfx-modal-category-select'), character: get('vfx-modal-character-select'), list: get('vfx-grid'), pages: get('vfx-modal-pages'), count: get('vfx-modal-stats'), detail: get('vfx-detail'), playback: get('vfx-modal-playback'), page: 0 },
     };
     for (const [name, surface] of Object.entries(this.surfaces)) {
       surface.model = get(name === 'sidebar' ? 'vfx-model-select' : 'vfx-modal-model-select');
       surface.navigation = get(`vfx-${name}-navigation`);
+      surface.playback?.querySelectorAll('[data-vfx-action]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const action = button.dataset.vfxAction;
+          if (action === 'play') this.runtime.play();
+          if (action === 'pause') this.runtime.pause();
+          if (action === 'reverse') this.runtime.setReversed(!this.runtime.isReversed);
+          if (action === 'loop') this.runtime.setLoop(!this.runtime.isLooping);
+          this.syncPlaybackControls();
+        });
+      });
       surface.history = [];
       surface.showDetail = false;
       surface.scroller = name === 'sidebar' ? surface.list.parentElement : surface.list;
@@ -1985,17 +2999,6 @@ export class VfxCatalogController {
         surface.search.focus();
       });
     }
-    for (const mode of ['cards', 'list']) {
-      get(`vfx-view-${mode}`).addEventListener('click', () => {
-        this.viewMode = mode;
-        for (const candidate of ['cards', 'list']) {
-          const button = get(`vfx-view-${candidate}`);
-          button.classList.toggle('active', candidate === mode);
-          button.setAttribute('aria-pressed', String(candidate === mode));
-        }
-        this.render('sidebar');
-      });
-    }
     get('vfx-reload-btn').addEventListener('click', () => this.loadCatalog());
     get('vfx-open-gallery').addEventListener('click', () => this.openGalleryModal());
     get('vfx-close').addEventListener('click', () => this.closeModal(this.modal));
@@ -2012,6 +3015,10 @@ export class VfxCatalogController {
         if (!data || data.format !== 'mua2_vfx_action_map_v1') return null;
         this.actionMap = data;
         this.buildCharacterIndex();
+        if (this.hasLoaded) {
+          this.render('sidebar');
+          this.render('modal');
+        }
         return data;
       })
       .catch((error) => {
@@ -2144,6 +3151,47 @@ export class VfxCatalogController {
     }
   }
 
+  characterLabel(character) {
+    const info = this.actionMap?.characters?.[character];
+    const modelId = info?.representativeModel || info?.modelIds?.[0];
+    const model = modelId && this.models.find((entry) => entry.id === modelId);
+    if (model?.name) {
+      return model.name.replace(/\s+(?:anti|alt|pro)\s*\d*[a-z]?\b.*$/i, '').trim() || model.name;
+    }
+    return String(character || '')
+      .replace(/[_-]+/g, ' ')
+      .replace(/\b\w/g, (letter) => letter.toUpperCase());
+  }
+
+  effectGroupKey(effect) {
+    return effect?.character ? `character:${effect.character}` : `category:${effect?.category || 'other'}`;
+  }
+
+  effectGroupLabel(effect) {
+    return effect?.character
+      ? this.characterLabel(effect.character)
+      : (CATEGORY_LABELS[effect?.category] || CATEGORY_LABELS.other);
+  }
+
+  groupEffects(effects) {
+    const groups = new Map();
+    for (const effect of effects) {
+      const key = this.effectGroupKey(effect);
+      if (!groups.has(key)) {
+        groups.set(key, {
+          key,
+          character: effect.character || null,
+          label: this.effectGroupLabel(effect),
+          effects: [],
+        });
+      }
+      groups.get(key).effects.push(effect);
+    }
+    return [...groups.values()]
+      .map((group) => ({ ...group, effects: group.effects.sort((a, b) => a.name.localeCompare(b.name)) }))
+      .sort((a, b) => Number(!a.character) - Number(!b.character) || a.label.localeCompare(b.label, 'pt-BR'));
+  }
+
   renderNavigation(name) {
     const surface = this.surfaces[name];
     if (!surface?.navigation) return;
@@ -2249,6 +3297,9 @@ export class VfxCatalogController {
         const effects = data.effects.map(normalizeEffect).filter(Boolean);
         if (data.effects.length && !effects.length) continue;
         this.effects = effects;
+        if (this.runtime) {
+          this.runtime.effectsById = new Map(effects.map((effect) => [effect.id, effect]));
+        }
         this.loadedSource = source;
         this.hasLoaded = true;
         this.selectedEffect = effects.find((effect) => effect.id === this.selectedEffect?.id) || null;
@@ -2294,26 +3345,31 @@ export class VfxCatalogController {
     const surface = this.surfaces[name];
     const query = surface.search.value.trim().toLowerCase();
     const filtered = this.effects.filter((effect) =>
-      matches(effect, query, surface.category.value, surface.character.value)
+      matches(effect, name === 'sidebar' ? '' : query, surface.category.value, surface.character.value)
       && this.matchesModel(effect, surface.model.value),
     );
+    surface.clear.style.display = surface.search.value ? 'block' : 'none';
+    if (name === 'sidebar') {
+      this.renderCharacterGroups(surface, filtered, query);
+      return;
+    }
+
     const lastPage = Math.max(0, Math.ceil(filtered.length / PAGE_SIZE) - 1);
     surface.page = Math.min(surface.page, lastPage);
     const start = surface.page * PAGE_SIZE;
     const batch = filtered.slice(start, start + PAGE_SIZE);
-    surface.clear.style.display = surface.search.value ? 'block' : 'none';
-    surface.list.className = name === 'modal' ? 'vfx-grid' : `vfx-sidebar-list view-${this.viewMode}`;
+    surface.list.className = 'vfx-grid';
     surface.count.textContent = `${batch.length ? start + 1 : 0}–${start + batch.length} de ${filtered.length.toLocaleString('pt-BR')} efeitos`;
     surface.list.replaceChildren();
     const fragment = document.createDocumentFragment();
     for (const effect of batch) {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = name === 'modal' ? 'vfx-card' : 'vfx-item-btn';
+      button.className = 'vfx-card';
       button.dataset.id = effect.id;
       button.classList.toggle('active', this.selectedEffect?.id === effect.id);
       button.setAttribute('aria-pressed', String(this.selectedEffect?.id === effect.id));
-      const title = escapeHtml(effect.name.replace(/_/g, ' '));
+      const title = escapeHtml(effectDisplayName(effect));
       const preview = effect.thumb
         ? `<img src="${escapeHtml(effect.thumb)}" alt="Textura estática de ${title}" class="vfx-card-thumb" loading="lazy"><span class="vfx-tex-badge">Textura</span>`
         : '<span class="vfx-thumb-placeholder" aria-hidden="true">—</span>';
@@ -2329,10 +3385,8 @@ export class VfxCatalogController {
         modelTag = '<span class="vfx-meta-tag vfx-model-tag" title="Vinculado a modelo 3D"><i data-lucide="box"></i> 3D</span>';
       }
 
-      button.innerHTML = name === 'sidebar' && this.viewMode === 'list'
-        ? `<span class="vfx-list-name">${title}</span>${modelTag}${badge(effect)}`
-        : `<div class="vfx-card-thumb-wrap">${preview}</div><div class="vfx-card-info vfx-card-body"><span class="vfx-card-name">${title}</span><span class="vfx-card-sub">${escapeHtml(effect.path)}</span><span class="vfx-card-meta">${badge(effect)}${modelTag}<span class="vfx-meta-tag">${effect.textures.length} texturas</span></span></div>`;
-      button.addEventListener('click', () => this.selectEffect(effect, name));
+      button.innerHTML = `<div class="vfx-card-thumb-wrap">${preview}</div><div class="vfx-card-info vfx-card-body"><span class="vfx-card-name">${title}</span><span class="vfx-card-sub">${escapeHtml(effect.path)}</span><span class="vfx-card-meta">${badge(effect)}${modelTag}<span class="vfx-meta-tag">${effect.textures.length} texturas</span></span></div>`;
+      button.addEventListener('click', () => this.selectEffect(effect, name, { autoPlay: true, showDetail: true }));
       fragment.append(button);
     }
     surface.list.append(fragment);
@@ -2351,8 +3405,7 @@ export class VfxCatalogController {
         this.remember(name);
         surface.page += delta;
         this.render(name);
-        const scroller = name === 'sidebar' ? surface.list.parentElement : surface.list;
-        scroller.scrollTop = 0;
+        surface.list.scrollTop = 0;
         surface.list.querySelector('button')?.focus();
       });
       surface.pages.append(button);
@@ -2362,14 +3415,174 @@ export class VfxCatalogController {
     this.refreshIcons();
   }
 
-  selectEffect(effect, name = null) {
-    if (name) this.remember(name);
+  renderCharacterGroups(surface, effects, query) {
+    const groups = this.groupEffects(effects)
+      .map((group) => {
+        const groupText = `${group.label} ${group.character || ''} ${group.key}`.toLowerCase();
+        const visibleEffects = !query || groupText.includes(query)
+          ? group.effects
+          : group.effects.filter((effect) => matches(effect, query, 'all', 'all'));
+        return { ...group, effects: visibleEffects };
+      })
+      .filter((group) => group.effects.length > 0);
+
+    const lastPage = Math.max(0, Math.ceil(groups.length / PAGE_SIZE) - 1);
+    surface.page = Math.min(surface.page, lastPage);
+    const start = surface.page * PAGE_SIZE;
+    const batch = groups.slice(start, start + PAGE_SIZE);
+    const animationCount = groups.reduce((total, group) => total + group.effects.length, 0);
+    const characterCount = groups.filter((group) => group.character).length;
+    surface.list.className = 'vfx-character-list';
+    surface.count.textContent = groups.length
+      ? `${characterCount.toLocaleString('pt-BR')} ${characterCount === 1 ? 'personagem' : 'personagens'} · ${animationCount.toLocaleString('pt-BR')} ${animationCount === 1 ? 'animação' : 'animações'}`
+      : 'Nenhum personagem encontrado';
+    surface.list.replaceChildren();
+
+    if (!batch.length) {
+      surface.list.innerHTML = '<div class="vfx-empty-filter">Nenhum personagem ou animação corresponde aos filtros selecionados.</div>';
+    }
+
+    const fragment = document.createDocumentFragment();
+    for (const [index, group] of batch.entries()) {
+      const expanded = this.expandedCharacters.has(group.key)
+        || Boolean(query)
+        || (Boolean(group.character) && surface.character.value === group.character)
+        || this.effectGroupKey(this.selectedEffect) === group.key;
+      const section = document.createElement('section');
+      section.className = 'vfx-character-group';
+      section.dataset.group = group.key;
+      const hasActiveEffect = group.effects.some((effect) => effect.id === this.selectedEffect?.id);
+      section.classList.toggle('has-active', hasActiveEffect);
+
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'vfx-character-toggle';
+      toggle.id = `vfx-${surface === this.surfaces.sidebar ? 'sidebar' : 'modal'}-character-${start + index}`;
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.setAttribute('aria-controls', `${toggle.id}-panel`);
+      const words = group.label.split(/[\s-]+/).filter(Boolean);
+      const initials = words.slice(0, 2).map((word) => word[0]).join('').toUpperCase() || 'VFX';
+      toggle.innerHTML = `
+        <span class="vfx-character-avatar" aria-hidden="true">${escapeHtml(initials)}</span>
+        <span class="vfx-character-copy">
+          <span class="vfx-character-name">${escapeHtml(group.label)}</span>
+          <span class="vfx-character-meta">${group.effects.length} ${group.effects.length === 1 ? 'animação' : 'animações'}</span>
+        </span>
+        <i data-lucide="chevron-down" class="vfx-character-chevron" aria-hidden="true"></i>
+      `;
+
+      const panel = document.createElement('div');
+      panel.className = 'vfx-animation-panel';
+      panel.id = `${toggle.id}-panel`;
+      panel.setAttribute('role', 'region');
+      panel.setAttribute('aria-labelledby', toggle.id);
+      panel.hidden = !expanded;
+      if (expanded) this.populateAnimationPanel(panel, group.effects, surface === this.surfaces.sidebar ? 'sidebar' : 'modal');
+
+      toggle.addEventListener('click', () => {
+        const opening = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(opening));
+        panel.hidden = !opening;
+        if (opening) {
+          this.expandedCharacters.add(group.key);
+          this.populateAnimationPanel(panel, group.effects, surface === this.surfaces.sidebar ? 'sidebar' : 'modal');
+          this.refreshIcons();
+        } else {
+          this.expandedCharacters.delete(group.key);
+        }
+      });
+
+      section.append(toggle, panel);
+      fragment.append(section);
+    }
+    surface.list.append(fragment);
+
+    surface.pages.replaceChildren();
+    surface.pages.hidden = lastPage === 0;
+    for (const [label, delta] of [['Anterior', -1], ['Próxima página', 1]]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'vfx-load-more-btn';
+      button.textContent = label;
+      button.disabled = delta < 0 ? surface.page === 0 : surface.page === lastPage;
+      button.addEventListener('click', () => {
+        this.remember('sidebar');
+        surface.page += delta;
+        this.render('sidebar');
+        surface.list.parentElement.scrollTop = 0;
+        surface.list.querySelector('.vfx-character-toggle')?.focus();
+      });
+      surface.pages.append(button);
+    }
+    this.renderNavigation('sidebar');
+    surface.state = this.captureState('sidebar');
+    this.refreshIcons();
+  }
+
+  populateAnimationPanel(panel, effects, name) {
+    panel.replaceChildren();
+    panel.dataset.loaded = 'true';
+    for (const effect of effects) {
+      const row = document.createElement('div');
+      row.className = 'vfx-animation-row';
+      row.classList.toggle('active', effect.id === this.selectedEffect?.id);
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'vfx-animation-item';
+      button.dataset.id = effect.id;
+      button.classList.toggle('active', effect.id === this.selectedEffect?.id);
+      button.setAttribute('aria-pressed', String(effect.id === this.selectedEffect?.id));
+      const title = effectDisplayName(effect);
+      const duration = effectDurationLabel(effect);
+      button.title = `Reproduzir ${title} em loop`;
+      button.setAttribute('aria-label', `Reproduzir ${title} em loop`);
+      button.innerHTML = `
+        <span class="vfx-status-dot ${effect.status}" aria-hidden="true"></span>
+        <span class="vfx-animation-copy">
+          <span class="vfx-animation-name">${escapeHtml(title)}</span>
+          ${duration ? `<span class="vfx-animation-duration">${escapeHtml(duration)}</span>` : ''}
+        </span>
+        <i data-lucide="play" class="vfx-animation-active-icon" aria-hidden="true"></i>
+      `;
+      button.addEventListener('click', () => this.selectEffect(effect, name, { autoPlay: true, showDetail: false }));
+
+      const detailsButton = document.createElement('button');
+      detailsButton.type = 'button';
+      detailsButton.className = 'vfx-animation-details';
+      detailsButton.dataset.detailId = effect.id;
+      detailsButton.title = `Ver detalhes de ${title}`;
+      detailsButton.setAttribute('aria-label', `Ver detalhes de ${title}`);
+      detailsButton.innerHTML = '<i data-lucide="info"></i>';
+      detailsButton.addEventListener('click', () => this.selectEffect(effect, name, { autoPlay: false, showDetail: true }));
+
+      row.append(button, detailsButton);
+      panel.append(row);
+    }
+  }
+
+  selectEffect(effect, name = null, { autoPlay = false, showDetail = Boolean(name) } = {}) {
+    const groupKey = this.effectGroupKey(effect);
+    const wasExpanded = this.expandedCharacters.has(groupKey);
+    this.expandedCharacters.add(groupKey);
+    if (name) {
+      if (showDetail) this.remember(name);
+      this.surfaces[name].showDetail = showDetail;
+      if (!showDetail) this.surfaces[name].detail.hidden = true;
+    }
     this.selectedEffect = effect;
-    if (name) this.surfaces[name].showDetail = true;
+    if (name !== 'sidebar' || !wasExpanded) this.render('sidebar');
     this.applySelectionHighlight(effect);
+    this.syncPlaybackControls();
     const token = ++this.selectionToken;
     this.resolveSelection(effect, { token, autoLoad: true }).then(() => {
-      if (name) {
+      if (token !== this.selectionToken) return;
+      if (autoPlay && this.selectedEffect?.id === effect?.id) {
+        this.runtime.setLoop(true);
+        this.runtime.replay();
+      }
+      this.syncPlaybackControls();
+      if (name && showDetail) {
         this.renderNavigation(name);
         this.focusSurface(name);
       }
@@ -2382,6 +3595,10 @@ export class VfxCatalogController {
         const active = button.dataset.id === effect?.id;
         button.classList.toggle('active', active);
         button.setAttribute('aria-pressed', String(active));
+        button.closest('.vfx-animation-row')?.classList.toggle('active', active);
+      }
+      for (const group of surface.list.querySelectorAll('.vfx-character-group')) {
+        group.classList.toggle('has-active', Boolean(group.querySelector('.vfx-animation-item.active')));
       }
     }
   }
@@ -2554,6 +3771,59 @@ export class VfxCatalogController {
     this.focusSurface(name);
   }
 
+  syncPlaybackControls() {
+    const selected = this.selectedEffect;
+    const playable = Boolean(selected && this.runtime.activeEffect?.id === selected.id && this.runtime.runners.length > 0);
+    const signature = [
+      selected?.id || '',
+      this.runtime.activeEffect?.id || '',
+      this.runtime.runners.length,
+      this.runtime.isPlaying,
+      this.runtime.isLooping,
+      this.runtime.isReversed,
+      this.loadingModel,
+    ].join('|');
+    if (signature === this.playbackStateSignature) return;
+    this.playbackStateSignature = signature;
+
+    const status = this.loadingModel
+      ? 'Carregando personagem…'
+      : selected
+        ? `${effectDisplayName(selected)} · ${this.runtime.isPlaying ? 'reproduzindo' : 'pausado'}${this.runtime.isReversed ? ' · reverso' : ''}`
+        : 'Selecione uma animação';
+
+    for (const surface of Object.values(this.surfaces)) {
+      const bar = surface.playback;
+      if (!bar) continue;
+      const nowPlaying = bar.querySelector('[data-vfx-now-playing]');
+      if (nowPlaying) {
+        nowPlaying.textContent = status;
+        nowPlaying.title = status;
+      }
+      bar.classList.toggle('is-playing', this.runtime.isPlaying);
+      bar.classList.toggle('is-reversed', this.runtime.isReversed);
+      for (const button of bar.querySelectorAll('[data-vfx-action]')) {
+        const action = button.dataset.vfxAction;
+        if (action === 'play') {
+          button.disabled = !playable;
+          button.classList.toggle('active', this.runtime.isPlaying);
+          button.setAttribute('aria-pressed', String(this.runtime.isPlaying));
+        } else if (action === 'pause') {
+          button.disabled = !this.runtime.isPlaying;
+          button.classList.toggle('active', this.runtime.isPlaying);
+        } else if (action === 'reverse') {
+          button.disabled = !playable;
+          button.classList.toggle('active', this.runtime.isReversed);
+          button.setAttribute('aria-pressed', String(this.runtime.isReversed));
+        } else if (action === 'loop') {
+          button.disabled = !playable;
+          button.classList.toggle('active', this.runtime.isLooping);
+          button.setAttribute('aria-pressed', String(this.runtime.isLooping));
+        }
+      }
+    }
+  }
+
   renderDetails() {
     const effect = this.selectedEffect;
     for (const [name, surface] of Object.entries(this.surfaces)) {
@@ -2577,17 +3847,9 @@ export class VfxCatalogController {
               <span><strong>Emissor WebGL Ativo</strong> · ${prims.length} primitivas · ${dur.toFixed(1)}s</span>
             </div>
             <div class="vfx-player-toolbar">
-              <button type="button" class="vfx-player-btn vfx-btn-play ${this.runtime.isPlaying ? 'active' : ''}" title="Pausar / Reproduzir" aria-label="${this.runtime.isPlaying ? 'Pausar reprodução' : 'Iniciar reprodução'}">
-                <i data-lucide="${this.runtime.isPlaying ? 'pause' : 'play'}"></i>
-                <span>${this.runtime.isPlaying ? 'Pausar' : 'Reproduzir'}</span>
-              </button>
               <button type="button" class="vfx-player-btn vfx-btn-replay" title="Reiniciar do início" aria-label="Reiniciar reprodução">
                 <i data-lucide="rotate-ccw"></i>
                 <span>Reiniciar</span>
-              </button>
-              <button type="button" class="vfx-player-btn vfx-btn-loop ${this.runtime.isLooping ? 'active' : ''}" title="Alternar repetição contínua" aria-pressed="${String(this.runtime.isLooping)}">
-                <i data-lucide="repeat"></i>
-                <span>Loop</span>
               </button>
               <button type="button" class="vfx-player-btn vfx-btn-sync ${this.runtime.syncAnimation ? 'active' : ''}" title="Sincronizar com animação do modelo" aria-pressed="${String(this.runtime.syncAnimation)}">
                 <i data-lucide="clapperboard"></i>
@@ -2637,38 +3899,17 @@ export class VfxCatalogController {
         else this.closeDetail(name);
       });
 
-      // Wire playback controls
+      // Secondary playback controls; the primary transport lives below the filters.
       if (hasPrimitives) {
-        const playBtn = surface.detail.querySelector('.vfx-btn-play');
         const replayBtn = surface.detail.querySelector('.vfx-btn-replay');
-        const loopBtn = surface.detail.querySelector('.vfx-btn-loop');
         const syncBtn = surface.detail.querySelector('.vfx-btn-sync');
         const audioBtn = surface.detail.querySelector('.vfx-btn-audio');
         const speedSel = surface.detail.querySelector('.vfx-player-speed');
 
-        playBtn?.addEventListener('click', () => {
-          const isPlaying = this.runtime.togglePlay();
-          playBtn.classList.toggle('active', isPlaying);
-          playBtn.innerHTML = `<i data-lucide="${isPlaying ? 'pause' : 'play'}"></i><span>${isPlaying ? 'Pausar' : 'Reproduzir'}</span>`;
-          this.refreshIcons();
-        });
-
         replayBtn?.addEventListener('click', () => {
           this.runtime.replay();
-          playBtn?.classList.add('active');
-          if (playBtn) playBtn.innerHTML = '<i data-lucide="pause"></i><span>Pausar</span>';
+          this.syncPlaybackControls();
           this.refreshIcons();
-        });
-
-        loopBtn?.addEventListener('click', () => {
-          this.runtime.setLoop(!this.runtime.isLooping);
-          loopBtn.classList.toggle('active', this.runtime.isLooping);
-          loopBtn.setAttribute('aria-pressed', String(this.runtime.isLooping));
-          if (this.runtime.isPlaying) {
-            playBtn?.classList.add('active');
-            if (playBtn) playBtn.innerHTML = '<i data-lucide="pause"></i><span>Pausar</span>';
-            this.refreshIcons();
-          }
         });
 
         syncBtn?.addEventListener('click', () => {
@@ -2835,6 +4076,7 @@ export class VfxCatalogController {
         surface.detail.append(close);
       }
     }
+    this.syncPlaybackControls();
     this.refreshIcons();
   }
 
@@ -2854,6 +4096,7 @@ export class VfxCatalogController {
 
   update(delta) {
     this.runtime.update(delta);
+    this.syncPlaybackControls();
   }
 
   restoreCamera() {
@@ -3238,6 +4481,17 @@ export function selfCheckVfxCatalog() {
   check(oneShotRuntime.isPlaying === true && oneShotRuntime.elapsed === 0.0, 'replay must reset elapsed and set isPlaying');
   check(oneShotRuntime.shakeApplied === false && oneShotCam.position.x === 0, 'replay must restore camera');
   check(replayAudioStopped === true && oneShotRuntime.activeAudio.length === 0, 'replay must stop and empty audio');
+
+  oneShotRuntime.setReversed(true);
+  check(oneShotRuntime.isReversed === true && oneShotRuntime.elapsed === 1.0, 'Reverse must start at the end of the timeline');
+  oneShotRuntime.update(0.1);
+  check(Math.abs(oneShotRuntime.elapsed - 0.9) < 0.001, 'Reverse must step elapsed time backwards');
+  oneShotRuntime.setReversed(false);
+  check(oneShotRuntime.isReversed === false && Math.abs(oneShotRuntime.elapsed - 0.9) < 0.001, 'Forward playback must preserve the current frame');
+  oneShotRuntime.elapsed = 1.0;
+  oneShotRuntime.setReversed(true);
+  oneShotRuntime.setReversed(false);
+  check(oneShotRuntime.elapsed === 0.0, 'Forward playback must reset from the end boundary');
 
   // UV offset ownership & scrolling
   const sharedTex = { offset: { x: 0, y: 0, set(x, y) { this.x = x; this.y = y; } } };

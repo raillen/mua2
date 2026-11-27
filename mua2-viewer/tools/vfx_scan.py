@@ -399,6 +399,16 @@ def scan_all_effects():
                     all_vfx_texture_strings.add(st)
                 for ot in p.get('otherTextures', []):
                     all_vfx_texture_strings.add(ot)
+                af = p.get('animatedFrame')
+                if af and af.get('enabled') and af.get('width') and af.get('height'):
+                    for t in p.get('shaderTextures', []) or raw_textures:
+                        t_low = t.replace('\\', '/').lower().strip()
+                        t_base = os.path.basename(t_low)
+                        tex_info = by_path.get(t_low) or (by_base.get(t_base)[0] if t_base in by_base else None)
+                        if tex_info and tex_info.get('width') and tex_info.get('height'):
+                            af['cols'] = max(1, int(tex_info['width'] // af['width']))
+                            af['rows'] = max(1, int(tex_info['height'] // af['height']))
+                            break
 
         # Pick primary preview texture (prefer non-LUT, non-normal, non-mask texture)
         thumb_path = None
