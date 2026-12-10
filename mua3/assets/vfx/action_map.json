@@ -351,6 +351,258 @@
         "modok"
       ],
       "clipCount": 95
+    },
+    "fury": {
+      "representativeModel": "fury",
+      "modelIds": [
+        "fury"
+      ],
+      "clipCount": 6
+    },
+    "winter": {
+      "representativeModel": "winter",
+      "modelIds": [
+        "winter"
+      ],
+      "clipCount": 6
+    },
+    "odin": {
+      "representativeModel": "odin",
+      "modelIds": [
+        "odin"
+      ],
+      "clipCount": 6
+    },
+    "rocket": {
+      "representativeModel": "rocket",
+      "modelIds": [
+        "rocket"
+      ],
+      "clipCount": 68
+    },
+    "nova": {
+      "representativeModel": "nova",
+      "modelIds": [
+        "nova"
+      ],
+      "clipCount": 11
+    },
+    "cosmo": {
+      "representativeModel": "cosmo",
+      "modelIds": [
+        "cosmo"
+      ],
+      "clipCount": 22
+    },
+    "jessica": {
+      "representativeModel": "jessica",
+      "modelIds": [
+        "jessica"
+      ],
+      "clipCount": 2
+    },
+    "beast": {
+      "representativeModel": "beast",
+      "modelIds": [
+        "beast"
+      ],
+      "clipCount": 6
+    },
+    "colossus": {
+      "representativeModel": "colossus",
+      "modelIds": [
+        "colossus"
+      ],
+      "clipCount": 41
+    },
+    "lockjaw": {
+      "representativeModel": "lockjaw",
+      "modelIds": [
+        "lockjaw"
+      ],
+      "clipCount": 13
+    },
+    "thane": {
+      "representativeModel": "thane",
+      "modelIds": [
+        "thane"
+      ],
+      "clipCount": 112
+    },
+    "ronan": {
+      "representativeModel": "ronan",
+      "modelIds": [
+        "ronan"
+      ],
+      "clipCount": 70
+    },
+    "nebula": {
+      "representativeModel": "nebula",
+      "modelIds": [
+        "nebula"
+      ],
+      "clipCount": 69
+    },
+    "goblin": {
+      "representativeModel": "goblin",
+      "modelIds": [
+        "goblin"
+      ],
+      "clipCount": 52
+    },
+    "octopus": {
+      "representativeModel": "octopus",
+      "modelIds": [
+        "octopus"
+      ],
+      "clipCount": 57
+    },
+    "electro": {
+      "representativeModel": "electro",
+      "modelIds": [
+        "electro"
+      ],
+      "clipCount": 62
+    },
+    "mysterio": {
+      "representativeModel": "mysterio",
+      "modelIds": [
+        "mysterio"
+      ],
+      "clipCount": 51
+    },
+    "sandman": {
+      "representativeModel": "sandman",
+      "modelIds": [
+        "sandman"
+      ],
+      "clipCount": 31
+    },
+    "ultron": {
+      "representativeModel": "ultron",
+      "modelIds": [
+        "ultron"
+      ],
+      "clipCount": 85
+    },
+    "ultimo": {
+      "representativeModel": "ultimo",
+      "modelIds": [
+        "ultimo"
+      ],
+      "clipCount": 41
+    },
+    "kingpin": {
+      "representativeModel": "kingpin",
+      "modelIds": [
+        "kingpin"
+      ],
+      "clipCount": 53
+    },
+    "bullseye": {
+      "representativeModel": "bullseye",
+      "modelIds": [
+        "bullseye"
+      ],
+      "clipCount": 59
+    },
+    "mystique": {
+      "representativeModel": "mystique",
+      "modelIds": [
+        "mystique"
+      ],
+      "clipCount": 42
+    },
+    "power_sentinel": {
+      "representativeModel": "power_sentinel",
+      "modelIds": [
+        "power_sentinel"
+      ],
+      "clipCount": 33
+    },
+    "maximus": {
+      "representativeModel": "maximus",
+      "modelIds": [
+        "maximus"
+      ],
+      "clipCount": 63
+    },
+    "gorgon": {
+      "representativeModel": "gorgon",
+      "modelIds": [
+        "gorgon"
+      ],
+      "clipCount": 12
+    },
+    "red_skull": {
+      "representativeModel": "red_skull",
+      "modelIds": [
+        "red_skull"
+      ],
+      "clipCount": 49
+    },
+    "klaw": {
+      "representativeModel": "klaw",
+      "modelIds": [
+        "klaw"
+      ],
+      "clipCount": 56
+    },
+    "dormammu": {
+      "representativeModel": "dormammu",
+      "modelIds": [
+        "dormammu"
+      ],
+      "clipCount": 31
+    },
+    "destroyer": {
+      "representativeModel": "destroyer",
+      "modelIds": [
+        "destroyer"
+      ],
+      "clipCount": 45
+    },
+    "surtur": {
+      "representativeModel": "surtur",
+      "modelIds": [
+        "surtur"
+      ],
+      "clipCount": 30
+    },
+    "glaive": {
+      "representativeModel": "glaive",
+      "modelIds": [
+        "glaive"
+      ],
+      "clipCount": 53
+    },
+    "midnight": {
+      "representativeModel": "midnight",
+      "modelIds": [
+        "midnight"
+      ],
+      "clipCount": 59
+    },
+    "supergiant": {
+      "representativeModel": "supergiant",
+      "modelIds": [
+        "supergiant"
+      ],
+      "clipCount": 55
+    },
+    "dwarf": {
+      "representativeModel": "dwarf",
+      "modelIds": [
+        "dwarf"
+      ],
+      "clipCount": 55
+    },
+    "maw": {
+      "representativeModel": "maw",
+      "modelIds": [
+        "maw"
+      ],
+      "clipCount": 56
     }
   },
   "actors": {},

@@ -50,7 +50,7 @@ não foram alterados.
 - [x] Categorias semânticas das 66 animações (idle, corrida, salto, ataque...).
 - [x] Pipeline generalizado por personagem; Wolverine construído de ponta a ponta.
 - [x] Pacotes PEFC divididos em membros (G1EM/G1T) e sub-efeitos G1FX catalogados.
-- [x] Pipeline generalizado por personagem (`--id`/`--name`, catálogos mesclados): os 40 personagens jogáveis do ROM base construídos e catalogados, mais 36 variantes COS02 e bosses/NPCs Ant-Man, Cyclops, Juggernaut, Hela e MODOK (81 modelos no total; ver `tools/build_variants.py`). War Machine é stub no ROM base e ficou de fora.
+- [x] Pipeline generalizado por personagem (`--id`/`--name`, catálogos mesclados): os 40 personagens jogáveis do ROM base construídos e catalogados, mais 36 variantes COS02 e 41 bosses/NPCs nomeados (Ant-Man, Cyclops, Juggernaut, Hela, MODOK, Fury, Odin, Rocket, Ronan, Ultron, Dormammu, Surtur etc.) — 117 modelos no total (ver `tools/build_variants.py`). War Machine é stub no ROM base e ficou de fora.
 
 Resultado do teste:
 
@@ -65,10 +65,11 @@ Resultado do teste:
   por `tools/build_variants.py`. COS03–COS06 são stubs idênticos no ROM base
   (disco de 10 cm + 4 texturas compartilhadas); os trajes reais provavelmente
   vêm de DLC/update.
-- Roster completo do ROM base: 40 personagens jogáveis + 5 bosses/NPCs
-  (81 modelos com variantes), 2.809 animações (308.103 tracks vinculadas)
-  e 812 efeitos catalogados no total. 39 clips de referência (bind) marcados
-  automaticamente em todos os personagens (`tools/tag_reference_clips.py`).
+- Roster completo do ROM base: 40 personagens jogáveis + 41 bosses/NPCs
+  nomeados (117 modelos com variantes), 4.371 animações (467.515 tracks
+  vinculadas) e 1.203 efeitos catalogados no total. 61 clips de referência
+  (bind) marcados automaticamente em todos os personagens
+  (`tools/tag_reference_clips.py`).
 - PEFC dividido em G1EM + G1T + sub-efeitos G1FX por personagem; a
   reprodução de partículas continua pendente.
 

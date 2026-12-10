@@ -386,5 +386,93 @@
   "0022_VENOM_mot__0950": {
     "category": "referencia",
     "label": "Pose de referência (bind)"
+  },
+  "0210_BULLSEYE_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0220_DORMAMMU_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0227_DWARF_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0204_ELECTRO_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0224_GLAIVE_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0202_GOBLIN_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0215_GORGON_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0212_JUGGERNAUT_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0209_KINGPIN_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0219_KLAW_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0228_MAW_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0214_MAXIMUS_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0225_MIDNIGHT_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0211_MYSTIQUE_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0201_NEBULA_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0216_RED_SKULL_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0105_ROCKET_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0200_RONAN_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0206_SANDMAN_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0226_SUPERGIANT_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0223_SURTUR_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0229_INF_THANE_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
   }
 }

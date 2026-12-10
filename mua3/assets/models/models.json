@@ -1297,6 +1297,582 @@
       "bones": 236,
       "accent": "#8b95a1",
       "thumb": "assets/models/thumbs/modok.png"
+    },
+    {
+      "id": "fury",
+      "name": "Nick Fury",
+      "costume": "Base",
+      "file": "assets/models/fury.glb?v=951a2877",
+      "source": "ACTION/MODEL/0102_FURY_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0102_FURY_mdl.bin.ZL_"
+      ],
+      "textures": 21,
+      "verts": 28768,
+      "tris": 44509,
+      "bones": 216,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/fury.png"
+    },
+    {
+      "id": "winter",
+      "name": "Winter Soldier",
+      "costume": "Base",
+      "file": "assets/models/winter.glb?v=8383766b",
+      "source": "ACTION/MODEL/0103_WINTER_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0103_WINTER_mdl.bin.ZL_"
+      ],
+      "textures": 33,
+      "verts": 31281,
+      "tris": 44709,
+      "bones": 226,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/winter.png"
+    },
+    {
+      "id": "odin",
+      "name": "Odin",
+      "costume": "Base",
+      "file": "assets/models/odin.glb?v=0897f2c8",
+      "source": "ACTION/MODEL/0104_ODIN_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0104_ODIN_mdl.bin.ZL_"
+      ],
+      "textures": 48,
+      "verts": 51825,
+      "tris": 69019,
+      "bones": 219,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/odin.png"
+    },
+    {
+      "id": "rocket",
+      "name": "Rocket Raccoon",
+      "costume": "Base",
+      "file": "assets/models/rocket.glb?v=c43cdc61",
+      "source": "ACTION/MODEL/0105_ROCKET_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0105_ROCKET_mdl.bin.ZL_"
+      ],
+      "textures": 31,
+      "verts": 31898,
+      "tris": 49873,
+      "bones": 238,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/rocket.png"
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "costume": "Base",
+      "file": "assets/models/nova.glb?v=e73d6c16",
+      "source": "ACTION/MODEL/0315_NOVA_CORP_02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0315_NOVA_CORP_02_mdl.bin.ZL_"
+      ],
+      "textures": 30,
+      "verts": 19366,
+      "tris": 30324,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/nova.png"
+    },
+    {
+      "id": "cosmo",
+      "name": "Cosmo",
+      "costume": "Base",
+      "file": "assets/models/cosmo.glb?v=cefb5f22",
+      "source": "ACTION/MODEL/0108_COSMO_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0108_COSMO_mdl.bin.ZL_"
+      ],
+      "textures": 21,
+      "verts": 8933,
+      "tris": 14548,
+      "bones": 137,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/cosmo.png"
+    },
+    {
+      "id": "jessica",
+      "name": "Jessica Jones",
+      "costume": "Base",
+      "file": "assets/models/jessica.glb?v=fba2cfcb",
+      "source": "ACTION/MODEL/0109_JESSICA_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0109_JESSICA_mdl.bin.ZL_"
+      ],
+      "textures": 28,
+      "verts": 41214,
+      "tris": 63856,
+      "bones": 232,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/jessica.png"
+    },
+    {
+      "id": "beast",
+      "name": "Beast",
+      "costume": "Base",
+      "file": "assets/models/beast.glb?v=1c1a878b",
+      "source": "ACTION/MODEL/0111_BEAST_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0111_BEAST_mdl.bin.ZL_"
+      ],
+      "textures": 27,
+      "verts": 31184,
+      "tris": 51472,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/beast.png"
+    },
+    {
+      "id": "colossus",
+      "name": "Colossus",
+      "costume": "Base",
+      "file": "assets/models/colossus.glb?v=31e33374",
+      "source": "ACTION/MODEL/0112_COLOSSUS_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0112_COLOSSUS_mdl.bin.ZL_"
+      ],
+      "textures": 23,
+      "verts": 32429,
+      "tris": 47174,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/colossus.png"
+    },
+    {
+      "id": "lockjaw",
+      "name": "Lockjaw",
+      "costume": "Base",
+      "file": "assets/models/lockjaw.glb?v=46664284",
+      "source": "ACTION/MODEL/0113_LOCKJAW_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0113_LOCKJAW_mdl.bin.ZL_"
+      ],
+      "textures": 23,
+      "verts": 11937,
+      "tris": 20324,
+      "bones": 135,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/lockjaw.png"
+    },
+    {
+      "id": "thane",
+      "name": "Thane",
+      "costume": "Base",
+      "file": "assets/models/thane.glb?v=49504a6f",
+      "source": "ACTION/MODEL/0229_INF_THANE_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0229_INF_THANE_mdl.bin.ZL_"
+      ],
+      "textures": 57,
+      "verts": 62070,
+      "tris": 75990,
+      "bones": 219,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/thane.png"
+    },
+    {
+      "id": "ronan",
+      "name": "Ronan",
+      "costume": "Base",
+      "file": "assets/models/ronan.glb?v=8808bec5",
+      "source": "ACTION/MODEL/0200_RONAN_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0200_RONAN_mdl.bin.ZL_"
+      ],
+      "textures": 36,
+      "verts": 30486,
+      "tris": 45042,
+      "bones": 249,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/ronan.png"
+    },
+    {
+      "id": "nebula",
+      "name": "Nebula",
+      "costume": "Base",
+      "file": "assets/models/nebula.glb?v=d4addec1",
+      "source": "ACTION/MODEL/0201_NEBULA_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0201_NEBULA_mdl.bin.ZL_"
+      ],
+      "textures": 28,
+      "verts": 47254,
+      "tris": 62928,
+      "bones": 216,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/nebula.png"
+    },
+    {
+      "id": "goblin",
+      "name": "Green Goblin",
+      "costume": "Base",
+      "file": "assets/models/goblin.glb?v=ec0c8950",
+      "source": "ACTION/MODEL/0202_GOBLIN_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0202_GOBLIN_mdl.bin.ZL_"
+      ],
+      "textures": 31,
+      "verts": 41672,
+      "tris": 64339,
+      "bones": 224,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/goblin.png"
+    },
+    {
+      "id": "octopus",
+      "name": "Doctor Octopus",
+      "costume": "Base",
+      "file": "assets/models/octopus.glb?v=6117db36",
+      "source": "ACTION/MODEL/0203_OCTOPUS_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0203_OCTOPUS_mdl.bin.ZL_"
+      ],
+      "textures": 7,
+      "verts": 26492,
+      "tris": 19984,
+      "bones": 71,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/octopus.png"
+    },
+    {
+      "id": "electro",
+      "name": "Electro",
+      "costume": "Base",
+      "file": "assets/models/electro.glb?v=f64e2390",
+      "source": "ACTION/MODEL/0204_ELECTRO_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0204_ELECTRO_mdl.bin.ZL_"
+      ],
+      "textures": 23,
+      "verts": 25917,
+      "tris": 40788,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/electro.png"
+    },
+    {
+      "id": "mysterio",
+      "name": "Mysterio",
+      "costume": "Base",
+      "file": "assets/models/mysterio.glb?v=5a835344",
+      "source": "ACTION/MODEL/0205_MYSTERIO_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0205_MYSTERIO_mdl.bin.ZL_"
+      ],
+      "textures": 16,
+      "verts": 17734,
+      "tris": 22192,
+      "bones": 106,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/mysterio.png"
+    },
+    {
+      "id": "sandman",
+      "name": "Sandman",
+      "costume": "Base",
+      "file": "assets/models/sandman.glb?v=27e5a680",
+      "source": "ACTION/MODEL/0206_SANDMAN_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0206_SANDMAN_mdl.bin.ZL_"
+      ],
+      "textures": 6,
+      "verts": 14797,
+      "tris": 27782,
+      "bones": 218,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/sandman.png"
+    },
+    {
+      "id": "ultron",
+      "name": "Ultron",
+      "costume": "Base",
+      "file": "assets/models/ultron.glb?v=30731759",
+      "source": "ACTION/MODEL/0207_ULTRON_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0207_ULTRON_mdl.bin.ZL_"
+      ],
+      "textures": 20,
+      "verts": 81647,
+      "tris": 60640,
+      "bones": 106,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/ultron.png"
+    },
+    {
+      "id": "ultimo",
+      "name": "Ultimo",
+      "costume": "Base",
+      "file": "assets/models/ultimo.glb?v=9cd28650",
+      "source": "ACTION/MODEL/0208_ULTIMO_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0208_ULTIMO_mdl.bin.ZL_"
+      ],
+      "textures": 15,
+      "verts": 61555,
+      "tris": 67358,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/ultimo.png"
+    },
+    {
+      "id": "kingpin",
+      "name": "Kingpin",
+      "costume": "Base",
+      "file": "assets/models/kingpin.glb?v=ecc8ced4",
+      "source": "ACTION/MODEL/0209_KINGPIN_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0209_KINGPIN_mdl.bin.ZL_"
+      ],
+      "textures": 26,
+      "verts": 30640,
+      "tris": 50092,
+      "bones": 205,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/kingpin.png"
+    },
+    {
+      "id": "bullseye",
+      "name": "Bullseye",
+      "costume": "Base",
+      "file": "assets/models/bullseye.glb?v=56d782c8",
+      "source": "ACTION/MODEL/0210_BULLSEYE_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0210_BULLSEYE_mdl.bin.ZL_"
+      ],
+      "textures": 33,
+      "verts": 24316,
+      "tris": 37236,
+      "bones": 219,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/bullseye.png"
+    },
+    {
+      "id": "mystique",
+      "name": "Mystique",
+      "costume": "Base",
+      "file": "assets/models/mystique.glb?v=cbf0cd46",
+      "source": "ACTION/MODEL/0211_MYSTIQUE_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0211_MYSTIQUE_mdl.bin.ZL_"
+      ],
+      "textures": 32,
+      "verts": 36204,
+      "tris": 58343,
+      "bones": 244,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/mystique.png"
+    },
+    {
+      "id": "power_sentinel",
+      "name": "Power Sentinel",
+      "costume": "Base",
+      "file": "assets/models/power_sentinel.glb?v=f3dd0525",
+      "source": "ACTION/MODEL/0213_POWER_SENTINEL_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0213_POWER_SENTINEL_mdl.bin.ZL_"
+      ],
+      "textures": 26,
+      "verts": 91119,
+      "tris": 103808,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/power_sentinel.png"
+    },
+    {
+      "id": "maximus",
+      "name": "Maximus",
+      "costume": "Base",
+      "file": "assets/models/maximus.glb?v=03030e89",
+      "source": "ACTION/MODEL/0214_MAXIMUS_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0214_MAXIMUS_mdl.bin.ZL_"
+      ],
+      "textures": 40,
+      "verts": 31793,
+      "tris": 48367,
+      "bones": 223,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/maximus.png"
+    },
+    {
+      "id": "gorgon",
+      "name": "Gorgon",
+      "costume": "Base",
+      "file": "assets/models/gorgon.glb?v=f84edba3",
+      "source": "ACTION/MODEL/0215_GORGON_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0215_GORGON_mdl.bin.ZL_"
+      ],
+      "textures": 32,
+      "verts": 46630,
+      "tris": 70085,
+      "bones": 221,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/gorgon.png"
+    },
+    {
+      "id": "red_skull",
+      "name": "Red Skull",
+      "costume": "Base",
+      "file": "assets/models/red_skull.glb?v=c56d9c39",
+      "source": "ACTION/MODEL/0216_RED_SKULL_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0216_RED_SKULL_mdl.bin.ZL_"
+      ],
+      "textures": 26,
+      "verts": 39127,
+      "tris": 46389,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/red_skull.png"
+    },
+    {
+      "id": "klaw",
+      "name": "Klaw",
+      "costume": "Base",
+      "file": "assets/models/klaw.glb?v=e5410f55",
+      "source": "ACTION/MODEL/0219_KLAW_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0219_KLAW_mdl.bin.ZL_"
+      ],
+      "textures": 29,
+      "verts": 25571,
+      "tris": 39227,
+      "bones": 219,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/klaw.png"
+    },
+    {
+      "id": "dormammu",
+      "name": "Dormammu",
+      "costume": "Base",
+      "file": "assets/models/dormammu.glb?v=8d97e35b",
+      "source": "ACTION/MODEL/0220_DORMAMMU_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0220_DORMAMMU_mdl.bin.ZL_"
+      ],
+      "textures": 21,
+      "verts": 23072,
+      "tris": 33766,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/dormammu.png"
+    },
+    {
+      "id": "destroyer",
+      "name": "Destroyer",
+      "costume": "Base",
+      "file": "assets/models/destroyer.glb?v=80b68f0e",
+      "source": "ACTION/MODEL/0221_DESTROYER_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0221_DESTROYER_mdl.bin.ZL_"
+      ],
+      "textures": 17,
+      "verts": 45740,
+      "tris": 49368,
+      "bones": 107,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/destroyer.png"
+    },
+    {
+      "id": "surtur",
+      "name": "Surtur",
+      "costume": "Base",
+      "file": "assets/models/surtur.glb?v=0e8960a1",
+      "source": "ACTION/MODEL/0223_SURTUR_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0223_SURTUR_mdl.bin.ZL_"
+      ],
+      "textures": 39,
+      "verts": 82613,
+      "tris": 119384,
+      "bones": 216,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/surtur.png"
+    },
+    {
+      "id": "glaive",
+      "name": "Corvus Glaive",
+      "costume": "Base",
+      "file": "assets/models/glaive.glb?v=d0aa40a3",
+      "source": "ACTION/MODEL/0224_GLAIVE_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0224_GLAIVE_mdl.bin.ZL_"
+      ],
+      "textures": 30,
+      "verts": 35872,
+      "tris": 52884,
+      "bones": 217,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/glaive.png"
+    },
+    {
+      "id": "midnight",
+      "name": "Proxima Midnight",
+      "costume": "Base",
+      "file": "assets/models/midnight.glb?v=6c4bf8e0",
+      "source": "ACTION/MODEL/0225_MIDNIGHT_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0225_MIDNIGHT_mdl.bin.ZL_"
+      ],
+      "textures": 40,
+      "verts": 25978,
+      "tris": 40954,
+      "bones": 217,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/midnight.png"
+    },
+    {
+      "id": "supergiant",
+      "name": "Supergiant",
+      "costume": "Base",
+      "file": "assets/models/supergiant.glb?v=1c4ba205",
+      "source": "ACTION/MODEL/0226_SUPERGIANT_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0226_SUPERGIANT_mdl.bin.ZL_"
+      ],
+      "textures": 26,
+      "verts": 20237,
+      "tris": 33366,
+      "bones": 211,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/supergiant.png"
+    },
+    {
+      "id": "dwarf",
+      "name": "Dwarf",
+      "costume": "Base",
+      "file": "assets/models/dwarf.glb?v=9e95aff3",
+      "source": "ACTION/MODEL/0227_DWARF_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0227_DWARF_mdl.bin.ZL_"
+      ],
+      "textures": 27,
+      "verts": 34082,
+      "tris": 55462,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/dwarf.png"
+    },
+    {
+      "id": "maw",
+      "name": "Ebony Maw",
+      "costume": "Base",
+      "file": "assets/models/maw.glb?v=66ca1a1a",
+      "source": "ACTION/MODEL/0228_MAW_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0228_MAW_mdl.bin.ZL_"
+      ],
+      "textures": 30,
+      "verts": 18593,
+      "tris": 32332,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/maw.png"
     }
   ]
 }
