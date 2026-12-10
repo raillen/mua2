@@ -97,7 +97,49 @@ controller.update(0.2);
 state = controller.getState();
 check(state.time < 0.2 && state.playing === true, 'Shared loop must wrap the complete action');
 
-const roots = state.workers.map((worker) => worker.runtime.root);
+// Ciclo início→loop→fim: clip fundido, loop restrito ao segmento de loop.
+const cycleClips = {
+  power_9_start: new THREE.AnimationClip('power_9_start', 0.5, [
+    new THREE.QuaternionKeyframeTrack('Bip01.quaternion', [0, 0.5], [0, 0, 0, 1, 0, 0, 0, 1]),
+  ]),
+  power_9_loop: new THREE.AnimationClip('power_9_loop', 0.25, [
+    new THREE.QuaternionKeyframeTrack('Bip01.quaternion', [0, 0.25], [0, 0, 0, 1, 0, 0, 1, 0]),
+  ]),
+  power_9_end: new THREE.AnimationClip('power_9_end', 0.5, [
+    new THREE.QuaternionKeyframeTrack('Bip01.quaternion', [0, 0.5], [0, 0, 1, 0, 0, 0, 0, 1]),
+  ]),
+};
+const cycleController = new ActionPlaybackController({
+  scene,
+  camera: new THREE.PerspectiveCamera(),
+  gltfLoader: null,
+  getModel: () => model,
+  getMixer: () => mixer,
+  getAnimClips: () => cycleClips,
+  textureMap: {},
+  modelMap: {},
+  soundMap: {},
+  THREE,
+});
+check(
+  cycleController.load({ id: 'test', effects: [], props: [] }, { name: 'power_9', duration: 0.5, effects: [] }) === true,
+  'Cycle action without a base clip must load from its phases',
+);
+state = cycleController.getState();
+check(Math.abs(state.duration - 1.25) < 1e-9, 'Merged cycle duration must be the sum of its phases');
+check(state.cycle?.id === 'power_9' && state.cycle?.loop === 'power_9_loop', 'State must expose the resolved cycle');
+check(Math.abs(state.loopStart - 0.5) < 1e-9 && Math.abs(state.loopEnd - 0.75) < 1e-9, 'Loop range must be the loop segment');
+cycleController.play();
+cycleController.update(0.9);
+state = cycleController.getState();
+check(Math.abs(state.time - 0.65) < 1e-9 && state.playing === true, 'Looping must hold inside the loop segment');
+cycleController.setLoop(false);
+cycleController.update(0.7);
+state = cycleController.getState();
+check(Math.abs(state.time - 1.25) < 1e-9 && state.playing === false, 'Loop off must play the cycle once to its end');
+cycleController.dispose();
+
+const roots = controller.workers.map((worker) => worker.runtime.root);
 controller.dispose();
 check(roots.every((root) => root.parent === null), 'Dispose must remove every VFX root from the scene');
 

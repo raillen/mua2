@@ -135,10 +135,12 @@ node mua2-viewer/tools/test_animation_cycles.mjs
 
 ## Limitações conhecidas
 
-- **Animações e variantes**: 133 modelos têm rota de animação autêntica; 51
-  não têm. Alguns clipes compartilhados perdem tracks de ossos ausentes em
-  variantes específicas. A Ready Room e os packages exportados relatam essas
-  perdas em vez de gerar animações substitutas.
+- **Animações e variantes**: 170 modelos têm rota de animação autêntica; 14
+  não têm (pedestres/policias/prisioneiros ambientais sem `havokanimdb` nos
+  pacotes — ver `tools/recover_missing_animations.py`). Alguns clipes
+  compartilhados perdem tracks de ossos ausentes em variantes específicas.
+  A Ready Room e os packages exportados relatam essas perdas em vez de gerar
+  animações substitutas.
 - **VFX**: o intérprete reproduz o catálogo decompilado, mas shaders e
   comportamentos proprietários do motor Alchemy podem continuar aproximados.
 - **Character Packages**: partículas, áudio, camera shake e lógica de gameplay

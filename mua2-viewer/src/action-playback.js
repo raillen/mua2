@@ -1,5 +1,43 @@
 import { VfxRuntime } from './vfx.js';
 import { RELATIONSHIP_STATUS } from './ready-room-data.js';
+import { buildAnimationCycles, resolveCycleId } from './animation-cycles.js';
+
+/**
+ * Funde clips THREE de um ciclo (início → loop → fim) em um único clip, com os
+ * tempos deslocados por fase. Na fronteira entre fases prevalece o key da
+ * fase seguinte (mesma regra do merge de exportação em animation-cycles.js).
+ */
+function mergeThreeClips(THREE, clips) {
+  const byTrack = new Map();
+  let offset = 0;
+  for (const clip of clips) {
+    for (const track of clip.tracks || []) {
+      const times = Array.from(track.times || []);
+      const values = Array.from(track.values || []);
+      if (!times.length) continue;
+      const stride = values.length / times.length;
+      if (!Number.isInteger(stride) || stride <= 0) continue;
+      if (!byTrack.has(track.name)) {
+        byTrack.set(track.name, { ctor: track.constructor, times: [], values: [], stride });
+      }
+      const entry = byTrack.get(track.name);
+      for (let i = 0; i < times.length; i++) {
+        const time = offset + times[i];
+        const value = values.slice(i * stride, (i + 1) * stride);
+        const last = entry.times.length - 1;
+        if (last >= 0 && Math.abs(entry.times[last] - time) < 1e-9) {
+          entry.values.splice(last * stride, stride, ...value);
+        } else {
+          entry.times.push(time);
+          entry.values.push(...value);
+        }
+      }
+    }
+    offset += clip.duration || 0;
+  }
+  const tracks = [...byTrack.entries()].map(([name, entry]) => new entry.ctor(name, entry.times, entry.values));
+  return tracks.length ? new THREE.AnimationClip(clips[0].name, offset, tracks) : null;
+}
 
 function finiteTime(value) {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0;
@@ -142,10 +180,36 @@ export class ActionPlaybackController {
     this.tracks = [];
     this.workers = [];
     this.time = 0;
-    this.duration = Number(action?.duration) || 0;
     this.loop = true;
     this.speed = 1;
-    if (!action || !this.getMixer?.() || !this.getAnimClips?.()[action.name]) {
+    this.cycleDef = null;
+    this._mergedClip = null;
+
+    // Ação de um ciclo início→loop→fim: prévia usa o clip fundido e o
+    // loop (loopStart/loopEnd abaixo) no segmento de loop — como no jogo,
+    // segurar repete o loop; desligar atravessa o ciclo inteiro uma vez.
+    const clipsMap = this.getAnimClips() || {};
+    let playbackClip = action ? clipsMap[action.name] || null : null;
+    let playbackDuration = Number(action?.duration) || 0;
+    if (action && this.THREE) {
+      const cycleIndex = buildAnimationCycles(Object.keys(clipsMap));
+      const cycleId = resolveCycleId(cycleIndex, action.name);
+      const def = cycleId ? cycleIndex.byId.get(cycleId) : null;
+      const parts = def ? def.parts.map((part) => clipsMap[part]).filter(Boolean) : [];
+      if (def && parts.length === def.parts.length) {
+        const merged = mergeThreeClips(this.THREE, parts);
+        if (merged) {
+          merged.name = def.id;
+          this.cycleDef = def;
+          this._mergedClip = merged;
+          playbackClip = merged;
+          playbackDuration = merged.duration;
+        }
+      }
+    }
+    this.duration = playbackDuration;
+
+    if (!action || !this.getMixer?.() || !playbackClip) {
       this.issues.push({ code: 'animation_clip_unavailable', severity: 'blocker', clip: action?.name || null });
       this._emit();
       return false;
@@ -153,7 +217,7 @@ export class ActionPlaybackController {
 
     const mixer = this.getMixer();
     mixer.stopAllAction();
-    this.animationAction = mixer.clipAction(this.getAnimClips()[action.name]);
+    this.animationAction = mixer.clipAction(playbackClip);
     this.animationAction.reset().play();
     this.animationAction.enabled = true;
     this.tracks.push({
@@ -161,7 +225,7 @@ export class ActionPlaybackController {
       kind: 'character-animation',
       label: 'Character Animation',
       start: 0,
-      end: action.duration,
+      end: playbackDuration,
       status: RELATIONSHIP_STATUS.VERIFIED,
     });
 
@@ -257,6 +321,19 @@ export class ActionPlaybackController {
 
     this.loopStart = 0;
     this.loopEnd = this.duration;
+    if (this.cycleDef?.loop) {
+      const clipsNow = this.getAnimClips() || {};
+      let segmentStart = 0;
+      for (const part of this.cycleDef.parts) {
+        if (part === this.cycleDef.loop) break;
+        segmentStart += clipsNow[part]?.duration || 0;
+      }
+      const segmentEnd = segmentStart + (clipsNow[this.cycleDef.loop]?.duration || 0);
+      if (segmentEnd > segmentStart && segmentEnd <= this.duration) {
+        this.loopStart = segmentStart;
+        this.loopEnd = segmentEnd;
+      }
+    }
     this._applyTrackStates();
     this.seek(0, { reset: true, emit: false });
     this._emit();
@@ -402,6 +479,9 @@ export class ActionPlaybackController {
       loop: this.loop,
       loopStart: this.loopStart,
       loopEnd: this.loopEnd,
+      cycle: this.cycleDef
+        ? { id: this.cycleDef.id, start: this.cycleDef.start, loop: this.cycleDef.loop, end: this.cycleDef.end }
+        : null,
       speed: this.speed,
       audioEnabled: this.audioEnabled,
       tracks: this.tracks,
@@ -418,6 +498,11 @@ export class ActionPlaybackController {
     this.playing = false;
     this.animationAction?.stop();
     this.animationAction = null;
+    if (this._mergedClip) {
+      this.getMixer()?.uncacheClip?.(this._mergedClip);
+      this._mergedClip = null;
+    }
+    this.cycleDef = null;
     for (const worker of this.workers) worker.runtime.stop();
     for (const runtime of this.runtimePool) runtime.restoreCamera();
   }

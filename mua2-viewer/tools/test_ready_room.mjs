@@ -58,7 +58,7 @@ const ironman = resolver.resolve('ironman', { animationData: ironmanAnimation })
 check(ironman.schema === 'mua2-character-set-v1', 'Character Set manifest schema must be versioned');
 check(ironman.id === 'ironman' && ironman.representativeModelId === 'ironman', 'Iron Man representative model must resolve exactly');
 check(ironman.variants.length === 3, 'Iron Man must retain all three action-map model ids');
-check(ironman.variants.find((variant) => variant.id === 'ironman_pro_1').animation.status === RELATIONSHIP_STATUS.UNRESOLVED, 'Missing animation route must remain unresolved');
+check(ironman.variants.find((variant) => variant.id === 'ironman_pro_1').animation.status !== RELATIONSHIP_STATUS.UNRESOLVED, 'ironman_pro_1 variant must resolve through the ironman family animation route');
 check(ironman.rpg?.status === RELATIONSHIP_STATUS.VERIFIED, 'RPG hero must join through the exact actors/1501 skin id');
 check(ironman.rpg?.powerstyle === 'ps_ironman', 'RPG powerstyle must be preserved');
 check(ironman.actions.length === ironmanAnimation.clips.length, 'Every exported Iron Man clip must be listed once');

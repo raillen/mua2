@@ -67,10 +67,10 @@ Dependências proibidas:
 | Área | Cobertura real |
 |---|---:|
 | Modelos | 184 IDs únicos |
-| Modelos com rota de animação | 133 |
-| Modelos sem rota de animação | 51 |
-| Arquivos canônicos de animação | 95 |
-| Clipes exportados | 4.923 |
+| Modelos com rota de animação | 170 |
+| Modelos sem rota de animação | 14 |
+| Arquivos canônicos de animação | 126 |
+| Clipes exportados | 7.273 |
 | Personagens canônicos no action map | 79 |
 | Efeitos com actions autênticas | 1.595 |
 | Entradas de action map | 7.998 |
@@ -88,7 +88,8 @@ Relacionamentos confirmados:
 
 Lacunas preservadas:
 
-- 51 modelos sem animação.
+- 14 modelos sem animação (ambientais sem `havokanimdb` nos pacotes; os demais
+  37 foram recuperados por `tools/recover_missing_animations.py`).
 - Tracks descartados quando o osso não existe na variante.
 - Actions com `clip=null` ou tempo desconhecido.
 - Efeitos parciais, modelos e samples ausentes.
@@ -128,9 +129,10 @@ No modo **Selected Action**, se o clip da ação pertence a um ciclo
 início → loop → fim (`src/animation-cycles.js`), as fases são fundidas em um
 único clip exportado (loop uma vez, tempos deslocados por fase) em vez de só o
 clip do nome da ação. Nos demais modos os clips crus são exportados como no
-original. A prévia da Ready Room continua por clip da ação (semântica do
-action map); o sequenciamento de fases ao vivo fica no navegador de animações
-do viewer principal.
+original. A prévia da Ready Room também usa o clip fundido do ciclo, com o
+loop do transporte restrito ao segmento de loop (`loopStart`/`loopEnd`);
+desligar o loop atravessa início → loop → fim uma única vez. Gatilhos de VFX
+seguem os tempos do action map (fase inicial inalterada no merge).
 
 ## Baseline e regressão
 
