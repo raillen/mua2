@@ -99,6 +99,48 @@
         "panther"
       ],
       "clipCount": 69
+    },
+    "storm": {
+      "representativeModel": "storm",
+      "modelIds": [
+        "storm"
+      ],
+      "clipCount": 63
+    },
+    "loki": {
+      "representativeModel": "loki",
+      "modelIds": [
+        "loki"
+      ],
+      "clipCount": 85
+    },
+    "star_lord": {
+      "representativeModel": "star_lord",
+      "modelIds": [
+        "star_lord"
+      ],
+      "clipCount": 58
+    },
+    "gamora": {
+      "representativeModel": "gamora",
+      "modelIds": [
+        "gamora"
+      ],
+      "clipCount": 61
+    },
+    "drax": {
+      "representativeModel": "drax",
+      "modelIds": [
+        "drax"
+      ],
+      "clipCount": 63
+    },
+    "groot": {
+      "representativeModel": "groot",
+      "modelIds": [
+        "groot"
+      ],
+      "clipCount": 56
     }
   },
   "actors": {},

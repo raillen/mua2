@@ -5292,6 +5292,1914 @@
         "sha256": "4378231c68c86ed06d3f11f069d3f93b767dd8f281fc09e63139c3ef4ad9dc09",
         "original": "decompiled/panther/raw/Effect/ACTION/0007_PANTHER_ae.bin.ZL_"
       }
+    },
+    {
+      "id": "decompiled/storm/raw/ACTION/ACTDATA/0008_STORM_AttachEffect.bin",
+      "name": "0008_STORM_AttachEffect",
+      "path": "ACTION/ACTDATA/0008_STORM_AttachEffect.bin",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 7520,
+        "sha256": "612329b40400376c57b995a81e49aca6f0c5177f567b3a0622eecc3330bc1db6",
+        "original": "decompiled/storm/raw/ACTION/ACTDATA/0008_STORM_AttachEffect.bin"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm.pefc",
+      "name": "008_storm",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "pefc",
+        "size": 13440336,
+        "sha256": "13f50177a3ee1782f78d69d5a09b61a6cd6c5b2882a43a9887954d987a8cec91",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm.pefc"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0000.g1em",
+      "name": "008_storm__0000",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1em",
+        "size": 626708,
+        "sha256": "7225f473e9d850e327fa50565113c676378581d8311bc94451fc13848a2b912b",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0000.g1em"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_00.g1fx",
+      "name": "008_storm__0002_00",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 11968,
+        "sha256": "a7068fb7a640c86d7b3e9c7deee0f3849aa2fba27f3eca852afe6181e9dd8fcb",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_00.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_01.g1fx",
+      "name": "008_storm__0002_01",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 11952,
+        "sha256": "07905251bc9da66a44b6dfd4a7e94d0b51de98ef104be2f3f94c987e82a2b3e0",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_01.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_02.g1fx",
+      "name": "008_storm__0002_02",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 29568,
+        "sha256": "1df81ef1e438cd78c2c8b99d92d4d226bfcbde9ac8d07f135a6ca8d8b45cbcce",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_02.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_03.g1fx",
+      "name": "008_storm__0002_03",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 24064,
+        "sha256": "63bf9d10edb1310c68d81e849b11b4a0c5c5c5b624d4f3ce973dfc07fd8c8e81",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_03.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_04.g1fx",
+      "name": "008_storm__0002_04",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 24048,
+        "sha256": "1d331c55d9248944b5ca36358ac92394b3a31060a2b8fd0c28e9c21548cfc93d",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_04.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_05.g1fx",
+      "name": "008_storm__0002_05",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 26144,
+        "sha256": "cd569e3c2b9d3d889d6def216328ff90e1cc7da4b53bbda1e4c0dcf5ebd32d52",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_05.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_06.g1fx",
+      "name": "008_storm__0002_06",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 16544,
+        "sha256": "066c86c00884dfb7af1225b7e327a2aef91f8c4bceea672cbca9863b6e283a17",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_06.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_07.g1fx",
+      "name": "008_storm__0002_07",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 16528,
+        "sha256": "eb855b6933cbe933f5343e69a7884d870d059f1b6ce29be29049b493f646b771",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_07.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_08.g1fx",
+      "name": "008_storm__0002_08",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 36304,
+        "sha256": "3483dcf2a5ce8e4e7334e1158d965b7c50e8df6539160541159db043a56eaf6a",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_08.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_09.g1fx",
+      "name": "008_storm__0002_09",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 32192,
+        "sha256": "fbdd262b8110cbb692bd6064b436ca1cf35ffc06610c05b307732f31c8430646",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_09.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_10.g1fx",
+      "name": "008_storm__0002_10",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 30400,
+        "sha256": "0cc94b8b779be8133fb10fb10ccfbbdf492cf0a02f36ba08687024cf7fe5bfe8",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_10.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_11.g1fx",
+      "name": "008_storm__0002_11",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 8480,
+        "sha256": "d288d1e7ac44aaae049de38b2100ab8927ab5fcdc04e7010fa81305d10264053",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_11.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_12.g1fx",
+      "name": "008_storm__0002_12",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 8480,
+        "sha256": "e677475236ac65d89d7ad1edd8b374d02e30b4c6edc21be8e214f96cba478ffa",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_12.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_13.g1fx",
+      "name": "008_storm__0002_13",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 28112,
+        "sha256": "c6ba6be7fc7916e48ea9d1d0fed5327cbdeebc65fcf7d557a82925e3faeeb696",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_13.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_14.g1fx",
+      "name": "008_storm__0002_14",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 47568,
+        "sha256": "cc95cd6236d42a8542829ae6b85db86041102e0fa443b8f971ef05aa64e7939f",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_14.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_15.g1fx",
+      "name": "008_storm__0002_15",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 20928,
+        "sha256": "cf5a57f70b793d8ee63b6ff10736fee24e129e5f446246bf2f404743f9b33dd4",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_15.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_16.g1fx",
+      "name": "008_storm__0002_16",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 20928,
+        "sha256": "c1fa3481a574d34fdfaed437b357f897115e0cd47cf9ab199e95751010be34b6",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_16.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_17.g1fx",
+      "name": "008_storm__0002_17",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 39648,
+        "sha256": "500d6a411aa058ca295c9b3e3cf132e419e667f8cc47253528dd72f41c94ee6e",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_17.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_18.g1fx",
+      "name": "008_storm__0002_18",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 51872,
+        "sha256": "7db69589eb5c6ce066903091eb0ae42f5fc99c12d8df5890956db306c82b9cef",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_18.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_19.g1fx",
+      "name": "008_storm__0002_19",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 51872,
+        "sha256": "47d5a0270c9eb6ae8f494cb13009556ad019b519e0d25dbdcb940351048f5df7",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_19.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_20.g1fx",
+      "name": "008_storm__0002_20",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 17184,
+        "sha256": "38b7dae520d11b6aa146d9607ffe1140dc7c0ba8813e6f8139fa26b6b90c7e3b",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_20.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_21.g1fx",
+      "name": "008_storm__0002_21",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 17184,
+        "sha256": "464aaf5893bc9e5a59e1841f3faa05745341bc7e8b333deb746298712806c142",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_21.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_22.g1fx",
+      "name": "008_storm__0002_22",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 32576,
+        "sha256": "43c9584aeaeedac21764ad48d52a933b3cc900b40dc2ead1bac2e67f7564a8a9",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_22.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_23.g1fx",
+      "name": "008_storm__0002_23",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 31616,
+        "sha256": "de43bc2b193e1c389d149e4b6a67a17d742945dd6c399540e44520443fe3b7ce",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_23.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_24.g1fx",
+      "name": "008_storm__0002_24",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 31600,
+        "sha256": "682b6d8f94c5d9c40eb432d0217b17d94427629cdc59830716a506fafa65ed1a",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_24.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_25.g1fx",
+      "name": "008_storm__0002_25",
+      "path": "Effect/008_storm.pefc",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 22384,
+        "sha256": "fac254585f5a6706fbba1e0e9d4e79aaa231087a37f27d067736d9dec073c679",
+        "original": "decompiled/storm/unpacked/Effect/unpacked/008_storm__0002_25.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/storm/raw/Effect/ACTION/0008_STORM_ae.bin.ZL_",
+      "name": "0008_STORM_ae.bin",
+      "path": "Effect/ACTION/0008_STORM_ae.bin.ZL_",
+      "category": "gust",
+      "character": "storm",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 236,
+        "sha256": "1c76207e1f9f07e3c1848041ddadfa8f06b1b57e5b2b0a30711cae4732c3a442",
+        "original": "decompiled/storm/raw/Effect/ACTION/0008_STORM_ae.bin.ZL_"
+      }
+    },
+    {
+      "id": "decompiled/loki/raw/ACTION/ACTDATA/0012_LOKI_AttachEffect.bin",
+      "name": "0012_LOKI_AttachEffect",
+      "path": "ACTION/ACTDATA/0012_LOKI_AttachEffect.bin",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 12560,
+        "sha256": "7d23c886ba24c6ad27a3e0c71e1d0c80541276294e85316e1201417cf037bbb3",
+        "original": "decompiled/loki/raw/ACTION/ACTDATA/0012_LOKI_AttachEffect.bin"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki.pefc",
+      "name": "012_loki",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "pefc",
+        "size": 9199632,
+        "sha256": "4e2b6dd0804294653a7df8e1cac9afcdc8635ff7a800eba80de25f49b6188fc6",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki.pefc"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0000.g1em",
+      "name": "012_loki__0000",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1em",
+        "size": 589312,
+        "sha256": "efe7bbae0324410f4011dc84597e9e8510bfb47fa7d8fcf673d650a845664b54",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0000.g1em"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_00.g1fx",
+      "name": "012_loki__0002_00",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 39168,
+        "sha256": "fa98a4f0ae6ef09aedb93c8c27c750c33345a745a514b93f0ca82abec7b21bda",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_00.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_01.g1fx",
+      "name": "012_loki__0002_01",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 24256,
+        "sha256": "bf5071ee27079cfff533a74401934a65363a995f71c56676aa4818b6ea884eaa",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_01.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_02.g1fx",
+      "name": "012_loki__0002_02",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 29808,
+        "sha256": "a1ea9d78240d0ead7fe7b38563988889fa840d1f8ac3c02ebc6e55fa40a4591a",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_02.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_03.g1fx",
+      "name": "012_loki__0002_03",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 34800,
+        "sha256": "a5bf1e17a56db9e25591a1da5e4bebdabce9cf420708882109e136b4a198d770",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_03.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_04.g1fx",
+      "name": "012_loki__0002_04",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 17152,
+        "sha256": "4d8cfc31e593441103c7b7b6bc1247afedef274ece91030130211517a760d362",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_04.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_05.g1fx",
+      "name": "012_loki__0002_05",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 17840,
+        "sha256": "cf85f6529250cf0610a00adde14bc3601d53a1ed4a7f67909cbca19872f23497",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_05.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_06.g1fx",
+      "name": "012_loki__0002_06",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 36048,
+        "sha256": "6039d8c257545c7fbdb4fcf92dc43dd98133728e82c2fb323c823973b5c0a674",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_06.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_07.g1fx",
+      "name": "012_loki__0002_07",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 64028,
+        "sha256": "2edc8513128cd70c693621dbe21f21e1abfa2d1f60a1520cf1bd4804cb45e0be",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_07.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_08.g1fx",
+      "name": "012_loki__0002_08",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 48720,
+        "sha256": "03e297e39fde9ad5f7a64c42414a6a76119558779e9b5f6409052d2f41cc2ec5",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_08.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_09.g1fx",
+      "name": "012_loki__0002_09",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 35600,
+        "sha256": "a1089f8bad1cae1d3db28662f8d23480a52fafa8c200d809da51c7f1496e3da5",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_09.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_10.g1fx",
+      "name": "012_loki__0002_10",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 67632,
+        "sha256": "65efe45dcf6178e1ad82432766fb95ff4a7f33575a87f02c63363ee5ac503d1e",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_10.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_11.g1fx",
+      "name": "012_loki__0002_11",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 36308,
+        "sha256": "9020e89cf2899a55599e96fb73ea7929625d3cd3c18508fdf637e1217c1a203f",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_11.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_12.g1fx",
+      "name": "012_loki__0002_12",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 10608,
+        "sha256": "612cc10b377a0299e5555008e3fdea26ada7fda765a70eca4103ac1dc8800e66",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_12.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_13.g1fx",
+      "name": "012_loki__0002_13",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 18928,
+        "sha256": "63ddf35151d41ee0ea4299ab80151e56e711ccc7e8f73c50a8cccfe7be38b370",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_13.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_14.g1fx",
+      "name": "012_loki__0002_14",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 13104,
+        "sha256": "139b25f0b285f34770173a33fadab30dced03810776cf1e61708552945f9bbef",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_14.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_15.g1fx",
+      "name": "012_loki__0002_15",
+      "path": "Effect/012_loki.pefc",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 17904,
+        "sha256": "9dd589b19196b085b3bc90fdcc221e137fcfa42ffd29ac586fdbb42617bd3c41",
+        "original": "decompiled/loki/unpacked/Effect/unpacked/012_loki__0002_15.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/loki/raw/Effect/ACTION/0012_LOKI_ae.bin.ZL_",
+      "name": "0012_LOKI_ae.bin",
+      "path": "Effect/ACTION/0012_LOKI_ae.bin.ZL_",
+      "category": "gust",
+      "character": "loki",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 279,
+        "sha256": "52a4646ece93f040b69555feb6ac511773ebb5956b97839b3d68db1b5a70248e",
+        "original": "decompiled/loki/raw/Effect/ACTION/0012_LOKI_ae.bin.ZL_"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/raw/ACTION/ACTDATA/0015_STAR_LORD_AttachEffect.bin",
+      "name": "0015_STAR_LORD_AttachEffect",
+      "path": "ACTION/ACTDATA/0015_STAR_LORD_AttachEffect.bin",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 20512,
+        "sha256": "215a7722c3de7d83adb062e510ffd98365a4e3823485f0f09469c9a155af5165",
+        "original": "decompiled/star_lord/raw/ACTION/ACTDATA/0015_STAR_LORD_AttachEffect.bin"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord.pefc",
+      "name": "015_star_lord",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "pefc",
+        "size": 9595024,
+        "sha256": "39887eadab258d34f7c8760ca6c3286fb8087aef91902625abf633624ef274e2",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord.pefc"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0000.g1em",
+      "name": "015_star_lord__0000",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1em",
+        "size": 375542,
+        "sha256": "0d28eca3221cb6cafcc7089cd1ae4a5393bd400d60cc2133b155f1fc6e9e1a6f",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0000.g1em"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_00.g1fx",
+      "name": "015_star_lord__0002_00",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 24544,
+        "sha256": "39e4979451e5e9ac88a3d4be7eca4149ad049df903c2f923b18754469ab075f6",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_00.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_01.g1fx",
+      "name": "015_star_lord__0002_01",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 12608,
+        "sha256": "532d94ef83730c2289ada71120dba93c4ceb36c65b6574e48ecdff500440a829",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_01.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_02.g1fx",
+      "name": "015_star_lord__0002_02",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 12592,
+        "sha256": "ed196566ded6de64a3e5af886a941f766e67ceeb4e25279f238a68c95130ea62",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_02.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_03.g1fx",
+      "name": "015_star_lord__0002_03",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 31264,
+        "sha256": "9400185fb8c141c25165b71b55c04b3210743cccfb618b7124635712489519d2",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_03.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_04.g1fx",
+      "name": "015_star_lord__0002_04",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 31248,
+        "sha256": "86077be420f31683e60cd4d32482e2c46e0864aad91a58774e395827cda43424",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_04.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_05.g1fx",
+      "name": "015_star_lord__0002_05",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 25216,
+        "sha256": "eebde6bf148442dcd863bc1107bd701482499127efe6a7b349e3baac440df0d8",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_05.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_06.g1fx",
+      "name": "015_star_lord__0002_06",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 25200,
+        "sha256": "309e7c3d1634faf7fe2c2bc427730a7a67426986de6bd5ada90eb65d1bad4886",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_06.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_07.g1fx",
+      "name": "015_star_lord__0002_07",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 25216,
+        "sha256": "eebde6bf148442dcd863bc1107bd701482499127efe6a7b349e3baac440df0d8",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_07.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_08.g1fx",
+      "name": "015_star_lord__0002_08",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 25200,
+        "sha256": "11ba57ba136f7b8885d37648925c35152c977702a165d6e980ee02fdddabc400",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_08.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_09.g1fx",
+      "name": "015_star_lord__0002_09",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 25120,
+        "sha256": "3912db09b70b54c2301de4733765c552b878ea6e49a0de8f2f5a2fc85c64197f",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_09.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_10.g1fx",
+      "name": "015_star_lord__0002_10",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 16320,
+        "sha256": "0e1a9abfbf3a753bcc61bec6935c6938bdc0c6504c086e17c8231056f9d2e1f7",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_10.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_11.g1fx",
+      "name": "015_star_lord__0002_11",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 16304,
+        "sha256": "235710af1321b1796c0a27011b3659f5acba948ed381d0b9d0017b88a9fac98c",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_11.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_12.g1fx",
+      "name": "015_star_lord__0002_12",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 19072,
+        "sha256": "9cb0c8e36ac22f3a124fc14da202f7e207d00de851ace2ead14585b08c279054",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_12.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_13.g1fx",
+      "name": "015_star_lord__0002_13",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 19072,
+        "sha256": "5e76136d03a5b0c01eb81799d4645dc0a86c5bafc8506d1f5c993c557c860e54",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_13.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_14.g1fx",
+      "name": "015_star_lord__0002_14",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 23456,
+        "sha256": "807fbc7fc93d0a6e730442f76a5936c3d97088ef29414f83ac72feea4238c286",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_14.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_15.g1fx",
+      "name": "015_star_lord__0002_15",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 23428,
+        "sha256": "e55be261e2ffcab23dab8df55423abe331aa2e624b48fcc4e468e5f54cdad4aa",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_15.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_16.g1fx",
+      "name": "015_star_lord__0002_16",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 14784,
+        "sha256": "1d8bf6fa4c7e6cb407b12cdc4a67200e1e066f867514d2f52521ab92f28b5211",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_16.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_17.g1fx",
+      "name": "015_star_lord__0002_17",
+      "path": "Effect/015_star_lord.pefc",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 14784,
+        "sha256": "c604ba85c6266ccd980ca53879a89d76b640edaa23d041a3855798f165a8b2ae",
+        "original": "decompiled/star_lord/unpacked/Effect/unpacked/015_star_lord__0002_17.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/star_lord/raw/Effect/ACTION/0015_STAR_LORD_ae.bin.ZL_",
+      "name": "0015_STAR_LORD_ae.bin",
+      "path": "Effect/ACTION/0015_STAR_LORD_ae.bin.ZL_",
+      "category": "gust",
+      "character": "star_lord",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 354,
+        "sha256": "f57710d81306fde7d8397687c11d894e88c74e2e5ae358b8291d25c0dbc16997",
+        "original": "decompiled/star_lord/raw/Effect/ACTION/0015_STAR_LORD_ae.bin.ZL_"
+      }
+    },
+    {
+      "id": "decompiled/gamora/raw/ACTION/ACTDATA/0016_GAMORA_AttachEffect.bin",
+      "name": "0016_GAMORA_AttachEffect",
+      "path": "ACTION/ACTDATA/0016_GAMORA_AttachEffect.bin",
+      "category": "gust",
+      "character": "gamora",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 9424,
+        "sha256": "95dc13efabc984c4ba36219ebb0b6d228ada1a791ff02f0c1dfaa788967eefd7",
+        "original": "decompiled/gamora/raw/ACTION/ACTDATA/0016_GAMORA_AttachEffect.bin"
+      }
+    },
+    {
+      "id": "decompiled/gamora/unpacked/Effect/unpacked/016_gamora.pefc",
+      "name": "016_gamora",
+      "path": "Effect/016_gamora.pefc",
+      "category": "gust",
+      "character": "gamora",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "pefc",
+        "size": 2206144,
+        "sha256": "fb612335bbb4772db252062fa7a701fef11a18e3222b32ec4c419ed61ab98bb9",
+        "original": "decompiled/gamora/unpacked/Effect/unpacked/016_gamora.pefc"
+      }
+    },
+    {
+      "id": "decompiled/gamora/unpacked/Effect/unpacked/016_gamora__0000.g1em",
+      "name": "016_gamora__0000",
+      "path": "Effect/016_gamora.pefc",
+      "category": "gust",
+      "character": "gamora",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1em",
+        "size": 231602,
+        "sha256": "92fcfde8e68fffe5915896843240f75027f3b2398b7f31797ace79bcb40a2233",
+        "original": "decompiled/gamora/unpacked/Effect/unpacked/016_gamora__0000.g1em"
+      }
+    },
+    {
+      "id": "decompiled/gamora/unpacked/Effect/unpacked/016_gamora__0002_00.g1fx",
+      "name": "016_gamora__0002_00",
+      "path": "Effect/016_gamora.pefc",
+      "category": "gust",
+      "character": "gamora",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 20496,
+        "sha256": "f969ef3825afdd64d04d93af65628a990f2968575437c555e7e6598f410fd13d",
+        "original": "decompiled/gamora/unpacked/Effect/unpacked/016_gamora__0002_00.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/gamora/unpacked/Effect/unpacked/016_gamora__0002_01.g1fx",
+      "name": "016_gamora__0002_01",
+      "path": "Effect/016_gamora.pefc",
+      "category": "gust",
+      "character": "gamora",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 6992,
+        "sha256": "5be431963703a9fb711fd4abf75c7c04bdb20f93019b4841135ee8eb8e7e7897",
+        "original": "decompiled/gamora/unpacked/Effect/unpacked/016_gamora__0002_01.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/gamora/unpacked/Effect/unpacked/016_gamora__0002_02.g1fx",
+      "name": "016_gamora__0002_02",
+      "path": "Effect/016_gamora.pefc",
+      "category": "gust",
+      "character": "gamora",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 7808,
+        "sha256": "980837b96079a017d51b85cd63f2b35e4b103330f782fa6535025e2fd7f2de87",
+        "original": "decompiled/gamora/unpacked/Effect/unpacked/016_gamora__0002_02.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/gamora/unpacked/Effect/unpacked/016_gamora__0002_03.g1fx",
+      "name": "016_gamora__0002_03",
+      "path": "Effect/016_gamora.pefc",
+      "category": "gust",
+      "character": "gamora",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 45856,
+        "sha256": "b699023e9df6bfc2e90b0ef4316bf7de7b665344b12bbc9968b125ef5b2a4470",
+        "original": "decompiled/gamora/unpacked/Effect/unpacked/016_gamora__0002_03.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/gamora/raw/Effect/ACTION/0016_GAMORA_ae.bin.ZL_",
+      "name": "0016_GAMORA_ae.bin",
+      "path": "Effect/ACTION/0016_GAMORA_ae.bin.ZL_",
+      "category": "gust",
+      "character": "gamora",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 148,
+        "sha256": "e161a1618c8943b35cff965d93d24d9714e1ab216ed6da37c09f6f028e1f9803",
+        "original": "decompiled/gamora/raw/Effect/ACTION/0016_GAMORA_ae.bin.ZL_"
+      }
+    },
+    {
+      "id": "decompiled/drax/raw/ACTION/ACTDATA/0017_DRAX_AttachEffect.bin",
+      "name": "0017_DRAX_AttachEffect",
+      "path": "ACTION/ACTDATA/0017_DRAX_AttachEffect.bin",
+      "category": "gust",
+      "character": "drax",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 13792,
+        "sha256": "cbb8d554936140883cb962429c90ea2d9866ef896f453dfeb06da114bd64b085",
+        "original": "decompiled/drax/raw/ACTION/ACTDATA/0017_DRAX_AttachEffect.bin"
+      }
+    },
+    {
+      "id": "decompiled/drax/unpacked/Effect/unpacked/017_drax.pefc",
+      "name": "017_drax",
+      "path": "Effect/017_drax.pefc",
+      "category": "gust",
+      "character": "drax",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "pefc",
+        "size": 9431312,
+        "sha256": "5e474c9455a3f4fa393fd4ebf1660aae4dc85ba4c08aaeb915872cc6adf7dfcf",
+        "original": "decompiled/drax/unpacked/Effect/unpacked/017_drax.pefc"
+      }
+    },
+    {
+      "id": "decompiled/drax/unpacked/Effect/unpacked/017_drax__0000.g1em",
+      "name": "017_drax__0000",
+      "path": "Effect/017_drax.pefc",
+      "category": "gust",
+      "character": "drax",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1em",
+        "size": 652336,
+        "sha256": "b59b7b246a73cee6d6abae53ee56259c8b9acd2bc6cb9d2faa32409a8c3789c2",
+        "original": "decompiled/drax/unpacked/Effect/unpacked/017_drax__0000.g1em"
+      }
+    },
+    {
+      "id": "decompiled/drax/unpacked/Effect/unpacked/017_drax__0002_00.g1fx",
+      "name": "017_drax__0002_00",
+      "path": "Effect/017_drax.pefc",
+      "category": "gust",
+      "character": "drax",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 32000,
+        "sha256": "7d0749ab76e27b4cad25658bef699d18eff086c549909ad37e483457f07983f6",
+        "original": "decompiled/drax/unpacked/Effect/unpacked/017_drax__0002_00.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/drax/unpacked/Effect/unpacked/017_drax__0002_01.g1fx",
+      "name": "017_drax__0002_01",
+      "path": "Effect/017_drax.pefc",
+      "category": "gust",
+      "character": "drax",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 21664,
+        "sha256": "3b86e427f5c644a0edcaa3f413541d4e662bc100b831888a3ed218d487524425",
+        "original": "decompiled/drax/unpacked/Effect/unpacked/017_drax__0002_01.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/drax/unpacked/Effect/unpacked/017_drax__0002_02.g1fx",
+      "name": "017_drax__0002_02",
+      "path": "Effect/017_drax.pefc",
+      "category": "gust",
+      "character": "drax",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 31984,
+        "sha256": "a7ebdbe9329a322717c97b948a52bd963f9958fe3e2e0be7c44ee10f00f16f2a",
+        "original": "decompiled/drax/unpacked/Effect/unpacked/017_drax__0002_02.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/drax/unpacked/Effect/unpacked/017_drax__0002_03.g1fx",
+      "name": "017_drax__0002_03",
+      "path": "Effect/017_drax.pefc",
+      "category": "gust",
+      "character": "drax",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 21664,
+        "sha256": "8ff04d84e18304b3b2559480d40bdbdd5224cceacf1997ced5807828b7787b3b",
+        "original": "decompiled/drax/unpacked/Effect/unpacked/017_drax__0002_03.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/drax/unpacked/Effect/unpacked/017_drax__0002_04.g1fx",
+      "name": "017_drax__0002_04",
+      "path": "Effect/017_drax.pefc",
+      "category": "gust",
+      "character": "drax",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 58528,
+        "sha256": "b2d4a5cc42486aa0802bc03500aaa63b47f73e272f7bec4c2e3eb094f3fdf820",
+        "original": "decompiled/drax/unpacked/Effect/unpacked/017_drax__0002_04.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/drax/raw/Effect/ACTION/0017_DRAX_ae.bin.ZL_",
+      "name": "0017_DRAX_ae.bin",
+      "path": "Effect/ACTION/0017_DRAX_ae.bin.ZL_",
+      "category": "gust",
+      "character": "drax",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 169,
+        "sha256": "b7f428e16af92d9bc0bd28b8bc6edcc78eac202a820b7c72d998d718fd36b56b",
+        "original": "decompiled/drax/raw/Effect/ACTION/0017_DRAX_ae.bin.ZL_"
+      }
+    },
+    {
+      "id": "decompiled/groot/raw/ACTION/ACTDATA/0018_GROOT_AttachEffect.bin",
+      "name": "0018_GROOT_AttachEffect",
+      "path": "ACTION/ACTDATA/0018_GROOT_AttachEffect.bin",
+      "category": "gust",
+      "character": "groot",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 5952,
+        "sha256": "080d4c2e730d66d656b3185883d244aea2a0f303707bff50d4d4fa5532f44e2d",
+        "original": "decompiled/groot/raw/ACTION/ACTDATA/0018_GROOT_AttachEffect.bin"
+      }
+    },
+    {
+      "id": "decompiled/groot/unpacked/Effect/unpacked/018_groot.pefc",
+      "name": "018_groot",
+      "path": "Effect/018_groot.pefc",
+      "category": "gust",
+      "character": "groot",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "pefc",
+        "size": 6345696,
+        "sha256": "1c31e48eb271ca4a21361d1217da301916e1348acbeb5b341ca98154aef30d33",
+        "original": "decompiled/groot/unpacked/Effect/unpacked/018_groot.pefc"
+      }
+    },
+    {
+      "id": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0000.g1em",
+      "name": "018_groot__0000",
+      "path": "Effect/018_groot.pefc",
+      "category": "gust",
+      "character": "groot",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1em",
+        "size": 1421064,
+        "sha256": "145a64635f8caa881ac3d1ebb4d3201f26d11e28f84277b26ee89bf08b282dfe",
+        "original": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0000.g1em"
+      }
+    },
+    {
+      "id": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_00.g1fx",
+      "name": "018_groot__0002_00",
+      "path": "Effect/018_groot.pefc",
+      "category": "gust",
+      "character": "groot",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 49952,
+        "sha256": "926532afbee885a37b4b90bbfe560e2f7a5b480a6f602ef8447d5e024e7452db",
+        "original": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_00.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_01.g1fx",
+      "name": "018_groot__0002_01",
+      "path": "Effect/018_groot.pefc",
+      "category": "gust",
+      "character": "groot",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 33120,
+        "sha256": "f86d45b53dce9b7b6713b8cca6255de70be583bb05e1b5aea5c73ab0feba8db7",
+        "original": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_01.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_02.g1fx",
+      "name": "018_groot__0002_02",
+      "path": "Effect/018_groot.pefc",
+      "category": "gust",
+      "character": "groot",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 49940,
+        "sha256": "5a9f8794e121367831ac1dfd9db1e149b8fe2b2ac5602c61962b7d81dbf31c00",
+        "original": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_02.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_03.g1fx",
+      "name": "018_groot__0002_03",
+      "path": "Effect/018_groot.pefc",
+      "category": "gust",
+      "character": "groot",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 19072,
+        "sha256": "8564051ec3362a54e5107d87e41e3c5c5c3628d5a98da6c999cfa2c5bfbb1d1d",
+        "original": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_03.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_04.g1fx",
+      "name": "018_groot__0002_04",
+      "path": "Effect/018_groot.pefc",
+      "category": "gust",
+      "character": "groot",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 15712,
+        "sha256": "bd9a88dc9fcea6ad0088da750e4a78a4b3fc6c84c0be106066e56862af31fc1f",
+        "original": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_04.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_05.g1fx",
+      "name": "018_groot__0002_05",
+      "path": "Effect/018_groot.pefc",
+      "category": "gust",
+      "character": "groot",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 8128,
+        "sha256": "4ef00847985fe596d24ffc46de37e09b2614056ecd4a5737d7600664eaac9d58",
+        "original": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_05.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_06.g1fx",
+      "name": "018_groot__0002_06",
+      "path": "Effect/018_groot.pefc",
+      "category": "gust",
+      "character": "groot",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 15696,
+        "sha256": "6e98b549efbe08095ceee644825497947087f58e51bbb2ac52f0678eb094eacb",
+        "original": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_06.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_07.g1fx",
+      "name": "018_groot__0002_07",
+      "path": "Effect/018_groot.pefc",
+      "category": "gust",
+      "character": "groot",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 8112,
+        "sha256": "b01008594c82ce60a6672c2bf2e69a2dc4e2260e262b30d2605f745f732a4c09",
+        "original": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_07.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_08.g1fx",
+      "name": "018_groot__0002_08",
+      "path": "Effect/018_groot.pefc",
+      "category": "gust",
+      "character": "groot",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 20112,
+        "sha256": "dafdb2384b59bffddc6ba6efe4b10338db62f4c1a20e9b3016dfdbff0fa3db1e",
+        "original": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_08.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_09.g1fx",
+      "name": "018_groot__0002_09",
+      "path": "Effect/018_groot.pefc",
+      "category": "gust",
+      "character": "groot",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 20112,
+        "sha256": "76121661edba136588e176f89090a0adf4832af11abc0c797fb3fe7c0b2d56b4",
+        "original": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_09.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_10.g1fx",
+      "name": "018_groot__0002_10",
+      "path": "Effect/018_groot.pefc",
+      "category": "gust",
+      "character": "groot",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 21952,
+        "sha256": "6628d0e32e4293c0c72bc814df69d2a7d60c3037ba204c8ff18043d38cec1275",
+        "original": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_10.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_11.g1fx",
+      "name": "018_groot__0002_11",
+      "path": "Effect/018_groot.pefc",
+      "category": "gust",
+      "character": "groot",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 11456,
+        "sha256": "18cacedfdfe38d58203d9779c2c29305b5176b341d2db38e4b29f372151b491e",
+        "original": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_11.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_12.g1fx",
+      "name": "018_groot__0002_12",
+      "path": "Effect/018_groot.pefc",
+      "category": "gust",
+      "character": "groot",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 21952,
+        "sha256": "7e860ee3340303446405f33165a94eef0f3b83060fa7d025426f472b3a765c80",
+        "original": "decompiled/groot/unpacked/Effect/unpacked/018_groot__0002_12.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/groot/raw/Effect/ACTION/0018_GROOT_ae.bin.ZL_",
+      "name": "0018_GROOT_ae.bin",
+      "path": "Effect/ACTION/0018_GROOT_ae.bin.ZL_",
+      "category": "gust",
+      "character": "groot",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 84,
+        "sha256": "08f34fbc2fe69c5b1d3d5405be739f15f626fa6f9585338b971caab9ca33bf0c",
+        "original": "decompiled/groot/raw/Effect/ACTION/0018_GROOT_ae.bin.ZL_"
+      }
     }
   ]
 }

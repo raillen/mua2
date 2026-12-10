@@ -50,7 +50,7 @@ não foram alterados.
 - [x] Categorias semânticas das 66 animações (idle, corrida, salto, ataque...).
 - [x] Pipeline generalizado por personagem; Wolverine construído de ponta a ponta.
 - [x] Pacotes PEFC divididos em membros (G1EM/G1T) e sub-efeitos G1FX catalogados.
-- [x] Pipeline generalizado por personagem (`--id`/`--name`, catálogos mesclados): Wolverine, Iron Man, Captain America, Hulk, Thor, Deadpool, Venom, Hawkeye, Wasp, Vision, Black Widow, Falcon e Black Panther construídos e catalogados (15 modelos no total).
+- [x] Pipeline generalizado por personagem (`--id`/`--name`, catálogos mesclados): Wolverine, Iron Man, Captain America, Hulk, Thor, Deadpool, Venom, Hawkeye, Wasp, Vision, Black Widow, Falcon, Black Panther, Storm, Loki, Star-Lord, Gamora, Drax e Groot construídos e catalogados (21 modelos no total).
 
 Resultado do teste:
 
@@ -172,6 +172,8 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
 - A Vision tem só 3 clips no ROM base (container de 277 KB, contra ~1,4–2 MB dos outros); o conjunto completo provavelmente está no update/DLC.
 - Texturas G1T v1600 (Panther) empilham 4 frames: o pipeline exporta só o primeiro frame, que é o atlas base correto.
 - Ossos de arma/esqueleto externo (ex.: Mjolnir do Thor) não estão no esqueleto principal exportado; suas tracks ficam fora da reprodução.
+- Arquivos ACTDATA começam com a contagem (u32) seguida de registros de tamanho fixo (ex.: `AttachEffect` do Spider-Man: 47 registros × 112 bytes após header de 16 bytes), mas a semântica dos campos não foi confirmada (só 18/47 valores do primeiro campo são ossos do esqueleto). Permanecem brutos no inventário, sem vínculo inventado no `action_map`.
+- Malhas de cloth/física (tipos 1/2) e o segundo conjunto de pesos (`JOINTS_1`/`WEIGHTS_1`) são omitidos na exportação, com aviso no relatório de build.
 - A identificação por nome é usada apenas para selecionar candidatos. O inventário registra caminho, tamanho e SHA-256; associações incertas ficam marcadas como incertas.
 - Os assets gerados em `mua3/assets/` são ignorados pelo Git e não devem ser redistribuídos.
 

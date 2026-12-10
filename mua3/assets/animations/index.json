@@ -27,5 +27,17 @@
   "falcon": "falcon.json.gz",
   "falcon_version": "daf47711",
   "panther": "panther.json.gz",
-  "panther_version": "ae759154"
+  "panther_version": "ae759154",
+  "storm": "storm.json.gz",
+  "storm_version": "52af0a43",
+  "loki": "loki.json.gz",
+  "loki_version": "df91c93c",
+  "star_lord": "star_lord.json.gz",
+  "star_lord_version": "1b5cf355",
+  "gamora": "gamora.json.gz",
+  "gamora_version": "8a1dc28b",
+  "drax": "drax.json.gz",
+  "drax_version": "086fb4f4",
+  "groot": "groot.json.gz",
+  "groot_version": "132fd5ae"
 }

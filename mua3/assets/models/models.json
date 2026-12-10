@@ -241,6 +241,102 @@
       "bones": 106,
       "accent": "#8b95a1",
       "thumb": "assets/models/thumbs/panther.png"
+    },
+    {
+      "id": "storm",
+      "name": "Storm",
+      "costume": "Base",
+      "file": "assets/models/storm.glb?v=05c91abe",
+      "source": "ACTION/MODEL/0008_STORM_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0008_STORM_mdl.bin.ZL_"
+      ],
+      "textures": 36,
+      "verts": 17991,
+      "tris": 28097,
+      "bones": 224,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/storm.png"
+    },
+    {
+      "id": "loki",
+      "name": "Loki",
+      "costume": "Base",
+      "file": "assets/models/loki.glb?v=278fd543",
+      "source": "ACTION/MODEL/0012_LOKI_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0012_LOKI_mdl.bin.ZL_"
+      ],
+      "textures": 48,
+      "verts": 48832,
+      "tris": 70983,
+      "bones": 229,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/loki.png"
+    },
+    {
+      "id": "star_lord",
+      "name": "Star-Lord",
+      "costume": "Base",
+      "file": "assets/models/star_lord.glb?v=24ece2bd",
+      "source": "ACTION/MODEL/0015_STAR_LORD_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0015_STAR_LORD_mdl.bin.ZL_"
+      ],
+      "textures": 35,
+      "verts": 42706,
+      "tris": 51421,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/star_lord.png"
+    },
+    {
+      "id": "gamora",
+      "name": "Gamora",
+      "costume": "Base",
+      "file": "assets/models/gamora.glb?v=cb5e1ada",
+      "source": "ACTION/MODEL/0016_GAMORA_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0016_GAMORA_mdl.bin.ZL_"
+      ],
+      "textures": 43,
+      "verts": 30138,
+      "tris": 43338,
+      "bones": 222,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/gamora.png"
+    },
+    {
+      "id": "drax",
+      "name": "Drax",
+      "costume": "Base",
+      "file": "assets/models/drax.glb?v=d39fb79c",
+      "source": "ACTION/MODEL/1085_DRAX_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1085_DRAX_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 26,
+      "verts": 30685,
+      "tris": 46826,
+      "bones": 217,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/drax.png"
+    },
+    {
+      "id": "groot",
+      "name": "Groot",
+      "costume": "Base",
+      "file": "assets/models/groot.glb?v=ed547b61",
+      "source": "ACTION/MODEL/0018_GROOT_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0018_GROOT_mdl.bin.ZL_"
+      ],
+      "textures": 22,
+      "verts": 38073,
+      "tris": 59671,
+      "bones": 232,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/groot.png"
     }
   ]
 }
