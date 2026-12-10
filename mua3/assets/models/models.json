@@ -1,0 +1,246 @@
+{
+  "format": "mua3-models-v1",
+  "game": "Marvel Ultimate Alliance 3: The Black Order",
+  "models": [
+    {
+      "id": "spiderman",
+      "name": "Spider-Man",
+      "costume": "Base",
+      "file": "assets/models/spiderman.glb?v=6632532e",
+      "source": "ACTION/MODEL/0019_SPIDY_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0019_SPIDY_mdl.bin.ZL_"
+      ],
+      "textures": 26,
+      "verts": 11932,
+      "tris": 18064,
+      "bones": 222,
+      "accent": "#e62429",
+      "thumb": "assets/models/thumbs/spiderman.png"
+    },
+    {
+      "id": "spiderman_cos02",
+      "name": "Spider-Man",
+      "costume": "COS02",
+      "file": "assets/models/spiderman_cos02.glb?v=99f57469",
+      "source": "ACTION/MODEL/1095_SPIDY_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1095_SPIDY_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 26,
+      "verts": 11932,
+      "tris": 18064,
+      "bones": 222,
+      "accent": "#3b82c4",
+      "thumb": "assets/models/thumbs/spiderman_cos02.png"
+    },
+    {
+      "id": "wolverine",
+      "name": "Wolverine",
+      "costume": "Base",
+      "file": "assets/models/wolverine.glb?v=49b97d97",
+      "source": "ACTION/MODEL/0027_WOLVERINE_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0027_WOLVERINE_mdl.bin.ZL_"
+      ],
+      "textures": 14,
+      "verts": 26008,
+      "tris": 36200,
+      "bones": 221,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/wolverine.png"
+    },
+    {
+      "id": "iron_man",
+      "name": "Iron Man",
+      "costume": "Base",
+      "file": "assets/models/iron_man.glb?v=ec798e3b",
+      "source": "ACTION/MODEL/0001_IRON_MAN_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0001_IRON_MAN_mdl.bin.ZL_"
+      ],
+      "textures": 18,
+      "verts": 57169,
+      "tris": 49096,
+      "bones": 118,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/iron_man.png"
+    },
+    {
+      "id": "america",
+      "name": "Captain America",
+      "costume": "Base",
+      "file": "assets/models/america.glb?v=83ab481e",
+      "source": "ACTION/MODEL/0000_AMERICA_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0000_AMERICA_mdl.bin.ZL_"
+      ],
+      "textures": 34,
+      "verts": 32820,
+      "tris": 43838,
+      "bones": 217,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/america.png"
+    },
+    {
+      "id": "hulk",
+      "name": "Hulk",
+      "costume": "Base",
+      "file": "assets/models/hulk.glb?v=2b6afe1d",
+      "source": "ACTION/MODEL/0010_HULK_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0010_HULK_mdl.bin.ZL_"
+      ],
+      "textures": 35,
+      "verts": 31155,
+      "tris": 55110,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/hulk.png"
+    },
+    {
+      "id": "thor",
+      "name": "Thor",
+      "costume": "Base",
+      "file": "assets/models/thor.glb?v=6057f05b",
+      "source": "ACTION/MODEL/0011_THOR_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0011_THOR_mdl.bin.ZL_"
+      ],
+      "textures": 37,
+      "verts": 42409,
+      "tris": 60578,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/thor.png"
+    },
+    {
+      "id": "deadpool",
+      "name": "Deadpool",
+      "costume": "Base",
+      "file": "assets/models/deadpool.glb?v=77446d5e",
+      "source": "ACTION/MODEL/0009_DEADPOOL_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0009_DEADPOOL_mdl.bin.ZL_"
+      ],
+      "textures": 29,
+      "verts": 45187,
+      "tris": 63145,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/deadpool.png"
+    },
+    {
+      "id": "venom",
+      "name": "Venom",
+      "costume": "Base",
+      "file": "assets/models/venom.glb?v=a7416743",
+      "source": "ACTION/MODEL/0022_VENOM_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0022_VENOM_mdl.bin.ZL_"
+      ],
+      "textures": 15,
+      "verts": 17400,
+      "tris": 29660,
+      "bones": 220,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/venom.png"
+    },
+    {
+      "id": "hawkeye",
+      "name": "Hawkeye",
+      "costume": "Base",
+      "file": "assets/models/hawkeye.glb?v=7c26cefa",
+      "source": "ACTION/MODEL/0002_HAWKEYE_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0002_HAWKEYE_mdl.bin.ZL_"
+      ],
+      "textures": 37,
+      "verts": 41992,
+      "tris": 57407,
+      "bones": 221,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/hawkeye.png"
+    },
+    {
+      "id": "wasp",
+      "name": "Wasp",
+      "costume": "Base",
+      "file": "assets/models/wasp.glb?v=28f6d550",
+      "source": "ACTION/MODEL/0003_WASP_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0003_WASP_mdl.bin.ZL_"
+      ],
+      "textures": 34,
+      "verts": 28623,
+      "tris": 46592,
+      "bones": 220,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/wasp.png"
+    },
+    {
+      "id": "vision",
+      "name": "Vision",
+      "costume": "Base",
+      "file": "assets/models/vision.glb?v=2b2dd969",
+      "source": "ACTION/MODEL/0004_VISION_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0004_VISION_mdl.bin.ZL_"
+      ],
+      "textures": 27,
+      "verts": 22127,
+      "tris": 36962,
+      "bones": 224,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/vision.png"
+    },
+    {
+      "id": "widow",
+      "name": "Black Widow",
+      "costume": "Base",
+      "file": "assets/models/widow.glb?v=9e456064",
+      "source": "ACTION/MODEL/0005_WIDOW_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0005_WIDOW_mdl.bin.ZL_"
+      ],
+      "textures": 42,
+      "verts": 32919,
+      "tris": 49758,
+      "bones": 230,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/widow.png"
+    },
+    {
+      "id": "falcon",
+      "name": "Falcon",
+      "costume": "Base",
+      "file": "assets/models/falcon.glb?v=f9c1a3c2",
+      "source": "ACTION/MODEL/0006_FALCON_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0006_FALCON_mdl.bin.ZL_"
+      ],
+      "textures": 27,
+      "verts": 21271,
+      "tris": 33158,
+      "bones": 276,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/falcon.png"
+    },
+    {
+      "id": "panther",
+      "name": "Black Panther",
+      "costume": "Base",
+      "file": "assets/models/panther.glb?v=21d8a0f3",
+      "source": "ACTION/MODEL/0007_PANTHER_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0007_PANTHER_mdl.bin.ZL_"
+      ],
+      "textures": 13,
+      "verts": 32222,
+      "tris": 41150,
+      "bones": 106,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/panther.png"
+    }
+  ]
+}

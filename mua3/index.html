@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Viewer 3D de modelos, animações, texturas e efeitos extraídos de Marvel Ultimate Alliance 3: The Black Order.">
+  <title>MUA3 // Gust Asset Viewer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="src/style.css?v=17">
+  <script src="vendor/lucide.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#stage">Pular para o visualizador 3D</a>
+  <div id="app">
+    <!-- Topbar Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <button id="btn-sidebar-toggle" class="sidebar-toggle-btn" title="Alternar barra lateral" aria-label="Alternar barra lateral" aria-controls="sidebar" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="brand">
+          <span class="brand-mark">MUA<span>3</span></span>
+          <div class="brand-text">
+            <strong>Gust Asset Viewer</strong>
+            <span>Modelos, animações, texturas e VFX extraídos do jogo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Menus (Requirement 7) -->
+      <nav class="topbar-nav" aria-label="Navegação de assets">
+        <button id="nav-btn-chars" class="topbar-nav-btn active" data-tab="characters" aria-pressed="true" aria-label="Personagens" title="Personagens">
+          <i data-lucide="users" class="nav-icon"></i>
+          <span class="nav-label">Personagens</span>
+          <span class="nav-badge" id="nav-chars-count">1</span>
+        </button>
+        <button id="nav-btn-props" class="topbar-nav-btn" data-tab="props" aria-pressed="false" aria-label="Props e armas" title="Props / Armas">
+          <i data-lucide="box" class="nav-icon"></i>
+          <span class="nav-label">Props / Armas</span>
+          <span class="nav-badge" id="nav-props-count">—</span>
+        </button>
+        <button id="nav-btn-scenery" class="topbar-nav-btn" data-tab="scenery" aria-pressed="false" aria-label="Cenários" title="Cenários">
+          <i data-lucide="map" class="nav-icon"></i>
+          <span class="nav-label">Cenários</span>
+          <span class="nav-badge" id="nav-scenery-count">—</span>
+        </button>
+        <button id="nav-btn-vfx" class="topbar-nav-btn" data-tab="vfx" aria-pressed="false" aria-label="Efeitos VFX" title="VFX">
+          <i data-lucide="sparkles" class="nav-icon"></i>
+          <span class="nav-label">VFX</span>
+          <span class="nav-badge" id="nav-vfx-count">—</span>
+        </button>
+        <button id="nav-btn-ready" class="topbar-nav-btn" data-tab="ready" aria-pressed="false" aria-label="Ready Room" title="Ready Room">
+          <i data-lucide="swords" class="nav-icon"></i>
+          <span class="nav-label">Ready Room</span>
+          <span class="nav-badge" id="nav-ready-count">—</span>
+        </button>
+      </nav>
+
+      <div class="header-right">
+        <a id="btn-site" class="header-action icon-only neutral" href="https://raillen.com" target="_blank" rel="noopener" title="Abrir raillen.com" aria-label="Abrir meu site em nova aba">
+          <i data-lucide="globe"></i>
+        </a>
+        <button id="btn-support" class="header-action icon-only support" title="Apoiar o projeto" aria-label="Apoiar o projeto" aria-haspopup="dialog">
+          <i data-lucide="coffee"></i>
+        </button>
+        <button id="btn-shortcuts" class="header-action icon-only" title="Atalhos de teclado (?)" aria-label="Ver atalhos de teclado" aria-haspopup="dialog" aria-controls="shortcuts-modal">
+          <i data-lucide="keyboard"></i>
+        </button>
+        <button id="btn-changelog" class="header-action icon-only" title="Changelog" aria-label="Abrir changelog" aria-haspopup="dialog">
+          <i data-lucide="badge-alert"></i>
+        </button>
+        <button id="btn-roadmap" class="header-action" title="Roadmap do projeto" aria-haspopup="dialog">
+          <i data-lucide="map"></i>
+          <span>Roadmap</span>
+        </button>
+        <div class="status" id="status" aria-live="polite">pronto</div>
+      </div>
+    </header>
+
+    <!-- Sidebar (Left Panel - Resizable, Requirement 1, 2, 3) -->
+    <aside class="sidebar" id="sidebar">
+      <div id="models-catalog" class="catalog-panel">
+      <div class="sidebar-header">
+        <div class="sidebar-title-row">
+          <span class="sidebar-label" id="catalog-sidebar-label">MODELOS 3D</span>
+          <!-- View toggle: Lista vs Miniaturas (Requirement 3) -->
+          <div class="view-mode-toggle" role="group" aria-label="Modo de exibição">
+            <button id="btn-view-cards" class="view-toggle-chip active" title="Exibição em Miniaturas (Cards)" aria-pressed="true">
+              <i data-lucide="layout-grid" class="view-icon"></i> Cards
+            </button>
+            <button id="btn-view-list" class="view-toggle-chip" title="Exibição em Lista Compacta" aria-pressed="false">
+              <i data-lucide="list" class="view-icon"></i> Lista
+            </button>
+          </div>
+        </div>
+
+        <!-- Button "Modo Galeria" (Requirement 2) -->
+        <button id="btn-open-gallery" class="gallery-launch-btn" title="Abrir Galeria Completa em Tela Cheia">
+          <div class="gallery-launch-inner">
+            <i data-lucide="grid-2x2" class="launch-icon"></i>
+            <span class="launch-text">Modo Galeria</span>
+          </div>
+          <span class="launch-badge" id="gallery-launch-count">1</span>
+        </button>
+
+        <div class="search-box">
+          <i data-lucide="search" class="search-icon"></i>
+          <input id="model-search" class="model-search" type="search" placeholder="Filtrar por nome, traje ou ID…" autocomplete="off" aria-label="Buscar modelo">
+          <button id="btn-clear-search" class="search-clear-btn" title="Limpar busca" style="display:none;" aria-label="Limpar busca">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="filter-summary">
+          <span id="filter-count-text" role="status" aria-live="polite">1 personagem · extração de teste</span>
+          <button id="btn-collapse-all" class="collapse-all-btn" title="Recolher / Expandir todos">Recolher todos</button>
+        </div>
+      </div>
+
+      <!-- Accordion list (Requirement 1 & 3) -->
+      <nav id="model-list" class="model-list view-cards" aria-label="Lista de modelos"></nav>
+      <div id="model-pages" class="vfx-pages" hidden></div>
+
+      </div>
+      <section id="vfx-catalog" class="catalog-panel vfx-catalog" hidden aria-label="Catálogo de VFX">
+        <div class="sidebar-header">
+          <div class="sidebar-title-row">
+            <span class="sidebar-label">PERSONAGENS VFX</span>
+          </div>
+          <button id="vfx-open-gallery" class="gallery-launch-btn" aria-haspopup="dialog">
+            <div class="gallery-launch-inner">
+              <i data-lucide="grid-2x2" class="launch-icon"></i>
+              <span class="launch-text">Modo Galeria VFX</span>
+            </div>
+            <span id="vfx-catalog-count" class="launch-badge">—</span>
+          </button>
+          <nav id="vfx-sidebar-navigation" class="vfx-navigation" aria-label="Navegação do catálogo VFX"></nav>
+          <div class="search-box">
+            <i data-lucide="search" class="search-icon"></i>
+            <input id="vfx-search" class="model-search" type="search" placeholder="Filtrar personagem ou animação…" autocomplete="off" aria-label="Buscar personagem ou animação VFX">
+            <button id="btn-clear-vfx-search" class="search-clear-btn" title="Limpar busca" style="display:none;" aria-label="Limpar busca">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+          <div class="vfx-filter-controls">
+            <div class="vfx-filter-group">
+              <label for="vfx-category-select" class="vfx-filter-label">Categoria</label>
+              <select id="vfx-category-select" class="vfx-filter-select" aria-label="Filtrar efeitos por categoria">
+                <option value="all">Todas as categorias</option>
+              </select>
+            </div>
+            <div class="vfx-filter-group">
+              <label for="vfx-character-select" class="vfx-filter-label">Personagem</label>
+              <select id="vfx-character-select" class="vfx-filter-select" aria-label="Filtrar efeitos por personagem">
+                <option value="all">Todos os personagens</option>
+              </select>
+            </div>
+            <div class="vfx-filter-group">
+              <label for="vfx-model-select" class="vfx-filter-label">Modelo / Prop</label>
+              <select id="vfx-model-select" class="vfx-filter-select" aria-label="Filtrar efeitos por modelo ou prop 3D">
+                <option value="all">Todos os vínculos</option>
+                <option value="with-model">Com modelo 3D</option>
+                <option value="with-prop">Com props / armas</option>
+                <option value="loaded">Modelo carregado</option>
+              </select>
+            </div>
+          </div>
+          <div class="vfx-playback-bar" id="vfx-sidebar-playback" role="group" aria-label="Controles de reprodução VFX">
+            <div class="vfx-now-playing">
+              <span class="vfx-now-playing-dot" aria-hidden="true"></span>
+              <span data-vfx-now-playing>Selecione uma animação</span>
+            </div>
+            <div class="vfx-playback-actions">
+              <button type="button" class="vfx-playback-btn" data-vfx-action="play" title="Reproduzir animação" aria-label="Reproduzir animação" disabled>
+                <i data-lucide="play"></i><span>Play</span>
+              </button>
+              <button type="button" class="vfx-playback-btn" data-vfx-action="pause" title="Pausar animação" aria-label="Pausar animação" disabled>
+                <i data-lucide="pause"></i><span>Pause</span>
+              </button>
+              <button type="button" class="vfx-playback-btn" data-vfx-action="reverse" title="Reverter reprodução" aria-label="Reverter reprodução" aria-pressed="false" disabled>
+                <i data-lucide="rewind"></i><span>Reverse</span>
+              </button>
+              <button type="button" class="vfx-playback-btn" data-vfx-action="loop" title="Alternar repetição contínua" aria-label="Repetição contínua" aria-pressed="true" disabled>
+                <i data-lucide="repeat"></i><span>Loop</span>
+              </button>
+            </div>
+          </div>
+          <div class="filter-summary">
+            <span id="vfx-results" role="status">Carregando catálogo de VFX…</span>
+            <button id="vfx-reload-btn" class="collapse-all-btn" title="Recarregar catálogo">Recarregar</button>
+          </div>
+        </div>
+        <div class="vfx-catalog-scroll">
+          <nav id="vfx-sidebar-list" class="vfx-character-list" aria-label="Personagens e animações VFX"></nav>
+          <div id="vfx-sidebar-pages" class="vfx-pages" hidden></div>
+        </div>
+        <section id="vfx-sidebar-detail" class="vfx-selection" aria-label="Detalhes do efeito selecionado" hidden></section>
+      </section>
+
+      <section id="ready-catalog" class="catalog-panel ready-catalog" hidden aria-label="Ready Room">
+        <div class="sidebar-header ready-sidebar-header">
+          <div class="sidebar-title-row">
+            <span class="sidebar-label">READY ROOM</span>
+            <span id="ready-loading-status" class="ready-status-badge" role="status">inativo</span>
+          </div>
+
+          <div class="ready-character-picker">
+            <img id="ready-character-thumb" class="ready-character-thumb" alt="" hidden>
+            <div class="ready-character-fields">
+              <div class="ready-field">
+                <label for="ready-character-select">Personagem</label>
+                <select id="ready-character-select" class="vfx-filter-select" disabled>
+                  <option value="">Carregando personagens…</option>
+                </select>
+              </div>
+              <div class="ready-field">
+                <label for="ready-variant-select">Uniforme</label>
+                <select id="ready-variant-select" class="vfx-filter-select" disabled>
+                  <option value="">Selecione um personagem</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="search-box ready-search-box">
+            <i data-lucide="search" class="search-icon"></i>
+            <input id="ready-search" class="model-search" type="search" placeholder="Buscar animação…" autocomplete="off" aria-label="Buscar ação na Ready Room" disabled>
+            <button id="ready-clear-search" class="search-clear-btn" title="Limpar busca" style="display:none;" aria-label="Limpar busca">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+
+          <div class="ready-filter-panel">
+            <div class="ready-category-filter">
+              <label for="ready-category-select">Categoria</label>
+              <select id="ready-category-select" class="vfx-filter-select" aria-label="Filtrar ações por categoria" disabled>
+                <option value="all">Todas as categorias</option>
+              </select>
+            </div>
+            <div class="ready-integrity-filter" role="group" aria-label="Filtrar ações por integridade">
+              <button type="button" class="ready-filter-chip active" data-ready-integrity="all" aria-pressed="true">Todas</button>
+              <button type="button" class="ready-filter-chip" data-ready-integrity="with-vfx" aria-pressed="false">Com VFX</button>
+              <button type="button" class="ready-filter-chip" data-ready-integrity="verified" aria-pressed="false">Verificadas</button>
+              <button type="button" class="ready-filter-chip" data-ready-integrity="partial" aria-pressed="false">Parciais</button>
+            </div>
+          </div>
+
+          <div class="filter-summary ready-filter-summary">
+            <span id="ready-results" role="status">Nenhum personagem selecionado</span>
+            <button id="ready-clear-filters" class="collapse-all-btn" type="button" hidden>Limpar filtros</button>
+          </div>
+        </div>
+        <nav id="ready-moveset-list" class="ready-moveset-list" aria-label="Moveset do personagem"></nav>
+      </section>
+    </aside>
+
+    <!-- Resizer Divider (Requirement 1) -->
+    <div class="sidebar-resizer" id="sidebar-resizer" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Redimensionar barra lateral" aria-controls="sidebar" aria-valuemin="260" aria-valuemax="580" title="Arraste para redimensionar o painel"></div>
+
+    <!-- Main 3D Stage -->
+    <main class="stage" id="stage" tabindex="-1">
+      <div id="viewport"></div>
+      <div class="vignette"></div>
+
+      <!-- Stage Caption moved to Top-Left (Requirement 6) -->
+      <div class="stage-caption" id="stage-caption">
+        <div class="caption-title-row">
+          <span id="model-name">—</span>
+          <span id="model-costume-tag" class="costume-badge" style="display:none;"></span>
+        </div>
+        <div id="model-meta" class="meta"></div>
+      </div>
+
+      <!-- Animation Transport (Top-Right) -->
+      <div class="anim-control" role="group" aria-label="Controles de animação">
+        <button id="btn-anim-list" class="chip anim-now-btn" title="Abrir navegador de animações (A)" aria-haspopup="dialog" aria-expanded="false" aria-controls="anim-dock">
+          <i data-lucide="clapperboard" class="chip-icon"></i>
+          <span class="anim-now-text">
+            <span id="anim-now-name" class="anim-now-name">Bind Pose</span>
+            <span id="anim-now-count" class="anim-now-count">—</span>
+          </span>
+        </button>
+        <button id="btn-anim-prev" class="chip chip-icon-only" title="Animação anterior (←)" aria-label="Animação anterior" disabled>
+          <i data-lucide="skip-back" class="chip-icon"></i>
+        </button>
+        <button id="btn-anim-play" class="chip chip-icon-only" title="Play/Pause animação (P)" aria-label="Play/Pause animação" aria-pressed="false">
+          <i data-lucide="play" class="chip-icon"></i>
+        </button>
+        <button id="btn-anim-next" class="chip chip-icon-only" title="Próxima animação (→)" aria-label="Próxima animação" disabled>
+          <i data-lucide="skip-forward" class="chip-icon"></i>
+        </button>
+        <button id="btn-anim-speed" class="chip" title="Velocidade da animação" aria-label="Velocidade da animação">1.0x</button>
+      </div>
+
+      <!-- Animation Browser Dock (Right) -->
+      <aside id="anim-dock" class="anim-dock" hidden aria-label="Navegador de animações">
+        <div class="anim-dock-head">
+          <span class="sidebar-label">ANIMAÇÕES</span>
+          <span id="anim-dock-count" class="anim-dock-count">0</span>
+          <button id="anim-dock-close" class="vfx-close-btn" type="button" title="Fechar (Esc)" aria-label="Fechar navegador de animações">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="search-box anim-dock-search">
+          <i data-lucide="search" class="search-icon"></i>
+          <input id="anim-dock-search" class="model-search" type="search" placeholder="Buscar por nome ou ID…" autocomplete="off" aria-label="Buscar animação">
+          <button id="anim-dock-clear" class="search-clear-btn" type="button" title="Limpar busca" style="display:none;" aria-label="Limpar busca de animação">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="anim-dock-summary">
+          <span id="anim-dock-results" role="status" aria-live="polite">0 animações</span>
+          <span class="anim-dock-hint">← → navega · P play · L loop</span>
+        </div>
+        <nav id="anim-dock-list" class="anim-dock-list" aria-label="Lista de animações"></nav>
+        <div class="anim-dock-transport">
+          <div class="anim-timeline-row">
+            <span id="anim-time-current" class="anim-timecode">0:00.00</span>
+            <input id="anim-scrubber" class="anim-scrubber" type="range" min="0" max="1000" value="0" step="1" aria-label="Posição da animação" disabled>
+            <span id="anim-time-total" class="anim-timecode">0:00.00</span>
+          </div>
+          <div class="anim-transport-row" role="group" aria-label="Reprodução da animação">
+            <button id="anim-dock-prev" class="vfx-playback-btn" type="button" title="Animação anterior (←)" aria-label="Animação anterior" disabled>
+              <i data-lucide="skip-back"></i>
+            </button>
+            <button id="anim-dock-play" class="vfx-playback-btn" type="button" title="Play/Pause (P)" aria-label="Play/Pause animação" aria-pressed="false" disabled>
+              <i data-lucide="play"></i><span>Play</span>
+            </button>
+            <button id="anim-dock-next" class="vfx-playback-btn" type="button" title="Próxima animação (→)" aria-label="Próxima animação" disabled>
+              <i data-lucide="skip-forward"></i>
+            </button>
+            <button id="anim-dock-loop" class="vfx-playback-btn active" type="button" title="Repetição contínua (L)" aria-label="Repetição contínua" aria-pressed="true">
+              <i data-lucide="repeat"></i><span>Loop</span>
+            </button>
+            <button id="anim-dock-speed" class="vfx-playback-btn" type="button" title="Velocidade da animação" aria-label="Velocidade da animação">1.0x</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Floating Bottom Control Bar - Centered and Refined (Requirement 4 & 5) -->
+      <nav class="toolbar" id="toolbar" aria-label="Controles da cena">
+        <div class="toolbar-group">
+          <button id="btn-rotate" class="chip active" title="Alternar auto-rotação (Espaço)" aria-pressed="true">
+            <i data-lucide="rotate-cw" class="chip-icon"></i>
+            <span class="chip-text">Orbit</span>
+          </button>
+          <button id="btn-reset" class="chip" title="Resetar câmera (R)">
+            <i data-lucide="focus" class="chip-icon"></i>
+            <span class="chip-text">Reset</span>
+          </button>
+        </div>
+
+        <div class="toolbar-divider" aria-hidden="true"></div>
+
+        <div class="toolbar-group">
+          <button id="btn-wire" class="chip" title="Alternar wireframe (W)" aria-pressed="false">
+            <i data-lucide="scan" class="chip-icon"></i>
+            <span class="chip-text">Wire</span>
+          </button>
+          <button id="btn-tex" class="chip active" title="Alternar texturas (T)" aria-pressed="true">
+            <i data-lucide="image" class="chip-icon"></i>
+            <span class="chip-text">Texturas</span>
+          </button>
+          <button id="btn-grid" class="chip active" title="Alternar grid de chão" aria-pressed="true">
+            <i data-lucide="grid-3x3" class="chip-icon"></i>
+            <span class="chip-text">Grid</span>
+          </button>
+        </div>
+
+        <div class="toolbar-divider" aria-hidden="true"></div>
+
+        <div class="toolbar-group">
+          <button id="btn-rig" class="chip" title="Alternar esqueleto (B)" aria-pressed="false">
+            <i data-lucide="bone" class="chip-icon"></i>
+            <span class="chip-text">Rig</span>
+          </button>
+          <button id="btn-vfx" class="chip" title="Galeria de efeitos VFX">
+            <i data-lucide="sparkles" class="chip-icon"></i>
+            <span class="chip-text">VFX</span>
+          </button>
+          <button id="btn-bloom" class="chip active" title="Alternar pós-processamento Bloom de emissão" aria-pressed="true">
+            <i data-lucide="sun" class="chip-icon"></i>
+            <span class="chip-text">Bloom</span>
+          </button>
+        </div>
+      </nav>
+
+      <section id="ready-workspace" class="ready-workspace inspector-closed" hidden aria-label="Visualização de personagem game-ready">
+        <div class="ready-character-caption">
+          <div class="ready-title-row">
+            <h2 id="ready-character-name">Selecione um personagem</h2>
+            <span id="ready-variant-name" class="costume-badge" style="display:none;"></span>
+            <span id="ready-readiness-badge" class="ready-readiness-badge">Não validado</span>
+          </div>
+          <span id="ready-action-status" class="ready-header-status" role="status">Aguardando seleção</span>
+        </div>
+
+        <div class="ready-export-dock">
+          <label for="ready-export-mode" class="sr-only">Modo de exportação</label>
+          <select id="ready-export-mode" class="vfx-filter-select ready-export-select" aria-label="Modo de exportação">
+            <option value="complete">Complete Character Package</option>
+            <option value="animations">Modelo + animações</option>
+            <option value="action">Ação selecionada</option>
+            <option value="model">Somente modelo</option>
+          </select>
+          <button id="ready-export-btn" class="gallery-launch-btn ready-export-btn" type="button" disabled>
+            <i data-lucide="download"></i><span>Export Character Package</span>
+          </button>
+          <span id="ready-export-status" class="ready-export-status" role="status"></span>
+        </div>
+
+        <div class="ready-viewport-tools" role="group" aria-label="Ferramentas de visualização Ready Room">
+          <button id="ready-attachments-toggle" class="chip" type="button" aria-pressed="false"><i data-lucide="crosshair"></i><span class="chip-text">Attachments</span></button>
+          <button id="ready-props-toggle" class="chip" type="button" aria-pressed="true"><i data-lucide="box"></i><span class="chip-text">Props</span></button>
+          <button id="ready-training-toggle" class="chip" type="button" aria-pressed="false" title="Preview de ações pelas teclas 1–9; não reproduz o combate original"><i data-lucide="swords"></i><span class="chip-text">Training preview</span></button>
+          <button id="ready-inspector-toggle" class="chip" type="button" aria-pressed="false"><i data-lucide="panel-right"></i><span class="chip-text">Inspector</span></button>
+        </div>
+
+        <div class="ready-mini-transport" role="group" aria-label="Controles de reprodução">
+          <button id="ready-play" class="vfx-playback-btn" type="button" aria-label="Reproduzir ação" disabled><i data-lucide="play"></i><span>Play</span></button>
+          <button id="ready-pause" class="vfx-playback-btn" type="button" aria-label="Pausar ação" disabled><i data-lucide="pause"></i><span>Pause</span></button>
+          <button id="ready-replay" class="vfx-playback-btn" type="button" aria-label="Reiniciar ação" disabled><i data-lucide="rotate-ccw"></i><span>Replay</span></button>
+          <span id="ready-timecode" class="ready-timecode">00:00.000 / 00:00.000</span>
+          <label for="ready-speed" class="sr-only">Velocidade</label>
+          <select id="ready-speed" class="vfx-player-speed" aria-label="Velocidade da ação">
+            <option value="0.25">0.25x</option>
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2.0x</option>
+          </select>
+          <label class="ready-loop-toggle"><input id="ready-loop" type="checkbox" checked><span>Loop</span></label>
+        </div>
+
+        <aside id="ready-inspector" class="ready-inspector" aria-label="Inspector da ação">
+          <div class="ready-inspector-head">
+            <span class="sidebar-label">INSPECTOR</span>
+            <button id="ready-inspector-close" class="vfx-close-btn" type="button" aria-label="Fechar inspector"><i data-lucide="x"></i></button>
+          </div>
+          <div id="ready-inspector-content" class="ready-inspector-content">
+            <div class="vfx-empty">Selecione uma ação para inspecionar seus componentes.</div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Overlay for mobile drawer -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Gallery Modal (Requirement 2) -->
+    <div class="modal gallery-modal" id="gallery-modal" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+      <div class="modal-dialog resizable-modal" id="gallery-modal-dialog">
+        <div class="modal-head">
+          <div class="modal-head-title">
+            <div class="sidebar-label">CATÁLOGO ALCHEMY 6</div>
+            <h2 id="gallery-title">Galeria de Modelos 3D</h2>
+            <p class="modal-sub" id="gallery-subtitle">Explore o personagem extraído de MUA3: The Black Order.</p>
+          </div>
+          <div class="modal-head-controls">
+            <div class="gallery-search-wrap">
+              <i data-lucide="search" class="search-icon"></i>
+              <input id="gallery-search" class="gallery-search-input" type="search" placeholder="Buscar personagem, traje, ID..." autocomplete="off" aria-label="Buscar na galeria">
+            </div>
+            <select id="gallery-category-select" class="gallery-filter-select" aria-label="Filtrar por categoria">
+              <option value="all">Todas as Categorias</option>
+              <option value="main">Heróis &amp; Vilões</option>
+              <option value="other">Outras</option>
+              <option value="npc">NPC Genérico</option>
+              <option value="props">Props &amp; Acessórios</option>
+            </select>
+          </div>
+          <button class="modal-close" id="gallery-close" title="Fechar galeria (Esc)" aria-label="Fechar">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="modal-toolbar-bar">
+          <div class="gallery-stats-text" id="gallery-stats-text">Exibindo 1 modelo</div>
+        </div>
+
+        <div class="gallery-modal-body">
+          <div class="gallery-cards-grid" id="gallery-grid"></div>
+        </div>
+        
+        <div class="modal-resize-handle" title="Arraste para redimensionar a janela"></div>
+      </div>
+    </div>
+
+    <!-- VFX Modal -->
+    <div class="modal" id="vfx-modal" role="dialog" aria-modal="true" aria-labelledby="vfx-title">
+      <div class="modal-dialog resizable-modal" id="vfx-modal-dialog">
+        <div class="modal-head">
+          <div>
+            <div class="sidebar-label">Efeitos extraídos de <code>ACTION / EFFECT</code></div>
+            <h2 id="vfx-title">Galeria de VFX</h2>
+            <p class="modal-sub">Texturas, metadados e reprodução dos efeitos do jogo. Clique em um card para inspecionar.</p>
+          </div>
+          <button class="modal-close" id="vfx-close" title="Fechar galeria de VFX" aria-label="Fechar">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <nav id="vfx-modal-navigation" class="vfx-navigation" aria-label="Navegação da galeria VFX"></nav>
+        <div class="vfx-modal-toolbar">
+          <div class="search-box">
+            <i data-lucide="search" class="search-icon"></i>
+            <input id="vfx-modal-search" class="model-search" type="search" placeholder="Filtrar efeitos por nome, pasta ou textura…" autocomplete="off" aria-label="Buscar na galeria de VFX">
+            <button id="btn-clear-vfx-modal-search" class="search-clear-btn" title="Limpar busca" style="display:none;" aria-label="Limpar busca">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+          <div class="vfx-filter-controls">
+            <div class="vfx-filter-group">
+              <label for="vfx-modal-category-select" class="sr-only">Categoria</label>
+              <select id="vfx-modal-category-select" class="vfx-filter-select" aria-label="Filtrar por categoria">
+                <option value="all">Todas as categorias</option>
+              </select>
+            </div>
+            <div class="vfx-filter-group">
+              <label for="vfx-modal-character-select" class="sr-only">Personagem</label>
+              <select id="vfx-modal-character-select" class="vfx-filter-select" aria-label="Filtrar por personagem">
+                <option value="all">Todos os personagens</option>
+              </select>
+            </div>
+            <div class="vfx-filter-group">
+              <label for="vfx-modal-model-select" class="sr-only">Modelo / Prop</label>
+              <select id="vfx-modal-model-select" class="vfx-filter-select" aria-label="Filtrar por modelo ou prop 3D">
+                <option value="all">Todos os vínculos</option>
+                <option value="with-model">Com modelo 3D</option>
+                <option value="with-prop">Com props / armas</option>
+                <option value="loaded">Modelo carregado</option>
+              </select>
+            </div>
+          </div>
+          <div class="vfx-playback-bar" id="vfx-modal-playback" role="group" aria-label="Controles de reprodução VFX">
+            <div class="vfx-now-playing">
+              <span class="vfx-now-playing-dot" aria-hidden="true"></span>
+              <span data-vfx-now-playing>Selecione uma animação</span>
+            </div>
+            <div class="vfx-playback-actions">
+              <button type="button" class="vfx-playback-btn" data-vfx-action="play" title="Reproduzir animação" aria-label="Reproduzir animação" disabled>
+                <i data-lucide="play"></i><span>Play</span>
+              </button>
+              <button type="button" class="vfx-playback-btn" data-vfx-action="pause" title="Pausar animação" aria-label="Pausar animação" disabled>
+                <i data-lucide="pause"></i><span>Pause</span>
+              </button>
+              <button type="button" class="vfx-playback-btn" data-vfx-action="reverse" title="Reverter reprodução" aria-label="Reverter reprodução" aria-pressed="false" disabled>
+                <i data-lucide="rewind"></i><span>Reverse</span>
+              </button>
+              <button type="button" class="vfx-playback-btn" data-vfx-action="loop" title="Alternar repetição contínua" aria-label="Repetição contínua" aria-pressed="true" disabled>
+                <i data-lucide="repeat"></i><span>Loop</span>
+              </button>
+            </div>
+          </div>
+          <span id="vfx-modal-stats" class="gallery-stats" role="status"></span>
+        </div>
+        <div class="modal-body">
+          <div class="vfx-grid-container">
+            <div class="vfx-grid" id="vfx-grid"></div>
+            <div id="vfx-modal-pages" class="vfx-pages" hidden></div>
+          </div>
+          <aside class="vfx-detail" id="vfx-detail">
+            <div class="vfx-empty">Selecione um efeito para ver os detalhes.</div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shortcuts Modal -->
+    <div class="modal" id="shortcuts-modal" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+      <div class="modal-dialog info-modal">
+        <div class="modal-head">
+          <div>
+            <div class="sidebar-label">TECLADO</div>
+            <h2 id="shortcuts-title">Atalhos</h2>
+            <p class="modal-sub">Funcionam fora de campos de texto e com o foco no palco.</p>
+          </div>
+          <button class="modal-close" id="shortcuts-close" title="Fechar atalhos" aria-label="Fechar atalhos">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-scroll-body">
+          <div class="shortcuts-container">
+            <h3 class="sidebar-label shortcuts-title">Animações</h3>
+            <div class="shortcuts-grid">
+              <div class="shortcut-chip"><kbd>←</kbd><span>Animação anterior</span></div>
+              <div class="shortcut-chip"><kbd>→</kbd><span>Próxima animação</span></div>
+              <div class="shortcut-chip"><kbd>P</kbd><span>Play / Pause</span></div>
+              <div class="shortcut-chip"><kbd>L</kbd><span>Loop ligado/desligado</span></div>
+              <div class="shortcut-chip"><kbd>A</kbd><span>Abrir navegador de animações</span></div>
+              <div class="shortcut-chip"><kbd>Esc</kbd><span>Fechar painel ou diálogo</span></div>
+            </div>
+          </div>
+          <div class="shortcuts-container">
+            <h3 class="sidebar-label shortcuts-title">Cena e câmera</h3>
+            <div class="shortcuts-grid">
+              <div class="shortcut-chip"><kbd>Espaço</kbd><span>Auto-rotação</span></div>
+              <div class="shortcut-chip"><kbd>R</kbd><span>Resetar câmera</span></div>
+              <div class="shortcut-chip"><kbd>W</kbd><span>Wireframe</span></div>
+              <div class="shortcut-chip"><kbd>T</kbd><span>Texturas</span></div>
+              <div class="shortcut-chip"><kbd>B</kbd><span>Esqueleto (rig)</span></div>
+              <div class="shortcut-chip"><kbd>G</kbd><span>Galeria de modelos</span></div>
+            </div>
+          </div>
+          <div class="shortcuts-container">
+            <h3 class="sidebar-label shortcuts-title">Navegação</h3>
+            <div class="shortcuts-grid">
+              <div class="shortcut-chip"><kbd>1–9</kbd><span>Selecionar modelo da lista</span></div>
+              <div class="shortcut-chip"><kbd>?</kbd><span>Abrir esta lista</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Changelog Modal -->
+    <div class="modal" id="changelog-modal" role="dialog" aria-modal="true" aria-labelledby="changelog-title">
+      <div class="modal-dialog info-modal">
+        <div class="modal-head">
+          <div>
+            <div class="sidebar-label">HISTÓRICO DO PROJETO</div>
+            <h2 id="changelog-title">Changelog</h2>
+            <p class="modal-sub">Progresso da extração e do viewer de MUA3.</p>
+          </div>
+          <button class="modal-close" id="changelog-close" title="Fechar changelog" aria-label="Fechar changelog">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-scroll-body">
+          <div class="changelog-list">
+            <article class="changelog-entry">
+              <div class="changelog-version">
+                <span class="version-tag">0.5.0</span>
+                <span class="version-date">Nov 2026</span>
+              </div>
+              <h3>Overhaul de UI/UX e navegação</h3>
+              <ul>
+                <li>Navegador de animações: busca, grupos por bloco de ID, duração por clipe, transporte e timeline com scrub.</li>
+                <li>Com o navegador aberto, a câmera desloca o palco para o personagem continuar visível ao lado do painel.</li>
+                <li>Atalhos novos: <b>←/→</b> trocam de clipe, <b>A</b> abre o navegador, <b>L</b> alterna loop, <b>P</b> play/pause.</li>
+                <li>Deep links: a URL guarda aba, modelo e animação (<code>?tab=&amp;model=&amp;anim=</code>) para compartilhar e recarregar.</li>
+                <li>VFX por personagem sem promessa falsa: efeitos sem decoder aparecem como metadados, com ícone de inspeção.</li>
+                <li>Mobile corrigido: topbar em duas linhas, navegador de animações como bottom sheet, sem overflow horizontal.</li>
+                <li>Estados vazios de props e cenários explicam o que falta e apontam para o roadmap.</li>
+                <li>Badges da navegação carregam os totais reais (props, cenários e VFX) antes do primeiro clique.</li>
+                <li>Acessibilidade: skip link, nomes acessíveis na navegação, <code>prefers-reduced-motion</code> e altura <code>100dvh</code>.</li>
+              </ul>
+            </article>
+            <article class="changelog-entry">
+              <div class="changelog-version">
+                <span class="version-tag">0.1.0</span>
+                <span class="version-date">Nov 2026</span>
+              </div>
+              <h3>Base do viewer MUA3</h3>
+              <ul>
+                <li>Site copiado do MUA2 e adaptado para MUA3.</li>
+                <li>Catálogos vazios criados para receber o Spider-Man.</li>
+                <li>Pipeline de extração e inventário preparado.</li>
+                <li>Ready Room e exportação preservadas para uso após a geração dos assets.</li>
+              </ul>
+            </article>
+            <article class="changelog-entry">
+              <div class="changelog-version">
+                <span class="version-tag">0.1.0</span>
+                <span class="version-date">Nov 2026</span>
+              </div>
+              <h3>Formatos Gust identificados</h3>
+              <ul>
+                <li>Containers <code>.bin.ZL_</code>, modelos G1M, texturas G1T e animações G1A/G2A.</li>
+                <li>Efeitos G1FX/G1EM/GEPK/PEFC reconhecidos por assinatura.</li>
+                <li>Decoder público de partículas não encontrado; os VFX serão catalogados sem reprodução inventada.</li>
+              </ul>
+            </article>
+            <article class="changelog-entry">
+              <div class="changelog-version">
+                <span class="version-tag">0.4.0</span>
+                <span class="version-date">Out 2026</span>
+              </div>
+              <h3>Categorias, changelog e acabamento</h3>
+              <ul>
+                <li>Miniaturas corrigidas: personagens não ficam mais de cabeça para baixo.</li>
+                <li>Bind pose definida como animação padrão até a correção das animações do jogo.</li>
+                <li>Nova organização em <b>Heróis &amp; Vilões</b>, <b>Outras</b> e <b>NPC Genérico</b>.</li>
+                <li>Ícones Lucide em toda a interface, sem emojis.</li>
+                <li>Atalhos reorganizados em grade no rodapé do painel.</li>
+              </ul>
+            </article>
+            <article class="changelog-entry">
+              <div class="changelog-version">
+                <span class="version-tag">0.3.0</span>
+                <span class="version-date">Out 2026</span>
+              </div>
+              <h3>Reformulação da interface</h3>
+              <ul>
+                <li>Accordions por personagem com contagem de variações e recolher/expandir todos.</li>
+                <li>Modos de exibição em cards com miniatura e em lista compacta.</li>
+                <li>Painel lateral redimensionável com largura persistida.</li>
+                <li>Modo Galeria em modal de 85% da tela, redimensionável, com busca e filtros.</li>
+                <li>Layout responsivo com gaveta lateral no mobile.</li>
+                <li>Preferências de câmera, textura, grid, rig e animação salvas no navegador.</li>
+              </ul>
+            </article>
+            <article class="changelog-entry">
+              <div class="changelog-version">
+                <span class="version-tag">0.2.0</span>
+                <span class="version-date">Out 2026</span>
+              </div>
+              <h3>Rig, esqueleto e animações</h3>
+              <ul>
+                <li>Pipeline de esqueleto e skinning G1MS preparado para exportação glTF.</li>
+                <li>Decoder G1A/G2A em desenvolvimento para substituir animações procedurais.</li>
+                <li>Controles de play/pause e velocidade preservados do viewer.</li>
+              </ul>
+            </article>
+            <article class="changelog-entry">
+              <div class="changelog-version">
+                <span class="version-tag">0.1.0</span>
+                <span class="version-date">Out 2026</span>
+              </div>
+              <h3>Extração dos assets</h3>
+              <ul>
+                <li>Pipeline XCI → RomFS → G1M/G1T/G1A/G2A preparado.</li>
+                <li>Teste limitado ao Spider-Man, com texturas e VFX a catalogar.</li>
+                <li>Formatos de efeito Gust identificados por assinatura.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Roadmap Modal -->
+    <div class="modal" id="roadmap-modal" role="dialog" aria-modal="true" aria-labelledby="roadmap-title">
+      <div class="modal-dialog info-modal wide-modal">
+        <div class="modal-head">
+          <div>
+            <div class="sidebar-label">PLANEJAMENTO</div>
+            <h2 id="roadmap-title">Roadmap</h2>
+            <p class="modal-sub">O que já está pronto e o que ainda falta no projeto.</p>
+          </div>
+          <button class="modal-close" id="roadmap-close" title="Fechar roadmap" aria-label="Fechar roadmap">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-scroll-body">
+          <div class="roadmap-summary">
+            <div class="roadmap-metric">
+              <strong>20</strong>
+              <span>implementados</span>
+            </div>
+            <div class="roadmap-metric pending">
+              <strong>3</strong>
+              <span>pendentes</span>
+            </div>
+            <div class="roadmap-progress" role="img" aria-label="87% do roadmap concluído">
+              <span style="width:87%"></span>
+            </div>
+          </div>
+          <table class="roadmap-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-status">Status</th>
+                <th scope="col">Item</th>
+                <th scope="col">Detalhes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Interface adaptada para MUA3</td>
+                <td>Viewer copiado, catálogos e labels atualizados.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Pipeline XCI → RomFS</td>
+                <td>Extração da partição segura e Program NCA preparada.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Texturas G1T → DDS/PNG</td>
+                <td>Extrator e conversor em preparação.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Esqueleto e skinning</td>
+                <td>G1MS → glTF skins e inverse bind matrices.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Catálogo de animações Gust</td>
+                <td>G1A/G2A decodificados e vinculados aos ossos.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Miniaturas dos personagens</td>
+                <td>Thumbnail do Spider-Man renderizada a partir do GLB.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Interface com accordions e cards</td>
+                <td>Busca, agrupamento por personagem e dois modos de exibição.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Galeria modal e filtros</td>
+                <td>Modal redimensionável com busca e categorias.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Layout responsivo</td>
+                <td>Desktop, tablet e mobile com gaveta lateral.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Preferências persistentes</td>
+                <td>Câmera, textura, grid, rig e animação salvos no navegador.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Categorias, changelog e roadmap</td>
+                <td>Heróis &amp; Vilões, Outras e NPC Genérico.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>VFX do Spider-Man</td>
+                <td>Arquivos originais preservados e catalogados; decoder de partículas pendente.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Ready Room</td>
+                <td>Character Sets, moveset, reprodução sincronizada, inspector, validação e Character Packages.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Props e cenários</td>
+                <td>Fora do escopo do teste de um personagem.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Decodificar animações G1A/G2A</td>
+                <td>Todos os clipes encontrados para o Spider-Man, sem animações substitutas.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Reproduzir animações originais</td>
+                <td>Clipes ligados ao <code>AnimationMixer</code> com filtragem por ossos.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Exportar GLB animado</td>
+                <td>Injeção append-only, ZIP STORE e reimportação verificada.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Overhaul de UI/UX</td>
+                <td>Navegador de animações, VFX honesto por personagem, deep links, mobile e acessibilidade.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Exportar modelo do Spider-Man</td>
+                <td>G1M → GLB validado com texturas e esqueleto.</td>
+              </tr>
+              <tr class="pending">
+                <td class="col-status"><input type="checkbox" disabled aria-label="Pendente"></td>
+                <td>Training Mode completo</td>
+                <td>Movimentação, transições, combos, alvo e hitboxes comprovadas.</td>
+              </tr>
+              <tr class="pending">
+                <td class="col-status"><input type="checkbox" disabled aria-label="Pendente"></td>
+                <td>Editor de materiais</td>
+                <td>Ajuste de textura, brilho e wireframe por material.</td>
+              </tr>
+              <tr class="pending">
+                <td class="col-status"><input type="checkbox" disabled aria-label="Pendente"></td>
+                <td>Comparador de variantes</td>
+                <td>Visualizar duas variações lado a lado.</td>
+              </tr>
+              <tr class="done">
+                <td class="col-status"><input type="checkbox" checked disabled aria-label="Implementado"></td>
+                <td>Deep links</td>
+                <td>URL com aba, modelo e animação: <code>?tab=&amp;model=&amp;anim=</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Support Modal -->
+    <div class="modal" id="support-modal" role="dialog" aria-modal="true" aria-labelledby="support-title">
+      <div class="modal-dialog info-modal">
+        <div class="modal-head">
+          <div>
+            <div class="sidebar-label">APOIE O PROJETO</div>
+            <h2 id="support-title">Support the project</h2>
+            <p class="modal-sub">Help me feed my pets and pay the rent.</p>
+          </div>
+          <button class="modal-close" id="support-close" title="Fechar" aria-label="Fechar janela de apoio">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-scroll-body">
+          <p class="support-lead">
+            This viewer is free, ad-free and built from scratch. Every asset was extracted by hand
+            from the game files, with no ripped tool, no tracking and no paywall. If it helped you,
+            a small tip keeps the lights on.
+          </p>
+          <div class="support-options">
+            <a class="support-option" href="https://buymeacoffee.com/raillen" target="_blank" rel="noopener">
+              <i data-lucide="coffee" class="support-icon"></i>
+              <span class="support-option-text">
+                <strong>Buy me a coffee</strong>
+                <span>buymeacoffee.com/raillen</span>
+              </span>
+            </a>
+            <div class="support-option">
+              <i data-lucide="wallet" class="support-icon"></i>
+              <span class="support-option-text">
+                <strong>PIX (Brazil)</strong>
+                <span id="pix-key">contato@raillen.site</span>
+              </span>
+              <button id="btn-copy-pix" class="support-copy" aria-label="Copy PIX key">Copy</button>
+            </div>
+          </div>
+          <p class="support-thanks">Thank you — the pets are already wagging.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="loading" id="loading" aria-live="assertive">
+      <div class="spinner"></div>
+      <span id="loading-text">Carregando modelo…</span>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js?v=17"></script>
+</body>
+</html>

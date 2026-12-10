@@ -1,0 +1,186 @@
+# MUA3 // Gust Asset Viewer
+
+Viewer three.js para assets extraídos de **Marvel Ultimate Alliance 3: The Black Order** (Nintendo Switch, 2019).
+
+Este diretório é a cópia adaptada do viewer do MUA2. A interface, os controles e a estrutura de catálogos foram preservados; o pipeline e os dados são específicos do MUA3.
+
+## Rodar
+
+```bash
+cd mua3
+./start.sh
+# abra http://localhost:8089
+```
+
+## Interface (v0.5.0)
+
+- **Navegador de animações** (botão com o nome do clipe, canto superior direito):
+  busca por nome/ID, grupos por bloco, duração por clipe, transporte
+  (anterior/play/próxima/loop/velocidade) e timeline com scrub. Aberto, ele
+  desloca a câmera para o personagem continuar visível ao lado do painel.
+- **Atalhos**: `←`/`→` trocam de clipe, `A` abre/fecha o navegador, `L` alterna
+  loop, `P` play/pause, `Espaço` auto-rotação, `R` reset de câmera, `G` galeria,
+  `W`/`T`/`B` wireframe/texturas/rig, `1–9` selecionam modelos.
+- **Deep links**: `?tab=vfx&model=spiderman&anim=0019_SPIDY_mot__0010` abre a
+  aba, o modelo e a animação pedidos; a URL acompanha o estado atual.
+- **VFX por personagem**: grupos com avatar e contagem; efeitos sem decoder
+  aparecem como *metadados apenas* (ícone de inspeção, play desabilitado),
+  sem promessa de reprodução.
+- **Mobile**: topbar em duas linhas e navegador de animações como bottom
+  sheet; sem overflow horizontal.
+- **Acessibilidade**: skip link, nomes acessíveis na navegação,
+  `prefers-reduced-motion` desliga auto-rotação e transições, altura `100dvh`.
+
+Este overhaul é só de interface: o pipeline, o GLB e os catálogos de dados
+não foram alterados.
+
+## Estado atual
+
+- [x] Interface copiada e adaptada para MUA3.
+- [x] XCI descompactado e Program NCA bruto extraído (13,25 GiB).
+- [x] NCA descriptografado e validado com keyset retail público.
+- [x] RomFS extraída e 31 candidatos do Spider-Man inventariados.
+- [x] Modelo GLB do Spider-Man exportado e validado visualmente.
+- [x] 66 animações G2A decodificadas; 7.098 tracks vinculadas ao esqueleto.
+- [x] 26 texturas G1T convertidas e aplicadas ao modelo, com papéis corretos por tipo de material.
+- [x] Esqueleto encaixado no personagem (rig em pé, 172/172 ossos dentro da malha).
+- [x] 3 arquivos originais de VFX preservados e catalogados como `metadata-only`.
+- [x] Miniatura e validação do viewer no navegador.
+- [x] Variante COS02 do Spider-Man (mesma geometria, texturas próprias).
+- [x] Categorias semânticas das 66 animações (idle, corrida, salto, ataque...).
+- [x] Pipeline generalizado por personagem; Wolverine construído de ponta a ponta.
+- [x] Pacotes PEFC divididos em membros (G1EM/G1T) e sub-efeitos G1FX catalogados.
+- [x] Pipeline generalizado por personagem (`--id`/`--name`, catálogos mesclados): Wolverine, Iron Man, Captain America, Hulk, Thor, Deadpool, Venom, Hawkeye, Wasp, Vision, Black Widow, Falcon e Black Panther construídos e catalogados (15 modelos no total).
+
+Resultado do teste:
+
+- Modelo principal: `0019_SPIDY_mdl__0003.g1m` (esqueleto) + `0019_SPIDY_mdl__0004.g1m` (geometria).
+- 222 ossos, 11.932 vértices, 18.064 triângulos e 5 skins.
+- Cores do traje: albedo, normal e oclusão ligados ao modelo; a máscara de especular/metal não vira emissivo.
+- Rig: o G1MS já usa +Y como altura e origem nos pés; o exportador só desloca o esqueleto até o menor Y da malha. O nó raiz é identidade e as IBM fecham em identidade no bind (o viewer não precisa de gambiarra).
+- 66 clips disponíveis no seletor; todas as 7.098 tracks estão vinculadas ao esqueleto.
+- Os G1MG auxiliares `0005–0008` foram preservados, mas não entram no modelo principal do viewer.
+- 14 arquivos de dados de ação não têm parser aplicável; as cópias brutas permanecem no inventário.
+- Traje COS02: mesma geometria, 6 texturas diferentes (terno preto/branco).
+  COS03–COS06 são stubs idênticos no ROM base (disco de 10 cm + 4 texturas
+  compartilhadas); os trajes reais provavelmente vêm de DLC/update.
+- Wolverine: 221 ossos, 26.008 vértices, 36.200 triângulos, 73 animações
+  (8.082 tracks vinculadas) e 18 efeitos catalogados.
+- PEFC dividido em G1EM + G1T + sub-efeitos G1FX (15 do Spider-Man,
+  14 do Wolverine); a reprodução de partículas continua pendente.
+
+## Animações: o que já é certo e o que falta
+
+O decodificador G2A (function1/function2) foi conferido linha a linha contra a
+referência Noesis (`fmt_g1m.py`): bits das matrizes quantizadas, IDs de osso com
+wrap de 256, offsets e tempos estão iguais. Os arquivos reais decodificam sem
+erro e produzem as 66 tracks com frames corretos.
+
+A convenção foi resolvida por comparação visual com `tools/render_poses.py`:
+o quaternion axis-angle do G2A é a **rotação local absoluta** na mesma
+convenção dos quaternions do G1MS/GLB — sem conjugação (o `transpose()`
+legado emaranha os membros) e sem composição com o bind. Com essa leitura,
+os clips mostram poses de corrida, salto e acrobacias anatomicamente
+correitas; com qualquer composição com o rest, os membros se enrolam.
+
+```bash
+python3 mua3/tools/build_spiderman.py mua3/decompiled/spiderman/inventory.json \
+  --no-thumbnail --rotation-mode absolute   # padrão
+python3 mua3/tools/render_poses.py --clip 0019_SPIDY_mot__0701 --sheet
+```
+
+IDs de osso do G2A v50 são gravados módulo 256. Nos clips `__0950`–`__0963`
+os IDs reais começam em 300 (ossos de teia) e são gravados como 44–151; o
+decoder agora escolhe o offset inicial pelo esqueleto, o que vincula as
+525 tracks restantes e elimina o alongamento dos dedos nesses clips.
+
+O progresso real fica em `decompiled/spiderman/inventory.json` e `decompiled/spiderman/build_report.json`.
+
+## Descriptografia
+
+O XCI base usa o keyset retail público e não exige `title.keys` nem chaves
+únicas do console. O arquivo local está em `_work/mua3/keys/prod.keys`, fora do
+Git. Use o NCA já extraído:
+
+```bash
+python3 mua3/tools/extract_romfs.py \
+  "_work/mua3/base/Marvel Ultimate Alliance 3 - The Black Order (World) (En,Ja,Fr,De,Es,It,Zh,Ko).xci" \
+  --keys _work/mua3/keys/prod.keys \
+  --nca _work/mua3/secure/c99b4f7ee1a5794e707528d908a2b49b.nca \
+  --out _work/mua3/romfs
+```
+
+## Pipeline
+
+```text
+XCI → hactool → Program NCA → RomFS
+    → .bin.ZL_ / .ZL_ → BIN offset table
+    → G1M  (modelo e esqueleto)
+    → G1T  (texturas DDS)
+    → OID  (nomes de ossos)
+    → G1A/G2A (animações)
+    → G1EM/G1FX/GEPK/PEFC (VFX/geometria de efeito)
+```
+
+Comandos do teste do Spider-Man:
+
+```bash
+python3 mua3/tools/unpack_spiderman.py _work/mua3/romfs --out mua3/decompiled/spiderman
+python3 mua3/tools/build_spiderman.py mua3/decompiled/spiderman/inventory.json
+```
+
+Para outro personagem (o build mescla os catálogos existentes):
+
+```bash
+python3 mua3/tools/unpack_spiderman.py _work/mua3/romfs \
+  --out mua3/decompiled/wolverine --query wolverine
+python3 mua3/tools/build_spiderman.py mua3/decompiled/wolverine/inventory.json \
+  --id wolverine --name Wolverine
+```
+
+Ferramentas:
+
+- `tools/extract_secure_nca.py` — copia o Program NCA bruto do XCI sem chaves.
+- `tools/extract_romfs.py` — descriptografa e extrai a RomFS base com hactool.
+- `tools/unpack_spiderman.py` — seleciona, copia, descomprime e inventaria os assets do Spider-Man.
+- `tools/gust_model.py` — exporta G1M para GLB com esqueleto, skins e texturas.
+- `tools/gust_animation.py` — decodifica G1A/G2A para o JSON do viewer.
+- `tools/build_spiderman.py` — gera os catálogos e a thumbnail do site.
+- `_work/mua3-tools/MUA3_Tools` — parsers de formato Gust, usados apenas após auditoria estática.
+
+## Verificação
+
+```bash
+python3 -m unittest discover -s mua3/tools -p 'test_*.py' -v
+mypy --strict mua3/tools/gust_animation.py mua3/tools/gust_model.py \
+  mua3/tools/gust_bones.py mua3/tools/unpack_spiderman.py \
+  mua3/tools/extract_secure_nca.py mua3/tools/extract_romfs.py \
+  mua3/tools/build_spiderman.py
+ruff check mua3/tools
+```
+
+## Chaves
+
+As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e normalmente exige `prod.keys`; `title.keys` só é necessário para o update NSP.
+
+## Limitações conhecidas
+
+- O parser público de G1M é parcial: cloth e algumas seções auxiliares podem exigir ajustes. O exporter atual junta o esqueleto interno à geometria principal e normaliza centímetros para metros.
+- O decoder G2A foi validado com os clips reais do Spider-Man (66) e do Wolverine (73), com categorias visuais para os clips do Spider-Man. O caminho G1A mantém o `transpose()` legado e ainda não tem asset real validado neste dump.
+- Os tipos de textura do G1MM seguem o importador do Blender: `0` especular, `1` difusa, `2` máscara R=especular/B=metal, `3` normal, `5` oclusão (canal R), `19` emissiva e `61` máscara alpha. O tipo `2` **não** é emissivo; tratá-lo como emissivo tingia o traje inteiro de azul/rosa por causa do bloom. Especular e metal ainda não são usados no GLB (o motivo é o `metallicRoughness` do glTF exigir repack de canais).
+- Não há decoder público completo de partículas G1FX no conjunto de ferramentas analisado. Os pacotes PEFC são divididos em membros e sub-efeitos G1FX catalogados (metadados), mas as partículas ainda não são reproduzidas pelo viewer.
+- A Vision tem só 3 clips no ROM base (container de 277 KB, contra ~1,4–2 MB dos outros); o conjunto completo provavelmente está no update/DLC.
+- Texturas G1T v1600 (Panther) empilham 4 frames: o pipeline exporta só o primeiro frame, que é o atlas base correto.
+- Ossos de arma/esqueleto externo (ex.: Mjolnir do Thor) não estão no esqueleto principal exportado; suas tracks ficam fora da reprodução.
+- A identificação por nome é usada apenas para selecionar candidatos. O inventário registra caminho, tamanho e SHA-256; associações incertas ficam marcadas como incertas.
+- Os assets gerados em `mua3/assets/` são ignorados pelo Git e não devem ser redistribuídos.
+
+## Sobre o `mua3-native`
+
+O projeto `mua3-native` é um port nativo de Windows, não um exportador de assets. Ele também exige o dump do jogo e `prod.keys`, mas não entrega modelos G1M, animações G1A/G2A ou VFX em formato utilizável. A análise estática completa está em [`tools/MUA3_NATIVE_ANALYSIS.md`](tools/MUA3_NATIVE_ANALYSIS.md).
+
+Recomendação: continuar com a extração direta do ROMFS. O port pode ser usado apenas como referência para captura de frames e investigação visual.
+
+## Aviso
+
+Os assets são © Marvel / Nintendo / Koei Tecmo. Use apenas com uma cópia legítima do jogo, para uso pessoal/estudo. Não redistribua os arquivos extraídos.

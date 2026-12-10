@@ -1,0 +1,266 @@
+{
+  "0019_SPIDY_mot__0000": {
+    "category": "idle",
+    "label": "Idle agachado"
+  },
+  "0019_SPIDY_mot__0002": {
+    "category": "corrida",
+    "label": "Corrida (transição)"
+  },
+  "0019_SPIDY_mot__0003": {
+    "category": "corrida",
+    "label": "Corrida"
+  },
+  "0019_SPIDY_mot__0004": {
+    "category": "corrida",
+    "label": "Corrida com salto"
+  },
+  "0019_SPIDY_mot__0010": {
+    "category": "idle",
+    "label": "Idle de teia"
+  },
+  "0019_SPIDY_mot__0011": {
+    "category": "idle",
+    "label": "Idle de teia 2"
+  },
+  "0019_SPIDY_mot__0012": {
+    "category": "idle",
+    "label": "Idle de teia 3"
+  },
+  "0019_SPIDY_mot__0013": {
+    "category": "idle",
+    "label": "Idle de teia 4"
+  },
+  "0019_SPIDY_mot__0020": {
+    "category": "salto",
+    "label": "Salto"
+  },
+  "0019_SPIDY_mot__0021": {
+    "category": "salto",
+    "label": "Pose aérea"
+  },
+  "0019_SPIDY_mot__0022": {
+    "category": "salto",
+    "label": "Salto mortal"
+  },
+  "0019_SPIDY_mot__0023": {
+    "category": "balanco",
+    "label": "Balanço de teia"
+  },
+  "0019_SPIDY_mot__0024": {
+    "category": "balanco",
+    "label": "Balanço de teia 2"
+  },
+  "0019_SPIDY_mot__0025": {
+    "category": "salto",
+    "label": "Queda e pouso"
+  },
+  "0019_SPIDY_mot__0026": {
+    "category": "salto",
+    "label": "Queda e pouso 2"
+  },
+  "0019_SPIDY_mot__0027": {
+    "category": "balanco",
+    "label": "Balanço de teia 3"
+  },
+  "0019_SPIDY_mot__0040": {
+    "category": "ataque",
+    "label": "Ataque curto"
+  },
+  "0019_SPIDY_mot__0041": {
+    "category": "idle",
+    "label": "Guarda agachado"
+  },
+  "0019_SPIDY_mot__0042": {
+    "category": "ataque",
+    "label": "Ataque agachado"
+  },
+  "0019_SPIDY_mot__0050": {
+    "category": "idle",
+    "label": "Guarda agachado 2"
+  },
+  "0019_SPIDY_mot__0060": {
+    "category": "ataque",
+    "label": "Chute baixo"
+  },
+  "0019_SPIDY_mot__0061": {
+    "category": "ataque",
+    "label": "Avanço com ataque"
+  },
+  "0019_SPIDY_mot__0090": {
+    "category": "salto",
+    "label": "Giro aéreo"
+  },
+  "0019_SPIDY_mot__0091": {
+    "category": "salto",
+    "label": "Mergulho e pouso"
+  },
+  "0019_SPIDY_mot__0100": {
+    "category": "levantar",
+    "label": "Levantando (queda)"
+  },
+  "0019_SPIDY_mot__0101": {
+    "category": "levantar",
+    "label": "Levantando (queda 2)"
+  },
+  "0019_SPIDY_mot__0110": {
+    "category": "dano",
+    "label": "Reação a dano"
+  },
+  "0019_SPIDY_mot__0111": {
+    "category": "dano",
+    "label": "Ajoelhado"
+  },
+  "0019_SPIDY_mot__0112": {
+    "category": "levantar",
+    "label": "Levantando ajoelhado"
+  },
+  "0019_SPIDY_mot__0113": {
+    "category": "levantar",
+    "label": "Levantando do chão"
+  },
+  "0019_SPIDY_mot__0114": {
+    "category": "levantar",
+    "label": "Levantando do chão 2"
+  },
+  "0019_SPIDY_mot__0400": {
+    "category": "combo",
+    "label": "Combo de ataque"
+  },
+  "0019_SPIDY_mot__0401": {
+    "category": "combo",
+    "label": "Combo longo"
+  },
+  "0019_SPIDY_mot__0412": {
+    "category": "idle",
+    "label": "Idle herói"
+  },
+  "0019_SPIDY_mot__0414": {
+    "category": "ataque",
+    "label": "Ataque com giro"
+  },
+  "0019_SPIDY_mot__0415": {
+    "category": "pose",
+    "label": "Pose de herói"
+  },
+  "0019_SPIDY_mot__0416": {
+    "category": "ataque",
+    "label": "Ataque"
+  },
+  "0019_SPIDY_mot__0500": {
+    "category": "ataque",
+    "label": "Ataque com giro 2"
+  },
+  "0019_SPIDY_mot__0501": {
+    "category": "combo",
+    "label": "Combo de socos"
+  },
+  "0019_SPIDY_mot__0502": {
+    "category": "combo",
+    "label": "Combo"
+  },
+  "0019_SPIDY_mot__0503": {
+    "category": "ataque",
+    "label": "Arremesso/queda"
+  },
+  "0019_SPIDY_mot__0504": {
+    "category": "combo",
+    "label": "Combo acrobático"
+  },
+  "0019_SPIDY_mot__0520": {
+    "category": "ataque",
+    "label": "Ataque aéreo"
+  },
+  "0019_SPIDY_mot__0570": {
+    "category": "salto",
+    "label": "Salto 2"
+  },
+  "0019_SPIDY_mot__0571": {
+    "category": "salto",
+    "label": "Salto com ataque"
+  },
+  "0019_SPIDY_mot__0572": {
+    "category": "salto",
+    "label": "Salto 3"
+  },
+  "0019_SPIDY_mot__0580": {
+    "category": "salto",
+    "label": "Mergulho"
+  },
+  "0019_SPIDY_mot__0581": {
+    "category": "referencia",
+    "label": "T-Pose de referência"
+  },
+  "0019_SPIDY_mot__0582": {
+    "category": "salto",
+    "label": "Queda e pouso 3"
+  },
+  "0019_SPIDY_mot__0600": {
+    "category": "ataque",
+    "label": "Tiro de teia"
+  },
+  "0019_SPIDY_mot__0601": {
+    "category": "ataque",
+    "label": "Ataque médio"
+  },
+  "0019_SPIDY_mot__0602": {
+    "category": "ataque",
+    "label": "Ataque médio 2"
+  },
+  "0019_SPIDY_mot__0610": {
+    "category": "ataque",
+    "label": "Ataque 2"
+  },
+  "0019_SPIDY_mot__0611": {
+    "category": "ataque",
+    "label": "Ataque 3"
+  },
+  "0019_SPIDY_mot__0620": {
+    "category": "ataque",
+    "label": "Tiro de teia 2"
+  },
+  "0019_SPIDY_mot__0630": {
+    "category": "combo",
+    "label": "Combo de chutes"
+  },
+  "0019_SPIDY_mot__0640": {
+    "category": "ataque",
+    "label": "Ataque aéreo 2"
+  },
+  "0019_SPIDY_mot__0700": {
+    "category": "rastejo",
+    "label": "Rastejo"
+  },
+  "0019_SPIDY_mot__0701": {
+    "category": "rastejo",
+    "label": "Rastejo longo"
+  },
+  "0019_SPIDY_mot__0950": {
+    "category": "referencia",
+    "label": "Bind (ossos de teia)"
+  },
+  "0019_SPIDY_mot__0951": {
+    "category": "referencia",
+    "label": "Bind (ossos de teia 2)"
+  },
+  "0019_SPIDY_mot__0952": {
+    "category": "referencia",
+    "label": "Bind (ossos de teia 3)"
+  },
+  "0019_SPIDY_mot__0960": {
+    "category": "referencia",
+    "label": "Bind (ossos de teia 4)"
+  },
+  "0019_SPIDY_mot__0961": {
+    "category": "referencia",
+    "label": "Bind (ossos de teia 5)"
+  },
+  "0019_SPIDY_mot__0962": {
+    "category": "referencia",
+    "label": "Bind (ossos de teia 6)"
+  },
+  "0019_SPIDY_mot__0963": {
+    "category": "referencia",
+    "label": "Bind (ossos de teia 7)"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "format": "mua3_vfx_action_map_v1",
+  "characters": {
+    "spiderman": {
+      "representativeModel": "spiderman",
+      "modelIds": [
+        "spiderman",
+        "spiderman_cos02"
+      ],
+      "clipCount": 66
+    },
+    "wolverine": {
+      "representativeModel": "wolverine",
+      "modelIds": [
+        "wolverine"
+      ],
+      "clipCount": 73
+    },
+    "iron_man": {
+      "representativeModel": "iron_man",
+      "modelIds": [
+        "iron_man"
+      ],
+      "clipCount": 83
+    },
+    "america": {
+      "representativeModel": "america",
+      "modelIds": [
+        "america"
+      ],
+      "clipCount": 61
+    },
+    "hulk": {
+      "representativeModel": "hulk",
+      "modelIds": [
+        "hulk"
+      ],
+      "clipCount": 73
+    },
+    "thor": {
+      "representativeModel": "thor",
+      "modelIds": [
+        "thor"
+      ],
+      "clipCount": 72
+    },
+    "deadpool": {
+      "representativeModel": "deadpool",
+      "modelIds": [
+        "deadpool"
+      ],
+      "clipCount": 75
+    },
+    "venom": {
+      "representativeModel": "venom",
+      "modelIds": [
+        "venom"
+      ],
+      "clipCount": 77
+    },
+    "hawkeye": {
+      "representativeModel": "hawkeye",
+      "modelIds": [
+        "hawkeye"
+      ],
+      "clipCount": 62
+    },
+    "wasp": {
+      "representativeModel": "wasp",
+      "modelIds": [
+        "wasp"
+      ],
+      "clipCount": 82
+    },
+    "vision": {
+      "representativeModel": "vision",
+      "modelIds": [
+        "vision"
+      ],
+      "clipCount": 3
+    },
+    "widow": {
+      "representativeModel": "widow",
+      "modelIds": [
+        "widow"
+      ],
+      "clipCount": 59
+    },
+    "falcon": {
+      "representativeModel": "falcon",
+      "modelIds": [
+        "falcon"
+      ],
+      "clipCount": 77
+    },
+    "panther": {
+      "representativeModel": "panther",
+      "modelIds": [
+        "panther"
+      ],
+      "clipCount": 69
+    }
+  },
+  "actors": {},
+  "effects": {}
+}
