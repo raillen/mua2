@@ -1,0 +1,301 @@
+// Focused regressions for VFX timeline, child effects, fallbacks and runtime safety.
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as THREE from '../vendor/three.module.js';
+import {
+  VfxRuntime,
+  filterEffectPrimitives,
+  mergeRecreatedEffects,
+  normalizeEffect,
+  resolveBlendMode,
+} from '../src/vfx.js';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const viewerRoot = resolve(here, '..');
+
+let assertions = 0;
+function check(condition, message) {
+  assertions += 1;
+  if (!condition) throw new Error(message);
+}
+
+function primitive(overrides = {}) {
+  return {
+    type: 3,
+    typeName: 'FXPRIM_TYPE_SPRITE',
+    count: 1,
+    life: 1,
+    delay: 0,
+    rqSize: [0, 0, 1, 0, 100],
+    rqAlpha: [0, 0, 1, 0, 1],
+    rqLength: [0, 0, 1, 0, 100],
+    colors: { start1: '0xffffffff', mid1: '0xffffffff', end1: '0xffffffff' },
+    blendMode: 1,
+    shaderTextures: ['procedural:glow'],
+    flags: { primitive: '0x00000000', primitive2: '0x00000000', spawn: '0x00000000' },
+    renderFlags: {},
+    ...overrides,
+  };
+}
+
+function effect(primitives, overrides = {}) {
+  return {
+    id: 'test/effect',
+    path: 'test/effect.igz',
+    name: 'Test effect',
+    category: 'test',
+    character: null,
+    modelIds: [],
+    textures: [],
+    status: 'decoded',
+    unsupported: [],
+    definition: {
+      templates: [{ loopTime: 1, randLoopTime: 0, persistLoop: 0, poolID: 0 }],
+      primitives,
+    },
+    ...overrides,
+  };
+}
+
+function makeRuntime(options = {}) {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 1.5, 0.1, 100);
+  camera.position.set(0, 1.2, 4);
+  camera.lookAt(0, 1, 0);
+  camera.updateMatrixWorld(true);
+  const actor = new THREE.Group();
+  const bone = new THREE.Bone();
+  bone.name = 'Bip01 Spine2';
+  bone.position.set(0, 1.1, 0);
+  actor.add(bone);
+  scene.add(actor);
+  const texture = new THREE.Texture();
+  texture.image = { width: 256, height: 256 };
+  const runtime = new VfxRuntime({
+    scene,
+    camera,
+    getModel: () => actor,
+    getAnimClips: () => null,
+    THREE,
+    ...options,
+  });
+  runtime.textureLoader = { load: () => texture };
+  runtime.textureMap = {};
+  runtime.effectsById = new Map();
+  return { scene, camera, actor, bone, texture, runtime };
+}
+
+// 1. Duration comes from resolved instances, including cloud life scaling.
+{
+  const { runtime } = makeRuntime();
+  runtime.setEffect(effect([primitive({
+    type: 2,
+    typeName: 'FXPRIM_TYPE_PARTICLE_CLOUD',
+    count: 2,
+    delay: 0.5,
+    life: 1,
+    particleSpawnTime: 2,
+    particleTravelTime: 1,
+    particleLifeScale: 2,
+  })]));
+  const end = runtime.runners[0].getEndTime();
+  check(runtime.duration === end, 'Runtime duration must equal the resolved runner end');
+  check(end >= 2.5 && end <= 4.5, `Cloud duration ignored spawn/travel/life scale: ${end}`);
+  runtime.stop();
+}
+
+// 2. Zero count/life and short template loops keep their authored meaning.
+{
+  const { runtime } = makeRuntime();
+  runtime.setEffect(effect([primitive({ count: 0, life: 0 })], {
+    definition: {
+      templates: [{ loopTime: 0.1, randLoopTime: 0, persistLoop: 0, poolID: 0 }],
+      primitives: [primitive({ count: 0, life: 0 })],
+    },
+  }));
+  check(runtime.loopTime === 0.1, `Short loop was stretched: ${runtime.loopTime}`);
+  runtime.update(0.05);
+  let visible = 0;
+  runtime.root.traverse((obj) => { if (obj.isMesh && obj.visible && obj.geometry.drawRange.count > 0) visible += 1; });
+  check(visible === 0, 'count=0 primitive became visible');
+  runtime.stop();
+}
+
+// 3. fxLevel must not show explicitly masked primitives when none match.
+{
+  const masked = primitive({ flags: { primitive: '0x01000000', primitive2: '0x00000000', spawn: '0x00000000' } });
+  check(filterEffectPrimitives([masked], { fxLevel: 1 }).length === 0, 'All-masked fxLevel fell back to visible');
+}
+
+// 4. Child effect IDs normalize and children hide recursively at completion.
+{
+  const { runtime } = makeRuntime();
+  const parent = effect([primitive({
+    life: 0.1,
+    rvOrigin: [10, 0, 0],
+    deathFx: 'CHAR/TEST/CHILD.IGZ',
+  })], { id: 'test/parent', path: 'test/parent.igz' });
+  const child = effect([primitive({ life: 0.2, rqSize: [0, 0, 0.5, 0, 10] })], {
+    id: 'char/test/child',
+    path: 'char/test/child.igz',
+  });
+  runtime.effectsById = new Map([[child.id, child]]);
+  runtime.setEffect(parent);
+  check(runtime.runners[0].childRunners.length === 1, 'Case/path-normalized deathFx did not resolve');
+  runtime.update(0.2);
+  check(runtime.runners[0].childRunners[0].runner.mesh.position.x > 0.1, 'Death child did not inherit the emitter endpoint');
+  runtime.update(1.1);
+  check(!runtime.isPlaying, 'Runtime did not finish after parent and death child');
+  check(runtime.runners[0].childRunners[0].runner.mesh.visible === false, 'Child mesh remained visible after completion');
+  runtime.stop();
+}
+
+// 5. Non-finite delta cannot poison the timeline or geometry.
+{
+  const { runtime } = makeRuntime();
+  runtime.setEffect(effect([primitive({ rvVelocity: [10, 0, 0] })]));
+  runtime.update(Number.NaN);
+  check(runtime.elapsed === 0, 'NaN delta changed elapsed');
+  runtime.update(0.1);
+  const positions = runtime.runners[0].mesh.geometry.attributes.position.array;
+  check(Array.from(positions).every(Number.isFinite), 'NaN delta contaminated geometry');
+  runtime.stop();
+}
+
+// 6. A paused authentic animation freezes its VFX instead of free-running.
+{
+  const action = { time: 0.5, getClip: () => ({ name: 'attack' }) };
+  const { runtime } = makeRuntime({
+    getCurrentAction: () => action,
+    getAnimClips: () => ({ attack: {} }),
+    getAnimPlaying: () => false,
+  });
+  runtime.setEffect(effect([primitive()]), { binding: { compatible: true, clip: 'attack', triggerTime: 0, anchorMode: 'model' } });
+  runtime.elapsed = 0.5;
+  runtime.update(0.1);
+  check(runtime.elapsed === 0.5, `Paused animation advanced VFX to ${runtime.elapsed}`);
+  runtime.stop();
+}
+
+// 7. Blend modes follow the documented enum contract.
+{
+  const mock = { AdditiveBlending: 201, MultiplyBlending: 204, SubtractiveBlending: 205, NormalBlending: 200 };
+  check(resolveBlendMode(2, mock) === mock.MultiplyBlending, 'Mode 2 must multiply');
+  check(resolveBlendMode(4, mock) === mock.AdditiveBlending, 'Mode 4 distortion approximation must be additive');
+}
+
+// 8. Full texture paths win over colliding basenames; missing assets get semantic recreations.
+{
+  const { runtime } = makeRuntime();
+  runtime.textureMap = {
+    'textures/nextgen/fire4.tga': 'assets/vfx/textures/correct.png',
+    'fire4.tga': 'assets/vfx/textures/wrong.png',
+  };
+  check(runtime.resolveTexturePath(['textures/nextgen/fire4.tga']) === 'assets/vfx/textures/correct.png', 'Basename collision chose the wrong texture');
+  check(runtime.resolveTexturePath(['textures/flame2.tga']) === 'procedural:flame', 'Missing flame texture did not use procedural recreation');
+  check(runtime.resolveTexturePath(['textures/shckbnd4.tga']) === 'procedural:lightning', 'Missing shock texture did not use procedural recreation');
+}
+
+// 9. Screen sprites are parented to the scene, not the world-anchored effect root.
+{
+  const { scene, runtime } = makeRuntime();
+  runtime.setEffect(effect([primitive({ type: 24, typeName: 'FXPRIM_TYPE_SCREEN_SPRITE' })]));
+  check(runtime.runners[0].screenSpace === true, 'SCREEN_SPRITE was not marked screen-space');
+  check(runtime.runners[0].mesh.parent === scene, 'SCREEN_SPRITE was parented to the effect root');
+  runtime.stop();
+}
+
+// 10. timeToAct is honored when actOnTime is set.
+{
+  const { runtime } = makeRuntime();
+  runtime.setEffect(effect([primitive({
+    type: 12,
+    typeName: 'FXPRIM_TYPE_HAVOKMODEL',
+    timeToAct: 0.3,
+    renderFlags: { actOnTime: true },
+  })]));
+  check(runtime.runners[0].delay === 0.3, `timeToAct ignored: ${runtime.runners[0].delay}`);
+  runtime.stop();
+}
+
+// 11. Sound variants are selected and the owned audio stops at primitive death.
+{
+  const { runtime } = makeRuntime();
+  const calls = [];
+  let paused = false;
+  runtime.playSound = (bank, name) => {
+    calls.push({ bank, name });
+    return { pause: () => { paused = true; } };
+  };
+  runtime.setEffect(effect([primitive({
+    type: 21,
+    typeName: 'FXPRIM_TYPE_SOUND',
+    life: 0.1,
+    soundBank: 'test_bank',
+    soundName: 'base',
+    soundVariants: ['variant_a', 'variant_b'],
+  })]));
+  const runner = runtime.runners[0];
+  runner.update(0.05, 0.05);
+  check(calls.length === 1 && calls[0].name.startsWith('variant_'), 'Decoded sound variant was not selected');
+  runner.update(0.2, 0.1);
+  check(paused, 'Sound was not stopped when its primitive ended');
+  runtime.stop();
+}
+
+// 12. Recreated combat effects only replace empty/missing authentic entries.
+{
+  const authentic = JSON.parse(gunzipSync(readFileSync(join(viewerRoot, 'assets/vfx/effects.json.gz'))).toString('utf8')).effects.map(normalizeEffect);
+  const overlay = JSON.parse(readFileSync(join(viewerRoot, 'assets/vfx/recreated.json'), 'utf8'));
+  const merged = mergeRecreatedEffects(authentic, overlay.effects);
+  const authenticDecoded = new Set(authentic.filter((entry) => entry.status === 'decoded').map((entry) => entry.id));
+  check(overlay.format === 'mua2-vfx-recreated-v1', 'Recreation overlay format mismatch');
+  check(overlay.effects.length >= 60, `Expected broad combat recovery, got ${overlay.effects.length}`);
+  check(overlay.effects.every((entry) => entry.recreated && entry.definition.primitives.length > 0), 'Recreation lacks provenance or primitives');
+  check(overlay.effects.every((entry) => !authenticDecoded.has(entry.id)), 'Recreation attempted to replace a decoded authentic effect');
+  check(merged.length === authentic.length + overlay.effects.filter((entry) => !authentic.some((item) => item.id === entry.id)).length, 'Merged catalog count mismatch');
+
+  const recovered = merged.find((entry) => entry.id === 'char/shared/shared_f_dc_charge_loop');
+  check(Boolean(recovered?.recreated), 'Shared fusion charge loop was not recovered');
+  const { scene, bone, runtime } = makeRuntime();
+  runtime.setEffect(recovered);
+  runtime.update(0.2);
+  check(runtime.isPlaying && runtime.runners.length > 0, 'Recovered fusion charge loop did not start');
+  runtime.stop();
+
+  for (const raw of overlay.effects) {
+    const recreatedEffect = normalizeEffect(raw);
+    runtime.setEffect(recreatedEffect);
+    runtime.pause();
+    runtime.syncAnimation = false;
+    runtime.isPlaying = true;
+    let sawVisible = false;
+    runtime.elapsed = 0;
+    for (let step = 0; step < 24; step += 1) {
+      const time = step * 0.1;
+      bone.position.set(Math.sin(time * 8) * 0.5, 1.1 + Math.cos(time * 6) * 0.2, Math.sin(time * 5) * 0.3);
+      bone.updateMatrixWorld(true);
+      runtime.update(0.1);
+      scene.traverse((obj) => {
+        if (obj.visible && ((obj.isMesh && obj.geometry.drawRange.count > 0) || obj.isSprite || obj.isLight)) sawVisible = true;
+      });
+    }
+    check(sawVisible, `${recreatedEffect.id}: recreation never became visible`);
+    runtime.stop();
+  }
+}
+
+// 13. Missing source models receive semantic procedural meshes instead of 404s.
+{
+  const { runtime } = makeRuntime();
+  let loaded = null;
+  runtime.loadVfxModel('models/effects/hawkeye_arrow.igb', (model) => { loaded = model; });
+  check(Boolean(loaded) && loaded.children.length >= 2, 'Missing arrow model did not receive a procedural recreation');
+  let rubble = null;
+  runtime.loadVfxModel('models/chunks/unknown_rubble.igb', (model) => { rubble = model; });
+  check(Boolean(rubble) && rubble.children.length === 1, 'Missing chunk model did not receive a procedural recreation');
+}
+
+console.log(`VFX runtime regressions passed (${assertions} assertions)`);

@@ -11,8 +11,6 @@ Exports:
 """
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
-import io
 import json
 import os
 import re
@@ -20,12 +18,11 @@ import shutil
 import struct
 import subprocess
 import sys
-import tempfile
 import time
-import wave
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any
 
 # Add script directory to sys.path for mua2_glb import
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -34,6 +31,38 @@ if SCRIPT_DIR not in sys.path:
 
 from mua2_glb import export_glb  # type: ignore
 from vfx_decode import CATALOG_FILENAME, load_effects_catalog
+
+# Semantic aliases for samples whose in-game event name differs from the
+# exported FMOD sample name. Targets are existing files, never synthetic audio.
+SOUND_ALIASES: dict[str, dict[str, str]] = {
+    "fusion": {
+        "fusion_shared_beam_loop": "fusion_shared_beam_loop_v5",
+        "fusion_beamsplit_loop": "fusion_beamsplit_loop_end",
+        "fusion_tornado_twister": "fusion_tornado_attack_loop",
+        "raincards_explosion_2d": "gambit_power_raincards_explosion_2d",
+    },
+    "fx_bullet_riccochet_bank": {"bullet_ricochet": "ironman_power_bullet_ricochet"},
+    "fx_explosion_generic_concussive_bank": {"die_explosion_generic_concussive": "die_explosion_generic_concussive_02"},
+    "fx_victimonfire_bank": {"fx_victimonfireloop": "victimonfireloop"},
+    "fx_grenade_explode_bank": {"grenade_explode": "latverian_agent_grenade_explode"},
+    "fx_boost_bank": {"boost_ofense": "fx_offense", "boost_defense": "fx_defense"},
+    "fx_nanite_nick_fury_charge_up": {"apparition": "nanitenickfury_apparition"},
+    "fx_lucia_gas_turret_fire": {
+        "gassy_tell": "fx_pny3_telegraph_gassy_tell",
+        "gassy_fire": "fx_pny3_telegraph_gassy_fire",
+    },
+    "nanite": {"nanite_pod_impact": "fx_nanite_pod_impact", "nanite_pod_tell": "fx_nanite_pod_tell"},
+    "fx_electric_impact_bank": {"electric_impact": "ironman_power_photon_blast_impact"},
+    "fx_songbird_powers_bank": {"fusion_specific_songbird_alleyoop_start": "sbird_sonicorbs_vfx"},
+    "fx_fire_loop_bank": {"flameloop": "humantorch_pwr1_flameloop"},
+    "penance_bank": {"fusion_specific_penance_absorbenergy": "back_in_black_start"},
+    "storm_bank": {"fusion_specific_storm_twister": "fusion_specific_stormtwister_loop_2d"},
+    "fx_moltenman_fire_bank": {"moltenman_fire_loop": "humantorch_pwr1_flameloop"},
+    "fx_tankbot_laserbeam_bank": {"blank_loop": "tankbot_laser_loop"},
+    "humantorch_bank": {"fusion_shared_beam_loop": "humantorch_fire_loop_a"},
+    "greengoblin_bank": {"fusion_specific_goblin_glidergrapplehook": "fusion_specific_goblin_grapplehook"},
+    "fx_metal_a_impact_bank": {"metal_impact": "capam_pwr4_impact"},
+}
 
 
 @dataclass
@@ -48,7 +77,7 @@ class FSB5Sample:
     sample_count: int
 
 
-def parse_fsb5_block(data: bytes, pos: int) -> Optional[Tuple[FSB5Sample, int]]:
+def parse_fsb5_block(data: bytes, pos: int) -> tuple[FSB5Sample, int] | None:
     """Parse one FSB5 block starting at data[pos].
 
     Returns (sample, next_pos) on success, or None on failure.
@@ -67,7 +96,7 @@ def parse_fsb5_block(data: bytes, pos: int) -> Optional[Tuple[FSB5Sample, int]]:
 
     # Header size: version 1 is 60 bytes, version 0 is 64 bytes.
     candidate_header_sizes = [60 if ver == 1 else 64]
-    sample_info: Optional[FSB5Sample] = None
+    sample_info: FSB5Sample | None = None
     consumed_length = 0
 
     for h_size in candidate_header_sizes:
@@ -121,12 +150,12 @@ def parse_fsb5_block(data: bytes, pos: int) -> Optional[Tuple[FSB5Sample, int]]:
     return sample_info, pos + consumed_length
 
 
-def extract_fsb5_samples(pak_path: str) -> List[FSB5Sample]:
+def extract_fsb5_samples(pak_path: str) -> list[FSB5Sample]:
     """Extract all individual FSB5 samples from a .pak file without concatenating."""
     with open(pak_path, "rb") as f:
         data = f.read()
 
-    samples: List[FSB5Sample] = []
+    samples: list[FSB5Sample] = []
     pos = 0
     while True:
         idx = data.find(b"FSB5", pos)
@@ -159,7 +188,7 @@ def decode_fsb_sample_to_wav(
         "-c:a", "pcm_s16le",
         str(wav_path),
     ]
-    res = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True)
+    res = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, check=False)
     if res.returncode == 0 and wav_path.exists() and wav_path.stat().st_size > 0:
         return
 
@@ -172,7 +201,7 @@ def decode_fsb_sample_to_wav(
         "-c:a", "pcm_s16le",
         str(wav_path),
     ]
-    res2 = subprocess.run(pipe_cmd, input=data * 2, capture_output=True)
+    res2 = subprocess.run(pipe_cmd, input=data * 2, capture_output=True, check=False)
     if res2.returncode != 0 or not wav_path.exists() or wav_path.stat().st_size == 0:
         err = res2.stderr.decode("utf-8", errors="ignore") or res.stderr.decode("utf-8", errors="ignore")
         raise RuntimeError(f"Failed to decode {mp3_path} to {wav_path}: {err}")
@@ -186,6 +215,14 @@ def normalize_ref(ref: str) -> str:
     return clean
 
 
+def add_model_aliases(model_map: dict[str, str], clean_base: str, asset_path: str) -> None:
+    """Register the path variants emitted by Alchemy model references."""
+    for prefix in ("", "models/"):
+        model_map[f"{prefix}{clean_base}"] = asset_path
+        model_map[f"{prefix}{clean_base}.igb"] = asset_path
+        model_map[f"{prefix}{clean_base}.igz"] = asset_path
+
+
 def build_vfx_assets(
     work_dir: str = "_work",
     viewer_dir: str = "mua2-viewer",
@@ -193,7 +230,7 @@ def build_vfx_assets(
     force_models: bool = False,
     force_decode: bool = False,
     verbose: bool = True,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Execute batch extraction of VFX models and FSB5 sounds and build runtime maps."""
     t_start = time.time()
     work_path = Path(work_dir).resolve()
@@ -215,8 +252,8 @@ def build_vfx_assets(
     effects_data = load_effects_catalog(effects_json_path)
 
     # Gather modelRef, soundBank, soundName from effects catalog
-    catalog_model_refs: Set[str] = set()
-    catalog_sound_pairs: Set[Tuple[str, Optional[str]]] = set()
+    catalog_model_refs: set[str] = set()
+    catalog_sound_pairs: set[tuple[str, str | None]] = set()
     for eff in effects_data.get("effects", []):
         for prim in eff.get("definition", {}).get("primitives", []):
             m = prim.get("modelRef")
@@ -228,7 +265,7 @@ def build_vfx_assets(
                 catalog_sound_pairs.add((sb, sn))
 
     # 2. Load character model catalog for character modelRef resolution
-    char_models_map: Dict[str, str] = {}
+    char_models_map: dict[str, str] = {}
     if models_json_path.exists():
         with open(models_json_path, "r", encoding="utf-8") as f:
             models_meta = json.load(f)
@@ -249,9 +286,24 @@ def build_vfx_assets(
                     char_models_map[f"{cid}.igb"] = clean_file
                     char_models_map[f"{cid}.igz"] = clean_file
 
+    # Reuse the complete scenery/prop exports before creating duplicate VFX GLBs.
+    # The same IGZ assets are referenced by combat effects as models/chunks/*,
+    # models/weapons/* and other world-model paths.
+    existing_asset_aliases: dict[str, str] = {}
+    for asset_root in (viewer_path / "assets" / "scenery", viewer_path / "assets" / "props"):
+        if not asset_root.is_dir():
+            continue
+        for glb in asset_root.glob("**/*.glb"):
+            rel = glb.relative_to(asset_root).with_suffix("").as_posix()
+            web_path = glb.relative_to(viewer_path).as_posix()
+            for prefix in ("", "models/"):
+                for suffix in ("", ".igb", ".igz"):
+                    existing_asset_aliases[f"{prefix}{rel}{suffix}"] = web_path
+
     # 3. Export VFX Meshes (GLB)
     igz_effects_dir = work_path / "igz" / "effects"
-    exported_glbs: Dict[str, str] = {}  # relative igz path -> web asset path
+    exported_glbs: dict[str, str] = {}  # relative igz path -> web asset path
+    skipped_models: list[dict[str, str]] = []
     effect_igz_files = sorted(igz_effects_dir.glob("**/*.igz"))
 
     for igz_file in effect_igz_files:
@@ -273,10 +325,36 @@ def build_vfx_assets(
         rel_igz_clean = f"effects/{rel_to_effects.with_suffix('.igz').as_posix()}"
         exported_glbs[rel_igz_clean] = glb_rel_path
 
+    # Actor archives also carry effect meshes (Gambit cards, Iron Fist glow,
+    # Venom tentacles, apparitions, etc.). They were outside the original scan.
+    actor_effects_dir = work_path / "igz_actors" / "effects"
+    actor_effect_igz_files = sorted(actor_effects_dir.glob("**/*.igz"))
+    effect_igz_files.extend(actor_effect_igz_files)
+    for igz_file in actor_effect_igz_files:
+        rel_to_effects = igz_file.relative_to(actor_effects_dir)
+        glb_rel_path = f"assets/vfx/models/actor_effects/{rel_to_effects.with_suffix('.glb').as_posix()}"
+        out_glb = viewer_path / glb_rel_path
+        out_glb.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            if force_models or not out_glb.exists() or out_glb.stat().st_size == 0:
+                export_glb(
+                    actor_path=str(igz_file),
+                    out_path=str(out_glb),
+                    name=igz_file.stem,
+                    skeleton=False,
+                    normalize=normalize_scale,
+                )
+        except (OSError, ValueError, KeyError, RuntimeError, struct.error, IndexError, TypeError, SystemExit) as error:
+            skipped_models.append({'source': str(igz_file), 'reason': str(error), 'error_type': type(error).__name__})
+            continue
+        rel_igz_clean = f"effects/{rel_to_effects.with_suffix('.igz').as_posix()}"
+        exported_glbs.setdefault(rel_igz_clean, glb_rel_path)
+        exported_glbs[f"actor_effects/{rel_to_effects.with_suffix('.igz').as_posix()}"] = glb_rel_path
+
     # Build model_map.json contract
-    model_map: Dict[str, str] = {}
+    model_map: dict[str, str] = dict(existing_asset_aliases)
     mapped_models_count = 0
-    unmapped_models: List[str] = []
+    unmapped_models: list[str] = []
 
     # Map character models
     for k, v in char_models_map.items():
@@ -285,12 +363,7 @@ def build_vfx_assets(
     # Map exported effect models
     for rel_igz, asset_path in exported_glbs.items():
         clean_base = rel_igz[:-4]  # remove .igz
-        model_map[clean_base] = asset_path
-        model_map[f"{clean_base}.igb"] = asset_path
-        model_map[f"{clean_base}.igz"] = asset_path
-        model_map[f"models/{clean_base}"] = asset_path
-        model_map[f"models/{clean_base}.igb"] = asset_path
-        model_map[f"models/{clean_base}.igz"] = asset_path
+        add_model_aliases(model_map, clean_base, asset_path)
 
     # Check resolution for all catalog modelRefs
     for m in sorted(catalog_model_refs):
@@ -323,7 +396,7 @@ def build_vfx_assets(
     pak_files = {p.stem.lower(): p for p in pak_dir.glob("*.pak")}
 
     # Determine which banks are required for VFX
-    required_banks: Set[str] = set()
+    required_banks: set[str] = set()
     for sb, _ in catalog_sound_pairs:
         clean_sb = sb.lower().strip()
         if clean_sb in pak_files:
@@ -333,10 +406,10 @@ def build_vfx_assets(
         elif clean_sb.endswith("_bank") and clean_sb[:-5] in pak_files:
             required_banks.add(clean_sb[:-5])
 
-    sound_map: Dict[str, Dict[str, str]] = {}
+    sound_map: dict[str, dict[str, str]] = {}
     total_sounds_extracted = 0
-    missing_banks: Set[str] = set()
-    decode_tasks: List[Tuple[Path, Path, bytes, int]] = []
+    missing_banks: set[str] = set()
+    decode_tasks: list[tuple[Path, Path, bytes, int]] = []
 
     for sb, _ in catalog_sound_pairs:
         clean_sb = sb.lower().strip()
@@ -358,7 +431,7 @@ def build_vfx_assets(
         bank_out_dir = vfx_sounds_dir / bank_stem
         bank_out_dir.mkdir(parents=True, exist_ok=True)
 
-        bank_dict: Dict[str, str] = {}
+        bank_dict: dict[str, str] = {}
         for s in samples:
             out_mp3_name = f"{s.name}.mp3"
             out_wav_name = f"{s.name}.wav"
@@ -402,10 +475,23 @@ def build_vfx_assets(
             for f in futures:
                 f.result()
 
+    for bank, aliases in SOUND_ALIASES.items():
+        bank_keys = {bank}
+        if bank.endswith("_bank"):
+            bank_keys.add(bank[:-5])
+        for bank_key in bank_keys:
+            bank_data = sound_map.get(bank_key)
+            if not bank_data:
+                continue
+            for alias, target in aliases.items():
+                if target in bank_data:
+                    bank_data.setdefault(alias, bank_data[target])
+
     with open(sound_map_path, "w", encoding="utf-8") as f:
         json.dump(sound_map, f, indent=2, sort_keys=True)
 
     elapsed = round(time.time() - t_start, 2)
+    unique_glbs = len(set(exported_glbs.values()))
     summary = {
         "status": "success",
         "elapsed_seconds": elapsed,
@@ -417,7 +503,8 @@ def build_vfx_assets(
         },
         "models": {
             "effect_igz_scanned": len(effect_igz_files),
-            "glbs_exported": len(exported_glbs),
+            "glbs_exported": unique_glbs,
+            "models_skipped": skipped_models,
             "model_map_entries": len(model_map),
             "output_dir": str(vfx_models_dir.relative_to(viewer_path)),
         },
@@ -433,7 +520,7 @@ def build_vfx_assets(
 
     if verbose:
         print(f"=== VFX Assets Export Summary ({elapsed}s) ===")
-        print(f"Models: {len(exported_glbs)} effect GLBs exported to {vfx_models_dir}")
+        print(f"Models: {unique_glbs} effect GLBs exported to {vfx_models_dir}")
         print(f"Model Map: {len(model_map)} entries (resolved {mapped_models_count}/{len(catalog_model_refs)} effect refs)")
         print(f"Sounds: {total_sounds_extracted} MP3s extracted, {len(decode_tasks)} decoded ({total_sounds_extracted} total WAVs) across {len(required_banks)} banks")
         print(f"Sound Map: {len(sound_map)} bank mappings generated")

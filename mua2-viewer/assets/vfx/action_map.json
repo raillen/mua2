@@ -3624,7 +3624,7 @@
   ],
   "dataBin": "_work/extracted/data.bin",
   "dataBinSha256": "670af1e4e25616949d5fd57ea875dad65e048cd7510e885fc3e77b2540972c47",
-  "catalogSha256": "e4d9b81c9a6368357101b6d5416d1a99b15924be60d439dece07a9de0eb7d497",
+  "catalogSha256": "772544cc3afb52c606a9d430e0c361c1fdb7f855ff1ad145a07bd40bd5e2963d",
   "modelsSha256": "b3a54709127e37b28c264237c2512ce00786defd32679ead4f0ef62007920061",
   "animIndexSha256": "1a7d0f9c9cff3c4d47113ddb51591eefff3aac58a3b80d8245a20cc40911f8e6"
  },
@@ -4158,7 +4158,7 @@
   "interact_spider_woman_victim": {
    "actor": null,
    "nodes": 2,
-   "effects": 4,
+   "effects": 5,
    "sha256": "adce05a0b891bfa4815be4a3d0b0fd0c2974d6a130f955dfa1b97ebc1daff2fc",
    "sourcePath": "fightstyles/interact_spider_woman_victim.muc",
    "sourceSha256": "adce05a0b891bfa4815be4a3d0b0fd0c2974d6a130f955dfa1b97ebc1daff2fc"
@@ -4590,7 +4590,7 @@
   "daredevil_fusionmanjectile3": {
    "actor": "daredevil",
    "nodes": 6,
-   "effects": 2,
+   "effects": 3,
    "sha256": "5fe874d3946296ff686e2e3331bdabd934913aca6ad8fd3d4d6da6db34b8b63d",
    "sourcePath": "fusion/daredevil/daredevil_fusionmanjectile3.muc",
    "sourceSha256": "5fe874d3946296ff686e2e3331bdabd934913aca6ad8fd3d4d6da6db34b8b63d"
@@ -61038,6 +61038,33 @@
     "effectSourcePath": "fusion/daredevil/daredevil_fusionmanjectile.muc",
     "effectSourceSha256": "8c225d2ed513a5e2e809087b2913d0260dd7b9d3268509c368d8fd8dd42b4b56",
     "effectObject": "ents_daredevil_ddevil_f_fb_throw_proj_mEntity",
+    "effectField": "_loopFx",
+    "fxLevel": 1
+   },
+   {
+    "ps": "daredevil_fusionmanjectile3",
+    "actor": "daredevil",
+    "node": "fusion_manjectile_thrown3",
+    "animEnum": "EA_FUSION_MANJECTILE_THROWN3",
+    "clip": "fusion_manjectile_thrown3",
+    "time": null,
+    "sourceTime": -1.0,
+    "persistent": false,
+    "kind": "entity_loop",
+    "timing": "entity_event",
+    "recipient": "projectile",
+    "trigger": "FusionManjectileThrown3_triggers_12",
+    "effectCharacter": "daredevil",
+    "bolt": null,
+    "bone": null,
+    "boneCandidates": [],
+    "anchor": null,
+    "boltResolved": false,
+    "sourcePath": "fusion/daredevil/daredevil_fusionmanjectile3.muc",
+    "sourceSha256": "5fe874d3946296ff686e2e3331bdabd934913aca6ad8fd3d4d6da6db34b8b63d",
+    "effectSourcePath": "fusion/daredevil/daredevil_fusionmanjectile3.muc",
+    "effectSourceSha256": "5fe874d3946296ff686e2e3331bdabd934913aca6ad8fd3d4d6da6db34b8b63d",
+    "effectObject": "ents_daredevil_ddevil_f_fb_throw3_proj_mEntity",
     "effectField": "_loopFx",
     "fxLevel": 1
    },
@@ -204339,6 +204366,35 @@
     "effectField": "_loopFx"
    }
   ],
+  "char/spidwm/spidwm_grabsmash_victim": [
+   {
+    "ps": "interact_spider_woman_victim",
+    "actor": null,
+    "node": "Grab_Smash_Victim",
+    "animEnum": "EA_VICTIM1",
+    "clip": null,
+    "time": 0.88,
+    "sourceTime": 0.88,
+    "persistent": false,
+    "kind": "effect",
+    "timing": "trigger",
+    "recipient": "target",
+    "trigger": "effect",
+    "effectCharacter": "spiderwoman",
+    "bolt": null,
+    "bone": null,
+    "boneCandidates": [],
+    "anchor": null,
+    "boltResolved": false,
+    "sourcePath": "fightstyles/interact_spider_woman_victim.muc",
+    "sourceSha256": "adce05a0b891bfa4815be4a3d0b0fd0c2974d6a130f955dfa1b97ebc1daff2fc",
+    "effectSourcePath": "fightstyles/interact_spider_woman_victim.muc",
+    "effectSourceSha256": "adce05a0b891bfa4815be4a3d0b0fd0c2974d6a130f955dfa1b97ebc1daff2fc",
+    "effectObject": "effect",
+    "effectField": "mEffectName",
+    "fxLevel": 1
+   }
+  ],
   "char/spidwm/spidwm_p1_impact": [
    {
     "ps": "ps_spiderwoman",
@@ -247929,6 +247985,21 @@
     "anchor": null,
     "sourcePath": "entities/ents_daredevil.mua",
     "sourceSha256": "6b37b097f1768653b1a0634f12c92097445cee5de43db3c15872e3b18036d8de"
+   },
+   {
+    "entity": "ddevil_f_fb_throw3_proj_mEntity",
+    "entityType": "CProjectileEntity",
+    "field": "_loopFx",
+    "actor": null,
+    "clip": null,
+    "time": null,
+    "recipient": "projectile",
+    "timing": "entity_event",
+    "bone": null,
+    "boneCandidates": [],
+    "anchor": null,
+    "sourcePath": "entities/ents_daredevil.mua",
+    "sourceSha256": "6b37b097f1768653b1a0634f12c92097445cee5de43db3c15872e3b18036d8de"
    }
   ],
   "char/daredevil/daredevil_p3_power": [
@@ -259047,6 +259118,7 @@
   "char/spidwm/spidwm_blast": [
    "spiderwoman"
   ],
+  "char/spidwm/spidwm_grabsmash_victim": [],
   "char/spidwm/spidwm_p1_impact": [
    "spiderwoman"
   ],
@@ -259904,15 +259976,14 @@
   ]
  },
  "stats": {
-  "effectsWithActions": 1595,
-  "totalActionEntries": 7998,
+  "effectsWithActions": 1596,
+  "totalActionEntries": 8000,
   "standaloneEntityEffects": 347,
-  "unresolvedEffectRefs": 139,
-  "uniqueUnresolvedEffectRefs": 26,
+  "unresolvedEffectRefs": 137,
+  "uniqueUnresolvedEffectRefs": 24,
   "unresolvedEffectNames": {
    "char/character/character_f_dp_powera": 5,
    "char/character/character_f_dp_powerb": 5,
-   "char/dardevil/daredevil_f_fb_throw_proj": 1,
    "char/daredevil/daredevil_f_ao_up_power": 1,
    "char/fury/grabsmash": 4,
    "char/fury/p1_power": 3,
@@ -259932,7 +260003,6 @@
    "char/shared/shared_f_dc_charge_start": 1,
    "char/shared/shared_f_dc_charge_trans": 5,
    "char/songbird/songbird_fusiontargetrange_start": 9,
-   "char/spidwm/grabsmash_victim": 1,
    "char/ultrm/ultrm_p1_power": 1,
    "char/ultrm/ultrm_p2_power": 1,
    "char/ultrm/ultrm_special_death": 6

@@ -5,7 +5,7 @@
 - **Target Binary**: *Marvel: Ultimate Alliance 2* (PC / x64, 2016 re-release), `_work/extracted/Alliance.exe`
 - **Engine**: Alchemy Engine (Vicarious Visions / n-Space), File Container Version 6 (`IGZ\x01`)
 - **Asset Scope**: 5,333 effect files located in `_work/igz_effects/**/*.igz`
-- **Catalog Output**: `mua2-viewer/assets/vfx/effects.json.gz` (~1.8 MB comprimido de ~56 MB de JSON; o viewer descomprime no cliente)
+- **Catalog Output**: `mua2-viewer/assets/vfx/effects.json.gz` (~2.7 MB comprimido; o viewer descomprime no cliente)
 - **Catalog Format**: `mua2_vfx_catalog_v1`
 - **Scan Statistics**:
   - Total scanned: 5,333
@@ -13,7 +13,8 @@
   - Partial (isolated primitives or empty effect templates): 98
   - Metadata-only: 0
   - Errors: 0
-  - Textures exported (collision-free 16-hex hash): 518
+  - Textures exported (collision-free 16-hex hash): 1.229
+- **Combat recovery overlay**: 90 efeitos vazios/ausentes recriados em Three.js, sem substituir nenhum efeito decodificado autêntico.
 
 ---
 
@@ -393,8 +394,52 @@ Character directories under `_work/igz_effects/char/<name>/` map to exact 3D mod
 
 ---
 
-## 7. Verification & Conformance
+## 7. Runtime Corrections & Authored Recreations
+
+The 2026-11-27 attack/skill sweep confirmed that all 5.333 source files are cataloged, but found runtime and asset gaps. The following corrections are now covered by regression tests:
+
+- Timeline duration uses resolved instance end times, including `countVar`, particle spawn/travel variance and `particleLifeScale`.
+- Authored zero counts, zero life and short loops are preserved.
+- Death/interval child IDs normalize case and path; children hide recursively and death children inherit the emitter endpoint.
+- `timeToAct`, decoded model animation clips, model rotation axes and world-space collision planes are consumed.
+- Paused authentic animations freeze the VFX; non-finite deltas are ignored; camera shake is restored before early returns.
+- Full texture paths win over basename collisions.
+- Sound variants, sound lifetime/fade and procedural audio fallback are supported.
+- `SCREEN_SPRITE` uses screen space; HDR/post-process primitives use an explicit screen-flash approximation.
+- Native recreations are opt-in fallbacks only. Decoded effects are never silently replaced.
+
+### Asset recovery
+
+- VFX model export now scans `_work/igz/effects` and `_work/igz_actors/effects`.
+- Existing `assets/scenery` and `assets/props` GLBs are reused before duplicate export.
+- Model resolution increased from 202 to 998 of 1.184 unique references.
+- The remaining 186 references use semantic procedural meshes when no authentic GLB exists.
+- 149 primitive texture references remain unresolved; 63 have semantic procedural textures and the rest use the existing glow/thumbnail fallback.
+- 193 unique bank/sound pairs remain unresolved and use procedural Web Audio fallback.
+- Two literal action-name aliases were repaired: `dardevil` → `daredevil`, and `spidwm/grabsmash_victim` → `spidwm/spidwm_grabsmash_victim`.
+
+### Recreation overlay
+
+`assets/vfx/recreated.json` contains 90 authored Three.js definitions for empty or missing combat effects. It covers all 24 effect names still referenced by authentic actions but absent from the extracted catalog, plus empty attack/skill templates.
+
+The overlay is loaded separately and marked `recreated: true` in the UI. The merge refuses to replace any authentic effect whose status is `decoded`.
+
+## 8. Verification & Conformance
 
 - All 5,333 original MUA2 effects are cataloged in `effects.json.gz`.
-- Zero synthetic effect parameters were invented; unknown primitive types are flagged explicitly as `unknown_primitive_type_<id>` in `unsupported`.
-- Automated regression suite `mua2-viewer/tools/test_vfx_regression.py` validates fixup decoding, primitive decompilation, texture decompressors, catalog schema compliance, and thumbnail integrity.
+- All 5.333 original MUA2 effects remain cataloged in `effects.json.gz`.
+- Authentic decoding invents no parameters; unknown primitive types are flagged as `unknown_primitive_type_<id>`.
+- Authored recreations live only in `recreated.json` and are explicitly marked.
+- `test_vfx_regression.py` validates fixup decoding, primitive decompilation, texture decompressors, catalog schema, mapped assets and thumbnail integrity.
+- `test_vfx_runtime_regression.mjs` validates timeline, child effects, fallbacks, recreations and runtime safety.
+- `test_vfx_interpreter.mjs` executes 9 attack simulations and all 5.235 authentic decoded effects.
+- `test_vfx_native.mjs` validates the opt-in native fallback presets.
+- `vfx_audit.py` reports source coverage, unresolved assets and recreation safety.
+
+```bash
+python3 mua2-viewer/tools/test_vfx_regression.py
+python3 mua2-viewer/tools/vfx_audit.py
+node mua2-viewer/tools/test_vfx_runtime_regression.mjs
+node mua2-viewer/tools/test_vfx_interpreter.mjs
+node mua2-viewer/tools/test_vfx_native.mjs
+```

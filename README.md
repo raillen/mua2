@@ -1,10 +1,26 @@
-# Marvel Ultimate Alliance 2 — extração de assets + viewer three.js
+# Marvel Ultimate Alliance 2 e 3 — extração de assets + viewers three.js
 
 Este diretório contém o resultado da extração dos modelos 3D, texturas e
 efeitos do **Marvel: Ultimate Alliance 2 (PC, 2016)**, além de um viewer
-interativo em three.js.
+interativo em three.js. Também contém o pipeline e o site adaptado para
+**Marvel Ultimate Alliance 3: The Black Order (Switch, 2019)**.
 
-## Começar por aqui
+## MUA3 — teste com Spider-Man
+
+```bash
+cd mua3
+./start.sh
+# abra http://localhost:8089
+```
+
+O pipeline e o estado da extração estão em [`mua3/README.md`](mua3/README.md).
+Os arquivos brutos e decompilados do personagem ficam em `mua3/decompiled/spiderman/`.
+
+O teste já inclui o Spider-Man real com **222 ossos**, 26 texturas,
+66 animações decodificadas e 3 arquivos VFX catalogados sem reprodução. Os assets
+extraídos ficam fora do Git e não devem ser redistribuídos.
+
+## MUA2 — começar por aqui
 
 ```bash
 cd mua2-viewer
@@ -28,8 +44,13 @@ cd mua2-viewer
 O viewer inclui **184 personagens, variantes, NPCs e props** em glTF 2.0 com diffuse + normal map
 (Spider-Man, Iron Man, Wolverine, Capitão América, Hulk, Deadpool, Thor,
 Venom, Magneto, Storm, Psylocke e Sr. Fantástico), **71 props e armas**,
-uma **galeria VFX com 5.235 efeitos decodificados** e **2.857 cenários,
-arenas, chunks e assets de mundo** em GLB.
+uma **galeria VFX com 5.235 efeitos decodificados e 90 recreações de combate**,
+**2.857 cenários, arenas, chunks e assets de mundo** em GLB e uma **Ready Room**
+para montar, visualizar, validar e exportar Character Packages parciais ou completos.
+Desde a v0.7.0 a interface do MUA2 acompanha o viewer do MUA3: **navegador de
+animações** com busca, grupos, transporte e timeline, **deep links**
+(`?tab=&model=&anim=`), atalhos de teclado, layout mobile em duas linhas e
+acessibilidade (`prefers-reduced-motion`, skip link).
 
 ## Pipeline
 
@@ -54,6 +75,6 @@ Detalhes e ferramentas: [`mua2-viewer/tools/README.md`](mua2-viewer/tools/README
 
 ## Aviso legal
 
-Os assets são © Marvel / Activision / Vicarious Visions. Use apenas com uma
-cópia legítima do jogo, para uso pessoal/estudo. Não redistribua os arquivos
-extraídos.
+Os assets do MUA2 são © Marvel / Activision / Vicarious Visions. Os assets do
+MUA3 são © Marvel / Nintendo / Koei Tecmo. Use apenas com uma cópia legítima
+dos jogos, para uso pessoal/estudo. Não redistribua os arquivos extraídos.

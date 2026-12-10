@@ -7,7 +7,11 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { loadGameAnimations } from './animations.js';
+import { buildAnimationCycles, resolveCycleId } from './animation-cycles.js';
 import { initVfxCatalog } from './vfx.js';
+import { createNativeEffectIfNeeded } from './vfx-native.js';
+import { initReadyRoom } from './ready-room.js?v=2';
+import { initAnimationBrowser } from './animation-browser.js?v=4';
 
 // Lucide icon refresh helper
 function refreshIcons() {
@@ -68,6 +72,8 @@ const DEFAULT_SETTINGS = {
   anim: 'none',
   animPlaying: false,
   animSpeed: 1.0,
+  animLoop: true,
+  animDockOpen: false,
   sidebarWidth: 320,
   sidebarView: 'cards', // 'cards' | 'list'
 };
@@ -79,7 +85,7 @@ function loadSettings() {
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { ...DEFAULT_SETTINGS };
     const result = { ...DEFAULT_SETTINGS };
-    for (const key of ['rotate', 'wire', 'tex', 'grid', 'rig', 'animPlaying', 'bloom']) {
+    for (const key of ['rotate', 'wire', 'tex', 'grid', 'rig', 'animPlaying', 'bloom', 'animLoop', 'animDockOpen']) {
       if (typeof parsed[key] === 'boolean') result[key] = parsed[key];
     }
     if (['cards', 'list'].includes(parsed.sidebarView)) result.sidebarView = parsed.sidebarView;
@@ -126,6 +132,9 @@ const changelogModal = document.getElementById('changelog-modal');
 const changelogClose = document.getElementById('changelog-close');
 const roadmapModal = document.getElementById('roadmap-modal');
 const roadmapClose = document.getElementById('roadmap-close');
+const btnShortcuts = document.getElementById('btn-shortcuts');
+const shortcutsModal = document.getElementById('shortcuts-modal');
+const shortcutsClose = document.getElementById('shortcuts-close');
 
 // Sidebar DOM
 const sidebarEl = document.getElementById('sidebar');
@@ -148,7 +157,6 @@ const costumeTagEl = document.getElementById('model-costume-tag');
 const metaEl = document.getElementById('model-meta');
 
 // Animation controls
-const animSelect = document.getElementById('anim-select');
 const btnAnimPlay = document.getElementById('btn-anim-play');
 const btnAnimSpeed = document.getElementById('btn-anim-speed');
 
@@ -167,6 +175,7 @@ const navBtnChars = document.getElementById('nav-btn-chars');
 const navBtnProps = document.getElementById('nav-btn-props');
 const navBtnScenery = document.getElementById('nav-btn-scenery');
 const navBtnVfx = document.getElementById('nav-btn-vfx');
+const navBtnReady = document.getElementById('nav-btn-ready');
 const navCharsCount = document.getElementById('nav-chars-count');
 const navPropsCount = document.getElementById('nav-props-count');
 const navSceneryCount = document.getElementById('nav-scenery-count');
@@ -186,6 +195,7 @@ const modelPages = document.getElementById('model-pages');
 const vfxModal = document.getElementById('vfx-modal');
 const modelsCatalog = document.getElementById('models-catalog');
 const vfxCatalogPanel = document.getElementById('vfx-catalog');
+const readyCatalogPanel = document.getElementById('ready-catalog');
 
 // ========================================================
 // THREE.JS RENDERER & SCENE SETUP
@@ -284,7 +294,9 @@ controls.dampingFactor = 0.075;
 controls.minDistance = 1.0;
 controls.maxDistance = 10;
 controls.maxPolarAngle = Math.PI * 0.95;
-controls.autoRotate = settings.rotate;
+// Movimento reduzido do sistema desliga a auto-rotação por padrão.
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+controls.autoRotate = settings.rotate && !prefersReducedMotion;
 controls.autoRotateSpeed = 0.85;
 
 // ========================================================
@@ -299,9 +311,9 @@ composer.setSize(viewport.clientWidth, viewport.clientHeight);
 composer.addPass(new RenderPass(scene, camera));
 const bloomPass = new UnrealBloomPass(
   new THREE.Vector2(viewport.clientWidth, viewport.clientHeight),
-  0.9,  // strength
+  0.6,  // strength
   0.5,  // radius
-  0.55, // threshold
+  0.8,  // threshold: specular dourado do Iron Man estourava em 0.55; VFX aditivo (HDR>1) segue brilhando
 );
 composer.addPass(bloomPass);
 composer.addPass(new OutputPass());
@@ -335,14 +347,16 @@ const catalogModels = () => ({
 let characterGroups = new Map(); // name -> { name, items: [], accent, thumb }
 let current = null;
 let currentEntry = null;
+let modelLoadSerial = 0;
 
 // Display flags (initialized from persistent settings)
-let spin = settings.rotate;
+let spin = settings.rotate && !prefersReducedMotion;
 let wireframe = settings.wire;
 let texturesOn = settings.tex;
 let showRig = settings.rig;
 let skeletonHelper = null;
 let vfxCatalog = null;
+let readyRoom = null;
 
 // Animation state
 const clock = new THREE.Clock();
@@ -352,6 +366,11 @@ let animClips = {};
 let selectedAnim = settings.anim;
 let animPlaying = settings.animPlaying;
 let animSpeed = settings.animSpeed;
+let animLoop = settings.animLoop;
+let animBrowser = null;
+// Ciclos início → loop → fim: índice por modelo e sequenciador ativo.
+let animCycleIndex = null;
+let cycleState = null; // { def, segmentIndex, finished }
 
 window.THREE = THREE;
 window.__viewer = { renderer, scene, camera, controls };
@@ -405,9 +424,11 @@ sidebarResizer.addEventListener('dblclick', () => {
 sidebarResizer.addEventListener('keydown', (e) => {
   const currentW = parseInt(getComputedStyle(appEl).getPropertyValue('--sidebar-width')) || 320;
   if (e.key === 'ArrowLeft') {
+    e.preventDefault();
     applySidebarWidth(currentW - 20);
     onWindowResize();
   } else if (e.key === 'ArrowRight') {
+    e.preventDefault();
     applySidebarWidth(currentW + 20);
     onWindowResize();
   }
@@ -440,28 +461,36 @@ function clearModel() {
     mixer = null;
   }
   currentAction = null;
+  cycleState = null;
+  animCycleIndex = null;
   animClips = {};
+  window.__viewer.mixer = null;
+  window.__viewer.animClips = animClips;
 
   if (skeletonHelper) {
     scene.remove(skeletonHelper);
     skeletonHelper.geometry.dispose();
+    skeletonHelper.material?.dispose();
     skeletonHelper = null;
   }
   while (modelRoot.children.length) {
-    const obj = modelRoot.children.pop();
+    const obj = modelRoot.children[0];
+    modelRoot.remove(obj);
     obj.traverse?.((o) => {
       if (o.geometry) o.geometry.dispose();
       if (o.material) {
         const mats = Array.isArray(o.material) ? o.material : [o.material];
         mats.forEach((m) => {
-          for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap']) {
-            if (m[k]) m[k].dispose();
+          for (const value of Object.values(m)) {
+            if (value?.isTexture) value.dispose();
           }
           m.dispose();
         });
       }
     });
   }
+  current = null;
+  currentEntry = null;
 }
 
 function modelBox(root) {
@@ -503,8 +532,10 @@ function frameModel(model) {
 
   const target = new THREE.Vector3(0, size.y * 0.5, 0);
   const vFov = THREE.MathUtils.degToRad(camera.fov);
-  const fitHeight = (size.y * 1.24) / (2 * Math.tan(vFov / 2));
-  const fitWidth = (size.x * 1.24) / (2 * Math.tan(vFov / 2) * Math.max(camera.aspect, 0.6));
+  // Ready Room tem cabeçalho + ferramentas sobrepostos ao palco: margem maior.
+  const margin = readyRoom?.isActive() ? 1.55 : 1.24;
+  const fitHeight = (size.y * margin) / (2 * Math.tan(vFov / 2));
+  const fitWidth = (size.x * margin) / (2 * Math.tan(vFov / 2) * Math.max(camera.aspect, 0.6));
   const dist = Math.max(fitHeight, fitWidth, 2.4);
 
   // Slightly above eye level, three-quarter view.
@@ -516,10 +547,11 @@ function frameModel(model) {
 }
 
 function prepare(model, entry) {
+  let animationReady = Promise.resolve();
   model.userData.catalogEntry = entry;
   const sceneryEntry = entry.kind === 'map' || modelCatalog === 'scenery';
-  bloomPass.strength = sceneryEntry ? 0.12 : 0.9;
-  bloomPass.threshold = sceneryEntry ? 1.1 : 0.55;
+  bloomPass.strength = sceneryEntry ? 0.12 : 0.6;
+  bloomPass.threshold = sceneryEntry ? 1.1 : 0.8;
   bloomOn = sceneryEntry ? false : settings.bloom;
   btnBloom.classList.toggle('active', bloomOn);
   btnBloom.setAttribute('aria-pressed', String(bloomOn));
@@ -531,6 +563,11 @@ function prepare(model, entry) {
       const mats = Array.isArray(o.material) ? o.material : [o.material];
       mats.forEach((m) => {
         m.envMapIntensity = 0.75;
+        // Anisotropia máxima mantém as teias e o emblema nítidos em ângulo.
+        const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+        [m.map, m.normalMap, m.aoMap].forEach((texture) => {
+          if (texture) texture.anisotropy = maxAnisotropy;
+        });
         if (m.normalMap) m.normalScale.set(0.45, 0.45);
         m.side = THREE.DoubleSide;
         m.wireframe = wireframe;
@@ -585,18 +622,42 @@ function prepare(model, entry) {
       if (o.isBone && !o.userData.restQuat) {
         o.userData.restQuat = o.quaternion.clone();
         o.userData.restPos = o.position.clone();
+        o.userData.restScale = o.scale.clone();
       }
     });
 
     // Animation mixer + authentic game clips
     mixer = new THREE.AnimationMixer(model);
+    // Ciclos: ao terminar uma fase, o sequenciador avança para a próxima
+    // (início → loop → fim). Loop desligado: para no último frame e o Play vira replay.
+    mixer.addEventListener('finished', (event) => {
+      if (cycleState && event.action === currentAction && !cycleState.finished) {
+        if (advanceCycle()) {
+          animBrowser?.sync();
+          return;
+        }
+        // Última fase concluída: o ciclo acabou mesmo com o loop ligado
+        // (o segmento de loop só termina quando o usuário desliga o loop).
+        animPlaying = false;
+        saveSetting('animPlaying', false);
+        updateAnimPlayButton();
+        return;
+      }
+      if (!animLoop) {
+        animPlaying = false;
+        saveSetting('animPlaying', false);
+        updateAnimPlayButton();
+      }
+    });
     window.__viewer.mixer = mixer;
-    loadGameAnimations(entry.id, model).then((clips) => {
+    animBrowser?.setLoading(true);
+    animationReady = loadGameAnimations(entry.id, model).then((clips) => {
       // A slow animation fetch for a previous model must not overwrite the
       // clips of the model that is loaded now.
       if (current !== model) return;
       animClips = clips || {};
       window.__viewer.animClips = animClips;
+      animBrowser?.setLoading(false);
       updateAnimDropdown(animClips);
       applyAnimation(selectedAnim, 0.0);
       if (vfxCatalog) vfxCatalog.onAnimationsChange(animClips);
@@ -604,14 +665,17 @@ function prepare(model, entry) {
       console.warn('Authentic animation load error:', err);
       if (current !== model) return;
       animClips = {};
+      animBrowser?.setLoading(false);
       updateAnimDropdown({});
       if (vfxCatalog) vfxCatalog.onAnimationsChange({});
     });
   } else {
     mixer = null;
     animClips = {};
+    animBrowser?.setLoading(false);
     updateAnimDropdown({});
     if (vfxCatalog) vfxCatalog.onAnimationsChange({});
+    animationReady = Promise.resolve();
   }
 
   // Camera framing
@@ -626,18 +690,28 @@ function prepare(model, entry) {
     costumeTagEl.style.display = 'none';
   }
   const tris = countTris(model);
-  const nb = skinned.length ? skinned[0].skeleton.bones.length : 0;
+  // Conta o esqueleto inteiro, não só os ossos usados pelo primeiro skin.
+  const boneNames = new Set();
+  model.traverse((object) => {
+    if (object.isBone || /^bone_\d+$/.test(object.name || '')) {
+      boneNames.add(object.uuid);
+    }
+  });
+  const nb = boneNames.size;
   const sourceLabel = entry.source || entry.id;
   const texCount = entry.textures ?? 0;
   metaEl.textContent = `${sourceLabel}  ·  ${tris.toLocaleString('pt-BR')} tris  ·  ${texCount} texturas`
     + (nb ? `  ·  ${nb} ossos` : '') + '  ·  IGZ v6';
 
   statusEl.textContent = 'pronto';
+  return animationReady;
 }
 
 function loadEntry(entry) {
   if (!entry) return Promise.resolve(null);
+  const token = ++modelLoadSerial;
   currentEntry = entry;
+  syncUrl();
   setLoading(true, `Carregando ${entry.name}…`);
   statusEl.textContent = 'carregando…';
 
@@ -646,18 +720,34 @@ function loadEntry(entry) {
 
   return new Promise((resolve, reject) => {
     loader.load(entry.file, (gltf) => {
+      if (token !== modelLoadSerial) {
+        resolve(null);
+        return;
+      }
       clearModel();
       current = gltf.scene;
-      prepare(current, entry);
+      currentEntry = entry;
+      const animationReady = prepare(current, entry);
       if (vfxCatalog) vfxCatalog.onModelChange(current);
-      setLoading(false);
-      resolve(gltf);
+      Promise.resolve(animationReady).then(() => {
+        if (token !== modelLoadSerial || current !== gltf.scene) {
+          resolve(null);
+          return;
+        }
+        setLoading(false);
+        resolve(gltf);
+      });
     }, (ev) => {
+      if (token !== modelLoadSerial) return;
       if (ev.total) {
         const pct = Math.round((ev.loaded / ev.total) * 100);
         loadingText.textContent = `Carregando ${entry.name}… ${pct}%`;
       }
     }, (err) => {
+      if (token !== modelLoadSerial) {
+        resolve(null);
+        return;
+      }
       console.error(err);
       loadingText.textContent = `Falha ao carregar ${entry.name}`;
       reject(err);
@@ -706,10 +796,23 @@ const NPC_KEYWORDS = [
   'cyborgblade', 'detento', 'prisioneiro', 'wdb_', 'superhumaninmate',
   'escapedprisoner',
 ];
+// Heróis e vilões nomeados: mesmo com uma única variante extraída, pertencem
+// ao roster principal.
+const HERO_KEYWORDS = [
+  'spider', 'ironman', 'iron man', 'captain', 'thor', 'hulk', 'wolverine',
+  'deadpool', 'venom', 'magneto', 'storm', 'psylocke', 'fantastic', 'strange',
+  'panther', 'widow', 'hawkeye', 'scarlet', 'vision', 'falcon', 'winter',
+  'antman', 'ant-man', 'wasp', 'marvel', 'thanos', 'loki', 'ultron', 'goblin',
+  'octopus', 'kingpin', 'sabretooth', 'juggernaut', 'mystique', 'sentinel',
+  'corvus', 'proxima', 'cull', 'ebony', 'supergiant', 'blackorder',
+];
 
 function categoryForGroup(group) {
+  const explicit = group.items.find((item) => item.category)?.category;
+  if (explicit && CATEGORY_META[explicit]) return explicit;
   const hay = `${group.name} ${group.items.map((item) => item.id).join(' ')}`.toLowerCase();
   if (NPC_KEYWORDS.some((keyword) => hay.includes(keyword))) return 'npc';
+  if (HERO_KEYWORDS.some((keyword) => hay.includes(keyword))) return 'main';
   // Named characters with multiple costumes stay in the main roster. A single
   // variation (or an unlabelled/unknown id) goes to "Outras".
   return group.items.length > 1 ? 'main' : 'other';
@@ -755,14 +858,23 @@ function catalogCategories() {
   });
 }
 
-function catalogEmptyMessage() {
+function catalogEmptyMessage(query = '') {
+  if (query) return `Nenhum resultado para “${query}”. Tente outro nome ou ID.`;
   if (modelCatalog === 'props') {
-    return propsLoading ? 'Carregando catálogo de props…' : (propsError || 'Nenhum prop encontrado.');
+    if (propsLoading) return 'Carregando catálogo de props…';
+    if (propsError) return propsError;
+    return 'Nenhum prop ou arma extraído ainda. A extração de props está no roadmap do projeto.';
   }
   if (modelCatalog === 'scenery') {
-    return sceneryLoading ? 'Carregando catálogo de cenários…' : (sceneryError || 'Nenhum cenário encontrado.');
+    if (sceneryLoading) return 'Carregando catálogo de cenários…';
+    if (sceneryError) return sceneryError;
+    return 'Nenhum cenário extraído ainda. Mapas e arenas entram em uma próxima etapa da extração.';
   }
   return 'Nenhum personagem encontrado.';
+}
+
+function plural(count, singular, pluralForm) {
+  return `${count.toLocaleString('pt-BR')} ${count === 1 ? singular : pluralForm}`;
 }
 
 function buildList(filter = '') {
@@ -828,16 +940,24 @@ function buildList(filter = '') {
   });
 
   if (q) {
-    filterCountText.textContent = `${matchingItemsCount} modelo(s) encontrados`;
+    filterCountText.textContent = plural(matchingItemsCount, 'modelo encontrado', 'modelos encontrados');
   } else if (modelCatalog === 'characters') {
-    filterCountText.textContent = `${characterGroups.size} personagens · ${catalogModels().length} variações`;
+    filterCountText.textContent = `${plural(characterGroups.size, 'personagem', 'personagens')} · ${plural(catalogModels().length, 'variação', 'variações')}`;
   } else {
-    const label = modelCatalog === 'props' ? 'prop(s)' : 'cenário(s)';
-    filterCountText.textContent = `${catalogModels().length} ${label}`;
+    filterCountText.textContent = modelCatalog === 'props'
+      ? plural(catalogModels().length, 'prop', 'props')
+      : plural(catalogModels().length, 'cenário', 'cenários');
   }
 
   if (matchingGroups.length === 0) {
-    listEl.innerHTML = `<div class="vfx-empty" style="text-align:center; padding:24px 8px;">${catalogEmptyMessage()}</div>`;
+    const emptyIcon = q ? 'search-x' : (modelCatalog === 'props' ? 'box' : modelCatalog === 'scenery' ? 'map' : 'users');
+    listEl.innerHTML = `
+      <div class="catalog-empty-state">
+        <i data-lucide="${emptyIcon}" aria-hidden="true"></i>
+        <p>${escapeHtml(catalogEmptyMessage(q))}</p>
+        ${!q && modelCatalog !== 'characters' ? '<button type="button" class="vfx-load-more-btn" data-open-roadmap>Ver roadmap</button>' : ''}
+      </div>`;
+    listEl.querySelector('[data-open-roadmap]')?.addEventListener('click', () => openModal(roadmapModal));
   }
 
   if (modelCatalog === 'scenery' && visibleGroups.length < matchingGroups.length) {
@@ -1039,7 +1159,7 @@ function setBackgroundInert(inert) {
 }
 
 function getOpenModal() {
-  const modals = [galleryModal, vfxModal, supportModal, changelogModal, roadmapModal];
+  const modals = [galleryModal, vfxModal, supportModal, changelogModal, roadmapModal, shortcutsModal];
   return modals.find((m) => m && m.classList.contains('open'));
 }
 
@@ -1233,6 +1353,11 @@ btnChangelog.addEventListener('click', () => openInfoModal(changelogModal));
 btnRoadmap.addEventListener('click', () => openInfoModal(roadmapModal));
 changelogClose.addEventListener('click', () => closeInfoModal(changelogModal));
 roadmapClose.addEventListener('click', () => closeInfoModal(roadmapModal));
+btnShortcuts.addEventListener('click', () => openInfoModal(shortcutsModal));
+shortcutsClose.addEventListener('click', () => closeInfoModal(shortcutsModal));
+shortcutsModal.addEventListener('click', (e) => {
+  if (e.target === shortcutsModal) closeInfoModal(shortcutsModal);
+});
 changelogModal.addEventListener('click', (e) => {
   if (e.target === changelogModal) closeInfoModal(changelogModal);
 });
@@ -1244,6 +1369,28 @@ roadmapModal.addEventListener('click', (e) => {
 // TOPBAR NAVIGATION TABS & SIDEBAR CATALOG SWITCHING
 // ========================================================
 function switchSidebarTab(tab) {
+  const ready = tab === 'ready';
+  if (!ready) readyRoom?.deactivate();
+  if (ready) animBrowser?.close();
+  if (readyCatalogPanel) readyCatalogPanel.hidden = !ready;
+
+  if (ready) {
+    for (const button of [navBtnChars, navBtnProps, navBtnScenery, navBtnVfx]) {
+      button.classList.remove('active');
+      button.setAttribute('aria-pressed', 'false');
+    }
+    navBtnReady.classList.add('active');
+    navBtnReady.setAttribute('aria-pressed', 'true');
+    if (modelsCatalog) modelsCatalog.hidden = true;
+    if (vfxCatalogPanel) vfxCatalogPanel.hidden = true;
+    vfxCatalog?.runtime.stop();
+    readyRoom?.activate();
+    syncUrl();
+    return;
+  }
+
+  navBtnReady.classList.remove('active');
+  navBtnReady.setAttribute('aria-pressed', 'false');
   if (tab === 'vfx') {
     navBtnChars.classList.remove('active');
     navBtnProps.classList.remove('active');
@@ -1299,6 +1446,19 @@ function switchSidebarTab(tab) {
     if (modelCatalog === 'props') loadPropsCatalog();
     if (modelCatalog === 'scenery') loadSceneryCatalog();
   }
+  syncUrl();
+}
+
+// Deep links: ?tab=vfx&model=spiderman&anim=power_1_start
+// A URL sempre reflete o estado atual, sem empilhar entradas no histórico.
+function syncUrl() {
+  const params = new URLSearchParams(location.search);
+  const tab = !readyCatalogPanel?.hidden ? 'ready' : !vfxCatalogPanel?.hidden ? 'vfx' : modelCatalog;
+  params.set('tab', tab);
+  if (currentEntry?.id) params.set('model', currentEntry.id); else params.delete('model');
+  if (selectedAnim && selectedAnim !== 'none') params.set('anim', selectedAnim); else params.delete('anim');
+  const query = params.toString();
+  history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}`);
 }
 
 navBtnChars.addEventListener('click', () => switchSidebarTab('characters'));
@@ -1307,6 +1467,10 @@ navBtnScenery.addEventListener('click', () => switchSidebarTab('scenery'));
 
 navBtnVfx.addEventListener('click', () => {
   switchSidebarTab('vfx');
+});
+
+navBtnReady.addEventListener('click', () => {
+  switchSidebarTab('ready');
 });
 
 // ========================================================
@@ -1399,8 +1563,10 @@ btnVfx.addEventListener('click', () => {
 });
 
 // Apply initial UI button active states from settings
-btnRotate.classList.toggle('active', settings.rotate);
-btnRotate.setAttribute('aria-pressed', settings.rotate);
+// Em `prefers-reduced-motion`, a auto-rotação começa desligada: o botão
+// precisa refletir o estado real, não a preferência salva.
+btnRotate.classList.toggle('active', spin);
+btnRotate.setAttribute('aria-pressed', spin);
 btnWire.classList.toggle('active', settings.wire);
 btnWire.setAttribute('aria-pressed', settings.wire);
 btnTex.classList.toggle('active', settings.tex);
@@ -1422,28 +1588,103 @@ btnViewList.setAttribute('aria-pressed', settings.sidebarView === 'list');
 // AUTHENTIC GAME ANIMATION PLAYBACK
 // ========================================================
 function updateAnimDropdown(clips) {
-  if (!animSelect) return;
-  const currentVal = selectedAnim;
-  animSelect.innerHTML = '<option value="none">Bind Pose (Estático)</option>';
-  const names = Object.keys(clips || {});
-  for (const name of names) {
-    const opt = document.createElement('option');
-    opt.value = name;
-    opt.textContent = name;
-    animSelect.appendChild(opt);
-  }
-  if (clips && clips[currentVal]) {
-    animSelect.value = currentVal;
-  } else {
-    animSelect.value = 'none';
+  // Um clipe salvo de outro modelo não existe no modelo atual: volta ao bind pose.
+  if (selectedAnim !== 'none' && !clips?.[selectedAnim]) {
     selectedAnim = 'none';
+    saveSetting('anim', 'none');
+  }
+  animCycleIndex = buildAnimationCycles(Object.keys(clips || {}));
+  animBrowser?.refresh();
+}
+
+// ========================================================
+// CICLOS INÍCIO → LOOP → FIM
+// ========================================================
+// As fases de uma ação (power_1_start/_loop/_end) tocam em sequência via
+// eventos do mixer, como no jogo: com o loop ligado, o segmento de loop
+// repete indefinidamente (ação segurada) e o fim nunca é alcançado; com o
+// loop desligado, o ciclo atravessa as três fases uma vez e para na pose final.
+const CYCLE_SEGMENT_FADE = 0.08;
+
+function cycleSegmentRole(def, segmentIndex) {
+  const name = def.parts[segmentIndex];
+  if (name === def.start) return 'start';
+  if (name === def.loop) return 'loop';
+  return 'end';
+}
+
+function configureCycleSegment(action, def, segmentIndex) {
+  const role = cycleSegmentRole(def, segmentIndex);
+  if (role === 'loop' && animLoop) {
+    action.setLoop(THREE.LoopRepeat, Infinity);
+    action.clampWhenFinished = false;
+  } else {
+    action.setLoop(THREE.LoopOnce, 1);
+    // A fase final segura a pose; as demais só transportam (finished avança).
+    action.clampWhenFinished = role === 'end';
   }
 }
 
-function applyAnimation(name, fadeDuration = 0.35) {
+function playCycleSegment(def, segmentIndex, fadeDuration) {
+  const clip = animClips[def.parts[segmentIndex]];
+  if (!clip || !mixer) return false;
+  const action = mixer.clipAction(clip);
+  if (currentAction && currentAction !== action) currentAction.stop();
+  action.reset()
+    .fadeIn(segmentIndex === 0 ? fadeDuration : CYCLE_SEGMENT_FADE)
+    .play();
+  configureCycleSegment(action, def, segmentIndex);
+  currentAction = action;
+  cycleState = { def, segmentIndex, finished: false };
+  return true;
+}
+
+function advanceCycle() {
+  if (!cycleState || cycleState.finished) return false;
+  const next = cycleState.segmentIndex + 1;
+  if (next >= cycleState.def.parts.length) {
+    cycleState.finished = true;
+    return false;
+  }
+  return playCycleSegment(cycleState.def, next, 0);
+}
+
+function getCycleInfo() {
+  if (!cycleState) return null;
+  return {
+    id: cycleState.def.id,
+    segmentName: cycleState.def.parts[cycleState.segmentIndex],
+    segmentRole: cycleSegmentRole(cycleState.def, cycleState.segmentIndex),
+    segmentIndex: cycleState.segmentIndex,
+    segmentCount: cycleState.def.parts.length,
+    finished: cycleState.finished,
+  };
+}
+
+function applyAnimation(name, fadeDuration = 0.35, options = {}) {
+  // Nome de fase (power_1_loop) ou de ciclo (power_1) toca o ciclo inteiro
+  // a partir do início; a seleção normaliza para o ID do ciclo.
+  // clipOnly: toca só o clip cru (variante completa que compartilha o ID do ciclo).
+  const cycleId = options.clipOnly ? null : resolveCycleId(animCycleIndex, name);
+  if (cycleId) {
+    selectedAnim = cycleId;
+    saveSetting('anim', cycleId);
+    syncUrl();
+    if (!mixer) return false;
+    const def = animCycleIndex.byId.get(cycleId);
+    if (cycleState?.def.id === cycleId && !cycleState.finished) {
+      animBrowser?.sync();
+      return true;
+    }
+    const played = playCycleSegment(def, 0, fadeDuration);
+    if (played) animBrowser?.sync();
+    return played;
+  }
+
+  cycleState = null;
   selectedAnim = name;
   saveSetting('anim', name);
-  if (animSelect) animSelect.value = name;
+  syncUrl();
   if (!mixer) return false;
 
   if (name === 'none') {
@@ -1456,9 +1697,11 @@ function applyAnimation(name, fadeDuration = 0.35) {
         if (o.isBone && o.userData.restQuat) {
           o.quaternion.copy(o.userData.restQuat);
           o.position.copy(o.userData.restPos);
+          if (o.userData.restScale) o.scale.copy(o.userData.restScale);
         }
       });
     }
+    animBrowser?.sync();
     return true;
   }
 
@@ -1466,26 +1709,20 @@ function applyAnimation(name, fadeDuration = 0.35) {
   if (!clip) return false;
 
   const nextAction = mixer.clipAction(clip);
-  if (currentAction === nextAction) return true;
+  if (currentAction === nextAction) {
+    animBrowser?.sync();
+    return true;
+  }
 
   if (currentAction) {
     currentAction.fadeOut(fadeDuration);
   }
   nextAction.reset().fadeIn(fadeDuration).play();
+  nextAction.setLoop(animLoop ? THREE.LoopRepeat : THREE.LoopOnce, animLoop ? Infinity : 1);
+  nextAction.clampWhenFinished = !animLoop;
   currentAction = nextAction;
+  animBrowser?.sync();
   return true;
-}
-
-if (animSelect) {
-  animSelect.value = settings.anim;
-  animSelect.addEventListener('change', (e) => {
-    if (e.target.value !== 'none') {
-      animPlaying = true;
-      saveSetting('animPlaying', true);
-      updateAnimPlayButton();
-    }
-    applyAnimation(e.target.value);
-  });
 }
 
 function updateAnimPlayButton() {
@@ -1494,6 +1731,7 @@ function updateAnimPlayButton() {
   btnAnimPlay.classList.toggle('active', animPlaying);
   btnAnimPlay.setAttribute('aria-pressed', String(animPlaying));
   refreshIcons();
+  animBrowser?.sync();
 }
 
 if (btnAnimPlay) {
@@ -1501,6 +1739,13 @@ if (btnAnimPlay) {
   updateAnimPlayButton();
   btnAnimPlay.addEventListener('click', () => {
     animPlaying = !animPlaying;
+    // Ciclo terminado: Play reinicia o ciclo do início.
+    if (animPlaying && cycleState?.finished) {
+      playCycleSegment(cycleState.def, 0, 0.15);
+    } else if (animPlaying && currentAction && currentAction.paused) {
+      // Clipe terminou com loop desligado: Play reinicia do começo.
+      currentAction.reset().play();
+    }
     saveSetting('animPlaying', animPlaying);
     updateAnimPlayButton();
   });
@@ -1517,13 +1762,57 @@ if (btnAnimSpeed) {
     saveSetting('animSpeed', next);
     btnAnimSpeed.textContent = `${next.toFixed(1)}x`;
     btnAnimSpeed.setAttribute('aria-label', `Velocidade da animação ${next.toFixed(1)}x`);
+    animBrowser?.sync();
   });
 }
+
+// Navegador de animações: lista com busca, grupos, transporte e timeline.
+animBrowser = initAnimationBrowser({
+  THREE,
+  getClips: () => animClips,
+  getMixer: () => mixer,
+  getCurrentAction: () => currentAction,
+  getSelected: () => selectedAnim,
+  applyAnimation,
+  isPlaying: () => animPlaying,
+  setPlaying: (playing) => {
+    animPlaying = Boolean(playing);
+    saveSetting('animPlaying', animPlaying);
+    updateAnimPlayButton();
+  },
+  isLooping: () => animLoop,
+  setLooping: (looping) => {
+    animLoop = Boolean(looping);
+    saveSetting('animLoop', animLoop);
+    if (cycleState && currentAction) {
+      // No ciclo, o toggle vale para o segmento de loop: ligado = repete
+      // para sempre (fim nunca toca); desligado = termina e avança ao fim.
+      const role = cycleSegmentRole(cycleState.def, cycleState.segmentIndex);
+      if (role === 'loop' && !cycleState.finished) {
+        currentAction.setLoop(animLoop ? THREE.LoopRepeat : THREE.LoopOnce, animLoop ? Infinity : 1);
+        currentAction.clampWhenFinished = false;
+      }
+    } else if (currentAction) {
+      currentAction.setLoop(animLoop ? THREE.LoopRepeat : THREE.LoopOnce, animLoop ? Infinity : 1);
+      currentAction.clampWhenFinished = !animLoop;
+    }
+  },
+  getCycles: () => animCycleIndex,
+  getCycleInfo: () => getCycleInfo(),
+  getSpeed: () => animSpeed,
+  refreshIcons,
+  onOpenChange: (open) => {
+    saveSetting('animDockOpen', open);
+    applyStageViewOffset();
+  },
+});
+if (settings.animDockOpen) animBrowser?.open();
 
 // ========================================================
 // KEYBOARD SHORTCUTS & FOCUS TRAP
 // ========================================================
 window.addEventListener('keydown', (e) => {
+  if (e.defaultPrevented) return;
   if (e.key === 'Escape') {
     if (closeAnyOpenModal()) {
       e.preventDefault();
@@ -1533,6 +1822,11 @@ window.addEventListener('keydown', (e) => {
       e.preventDefault();
       setSidebarOpen(false);
       btnSidebarToggle.focus();
+      return;
+    }
+    if (animBrowser?.isOpen()) {
+      e.preventDefault();
+      animBrowser.close();
       return;
     }
     if (e.target === searchEl) {
@@ -1570,12 +1864,29 @@ window.addEventListener('keydown', (e) => {
 
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
   if (e.target.isContentEditable) return;
+  if (readyRoom?.isActive() && readyRoom.handleKeydown(e)) return;
 
   const isInteractive = e.target.closest('button, [role="button"], a');
   if (e.code === 'Space') {
     if (isInteractive) return; // allow native button/link activation
     e.preventDefault();
     btnRotate.click();
+    return;
+  }
+
+  if (e.key === 'ArrowLeft' && !readyRoom?.isActive()) {
+    e.preventDefault();
+    animBrowser?.step(-1);
+    return;
+  }
+  if (e.key === 'ArrowRight' && !readyRoom?.isActive()) {
+    e.preventDefault();
+    animBrowser?.step(1);
+    return;
+  }
+  if (e.key === '?') {
+    e.preventDefault();
+    openInfoModal(shortcutsModal);
     return;
   }
 
@@ -1593,7 +1904,11 @@ window.addEventListener('keydown', (e) => {
     btnTex.click();
   } else if (e.key.toLowerCase() === 'g') {
     openGalleryModal();
-  } else if (e.key.toLowerCase() === 'p') {
+  } else if (e.key.toLowerCase() === 'a' && !readyRoom?.isActive()) {
+    animBrowser?.toggle();
+  } else if (e.key.toLowerCase() === 'l' && !readyRoom?.isActive()) {
+    animBrowser?.toggleLoop();
+  } else if (e.key.toLowerCase() === 'p' && !readyRoom?.isActive()) {
     if (btnAnimPlay) btnAnimPlay.click();
   }
 });
@@ -1604,8 +1919,36 @@ function onWindowResize() {
   camera.updateProjectionMatrix();
   renderer.setSize(viewport.clientWidth, viewport.clientHeight);
   composer.setSize(viewport.clientWidth, viewport.clientHeight);
+  applyStageViewOffset();
 }
 window.addEventListener('resize', onWindowResize);
+
+// Reserva o espaço do navegador de animações: desloca a projeção para o
+// personagem continuar centralizado na área visível do palco (só desktop,
+// onde o dock fica à direita). No mobile o dock é uma folha inferior.
+function applyStageViewOffset() {
+  const width = viewport.clientWidth;
+  const height = viewport.clientHeight;
+  if (!width || !height) return;
+  const desktop = window.matchMedia('(min-width: 769px)').matches;
+  const dock = document.getElementById('anim-dock');
+  const dockSpace = desktop && animBrowser?.isOpen() && dock
+    ? dock.getBoundingClientRect().width + 24
+    : 0;
+  // Ready Room: o cabeçalho do workspace cobre o topo do palco; desloca a
+  // projeção para baixo (offset Y negativo) para a cabeça do personagem
+  // não ficar atrás dele. Vale em qualquer largura.
+  const readyHead = readyRoom?.isActive()
+    ? document.querySelector('.ready-character-caption')
+    : null;
+  const topSpace = readyHead ? readyHead.getBoundingClientRect().height + 16 : 0;
+  if (!dockSpace && !topSpace) {
+    camera.clearViewOffset();
+  } else {
+    camera.setViewOffset(width, height, dockSpace / 2, -topSpace / 2, width, height);
+  }
+  camera.updateProjectionMatrix();
+}
 
 // Convert every data-lucide placeholder in the static markup into an SVG icon.
 refreshIcons();
@@ -1615,16 +1958,20 @@ refreshIcons();
 // ========================================================
 renderer.setAnimationLoop(() => {
   const delta = clock.getDelta();
-  if (mixer && animPlaying) {
-    mixer.update(delta * animSpeed);
-  }
   controls.update();
-  if (vfxCatalog) {
-    vfxCatalog.update(delta);
+  if (readyRoom?.isActive()) {
+    readyRoom.update(delta);
+  } else {
+    if (mixer && animPlaying) {
+      mixer.update(delta * animSpeed);
+    }
+    animBrowser?.update();
+    vfxCatalog?.update(delta);
   }
   if (bloomOn) composer.render(delta);
   else renderer.render(scene, camera);
-  vfxCatalog?.restoreCamera();
+  if (readyRoom?.isActive()) readyRoom.restoreCamera();
+  else vfxCatalog?.restoreCamera();
 });
 
 // VFX gallery uses the same focus trap and Escape handling as other dialogs.
@@ -1654,9 +2001,29 @@ vfxCatalog = initVfxCatalog({
   getAnimClips: () => animClips,
   applyAnimation,
   getModel: () => current,
+  nativeEffectFactory: createNativeEffectIfNeeded,
   THREE,
 });
 window.__vfxCatalog = vfxCatalog;
+
+readyRoom = initReadyRoom({
+  scene,
+  camera,
+  renderer,
+  controls,
+  gltfLoader: loader,
+  THREE,
+  loadModel: loadEntry,
+  getModel: () => current,
+  getMixer: () => mixer,
+  getAnimClips: () => animClips,
+  getCurrentAction: () => currentAction,
+  refreshIcons,
+  resetCamera: () => { if (current) frameModel(current); },
+  nativeEffectFactory: createNativeEffectIfNeeded,
+  onViewOffsetChange: () => applyStageViewOffset(),
+});
+window.__readyRoom = readyRoom;
 
 function loadPropsCatalog() {
   if (propsRequest) return propsRequest;
@@ -1785,6 +2152,13 @@ async function boot() {
   characterModels.push(...list);
   models.push(...characterModels);
 
+  // Deep link: aba, modelo e animação pedidos pela URL.
+  const params = new URLSearchParams(location.search);
+  const wantedTab = params.get('tab');
+  const wantedModel = params.get('model');
+  const wantedAnim = params.get('anim');
+  if (['props', 'scenery', 'vfx', 'ready'].includes(wantedTab)) switchSidebarTab(wantedTab);
+
   // Group characters by base name (Requirement 1)
   characterGroups = groupModels(characterModels);
 
@@ -1794,9 +2168,22 @@ async function boot() {
 
   buildList();
   if (characterModels.length > 0) {
-    loadEntry(characterModels[0]);
+    const entry = characterModels.find((m) => m.id === wantedModel) || characterModels[0];
+    loadEntry(entry).then(() => {
+      if (wantedAnim && animClips[wantedAnim]) {
+        applyAnimation(wantedAnim);
+        animPlaying = true;
+        saveSetting('animPlaying', true);
+        updateAnimPlayButton();
+      }
+    });
   }
   loadPropsCatalog();
+  // Catálogos em segundo plano: os badges da navegação mostram o total real
+  // antes do primeiro clique, em vez de "—".
+  loadSceneryCatalog();
+  vfxCatalog?.preload();
+  readyRoom?.preloadCount?.().catch(() => {});
 }
 
 boot().catch((err) => {

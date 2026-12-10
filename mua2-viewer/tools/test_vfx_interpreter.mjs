@@ -15,6 +15,7 @@ import {
   filterEffectPrimitives,
   normalizeEffect,
 } from '../src/vfx.js';
+import { createNativeEffectIfNeeded, NATIVE_OVERRIDES } from '../src/vfx-native.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
@@ -72,6 +73,7 @@ function makeTestRuntime() {
     scene,
     camera,
     getModel: () => actor,
+    nativeEffectFactory: createNativeEffectIfNeeded,
     THREE,
   });
   runtime.textureMap = textureMap;
@@ -89,6 +91,12 @@ function inspectMeshes(group) {
   let minX = Infinity;
   let maxX = -Infinity;
   const uvSnapshots = new Set();
+  const worldXBounds = new Set();
+  const worldPosition = new THREE.Vector3();
+  const recordWorldPosition = (obj) => {
+    obj.getWorldPosition(worldPosition);
+    if (Number.isFinite(worldPosition.x)) worldXBounds.add(worldPosition.x.toFixed(3));
+  };
 
   group.traverse((obj) => {
     if (!obj.visible) return;
@@ -111,6 +119,7 @@ function inspectMeshes(group) {
       if (maxAlpha <= 0.002) return;
 
       visibleMeshes += 1;
+      recordWorldPosition(obj);
       totalDrawVerts += activeCount;
       const pos = obj.geometry.attributes.position;
       const vLimit = pos.count;
@@ -134,12 +143,14 @@ function inspectMeshes(group) {
       }
     } else if (obj.isSprite && (obj.material?.opacity ?? 0) > 0.002) {
       visibleMeshes += 1;
+      recordWorldPosition(obj);
       totalDrawVerts += 4;
     } else if (obj.isLight && obj.intensity > 0.01) {
       visibleMeshes += 1;
+      recordWorldPosition(obj);
     }
   });
-  return { visibleMeshes, totalDrawVerts, minX, maxX, minY, maxY, uvSnapshots };
+  return { visibleMeshes, totalDrawVerts, minX, maxX, minY, maxY, uvSnapshots, worldXBounds };
 }
 
 // 3. Detailed simulation of core character attack VFX
@@ -175,12 +186,13 @@ for (const { id } of attackTargets) {
 
   runtime.setEffect(effect, { binding });
   check(runtime.isPlaying, `${id}: runtime failed to start playback`);
+  check(runtime.nativeEffect === null, `${id}: decoded effects must not be replaced by native fallbacks`);
 
   const step = 1 / 60;
   const maxTime = Math.min(14.0, runtime.playDuration + 0.15);
   let sawVisible = false;
   let maxVerts = 0;
-  const xBounds = new Set();
+  const motionBounds = new Set();
   const uvSet = new Set();
 
   for (let t = 0; t <= maxTime; t += step) {
@@ -190,13 +202,14 @@ for (const { id } of attackTargets) {
     if (snap.visibleMeshes > 0) {
       sawVisible = true;
       maxVerts = Math.max(maxVerts, snap.totalDrawVerts);
-      if (Number.isFinite(snap.maxX)) xBounds.add(snap.maxX.toFixed(3));
+      if (Number.isFinite(snap.maxX)) motionBounds.add(snap.maxX.toFixed(3));
+      for (const x of snap.worldXBounds) motionBounds.add(x);
       for (const u of snap.uvSnapshots) uvSet.add(u);
     }
   }
 
   check(sawVisible, `${id}: never rendered visible meshes/particles`);
-  check(xBounds.size >= 2 || id === 'char/hulk/hulk_clap_impact', `${id}: geometry stayed static across frames (${xBounds.size})`);
+  check(motionBounds.size >= 2 || id === 'char/hulk/hulk_clap_impact', `${id}: geometry stayed static across frames (${motionBounds.size})`);
 
   if (id === 'char/deadpool/deadpool_f_cb_blast_explode') {
     check(uvSet.size >= 3, `${id}: flipbook UVs did not advance across cells (got ${uvSet.size})`);
@@ -212,6 +225,28 @@ for (const { id } of attackTargets) {
     check(runtime.isPlaying === false, `${id}: one-shot effect stayed playing past playDuration=${runtime.playDuration}`);
   }
   runtime.stop();
+}
+
+// 3b. Native recreations are explicit fallbacks, never silent replacements.
+{
+  const { runtime } = makeTestRuntime();
+  const source = byId.get('char/ironman/ironman_ability_fly_hand');
+  const fallback = {
+    ...source,
+    status: 'partial',
+    definition: { ...source.definition, primitives: [] },
+  };
+  NATIVE_OVERRIDES.add(source.path);
+  try {
+    runtime.setEffect(fallback);
+    check(Boolean(runtime.nativeEffect), 'Explicit native fallback was not instantiated');
+    check(runtime.isPlaying, 'Explicit native fallback did not start playback');
+    runtime.update(0.1);
+  } finally {
+    NATIVE_OVERRIDES.delete(source.path);
+    runtime.stop();
+  }
+  check(runtime.nativeEffect === null, 'Stopping a native fallback did not clear it');
 }
 
 // 4. Full-catalog smoke sweep across all 5,235 decoded effects

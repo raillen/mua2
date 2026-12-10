@@ -11,7 +11,7 @@ import * as THREE from 'three';
 
 // Cache for manifest and loaded animation data files
 let manifestPromise = null;
-const clipCache = new Map();
+const animationSourceCache = new Map();
 
 /**
  * Fetch and cache the canonical animation manifest.
@@ -19,7 +19,7 @@ const clipCache = new Map();
  */
 function getManifest() {
   if (!manifestPromise) {
-    manifestPromise = fetch('assets/animations/index.json')
+    manifestPromise = fetch('assets/animations/index.json', { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : {}))
       .catch(() => ({}));
   }
@@ -43,6 +43,52 @@ function buildBoneMap(model) {
 }
 
 /**
+ * Load the canonical decoded Havok source for a model id.
+ *
+ * The raw source is shared by the viewer and the Ready Room so clip metadata,
+ * provenance and Three.js tracks always come from the same cached file.
+ * @param {string} characterId
+ * @returns {Promise<{file: string, data: object|null}|null>}
+ */
+export async function loadAnimationSource(characterId) {
+  if (!characterId) return null;
+  const cleanId = characterId.toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  const manifest = await getManifest();
+  const canonicalFile = manifest[cleanId];
+  if (!canonicalFile) return null;
+  const version = manifest[`${cleanId}_version`];
+  const sourceUrl = version
+    ? `assets/animations/${canonicalFile}?v=${encodeURIComponent(version)}`
+    : `assets/animations/${canonicalFile}`;
+  if (animationSourceCache.has(sourceUrl)) return animationSourceCache.get(sourceUrl);
+  const canonicalPath = canonicalFile.split('?')[0];
+
+  const pending = (async () => {
+    try {
+      let response = await fetch(sourceUrl);
+      if (!response.ok) return null;
+      let data;
+      if (canonicalPath.endsWith('.gz') && typeof DecompressionStream !== 'undefined') {
+        const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+        data = await new Response(stream).json();
+      } else {
+        if (canonicalPath.endsWith('.gz')) {
+          response = await fetch(`assets/animations/${canonicalPath.slice(0, -3)}`);
+          if (!response.ok) return null;
+        }
+        data = await response.json();
+      }
+      if (!data || !Array.isArray(data.clips)) return null;
+      return { file: sourceUrl, data };
+    } catch {
+      return null;
+    }
+  })();
+  animationSourceCache.set(sourceUrl, pending);
+  return pending;
+}
+
+/**
  * Load authentic Havok-decompiled animation clips for a character.
  * @param {string} characterId - e.g. 'spiderman'
  * @param {THREE.Object3D} model - Loaded character model
@@ -50,35 +96,9 @@ function buildBoneMap(model) {
  */
 export async function loadGameAnimations(characterId, model) {
   if (!characterId || !model) return {};
-
-  const cleanId = characterId.toLowerCase().replace(/[^a-z0-9_-]/g, '');
-  const manifest = await getManifest();
-  const canonicalFile = manifest[cleanId];
-
-  // Unsupported or empty model: fail visibly with empty clips; no unsafe fallback
-  if (!canonicalFile) {
-    return {};
-  }
-
-  const url = `assets/animations/${canonicalFile}`;
-
-  let animData = clipCache.get(canonicalFile);
-  if (!animData) {
-    try {
-      const res = await fetch(url);
-      if (!res.ok) {
-        return {};
-      }
-      animData = await res.json();
-      clipCache.set(canonicalFile, animData);
-    } catch {
-      return {};
-    }
-  }
-
-  if (!animData || !Array.isArray(animData.clips) || animData.clips.length === 0) {
-    return {};
-  }
+  const source = await loadAnimationSource(characterId);
+  const animData = source?.data;
+  if (!animData || !Array.isArray(animData.clips) || animData.clips.length === 0) return {};
 
   const boneMap = buildBoneMap(model);
   const result = {};
@@ -93,7 +113,7 @@ export async function loadGameAnimations(characterId, model) {
       if (!targetBone) continue;
 
       const rotTimes = track.rotTimes || track.times || rawClip.times;
-      if (rotTimes && track.quaternions && track.quaternions.length === rotTimes.length * 4) {
+      if (rotTimes?.length && track.quaternions && track.quaternions.length === rotTimes.length * 4) {
         tracks.push(
           new THREE.QuaternionKeyframeTrack(
             `${targetBone}.quaternion`,
@@ -104,7 +124,7 @@ export async function loadGameAnimations(characterId, model) {
       }
 
       const posTimes = track.posTimes || track.times || rawClip.times;
-      if (posTimes && track.positions && track.positions.length === posTimes.length * 3) {
+      if (posTimes?.length && track.positions && track.positions.length === posTimes.length * 3) {
         tracks.push(
           new THREE.VectorKeyframeTrack(
             `${targetBone}.position`,
@@ -115,7 +135,7 @@ export async function loadGameAnimations(characterId, model) {
       }
 
       const sclTimes = track.sclTimes || track.times || rawClip.times;
-      if (sclTimes && track.scales && track.scales.length === sclTimes.length * 3) {
+      if (sclTimes?.length && track.scales && track.scales.length === sclTimes.length * 3) {
         tracks.push(
           new THREE.VectorKeyframeTrack(
             `${targetBone}.scale`,

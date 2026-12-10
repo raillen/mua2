@@ -1,0 +1,50 @@
+{
+  "spiderman": {
+    "movement": {
+      "idle": { "clip": "idle", "status": "mapped" },
+      "run": { "clip": "run", "status": "mapped" },
+      "sprint": { "clip": "run_sprint", "status": "mapped" },
+      "walk": { "clip": "walk", "status": "mapped" },
+      "jump": { "group": "jump", "status": "mapped" },
+      "jump_smash": { "group": "jump_smash", "status": "provisional" },
+      "return_to_base": { "group": null, "status": "undefined" }
+    },
+    "skills": {
+      "q": {
+        "clip": "power_19",
+        "status": "preview",
+        "rationale": "Estilingue Aranha: o disparo usa power_19 (0,57 s). A fase de carregar (inclinar para trás e segurar) ainda não tem clip próprio — gap a resolver. Preview para avaliar o disparo."
+      },
+      "w": {
+        "sequence": ["jump_start", "attack_knockback2", "jump_land"],
+        "alternatives": ["attack_knockback1"],
+        "status": "preview",
+        "rationale": "Chute de Teia: salta, chuta empurrando (knockback2) e aterrissa. Candidato; knockback1 é o empurrão mais rápido."
+      },
+      "e": {
+        "group": "fusion_attack_tornado",
+        "speed": 1.3,
+        "status": "mapped",
+        "rationale": "Escolhida pelo design: família Fusão — tornado de ataque (4,0 s). O loop segura a imobilização; o VFX de teia no alvo vende o casulo."
+      },
+      "r": {
+        "modes": {
+          "cocoon": {
+            "group": "defense",
+            "clip": "blocking",
+            "alternatives": ["fusion_attack_tornado_end"],
+            "status": "preview",
+            "rationale": "Placeholder até existir animação nova do casulo. blocking cobre a proteção; tornado_end pode servir para a explosão de retorno. VFX de casulo de teia por cima."
+          },
+          "combo": {
+            "clip": "fusion_grab_rodeo",
+            "alternatives": ["fusion_target_melee"],
+            "status": "mapped",
+            "rationale": "Escolhida pelo design: fusion_grab_rodeo (7,5 s) para o combo da Luva de Teia."
+          }
+        },
+        "status": "preview"
+      }
+    }
+  }
+}

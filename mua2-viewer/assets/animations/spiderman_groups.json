@@ -1,0 +1,707 @@
+{
+  "character": "spiderman",
+  "source": "assets/animations/spiderman.json",
+  "clip_count": 97,
+  "group_count": 25,
+  "groups": [
+    {
+      "id": "jump",
+      "label": "Salto",
+      "category": "Locomoção",
+      "confidence": "alta",
+      "start": [
+        "jump_start"
+      ],
+      "loop": [
+        "jump_loop"
+      ],
+      "end": [
+        "jump_land"
+      ],
+      "variants": [
+        "jump_land_sprint"
+      ],
+      "notes": "Continuidade de pose confirmada. `jump_loop` tem apenas 1 quadro e funciona como pose de ar.",
+      "type": "start_loop_end",
+      "presentation": [
+        "jump_start",
+        "jump_loop",
+        "jump_land"
+      ],
+      "durations": {
+        "jump_start": 0.76667,
+        "jump_loop": 0.03333,
+        "jump_land": 0.63333,
+        "jump_land_sprint": 0.33333
+      }
+    },
+    {
+      "id": "jump_smash",
+      "label": "Salto com impacto",
+      "category": "Ataque / Locomoção",
+      "confidence": "média",
+      "start": [
+        "jump_smash"
+      ],
+      "loop": [
+        "jump_smash_loop"
+      ],
+      "end": [],
+      "variants": [
+        "jump_smash_hold"
+      ],
+      "shared_end": [
+        "jump_land"
+      ],
+      "notes": "`jump_smash_hold` é a variante de preparação. O fim provável é `jump_land`, compartilhado com o salto normal.",
+      "type": "start_loop_end",
+      "presentation": [
+        "jump_smash",
+        "jump_smash_loop",
+        "jump_land"
+      ],
+      "durations": {
+        "jump_smash": 0.8,
+        "jump_smash_loop": 1.66667,
+        "jump_smash_hold": 0.8,
+        "jump_land": 0.63333
+      }
+    },
+    {
+      "id": "fusion_attack_tornado",
+      "label": "Fusão — tornado de ataque",
+      "category": "Fusão",
+      "confidence": "alta",
+      "start": [
+        "fusion_attack_tornado_start"
+      ],
+      "loop": [
+        "fusion_attack_tornado_loop"
+      ],
+      "end": [
+        "fusion_attack_tornado_end"
+      ],
+      "variants": [],
+      "notes": "Sequência explícita e com continuidade de pose.",
+      "type": "start_loop_end",
+      "presentation": [
+        "fusion_attack_tornado_start",
+        "fusion_attack_tornado_loop",
+        "fusion_attack_tornado_end"
+      ],
+      "durations": {
+        "fusion_attack_tornado_start": 0.8,
+        "fusion_attack_tornado_loop": 1.0,
+        "fusion_attack_tornado_end": 2.2
+      }
+    },
+    {
+      "id": "fusion_paddle_yank",
+      "label": "Fusão — remada / puxão",
+      "category": "Fusão",
+      "confidence": "alta",
+      "start": [
+        "fusion_paddle_yank_start"
+      ],
+      "loop": [
+        "fusion_paddle_yank_loop"
+      ],
+      "end": [
+        "fusion_paddle_yank_end"
+      ],
+      "variants": [
+        "fusion_paddle_yank_left",
+        "fusion_paddle_yank_right",
+        "fusion_paddle_yank_hit"
+      ],
+      "notes": "Esquerda, direita e impacto são variantes do meio da sequência, não animações iniciais separadas.",
+      "type": "start_loop_end",
+      "presentation": [
+        "fusion_paddle_yank_start",
+        "fusion_paddle_yank_loop",
+        "fusion_paddle_yank_end"
+      ],
+      "durations": {
+        "fusion_paddle_yank_start": 5.33333,
+        "fusion_paddle_yank_loop": 1.0,
+        "fusion_paddle_yank_end": 0.6,
+        "fusion_paddle_yank_left": 1.5,
+        "fusion_paddle_yank_right": 1.5,
+        "fusion_paddle_yank_hit": 1.5
+      }
+    },
+    {
+      "id": "fusion_throw_ally",
+      "label": "Fusão — arremesso de aliado",
+      "category": "Fusão",
+      "confidence": "média",
+      "start": [
+        "fusion_throw_ally"
+      ],
+      "loop": [],
+      "end": [
+        "fusion_throw_ally_end"
+      ],
+      "variants": [
+        "fusion_throw_ally_sprint"
+      ],
+      "notes": "O action map confirma `fusion_throw_ally` no node `fusion_throw_ally_start`. `sprint` é variante de deslocamento; não há loop explícito.",
+      "type": "start_loop_end",
+      "presentation": [
+        "fusion_throw_ally",
+        "fusion_throw_ally_end"
+      ],
+      "durations": {
+        "fusion_throw_ally": 2.4,
+        "fusion_throw_ally_end": 1.2,
+        "fusion_throw_ally_sprint": 0.7
+      }
+    },
+    {
+      "id": "power_1",
+      "label": "Poder 1",
+      "category": "Poder",
+      "confidence": "alta",
+      "start": [
+        "power_1_start"
+      ],
+      "loop": [
+        "power_1_loop"
+      ],
+      "end": [
+        "power_1_end"
+      ],
+      "variants": [],
+      "notes": "Sequência explícita e contínua.",
+      "type": "start_loop_end",
+      "presentation": [
+        "power_1_start",
+        "power_1_loop",
+        "power_1_end"
+      ],
+      "durations": {
+        "power_1_start": 0.46667,
+        "power_1_loop": 0.33333,
+        "power_1_end": 0.2
+      }
+    },
+    {
+      "id": "power_2",
+      "label": "Poder 2",
+      "category": "Poder",
+      "confidence": "alta",
+      "start": [
+        "power_2_start"
+      ],
+      "loop": [
+        "power_2_loop"
+      ],
+      "end": [
+        "power_2_end"
+      ],
+      "variants": [
+        "power_2"
+      ],
+      "notes": "`power_2_loop` é um hold de 1 quadro. `power_2` é a versão completa usada pelo powerstyle.",
+      "type": "start_loop_end",
+      "presentation": [
+        "power_2_start",
+        "power_2_loop",
+        "power_2_end"
+      ],
+      "durations": {
+        "power_2_start": 0.5,
+        "power_2_loop": 0.03333,
+        "power_2_end": 1.6,
+        "power_2": 1.1
+      }
+    },
+    {
+      "id": "power_3",
+      "label": "Poder 3",
+      "category": "Poder",
+      "confidence": "média",
+      "start": [
+        "power_3"
+      ],
+      "loop": [
+        "power_3_loop"
+      ],
+      "end": [
+        "power_3_end"
+      ],
+      "variants": [
+        "power_3_loop_special"
+      ],
+      "notes": "`power_3` é o estado padrão/inicial. `power_3_loop_special` corresponde ao node aéreo `power3Air`.",
+      "type": "start_loop_end",
+      "presentation": [
+        "power_3",
+        "power_3_loop",
+        "power_3_end"
+      ],
+      "durations": {
+        "power_3": 1.13333,
+        "power_3_loop": 0.8,
+        "power_3_end": 0.36667,
+        "power_3_loop_special": 1.0
+      }
+    },
+    {
+      "id": "power_4",
+      "label": "Poder 4",
+      "category": "Poder",
+      "confidence": "média",
+      "start": [
+        "power_4"
+      ],
+      "loop": [
+        "power_4_loop"
+      ],
+      "end": [
+        "power_4_end"
+      ],
+      "variants": [],
+      "notes": "Sem `_start` explícito; `power_4` ocupa essa posão pela família e duração.",
+      "type": "start_loop_end",
+      "presentation": [
+        "power_4",
+        "power_4_loop",
+        "power_4_end"
+      ],
+      "durations": {
+        "power_4": 1.6,
+        "power_4_loop": 0.3,
+        "power_4_end": 0.7
+      }
+    },
+    {
+      "id": "power_5",
+      "label": "Poder 5",
+      "category": "Poder",
+      "confidence": "média",
+      "start": [
+        "power_5"
+      ],
+      "loop": [],
+      "end": [
+        "power_5_end"
+      ],
+      "variants": [],
+      "notes": "Sequência curta sem loop exportado.",
+      "type": "start_loop_end",
+      "presentation": [
+        "power_5",
+        "power_5_end"
+      ],
+      "durations": {
+        "power_5": 1.4,
+        "power_5_end": 0.6
+      }
+    },
+    {
+      "id": "power_8",
+      "label": "Poder 8",
+      "category": "Poder",
+      "confidence": "média",
+      "start": [
+        "power_8_start"
+      ],
+      "loop": [],
+      "end": [],
+      "variants": [
+        "power_8"
+      ],
+      "notes": "`power_8` e `power_8_start` têm a mesma duração e início quase idêntico; trate como duplicata provável.",
+      "type": "start_loop_end",
+      "presentation": [
+        "power_8_start"
+      ],
+      "durations": {
+        "power_8_start": 1.06667,
+        "power_8": 1.06667
+      }
+    },
+    {
+      "id": "idle_transition",
+      "label": "Transição para tédio",
+      "category": "Idle",
+      "confidence": "média",
+      "start": [
+        "idle_to_bored"
+      ],
+      "loop": [
+        "bored_loop_1"
+      ],
+      "end": [],
+      "variants": [],
+      "notes": "Transição seguida de loop de tédio. Não é uma sequência start-loop-end de ataque.",
+      "type": "start_loop_end",
+      "presentation": [
+        "idle_to_bored",
+        "bored_loop_1"
+      ],
+      "durations": {
+        "idle_to_bored": 1.16667,
+        "bored_loop_1": 3.83333
+      }
+    },
+    {
+      "id": "idle_one_shots",
+      "label": "Idles one-shot",
+      "category": "Idle",
+      "type": "one_shot",
+      "clips": [
+        "bored_1",
+        "bored_2",
+        "bored_3",
+        "bored_4",
+        "idle"
+      ],
+      "notes": "Variações de idle. `idle` é loop natural; `bored_1..4` são takes one-shot.",
+      "confidence": "alta",
+      "presentation": [
+        "bored_1",
+        "bored_2",
+        "bored_3",
+        "bored_4",
+        "idle"
+      ],
+      "durations": {
+        "bored_1": 3.16667,
+        "bored_2": 3.2,
+        "bored_3": 5.06667,
+        "bored_4": 4.0,
+        "idle": 2.1
+      }
+    },
+    {
+      "id": "locomotion_loops",
+      "label": "Locomoção contínua",
+      "category": "Locomoção",
+      "type": "loop",
+      "clips": [
+        "run",
+        "run_sprint",
+        "walk"
+      ],
+      "notes": "Ciclos de movimento para root motion ou animação in-place.",
+      "confidence": "alta",
+      "presentation": [
+        "run",
+        "run_sprint",
+        "walk"
+      ],
+      "durations": {
+        "run": 0.76667,
+        "run_sprint": 0.83333,
+        "walk": 1.36667
+      }
+    },
+    {
+      "id": "menu",
+      "label": "Menu",
+      "category": "Menu",
+      "type": "mixed",
+      "clips": [
+        "menu_idle",
+        "menu_action"
+      ],
+      "notes": "`menu_idle` é loop; `menu_action` é one-shot.",
+      "confidence": "alta",
+      "presentation": [
+        "menu_idle",
+        "menu_action"
+      ],
+      "durations": {
+        "menu_idle": 5.66667,
+        "menu_action": 5.66667
+      }
+    },
+    {
+      "id": "progression",
+      "label": "Progressão",
+      "category": "UI / Progressão",
+      "type": "one_shot",
+      "clips": [
+        "levelup"
+      ],
+      "notes": "Comemoração de level up.",
+      "confidence": "alta",
+      "presentation": [
+        "levelup"
+      ],
+      "durations": {
+        "levelup": 1.5
+      }
+    },
+    {
+      "id": "basic_attacks",
+      "label": "Ataques básicos",
+      "category": "Combate",
+      "type": "one_shot",
+      "clips": [
+        "attack_heavy1",
+        "attack_knockback1",
+        "attack_knockback2",
+        "attack_light1",
+        "attack_light2",
+        "attack_light3",
+        "attack_popup1",
+        "attack_stun1",
+        "attack_stun2",
+        "attack_trip1",
+        "ground_attack1",
+        "ground_attack2"
+      ],
+      "notes": "Ataques independentes; não há start/loop/end separado.",
+      "confidence": "alta",
+      "presentation": [
+        "attack_heavy1",
+        "attack_knockback1",
+        "attack_knockback2",
+        "attack_light1",
+        "attack_light2",
+        "attack_light3",
+        "attack_popup1",
+        "attack_stun1",
+        "attack_stun2",
+        "attack_trip1",
+        "ground_attack1",
+        "ground_attack2"
+      ],
+      "durations": {
+        "attack_heavy1": 0.36667,
+        "attack_knockback1": 0.5,
+        "attack_knockback2": 0.73333,
+        "attack_light1": 0.66667,
+        "attack_light2": 0.7,
+        "attack_light3": 0.9,
+        "attack_popup1": 0.93333,
+        "attack_stun1": 0.7,
+        "attack_stun2": 0.83333,
+        "attack_trip1": 0.86667,
+        "ground_attack1": 0.9,
+        "ground_attack2": 0.66667
+      }
+    },
+    {
+      "id": "defense",
+      "label": "Defesa",
+      "category": "Combate",
+      "type": "one_shot_hold",
+      "clips": [
+        "blocking",
+        "pain_blocking"
+      ],
+      "notes": "Bloqueio e reação a dano durante bloqueio.",
+      "confidence": "alta",
+      "presentation": [
+        "blocking",
+        "pain_blocking"
+      ],
+      "durations": {
+        "blocking": 0.76667,
+        "pain_blocking": 0.36667
+      }
+    },
+    {
+      "id": "evade",
+      "label": "Esquiva",
+      "category": "Combate",
+      "type": "one_shot",
+      "clips": [
+        "evade_backwards",
+        "evade_forwardroll",
+        "evade_left",
+        "evade_right"
+      ],
+      "notes": "Quatro direções independentes.",
+      "confidence": "alta",
+      "presentation": [
+        "evade_backwards",
+        "evade_forwardroll",
+        "evade_left",
+        "evade_right"
+      ],
+      "durations": {
+        "evade_backwards": 0.86667,
+        "evade_forwardroll": 0.86667,
+        "evade_left": 0.86667,
+        "evade_right": 0.86667
+      }
+    },
+    {
+      "id": "getup",
+      "label": "Levantar",
+      "category": "Combate",
+      "type": "one_shot",
+      "clips": [
+        "getup_back",
+        "getup_front"
+      ],
+      "notes": "Recuperação no chão.",
+      "confidence": "alta",
+      "presentation": [
+        "getup_back",
+        "getup_front"
+      ],
+      "durations": {
+        "getup_back": 1.06667,
+        "getup_front": 1.03333
+      }
+    },
+    {
+      "id": "fusion_one_shots",
+      "label": "Fusões one-shot",
+      "category": "Fusão",
+      "type": "one_shot_holdable",
+      "clips": [
+        "fusion_grab_rodeo",
+        "fusion_target_melee",
+        "fusion_vortex"
+      ],
+      "notes": "Clips longos. `fusion_grab_rodeo` e `fusion_vortex` são usados em nodes persistentes, mas o clip exportado é único.",
+      "confidence": "alta",
+      "presentation": [
+        "fusion_grab_rodeo",
+        "fusion_target_melee",
+        "fusion_vortex"
+      ],
+      "durations": {
+        "fusion_grab_rodeo": 7.5,
+        "fusion_target_melee": 6.0,
+        "fusion_vortex": 4.33333
+      }
+    },
+    {
+      "id": "other_powers",
+      "label": "Demais poderes",
+      "category": "Poder",
+      "type": "mixed",
+      "clips": [
+        "power_6",
+        "power_7",
+        "power_9",
+        "power_10",
+        "power_11",
+        "power_15",
+        "power_16",
+        "power_17",
+        "power_18",
+        "power_19"
+      ],
+      "notes": "Sem famílias start/loop/end. `power_15` e `power_16` aparecem em nodes de loop de entidade; validar se devem virar loops no MOBA.",
+      "confidence": "alta",
+      "presentation": [
+        "power_6",
+        "power_7",
+        "power_9",
+        "power_10",
+        "power_11",
+        "power_15",
+        "power_16",
+        "power_17",
+        "power_18",
+        "power_19"
+      ],
+      "durations": {
+        "power_6": 1.6,
+        "power_7": 1.2,
+        "power_9": 0.9,
+        "power_10": 0.9,
+        "power_11": 0.2,
+        "power_15": 0.8,
+        "power_16": 0.8,
+        "power_17": 1.23333,
+        "power_18": 0.56667,
+        "power_19": 0.56667
+      }
+    },
+    {
+      "id": "double_jump",
+      "label": "Salto duplo",
+      "category": "Locomoção",
+      "type": "start_only",
+      "clips": [
+        "jumpdouble_start"
+      ],
+      "notes": "Há apenas a fase inicial; reutilizar `jump_loop`/`jump_land` ou criar transições.",
+      "confidence": "alta",
+      "presentation": [
+        "jumpdouble_start"
+      ],
+      "durations": {
+        "jumpdouble_start": 0.93333
+      }
+    },
+    {
+      "id": "conversation_idle",
+      "label": "Idle de conversa",
+      "category": "Conversa",
+      "type": "loop",
+      "clips": [
+        "bedidle1",
+        "bedidle2"
+      ],
+      "notes": "Loops de conversa.",
+      "confidence": "alta",
+      "presentation": [
+        "bedidle1",
+        "bedidle2"
+      ],
+      "durations": {
+        "bedidle1": 2.0,
+        "bedidle2": 2.0
+      }
+    },
+    {
+      "id": "conversation",
+      "label": "Gestos e falas",
+      "category": "Conversa",
+      "type": "one_shot",
+      "clips": [
+        "conv_aff_01",
+        "conv_expos_01",
+        "conv_expos_02",
+        "conv_expos_03",
+        "conv_expos_04",
+        "conv_gesture_back_01",
+        "conv_gesture_player_02",
+        "conv_gesture_player_04",
+        "conv_gesture_self_01",
+        "conv_neg_01",
+        "conv_sarcasm_01"
+      ],
+      "notes": "Animações narrativas independentes.",
+      "confidence": "alta",
+      "presentation": [
+        "conv_aff_01",
+        "conv_expos_01",
+        "conv_expos_02",
+        "conv_expos_03",
+        "conv_expos_04",
+        "conv_gesture_back_01",
+        "conv_gesture_player_02",
+        "conv_gesture_player_04",
+        "conv_gesture_self_01",
+        "conv_neg_01",
+        "conv_sarcasm_01"
+      ],
+      "durations": {
+        "conv_aff_01": 3.56667,
+        "conv_expos_01": 2.7,
+        "conv_expos_02": 5.13333,
+        "conv_expos_03": 7.46667,
+        "conv_expos_04": 6.36667,
+        "conv_gesture_back_01": 5.03333,
+        "conv_gesture_player_02": 4.5,
+        "conv_gesture_player_04": 5.4,
+        "conv_gesture_self_01": 3.96667,
+        "conv_neg_01": 5.23333,
+        "conv_sarcasm_01": 3.93333
+      }
+    }
+  ],
+  "unassigned": []
+}

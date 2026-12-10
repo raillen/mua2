@@ -88,8 +88,30 @@ python3 index_effects.py     # lê igz_effects/**, gera thumbs e effects.json.gz
 
 A galeria usa `assets/vfx/effects.json.gz`. O viewer decodifica o catálogo e
 interpreta emissores, partículas, texturas, áudio e vínculos com atores no
-navegador. A implementação e as evidências do formato estão em
+navegador. `assets/vfx/recreated.json` adiciona 90 recreações autorais claramente
+marcadas para efeitos de combate vazios ou ausentes; nenhum efeito decodificado
+autêntico é substituído. A implementação e as evidências do formato estão em
 `VFX_PROVENANCE.md`.
+
+## 6. Ready Room e Character Packages
+
+A Ready Room não cria um pipeline de extração paralelo. Ela combina os catálogos
+existentes em tempo de execução:
+
+- `assets/models/models.json`
+- `assets/animations/index.json` e JSONs canônicos
+- `assets/vfx/action_map.json` e `effects.json.gz`
+- `assets/vfx/texture_map.json`, `model_map.json` e `sound_map.json`
+- `assets/props/props.json`
+- `assets/data/rpg_index.json` e `packages.json`
+
+A auditoria e o contrato implementado estão em `READY_ROOM_AUDIT.md`.
+Os testes estão em `test_ready_room.mjs`, `test_action_playback.mjs` e
+`test_ready_room_export.mjs`.
+
+O exportador em `src/download.js` preserva o GLB original, injeta animações de
+forma append-only e gera ZIP STORE com CRC-32. O GLB é reimportado pelo
+`GLTFLoader` antes do download.
 
 ## Dependência: parser IGZ
 

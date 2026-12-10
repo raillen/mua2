@@ -183,7 +183,7 @@ export const NATIVE_PRESETS = Object.freeze({
         delay: 0.0,
         gravity: 0.0,
         blendMode: 3,
-        spawn: { branches: 3, length: 120, segments: 18, jitter: 1.6, widthScale: 0.16, opacity: 1.6, curveWindow: 3.0, length: 110 },
+        spawn: { branches: 3, length: 110, segments: 18, jitter: 1.6, widthScale: 0.16, opacity: 1.6, curveWindow: 3.0 },
       },
       {
         render: 'bolt',
@@ -255,6 +255,22 @@ export const NATIVE_PRESETS = Object.freeze({
 
 export function isNativeEffect(effectId) {
   return typeof effectId === 'string' && Object.hasOwn(NATIVE_PRESETS, effectId);
+}
+
+export const NATIVE_OVERRIDES = new Set();
+
+export function shouldUseNativeEffect(effect) {
+  return Boolean(effect && (
+    NATIVE_OVERRIDES.has(effect.id)
+    || (typeof effect.path === 'string' && NATIVE_OVERRIDES.has(effect.path))
+  ));
+}
+
+export function isNativeEffectEntry(effect) {
+  return Boolean(effect && (
+    isNativeEffect(effect.id)
+    || (typeof effect.path === 'string' && isNativeEffect(effect.path))
+  ));
 }
 
 function clamp01(value) {
@@ -570,11 +586,10 @@ class BoltPart {
     const spec = this.spec;
     const scale = this.runtime.worldScale || 0.0254;
     const partTime = t - spec.delay;
-    const active = partTime >= 0 && partTime < spec.life;
-    // A 20 s primitive life with a 3 s cycle would keep the alpha ramp at its
-    // dark start, so the curve can be mapped over the editorial window instead.
-    const window = spec.spawn.curveWindow || spec.life;
-    const progress = active ? clamp01(partTime / window) : 1;
+    const window = Math.max(0.001, spec.spawn.curveWindow || spec.life);
+    const active = spec.loop ? partTime >= 0 : partTime >= 0 && partTime < spec.life;
+    const curveTime = spec.loop ? partTime % window : partTime;
+    const progress = active ? clamp01(curveTime / window) : 1;
 
     if (!active) {
       for (const bolt of this.bolts) bolt.mesh.visible = false;
@@ -594,7 +609,7 @@ class BoltPart {
     }
     for (const bolt of this.bolts) {
       bolt.material.color.setRGB(color.r, color.g, color.b);
-      bolt.material.opacity = opacity * (spec.spawn.opacity ?? 1);
+      bolt.material.opacity = opacity;
       bolt.mesh.visible = opacity > 0.002;
     }
     void delta;
@@ -666,7 +681,7 @@ class TrailPart {
     this.mesh.frustumCulled = false;
     this.mesh.visible = false;
     // World-space history needs a parent that does not move with the bone.
-    (runtime.root || parent).add(this.mesh);
+    (runtime.scene || runtime.root || parent).add(this.mesh);
   }
 
   _ensureTexture() {
@@ -758,7 +773,7 @@ class NativeEffect {
     this.mesh = group;
     this.parts = preset.parts.map((spec) => {
       const PartClass = PART_CLASSES[spec.render];
-      return new PartClass(spec, runtime, group);
+      return new PartClass({ ...spec, loop: preset.loop }, runtime, group);
     }).filter(Boolean);
   }
 
@@ -788,10 +803,20 @@ class NativeEffect {
 }
 
 export function createNativeEffect(effect, runtime) {
-  const preset = effect && Object.hasOwn(NATIVE_PRESETS, effect.id) ? NATIVE_PRESETS[effect.id] : null;
+  const preset = effect && (
+    Object.hasOwn(NATIVE_PRESETS, effect.id)
+      ? NATIVE_PRESETS[effect.id]
+      : (typeof effect.path === 'string' && Object.hasOwn(NATIVE_PRESETS, effect.path)
+        ? NATIVE_PRESETS[effect.path]
+        : null)
+  );
   if (!preset || !runtime || !runtime.THREE || !runtime.root) return null;
   const group = new runtime.THREE.Group();
   group.name = `NativeEffect:${effect.id}`;
   runtime.root.add(group);
   return new NativeEffect(preset, runtime, group);
+}
+
+export function createNativeEffectIfNeeded(effect, runtime) {
+  return shouldUseNativeEffect(effect) ? createNativeEffect(effect, runtime) : null;
 }

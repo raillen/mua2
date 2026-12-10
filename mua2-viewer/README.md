@@ -21,7 +21,14 @@ Controles:
 | Zoom | scroll |
 | Pan | botão direito / dois dedos |
 | Trocar personagem | clique na lista ou teclas `1`–`9` |
-| Trocar catálogo | abas **Personagens**, **Props / Armas**, **Cenários** e **VFX** |
+| Trocar catálogo | abas **Personagens**, **Props / Armas**, **Cenários**, **VFX** e **Ready Room** |
+| Ready Room | selecionar personagem/variante, explorar actions, visualizar e exportar |
+| Navegador de animações | botão do clipe no canto superior direito ou tecla `A` |
+| Clipe anterior / próximo | `←` / `→` (ou botões no transporte) |
+| Play / pause | `P` |
+| Loop ligado/desligado | `L` |
+| Velocidade | botão `1.0x` no transporte ou no navegador |
+| Atalhos | `?` abre a lista completa |
 | Wireframe | `W` |
 | Texturas on/off | `T` |
 | Reset da câmera | `R` |
@@ -38,8 +45,25 @@ Controles:
   Tocha Humana, Ms. Marvel, Nick Fury, Luke Cage, Duende Verde,
   Mulher Invisível, She-Hulk, Colossus, Goliath, Hércules, O Coisa
   e outros. Use a busca da barra lateral para filtrar.
-- **Galeria VFX** com 5.235 efeitos decodificados e intérprete nativo no
-  navegador para emissores, partículas, texturas, áudio e vínculos com atores.
+- **Galeria VFX** com 5.235 efeitos decodificados, 90 recreações de combate
+  identificadas e intérprete nativo no navegador para emissores, partículas,
+  texturas, áudio e vínculos com atores.
+- **Ready Room** com Character Sets, seleção de variantes, moveset autêntico,
+  reprodução sincronizada de animação/VFX, inspector opcional e exportação de
+  Character Packages em ZIP com GLB animado, manifestos e validação.
+- **Navegador de animações** (v0.7.0): busca por nome/ID, grupos por sistema
+  (`Poderes`, `Ataques`, `Fusões`, `Salto`…), duração por clipe, transporte
+  anterior/play/próxima/loop/velocidade e timeline com scrub. Aberto, ele
+  desloca a câmera para o personagem continuar visível ao lado do painel.
+  Clipes de um mesmo ciclo (`power_1_start`/`_loop`/`_end`) aparecem como uma
+  única entrada e tocam em sequência — início → loop → fim; com o loop ligado
+  o segmento de loop repete como no jogo (ação segurada) e desligado o ciclo
+  atravessa as fases uma vez. O clip completo que divide o nome com um ciclo
+  (ex.: `power_2`) continua selecionável separado.
+- **Deep links**: `?tab=vfx&model=ironman&anim=power_1` abre aba, modelo e
+  animação; a URL acompanha o estado atual sem empilhar histórico.
+- **Mobile e acessibilidade**: topbar em duas linhas, navegador de animações
+  como bottom sheet, skip link, nomes acessíveis e `prefers-reduced-motion`.
 - **Props & Armas** com 71 modelos exportados em `assets/props/props.json`.
 - **Cenários & Arenas** com 2.857 GLBs exportados de 2.858 fontes,
   incluindo mapas, chunks destrutíveis e assets de mundo em
@@ -98,15 +122,29 @@ O parser IGZ usa o projeto **[igb-blender](https://github.com/KaikoClanworth1/ig
 ```bash
 python3 mua2-viewer/tools/test_vfx_regression.py
 python3 mua2-viewer/tools/test_scenery_regression.py
+python3 mua2-viewer/tools/vfx_audit.py
+node mua2-viewer/tools/test_vfx_runtime_regression.mjs
 node mua2-viewer/tools/test_vfx_interpreter.mjs
+node mua2-viewer/tools/test_vfx_native.mjs
+python3 mua2-viewer/tools/test_skinning_regression.py
+node mua2-viewer/tools/test_ready_room.mjs
+node mua2-viewer/tools/test_action_playback.mjs
+node mua2-viewer/tools/test_ready_room_export.mjs
+node mua2-viewer/tools/test_animation_cycles.mjs
 ```
 
 ## Limitações conhecidas
 
-- **Bind pose**: os modelos são estáticos. O skeleton e as animações
-  existem nos arquivos, mas ainda não foram exportados.
+- **Animações e variantes**: 133 modelos têm rota de animação autêntica; 51
+  não têm. Alguns clipes compartilhados perdem tracks de ossos ausentes em
+  variantes específicas. A Ready Room e os packages exportados relatam essas
+  perdas em vez de gerar animações substitutas.
 - **VFX**: o intérprete reproduz o catálogo decompilado, mas shaders e
   comportamentos proprietários do motor Alchemy podem continuar aproximados.
+- **Character Packages**: partículas, áudio, camera shake e lógica de gameplay
+  são exportados como recursos auxiliares; não são transportados automaticamente
+  pelo glTF. Pacotes parciais incluem relatório de validação e não são chamados
+  de game-ready quando faltam clipes ou dependências essenciais.
 - **Cenários**: materiais são aproximados para PBR. Lightmaps, reflexos,
   splats, física destrutível e spawn de entidades em tempo de execução não
   são reconstruídos.

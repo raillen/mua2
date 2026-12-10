@@ -121,6 +121,9 @@ for (const [effectId, preset] of Object.entries(NATIVE_PRESETS)) {
   if (!preset.loop) {
     const tail = samples.slice(-6);
     check(tail.every((s) => s.visible === 0), `${effectId}: stayed visible past its decoded life`);
+  } else {
+    const visibleFrames = samples.filter((s) => s.visible > 0).length;
+    check(visibleFrames > samples.length * 0.5, `${effectId}: looping effect was invisible for most of its cycle`);
   }
 }
 

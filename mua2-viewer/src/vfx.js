@@ -38,7 +38,33 @@ export function normalizeEffect(raw) {
     definition: raw.definition && typeof raw.definition === 'object' ? raw.definition : null,
     status: Object.hasOwn(STATUS_LABELS, raw.status) ? raw.status : 'metadata-only',
     unsupported: raw.unsupported ?? [],
+    recreated: Boolean(raw.recreated),
+    recreationTemplate: typeof raw.recreationTemplate === 'string' ? raw.recreationTemplate : null,
   };
+}
+
+export function mergeRecreatedEffects(effects, recreatedEffects) {
+  const byId = new Map(effects.map((effect) => [effect.id, effect]));
+  for (const raw of Array.isArray(recreatedEffects) ? recreatedEffects : []) {
+    const recreated = normalizeEffect(raw);
+    if (!recreated?.recreated) continue;
+    const existing = byId.get(recreated.id);
+    if (existing?.status === 'decoded') continue;
+    byId.set(recreated.id, { ...existing, ...recreated });
+  }
+  return [...byId.values()];
+}
+
+function normalizeRefForRuntime(value) {
+  return String(value || '').replace(/\\/g, '/').toLowerCase().replace(/^\/+/, '');
+}
+
+export function normalizeEffectId(value) {
+  if (typeof value !== 'string') return '';
+  let clean = value.trim().replace(/\\/g, '/').toLowerCase();
+  while (clean.startsWith('./')) clean = clean.slice(2);
+  clean = clean.replace(/^\/+/, '').replace(/^effects_igx\//, '').replace(/\.igz$/, '');
+  return clean;
 }
 
 export function matches(effect, query, category, character) {
@@ -48,7 +74,10 @@ export function matches(effect, query, category, character) {
 }
 
 export function badge(effect) {
-  return `<span class="vfx-badge status-${effect.status}">${STATUS_LABELS[effect.status]}</span>`;
+  const recreated = effect.recreated
+    ? '<span class="vfx-badge status-decoded" title="Recriação autoral em Three.js para efeito vazio ou ausente">Recriado</span>'
+    : '';
+  return `<span class="vfx-badge status-${effect.status}">${STATUS_LABELS[effect.status]}</span>${recreated}`;
 }
 
 const CATEGORY_LABELS = {
@@ -210,12 +239,12 @@ export function resolveBlendMode(mode, THREE, shaderName = null) {
     case 1: // Additive
     case 3: // Screen / Additive
       return THREE.AdditiveBlending;
-    case 4: // Multiply
+    case 2: // Multiply
       return THREE.MultiplyBlending;
-    case 5: // Subtractive
-      return THREE.SubtractiveBlending;
+    case 4: // Distort (approximated as additive until a refraction pass exists)
+    case 5: // Distort / subtractive variant
+      return THREE.AdditiveBlending;
     case 0: // Opaque / Normal
-    case 2: // Alpha blend
     default:
       return THREE.NormalBlending;
   }
@@ -585,6 +614,121 @@ function createFallbackGlowTexture(THREE) {
   return tex;
 }
 
+function proceduralTextureKind(value) {
+  if (typeof value !== 'string') return null;
+  const name = value.toLowerCase();
+  if (/lightning|electric|shckbnd|spark/.test(name)) return 'lightning';
+  if (/flame|fire|burn|scorch|candle/.test(name)) return 'flame';
+  if (/ice|frost|snow/.test(name)) return 'ice';
+  if (/bubble/.test(name)) return 'bubble';
+  if (/crack|debris/.test(name)) return 'crack';
+  if (/ripple|wave|puddle/.test(name)) return 'ripple';
+  if (/rain|water|spray|splash/.test(name)) return 'droplet';
+  if (/feather|fur|hair/.test(name)) return 'streak';
+  if (/halo|flare|spots|glow/.test(name)) return 'glow';
+  return null;
+}
+
+function createProceduralTexture(kind, THREE) {
+  if (kind === 'glow') return createFallbackGlowTexture(THREE);
+  if (typeof document === 'undefined' || !THREE) return null;
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  ctx.clearRect(0, 0, 128, 128);
+  ctx.lineCap = 'round';
+  if (kind === 'lightning') {
+    ctx.strokeStyle = 'rgba(255,255,255,0.95)';
+    ctx.shadowColor = '#66aaff';
+    ctx.shadowBlur = 12;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(20, 4);
+    for (let i = 1; i <= 8; i += 1) ctx.lineTo(20 + i * 11 + (i % 2 ? -18 : 18), i * 15);
+    ctx.stroke();
+  } else if (kind === 'flame') {
+    const gradient = ctx.createRadialGradient(64, 82, 4, 64, 70, 58);
+    gradient.addColorStop(0, 'rgba(255,255,210,1)');
+    gradient.addColorStop(0.35, 'rgba(255,170,40,0.9)');
+    gradient.addColorStop(1, 'rgba(255,40,0,0)');
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.moveTo(64, 8);
+    ctx.bezierCurveTo(105, 55, 112, 92, 64, 122);
+    ctx.bezierCurveTo(16, 92, 24, 48, 64, 8);
+    ctx.fill();
+  } else if (kind === 'ice') {
+    ctx.fillStyle = 'rgba(190,235,255,0.9)';
+    ctx.shadowColor = '#70cfff';
+    ctx.shadowBlur = 8;
+    for (let i = 0; i < 7; i += 1) {
+      const x = 18 + i * 15;
+      ctx.beginPath();
+      ctx.moveTo(x, 120 - (i % 3) * 18);
+      ctx.lineTo(x + 12, 12 + (i % 2) * 20);
+      ctx.lineTo(x + 24, 120 - (i % 3) * 18);
+      ctx.closePath();
+      ctx.fill();
+    }
+  } else if (kind === 'bubble') {
+    ctx.strokeStyle = 'rgba(210,245,255,0.9)';
+    ctx.lineWidth = 5;
+    ctx.shadowColor = '#66cfff';
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    ctx.arc(64, 64, 48, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.beginPath();
+    ctx.arc(48, 46, 12, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (kind === 'crack') {
+    ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+    ctx.lineWidth = 4;
+    ctx.shadowColor = '#ffffff';
+    ctx.shadowBlur = 5;
+    for (let i = 0; i < 6; i += 1) {
+      ctx.beginPath();
+      ctx.moveTo(64, 64);
+      ctx.lineTo(8 + i * 21, 8 + (i % 2) * 100);
+      ctx.stroke();
+    }
+  } else if (kind === 'ripple') {
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+    ctx.lineWidth = 5;
+    for (let r = 12; r <= 58; r += 14) {
+      ctx.beginPath();
+      ctx.arc(64, 64, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  } else if (kind === 'droplet') {
+    ctx.fillStyle = 'rgba(210,240,255,0.85)';
+    for (let i = 0; i < 12; i += 1) {
+      const x = 12 + ((i * 37) % 110);
+      const y = 10 + ((i * 53) % 105);
+      ctx.beginPath();
+      ctx.ellipse(x, y, 3, 9, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (kind === 'streak') {
+    ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+    ctx.lineWidth = 3;
+    for (let i = 0; i < 16; i += 1) {
+      const x = 8 + i * 8;
+      ctx.beginPath();
+      ctx.moveTo(x, 12);
+      ctx.quadraticCurveTo(x + 18, 64, x - 4, 118);
+      ctx.stroke();
+    }
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  return texture;
+}
+
 // ========================================================
 // PRIMITIVE RUNNER (WebGL Alchemy Interpreter)
 // ========================================================
@@ -600,7 +744,10 @@ export function filterEffectPrimitives(prims, binding = null) {
       const mask = (f1 >>> 24) & 0xff;
       return mask === 0 || (mask & bit) === 0;
     });
-    if (matching.length > 0) return matching;
+    if (matching.length > 0 || visible.some((p) => {
+      const f1 = parseInt(p?.flags?.primitive || '0', 16) >>> 0;
+      return ((f1 >>> 24) & 0xff) !== 0;
+    })) return matching;
   }
   return visible;
 }
@@ -661,9 +808,13 @@ class VfxPrimitiveRunner {
     this.runtime = runtime;
     this.THREE = runtime.THREE;
     this.depth = depth;
-    this.delay = Math.max(0, primitive.delay || 0);
-    this.delayVar = Math.max(0, primitive.delayVar || 0);
-    this.life = Math.max(0.1, primitive.life > 0 ? primitive.life : runtime.loopTime);
+    this.delay = Math.max(0, Number(primitive.delay) || 0);
+    if (primitive.renderFlags?.actOnTime && Number(primitive.timeToAct) > 0) {
+      this.delay += Number(primitive.timeToAct);
+    }
+    this.delayVar = Number(primitive.delayVar) || 0;
+    const authoredLife = Number(primitive.life);
+    this.life = Number.isFinite(authoredLife) ? Math.max(0, authoredLife) : runtime.loopTime;
     this.lifeVar = Number(primitive.lifeVar) || 0;
     this.particleSpawnTime = Math.max(0, Number(primitive.particleSpawnTime) || 0);
     this.particleTravelTime = Math.max(0, Number(primitive.particleTravelTime) || 0);
@@ -673,9 +824,11 @@ class VfxPrimitiveRunner {
     this.particles = null;
     this.instances = [];
     this.subMeshes = [];
+    this.modelMixers = [];
     this.renderMode = 'none';
     this.maxInstances = 1;
     this.soundPlayed = false;
+    this.soundAudio = null;
     this.shakeTriggered = false;
     this.ownedTexture = null;
     this.disposed = false;
@@ -722,7 +875,7 @@ class VfxPrimitiveRunner {
     if (this.depth >= 1 || !this.runtime.effectsById || !this.primitive) return;
     const childIds = [this.primitive.deathFx, this.primitive.intervalFx].filter(Boolean);
     for (const cid of childIds) {
-      const target = this.runtime.effectsById.get(cid);
+      const target = this.runtime.resolveEffect(cid);
       if (!target?.definition?.primitives?.length) continue;
       for (const cp of filterEffectPrimitives(target.definition.primitives, this.runtime.binding)) {
         const cr = new VfxPrimitiveRunner(cp, this.runtime, target.thumb, this.depth + 1);
@@ -740,8 +893,13 @@ class VfxPrimitiveRunner {
     const scale = this.runtime.worldScale || WORLD_UNIT_METERS;
     const rng = makeRng((p.type || 1) * 131 + (p.life || 1) * 97 + count * 17);
     const list = [];
+    const cloudSpawnTime = Math.max(0, sampleRangedFloat(
+      this.particleSpawnTime,
+      p.particleSpawnTimeVar,
+      rng,
+    ));
     const span = isCloud
-      ? this.particleSpawnTime
+      ? cloudSpawnTime
       : (count > 1 ? this.delayVar : 0);
 
     for (let i = 0; i < count; i += 1) {
@@ -785,7 +943,11 @@ class VfxPrimitiveRunner {
       }
 
       const rawBaseLife = isCloud && this.particleTravelTime > 0
-        ? this.particleTravelTime
+        ? Math.max(0.05, sampleRangedFloat(
+          this.particleTravelTime,
+          p.particleTravelTimeVar,
+          rng,
+        ))
         : this.life;
       const instLife = Math.max(0.05, sampleRangedFloat(rawBaseLife, this.lifeVar, rng) * (isCloud ? this.particleLifeScale : 1));
 
@@ -818,6 +980,16 @@ class VfxPrimitiveRunner {
       });
     }
     return list;
+  }
+
+  getEndTime() {
+    const ownEnd = this.instances?.length
+      ? this.instances.reduce((max, inst) => Math.max(max, inst.spawnOffset + inst.life), 0)
+      : this.life;
+    const deathTail = (this.childRunners || [])
+      .filter((child) => child.trigger === 'death')
+      .reduce((max, child) => Math.max(max, ownEnd + child.runner.getEndTime()), ownEnd);
+    return this.delay + Math.max(ownEnd, deathTail);
   }
 
   _initQuadPool(count, isOriented = false) {
@@ -865,7 +1037,8 @@ class VfxPrimitiveRunner {
     const p = this.primitive;
     const baseSize = this._fallbackSize();
     const canBufferMesh = Boolean(THREE.BufferGeometry && THREE.BufferAttribute && THREE.MeshBasicMaterial && THREE.Mesh);
-    const rawCount = Math.max(1, Math.round(Number(p.count) || 1));
+    const countRng = makeRng((p.type || 1) * 313 + (p.life || 0) * 197 + (p.count || 0) * 17);
+    const rawCount = Math.max(0, Math.round(sampleRangedFloat(p.count, p.countVar, countRng)));
 
     switch (p.typeName) {
       case 'FXPRIM_TYPE_PARTICLE_CLOUD':
@@ -873,9 +1046,9 @@ class VfxPrimitiveRunner {
       case 'FXPRIM_TYPE_SPARK': {
         const isCloud = p.typeName !== 'FXPRIM_TYPE_SPARK';
         const segs = Number(p.numSegments) || 0;
-        const poolCount = isCloud
+        const poolCount = rawCount <= 0 ? 0 : (isCloud
           ? (segs > 0 ? Math.min(160, Math.max(4, segs)) : Math.min(120, Math.max(12, rawCount * 12)))
-          : Math.min(64, Math.max(4, segs > 0 ? segs : rawCount));
+          : Math.min(64, Math.max(4, segs > 0 ? segs : rawCount)));
         this.maxInstances = poolCount;
         this.instances = this._buildInstanceList(poolCount, isCloud);
 
@@ -906,16 +1079,23 @@ class VfxPrimitiveRunner {
       case 'FXPRIM_TYPE_SPRITE':
       case 'FXPRIM_TYPE_FLARE':
       case 'FXPRIM_TYPE_SCREEN_SPRITE':
-      case 'FXPRIM_TYPE_HAVOK_SPRITE':
-      case 'FXPRIM_TYPE_ENTITY': {
+      case 'FXPRIM_TYPE_HAVOK_SPRITE': {
         const count = Math.min(32, rawCount);
         this.maxInstances = count;
         this.instances = this._buildInstanceList(count, false);
+        if (p.typeName === 'FXPRIM_TYPE_SCREEN_SPRITE') this.screenSpace = true;
         const needsQuadPool = canBufferMesh && (
-          count > 1 ||
+          count !== 1 ||
           Boolean(p.animatedFrame?.enabled) ||
           Boolean(p.renderFlags?.useSize2) ||
           Boolean(p.rqRotation) ||
+          Boolean(p.rqSizeVar) ||
+          Boolean(p.rqAlphaVar) ||
+          Boolean(p.rqLengthVar) ||
+          Boolean(p.rqOffset) ||
+          Boolean(p.colors?.start2) ||
+          Boolean(p.lifeVar) ||
+          Boolean(p.scrollVelocity?.[2]) ||
           Boolean(p.rvVelocity) ||
           Boolean(p.rvOrigin) ||
           Boolean(p.rvAcceleration) ||
@@ -1065,6 +1245,7 @@ class VfxPrimitiveRunner {
       }
 
       case 'FXPRIM_TYPE_TRAIL': {
+        if (rawCount <= 0) break;
         const count = 64;
         this.instances = this._buildInstanceList(1, false);
         const geom = new THREE.BufferGeometry();
@@ -1115,7 +1296,9 @@ class VfxPrimitiveRunner {
         break;
       }
 
-      case 'FXPRIM_TYPE_SCREENFLASH': {
+      case 'FXPRIM_TYPE_SCREENFLASH':
+      case 'FXPRIM_TYPE_HDR':
+      case 'FXPRIM_TYPE_POST_PROCESS': {
         const geom = new THREE.PlaneGeometry(1, 1);
         const mat = new THREE.MeshBasicMaterial({
           map: this.texture,
@@ -1139,6 +1322,7 @@ class VfxPrimitiveRunner {
       }
 
       case 'FXPRIM_TYPE_LIGHT': {
+        if (rawCount <= 0) break;
         this.instances = this._buildInstanceList(1, false);
         const color = parseHexColor(p.colors?.start1);
         const light = new THREE.PointLight(
@@ -1186,12 +1370,29 @@ class VfxPrimitiveRunner {
               });
               group.add(instScene);
               this.subMeshes.push(instScene);
+              if (Array.isArray(p.animations) && instScene.animations?.length) {
+                const mixer = new THREE.AnimationMixer(instScene);
+                const actions = [];
+                for (const animation of p.animations) {
+                  const clip = instScene.animations.find((candidate) => candidate.name === animation.name);
+                  if (!clip) continue;
+                  const action = mixer.clipAction(clip);
+                  action.time = Number(animation.startTime) || (Number(animation.startPercent) || 0) * clip.duration;
+                  action.setLoop(animation.loopByTime ? THREE.LoopRepeat : THREE.LoopOnce, Math.max(1, animation.numLoops || 1));
+                  action.play();
+                  actions.push(action);
+                }
+                this.modelMixers.push({ mixer, actions, sub: instScene });
+              }
             }
           });
         }
         break;
       }
 
+      case 'FXPRIM_TYPE_ENTITY':
+      case 'FXPRIM_TYPE_HAVOKFORCE':
+      case 'FXPRIM_TYPE_PARENT_RENDER':
       case 'FXPRIM_TYPE_CAMERA_SHAKE':
       case 'FXPRIM_TYPE_SOUND':
       default:
@@ -1245,8 +1446,9 @@ class VfxPrimitiveRunner {
   _resolveFlipbookUV(age, inst) {
     const af = this.primitive.animatedFrame;
     if (!af?.enabled) return [0, 0, 1, 1];
-    const cols = Math.max(1, Number(af.cols) || 1);
-    const rows = Math.max(1, Number(af.rows) || 1);
+    const image = this.texture?.image;
+    const cols = Math.max(1, Number(af.cols) || (image?.width && af.width ? Math.floor(image.width / af.width) : 1));
+    const rows = Math.max(1, Number(af.rows) || (image?.height && af.height ? Math.floor(image.height / af.height) : 1));
     const total = cols * rows;
     if (total <= 1) return [0, 0, 1, 1];
 
@@ -1315,10 +1517,19 @@ class VfxPrimitiveRunner {
     if (!this.childRunners?.length) return;
     for (const ch of this.childRunners) {
       if (ch.trigger === 'death' && emitterEnded) {
-        if (!Number.isFinite(ch.activeSince)) ch.activeSince = cycleTime;
+        if (!Number.isFinite(ch.activeSince)) {
+          ch.activeSince = cycleTime;
+          const inst = this.instances?.[0];
+          if (inst && ch.runner.mesh && !['light', 'trail'].includes(ch.runner.renderMode)) {
+            const offset = this._childOffset || (this._childOffset = new this.THREE.Vector3());
+            const end = this.instances.reduce((max, item) => Math.max(max, item.spawnOffset + item.life), 0);
+            computeKinematicPosition(inst, end, false, offset);
+            ch.runner.mesh.position.copy(offset);
+          }
+        }
         ch.runner.update(cycleTime - ch.activeSince, delta);
       } else if (ch.trigger === 'interval' && !emitterEnded && cycleTime >= this.delay) {
-        const iv = Math.max(0.05, Number(this.primitive.interval) || 0.25);
+        const iv = Math.max(0.001, Number(this.primitive.interval) || 0.25);
         const mod = (cycleTime - this.delay) % iv;
         if (mod < delta * 1.5 && ch.activeSince !== Math.floor((cycleTime - this.delay) / iv)) {
           ch.activeSince = Math.floor((cycleTime - this.delay) / iv);
@@ -1333,14 +1544,17 @@ class VfxPrimitiveRunner {
 
   update(cycleTime, delta) {
     const p = this.primitive;
-    const isCloud = p.typeName === 'FXPRIM_TYPE_PARTICLE_CLOUD' || p.typeName === 'FXPRIM_TYPE_WEATHERFX';
     const maxInstLife = this.instances?.length
       ? this.instances.reduce((m, inst) => Math.max(m, inst.spawnOffset + inst.life), this.life)
       : this.life;
-    const totalWindow = Math.max(this.life, isCloud ? maxInstLife : Math.max(this.life, (this.delayVar || 0) + this.life));
+    const totalWindow = Math.max(this.life, maxInstLife);
     const localTime = cycleTime - this.delay;
 
     if (localTime < 0 || localTime >= totalWindow) {
+      if (this.soundAudio) {
+        try { this.soundAudio.pause(); } catch {}
+        this.soundAudio = null;
+      }
       if (this.mesh) this.mesh.visible = false;
       this._updateChildren(cycleTime, delta, localTime >= totalWindow);
       return;
@@ -1348,7 +1562,11 @@ class VfxPrimitiveRunner {
 
     if (!this.soundPlayed && (p.soundBank || p.soundName)) {
       this.soundPlayed = true;
-      this.runtime.playSound(p.soundBank, p.soundName);
+      const variants = Array.isArray(p.soundVariants) ? p.soundVariants.filter(Boolean) : [];
+      const variant = variants.length
+        ? variants[Math.min(variants.length - 1, Math.floor((this.instances?.[0]?.uFrameStart || 0) * variants.length))]
+        : p.soundName;
+      this.soundAudio = this.runtime.playSound(p.soundBank, variant);
     }
     if (!this.shakeTriggered && p.shakeScale > 0) {
       this.shakeTriggered = true;
@@ -1363,6 +1581,9 @@ class VfxPrimitiveRunner {
     const color = evaluateColorRamp(p.colors, progress);
     const scroll = p.scrollVelocity || [0, 0, 0];
     const curAlpha = this._evalAlpha(progress, color.a, 0.5);
+    if (this.soundAudio && p.renderFlags?.soundShouldFade) {
+      this.soundAudio.volume = Math.max(0, this.runtime.soundVolume * (1 - progress));
+    }
 
     if (this.ownedTexture?.offset) {
       if (scroll[0] !== 0 || scroll[1] !== 0) {
@@ -1442,7 +1663,7 @@ class VfxPrimitiveRunner {
         this._updateLight(localTime, progress, color, curAlpha, size);
         break;
       case 'model':
-        this._updateModels(localTime, progress, color, curAlpha);
+        this._updateModels(localTime, progress, color, curAlpha, delta);
         break;
       default:
         break;
@@ -1900,7 +2121,7 @@ class VfxPrimitiveRunner {
     this.mesh.distance = atten > 0.05 ? atten : Math.max(scale * 24, size * 5);
   }
 
-  _updateModels(localTime, progress, color, curAlpha) {
+  _updateModels(localTime, progress, color, curAlpha, delta) {
     const THREE = this.THREE;
     const p = this.primitive;
     const rawSize = evaluateQuadratic(p.rqSize, progress, null);
@@ -1921,6 +2142,10 @@ class VfxPrimitiveRunner {
     }
 
     const tmpPos = this._tmpPos || (this._tmpPos = new THREE.Vector3());
+    const collisionWorld = this._collisionWorld || (this._collisionWorld = new THREE.Vector3());
+    const rotationAxis = this._modelRotationAxis || (this._modelRotationAxis = new THREE.Vector3());
+    const rotationQuat = this._modelRotationQuat || (this._modelRotationQuat = new THREE.Quaternion());
+    const rotationEuler = this._modelRotationEuler || (this._modelRotationEuler = new THREE.Euler());
     let anyVisible = false;
     for (let i = 0; i < this.subMeshes.length; i += 1) {
       const sub = this.subMeshes[i];
@@ -1937,15 +2162,38 @@ class VfxPrimitiveRunner {
       const a = this._evalAlpha(t, c.a, inst.uAlpha);
 
       computeKinematicPosition(inst, age, false, tmpPos);
-      if (p.renderFlags?.actOnCollision && tmpPos.y < 0) tmpPos.y = 0;
+      if (p.renderFlags?.actOnCollision && this.runtime.root?.localToWorld) {
+        collisionWorld.copy(tmpPos);
+        this.runtime.root.localToWorld(collisionWorld);
+        if (collisionWorld.y < 0) {
+          if (p.renderFlags?.removeOnCollision) {
+            sub.visible = false;
+            continue;
+          }
+          collisionWorld.y = 0;
+          this.runtime.root.worldToLocal(collisionWorld);
+          tmpPos.copy(collisionWorld);
+        }
+      }
       sub.position.copy(tmpPos);
       sub.scale.set(s, s, s);
       const rot = evaluateRangedQuadratic(p.rqRotation, t, 0, null, inst.uRot);
-      sub.rotation.set(
-        inst.tfRot[0] + inst.angVel[0] * age,
-        inst.tfRot[1] + inst.angVel[1] * age + rot,
-        inst.tfRot[2] + inst.angVel[2] * age,
+      rotationAxis.set(inst.rotAxis[0], inst.rotAxis[1], inst.rotAxis[2]);
+      const hasRotationAxis = rotationAxis.lengthSq() > 1e-8;
+      rotationEuler.set(
+        inst.tfRot[0] + (hasRotationAxis ? 0 : inst.angVel[0] * age),
+        inst.tfRot[1] + rot + (hasRotationAxis ? 0 : inst.angVel[1] * age),
+        inst.tfRot[2] + (hasRotationAxis ? 0 : inst.angVel[2] * age),
       );
+      sub.quaternion.setFromEuler(rotationEuler);
+      if (hasRotationAxis) {
+        rotationAxis.normalize();
+        const angularSpeed = inst.angVel[0] * rotationAxis.x
+          + inst.angVel[1] * rotationAxis.y
+          + inst.angVel[2] * rotationAxis.z;
+        rotationQuat.setFromAxisAngle(rotationAxis, angularSpeed * age);
+        sub.quaternion.multiply(rotationQuat);
+      }
       sub.traverse((obj) => {
         if (obj.isMesh && obj.material) {
           const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
@@ -1956,7 +2204,11 @@ class VfxPrimitiveRunner {
         }
       });
       sub.visible = a > 0.002;
-      if (sub.visible) anyVisible = true;
+      if (sub.visible) {
+        anyVisible = true;
+        const animation = this.modelMixers.find((entry) => entry.sub === sub);
+        if (animation && Number.isFinite(delta)) animation.mixer.update(delta);
+      }
     }
     this.mesh.visible = anyVisible;
   }
@@ -2087,7 +2339,21 @@ class VfxPrimitiveRunner {
     this.mesh.visible = alpha > 0.001;
   }
 
+  hide() {
+    if (this.mesh) this.mesh.visible = false;
+    for (const child of this.childRunners || []) child.runner.hide();
+    if (this.trail) {
+      this.trail.points.length = 0;
+      this.trail.clock = 0;
+      this.mesh?.geometry?.setDrawRange?.(0, 0);
+    }
+  }
+
   reset() {
+    if (this.soundAudio) {
+      try { this.soundAudio.pause(); } catch {}
+      this.soundAudio = null;
+    }
     this.soundPlayed = false;
     this.shakeTriggered = false;
     this.childDeathSpawned = false;
@@ -2095,6 +2361,7 @@ class VfxPrimitiveRunner {
     for (const ch of this.childRunners) {
       ch.activeSince = -Infinity;
       ch.runner.reset();
+      if (ch.runner.mesh) ch.runner.mesh.position.set(0, 0, 0);
     }
     if (this.ownedTexture?.offset) {
       this.ownedTexture.offset.set(0, 0);
@@ -2114,9 +2381,16 @@ class VfxPrimitiveRunner {
     for (const sub of this.subMeshes) {
       if (sub) sub.visible = false;
     }
+    for (const entry of this.modelMixers) {
+      for (const action of entry.actions) action.reset().play();
+    }
   }
 
   resetCycle() {
+    if (this.soundAudio) {
+      try { this.soundAudio.pause(); } catch {}
+      this.soundAudio = null;
+    }
     if (!this.trail) {
       this.reset();
       return;
@@ -2130,6 +2404,10 @@ class VfxPrimitiveRunner {
 
   dispose() {
     this.disposed = true;
+    if (this.soundAudio) {
+      try { this.soundAudio.pause(); } catch {}
+      this.soundAudio = null;
+    }
     for (const ch of this.childRunners) {
       ch.runner.dispose();
     }
@@ -2141,6 +2419,11 @@ class VfxPrimitiveRunner {
       geom.dispose();
     }
     this.ownedGeometries = [];
+    for (const entry of this.modelMixers) {
+      for (const action of entry.actions) action.stop();
+      entry.mixer.uncacheRoot(entry.sub);
+    }
+    this.modelMixers = [];
     for (const mat of this.ownedMaterials) {
       mat.dispose();
     }
@@ -2174,6 +2457,12 @@ export class VfxRuntime {
     getAnimClips = () => null,
     applyAnimation = () => {},
     getModel = () => null,
+    nativeEffectFactory = null,
+    textureMap = null,
+    modelMap = null,
+    soundMap = null,
+    textureCache = null,
+    modelCache = null,
     THREE = null,
   } = {}) {
     this.scene = scene;
@@ -2187,6 +2476,7 @@ export class VfxRuntime {
     this.getAnimClips = getAnimClips;
     this.applyAnimation = applyAnimation;
     this.getModel = getModel;
+    this.nativeEffectFactory = nativeEffectFactory;
     this.THREE = THREE || (typeof window !== 'undefined' && window.THREE ? window.THREE : null);
 
     this.root = null;
@@ -2228,13 +2518,13 @@ export class VfxRuntime {
 
     // Audio playback (FMOD extracted samples)
     this.audioEnabled = true;
-    this.soundMap = null;
+    this.soundMap = soundMap;
     this.soundVolume = 0.7;
     this.activeAudio = [];
 
     // Mesh models (.igb -> .glb)
-    this.modelMap = null;
-    this.modelCache = new Map();
+    this.modelMap = modelMap;
+    this.modelCache = modelCache || new Map();
 
     this.attachmentSlot = 'Origem';
     this.attachmentBoneName = null;
@@ -2257,17 +2547,19 @@ export class VfxRuntime {
     this.suspensionReason = null;
 
     this.textureLoader = (this.THREE && typeof this.THREE.TextureLoader === 'function') ? new this.THREE.TextureLoader() : null;
-    this.textureCache = new Map();
-    this.textureMap = null;
+    this.ownsTextureCache = !textureCache;
+    this.ownsModelCache = !modelCache;
+    this.textureCache = textureCache || new Map();
+    this.textureMap = textureMap;
     this.fallbackTexture = null;
 
     this._tempPos = (this.THREE && typeof this.THREE.Vector3 === 'function') ? new this.THREE.Vector3() : null;
     this._tempQuat = (this.THREE && typeof this.THREE.Quaternion === 'function') ? new this.THREE.Quaternion() : null;
     this._tempScale = (this.THREE && typeof this.THREE.Vector3 === 'function') ? new this.THREE.Vector3() : null;
 
-    this._loadTextureMap();
-    this._loadModelMap();
-    this._loadSoundMap();
+    if (!textureMap) this._loadTextureMap();
+    if (!modelMap) this._loadModelMap();
+    if (!soundMap) this._loadSoundMap();
   }
 
   async _loadTextureMap() {
@@ -2303,6 +2595,17 @@ export class VfxRuntime {
     }
   }
 
+  resolveEffect(effectId) {
+    if (!this.effectsById || !effectId) return null;
+    const direct = this.effectsById.get(effectId);
+    if (direct) return direct;
+    const normalized = normalizeEffectId(effectId);
+    for (const effect of this.effectsById.values()) {
+      if (normalizeEffectId(effect.id) === normalized) return effect;
+    }
+    return null;
+  }
+
   resolveModelPath(modelRef) {
     if (!modelRef || typeof modelRef !== 'string') return null;
     const clean = modelRef.replace(/\\/g, '/').replace(/^\/+/, '');
@@ -2322,9 +2625,52 @@ export class VfxRuntime {
     return null;
   }
 
+  createProceduralModel(modelRef) {
+    if (!this.THREE) return null;
+    const key = `procedural:${normalizeRefForRuntime(modelRef)}`;
+    if (this.modelCache.has(key)) return this.modelCache.get(key).clone(true);
+    const name = String(modelRef).toLowerCase();
+    const THREE = this.THREE;
+    const group = new THREE.Group();
+    group.name = `ProceduralVfxModel:${modelRef}`;
+    let geometry;
+    let color = 0x9fc7ff;
+    if (/arrow|bullet|dart/.test(name)) {
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.2, 8), new THREE.MeshStandardMaterial({ color: 0xd8c39a }));
+      shaft.rotation.z = Math.PI / 2;
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.25, 8), new THREE.MeshStandardMaterial({ color: 0xe8f4ff }));
+      tip.rotation.z = -Math.PI / 2;
+      tip.position.x = 0.72;
+      group.add(shaft, tip);
+      this.modelCache.set(key, group);
+      return group.clone(true);
+    }
+    if (/ice|frost|snow/.test(name)) {
+      geometry = new THREE.OctahedronGeometry(0.6, 0);
+      color = 0x9fe6ff;
+    } else if (/rubble|chunk|debris|rock|wood/.test(name)) {
+      geometry = new THREE.DodecahedronGeometry(0.55, 0);
+      color = /wood/.test(name) ? 0x9a6b43 : 0x8d949e;
+    } else if (/shield|hammer|weapon|blade|knife/.test(name)) {
+      geometry = new THREE.BoxGeometry(0.18, 0.9, 0.12);
+      color = /shield/.test(name) ? 0x4b78c8 : 0xc8d2df;
+    } else {
+      geometry = new THREE.SphereGeometry(0.45, 12, 8);
+    }
+    const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color, roughness: 0.65, metalness: 0.15 }));
+    group.add(mesh);
+    this.modelCache.set(key, group);
+    return group.clone(true);
+  }
+
   loadVfxModel(modelRef, onLoad) {
     const path = this.resolveModelPath(modelRef);
-    if (!path || !this.gltfLoader) return;
+    if (!path) {
+      const procedural = this.createProceduralModel(modelRef);
+      if (procedural) onLoad(procedural);
+      return;
+    }
+    if (!this.gltfLoader) return;
     if (this.modelCache.has(path)) {
       const cached = this.modelCache.get(path);
       onLoad(cached.clone(true));
@@ -2343,9 +2689,63 @@ export class VfxRuntime {
     );
   }
 
+  playProceduralSound(soundBank, soundName) {
+    const AudioContextClass = typeof window !== 'undefined'
+      ? (window.AudioContext || window.webkitAudioContext)
+      : null;
+    if (!AudioContextClass) return null;
+    const text = `${soundBank || ''} ${soundName || ''}`.toLowerCase();
+    const duration = /loop|beam|flame|fire|wind|tornado/.test(text) ? 0.9 : 0.28;
+    const context = new AudioContextClass();
+    const master = context.createGain();
+    master.gain.setValueAtTime(this.soundVolume, context.currentTime);
+    master.gain.exponentialRampToValueAtTime(0.001, context.currentTime + duration);
+    master.connect(context.destination);
+    const nodes = [];
+    if (/explo|impact|hit|gun|blast|crash|punch|clap/.test(text)) {
+      const buffer = context.createBuffer(1, Math.floor(context.sampleRate * duration), context.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < data.length; i += 1) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+      const source = context.createBufferSource();
+      source.buffer = buffer;
+      const filter = context.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = /gun/.test(text) ? 2400 : 900;
+      source.connect(filter).connect(master);
+      source.start();
+      nodes.push(source);
+    } else {
+      const oscillator = context.createOscillator();
+      oscillator.type = /electric|lightning|laser|beam/.test(text) ? 'sawtooth' : 'sine';
+      const startFrequency = /electric|lightning/.test(text) ? 180 : /fire|flame/.test(text) ? 90 : 220;
+      oscillator.frequency.setValueAtTime(startFrequency, context.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(Math.max(30, startFrequency * 0.35), context.currentTime + duration);
+      oscillator.connect(master);
+      oscillator.start();
+      oscillator.stop(context.currentTime + duration);
+      nodes.push(oscillator);
+    }
+    if (context.state === 'suspended') context.resume().catch(() => {});
+    let stopped = false;
+    return {
+      get volume() { return master.gain.value; },
+      set volume(value) { master.gain.value = Math.max(0, Math.min(1, Number(value) || 0)); },
+      pause() {
+        if (stopped) return;
+        stopped = true;
+        for (const node of nodes) {
+          try { node.stop(); } catch {}
+          try { node.disconnect(); } catch {}
+        }
+        try { master.disconnect(); } catch {}
+        context.close().catch(() => {});
+      },
+    };
+  }
+
   playSound(soundBank, soundName) {
-    if (!this.audioEnabled || typeof window === 'undefined') return;
-    if (!soundBank || /^(?:textures|materials|models|luts)\/|lut_blank|\.(?:tga|png|dds|igb|igz)$/i.test(soundBank)) return;
+    if (!this.audioEnabled || typeof window === 'undefined') return null;
+    if (!soundBank || /^(?:textures|materials|models|luts)\/|lut_blank|\.(?:tga|png|dds|igb|igz)$/i.test(soundBank)) return null;
     let url = null;
     if (this.soundMap && soundBank) {
       const bankKey = soundBank.toLowerCase().replace(/\\/g, '/').split('/').pop().replace(/\.(?:mp3|wav)$/i, '');
@@ -2355,12 +2755,7 @@ export class VfxRuntime {
         url = bankData[sKey] || bankData[sKey.replace(/_(0?1)$/, '')] || bankData.default;
       }
     }
-    if (!url && soundBank) {
-      const bankClean = soundBank.toLowerCase().replace(/\\/g, '/').split('/').pop().replace(/\.(?:mp3|wav)$/i, '');
-      const sClean = soundName ? soundName.toLowerCase().replace(/\\/g, '/').split('/').pop().replace(/\.(?:mp3|wav)$/i, '') : bankClean;
-      url = `assets/vfx/sounds/${bankClean}_bank/${sClean}.wav`;
-    }
-    if (!url) return;
+    if (!url) return this.playProceduralSound(soundBank, soundName);
 
     try {
       const audio = new Audio(url);
@@ -2378,8 +2773,10 @@ export class VfxRuntime {
         });
       }
       this.activeAudio.push(audio);
+      return audio;
     } catch {
       // Audio autoplay policy or init error
+      return null;
     }
   }
 
@@ -2416,9 +2813,18 @@ export class VfxRuntime {
         const normalized = st.replace(/\\/g, '/').toLowerCase();
         const base = normalized.split('/').pop();
         if (!base) continue;
+        if (this.textureMap[normalized]) return this.textureMap[normalized];
+        const normalizedNoExt = normalized.replace(/\.[^.]+$/, '');
+        if (this.textureMap[normalizedNoExt]) return this.textureMap[normalizedNoExt];
         if (this.textureMap[base]) return this.textureMap[base];
         const noExt = base.replace(/\.[^.]+$/, '');
         if (this.textureMap[noExt]) return this.textureMap[noExt];
+      }
+    }
+    if (Array.isArray(shaderTextures)) {
+      for (const st of shaderTextures) {
+        const kind = proceduralTextureKind(st);
+        if (kind) return `procedural:${kind}`;
       }
     }
     if (thumb && typeof thumb === 'string') return thumb;
@@ -2427,6 +2833,13 @@ export class VfxRuntime {
 
   loadTexture(path) {
     if (!this.THREE || !this.textureLoader) return null;
+    if (typeof path === 'string' && path.startsWith('procedural:')) {
+      if (this.textureCache.has(path)) return this.textureCache.get(path);
+      const kind = path.slice('procedural:'.length);
+      const texture = createProceduralTexture(kind, this.THREE) || createFallbackGlowTexture(this.THREE);
+      if (texture) this.textureCache.set(path, texture);
+      return texture;
+    }
     if (!path) {
       if (!this.fallbackTexture) {
         this.fallbackTexture = createFallbackGlowTexture(this.THREE);
@@ -2467,15 +2880,10 @@ export class VfxRuntime {
 
     let loopTime = tmpl && typeof tmpl.loopTime === 'number' && tmpl.loopTime > 0 ? tmpl.loopTime : 0;
     if (loopTime <= 0) {
-      loopTime = prims.reduce((max, p) => Math.max(max, (p.delay || 0) + (p.life || 1.0)), 1.0);
+      loopTime = prims.reduce((max, p) => Math.max(max, (p.delay || 0) + (p.life || 0)), 0);
     }
-    this.loopTime = Math.max(0.2, loopTime);
-    this.duration = prims.reduce((max, p) => {
-      const span = p.life > 0
-        ? Math.max(p.life + (p.delayVar || 0), (p.particleSpawnTime || 0) + (p.particleTravelTime || 0))
-        : this.loopTime;
-      return Math.max(max, (p.delay || 0) + span);
-    }, 0);
+    this.loopTime = Math.max(0.001, loopTime);
+    this.duration = 0;
     this.isLooping = tmpl ? tmpl.persistLoop !== 0 : true;
     // Authentic bindings win over the name/texture heuristic. The heuristic is
     // only consulted for effects with no powerstyle entry at all.
@@ -2496,16 +2904,36 @@ export class VfxRuntime {
     this.lastSyncLocal = null;
     this.rebindAttachment();
 
-    this.nativeEffect = null;
+    this.nativeEffect = typeof this.nativeEffectFactory === 'function'
+      ? this.nativeEffectFactory(effect, this)
+      : null;
     if (this.root && this.THREE) {
-      for (const p of prims) {
-        const runner = new VfxPrimitiveRunner(p, this, effect.thumb);
-        this.runners.push(runner);
+      if (this.nativeEffect) {
+        this.runners.push(this.nativeEffect);
+      } else {
+        for (const p of prims) {
+          const runner = new VfxPrimitiveRunner(p, this, effect.thumb);
+          this.runners.push(runner);
+        }
       }
     }
 
+    if (this.nativeEffect) {
+      this.duration = Math.max(this.duration, this.nativeEffect.duration);
+      this.isLooping = this.nativeEffect.loop;
+    } else {
+      const primitiveDuration = prims.reduce((max, primitive) => Math.max(
+        max,
+        (Number(primitive.delay) || 0) + (Number(primitive.life) || 0),
+      ), 0);
+      this.duration = this.runners.reduce((max, runner) => {
+        const end = typeof runner.getEndTime === 'function' ? runner.getEndTime() : 0;
+        return Math.max(max, end);
+      }, primitiveDuration);
+    }
+
     this.elapsed = 0.0;
-    this.isPlaying = prims.length > 0 && this.runners.length > 0;
+    this.isPlaying = Boolean(this.nativeEffect) || (prims.length > 0 && this.runners.length > 0);
   }
 
   measureWorldScale() {
@@ -2579,8 +3007,11 @@ export class VfxRuntime {
 
   _hideRunners() {
     for (const runner of this.runners) {
+      if (typeof runner.hide === 'function') {
+        runner.hide();
+        continue;
+      }
       if (runner.mesh) runner.mesh.visible = false;
-      // A hidden trail must not bridge the gap to where the anchor resumes.
       if (runner.trail) {
         runner.trail.points.length = 0;
         runner.trail.clock = 0;
@@ -2608,10 +3039,21 @@ export class VfxRuntime {
   }
 
   onModelChange(newModel) {
-    this.rebindAttachment();
+    if (!this.activeEffect) {
+      this.rebindAttachment();
+      return;
+    }
+    const elapsed = this.elapsed;
+    const wasPlaying = this.isPlaying;
+    const wasLooping = this.isLooping;
+    this.setEffect(this.activeEffect, { binding: this.binding });
+    this.elapsed = Math.min(elapsed, this.playDuration);
+    this.isPlaying = wasPlaying;
+    this.isLooping = wasLooping;
   }
 
-  update(delta) {
+  update(delta, { advance = true } = {}) {
+    if (!Number.isFinite(delta) || delta < 0) return;
     if (!this.isPlaying || !this.root || !this.THREE) return;
 
     // Update root anchor transform
@@ -2621,7 +3063,8 @@ export class VfxRuntime {
     }
     const useBoneQuat = Boolean(
       this.attachmentBone &&
-      this.runners.some((r) => r.primitive?.renderFlags?.overrideOrientation),
+      this.runners.length > 0
+      && this.runners.every((r) => r.primitive?.renderFlags?.overrideOrientation),
     );
     if (this.attachmentBone) {
       this.attachmentBone.getWorldPosition(this._tempPos);
@@ -2658,7 +3101,7 @@ export class VfxRuntime {
     let action = null;
     // Reverse is a review control for the effect timeline. Following the model
     // clip here would immediately overwrite the reversed time on the next frame.
-    if (this.syncAnimation && !this.isReversed && typeof this.getCurrentAction === 'function') {
+    if (advance && this.syncAnimation && !this.isReversed && typeof this.getCurrentAction === 'function') {
       action = this.getCurrentAction();
     }
     const clip = action && typeof action.getClip === 'function' ? action.getClip() : null;
@@ -2671,8 +3114,9 @@ export class VfxRuntime {
     const clipMatches = !expectedClip || Boolean(clip && clip.name === expectedClip);
     const animPlaying = typeof this.getAnimPlaying === 'function' ? this.getAnimPlaying() : true;
 
-    this.waitingForClip = Boolean(!this.isReversed && this.syncAnimation && expectedClip && !clipMatches);
+    this.waitingForClip = Boolean(advance && !this.isReversed && this.syncAnimation && expectedClip && !clipMatches);
     if (this.waitingForClip) {
+      this.restoreCamera();
       this._hideRunners();
       return;
     }
@@ -2684,6 +3128,11 @@ export class VfxRuntime {
     const isAnimActive = Boolean(action && clip && animPlaying && (syncedToClip || legacySync));
     const triggerTime = expectedClip ? this.triggerTime : 0;
 
+    if (expectedClip && clipMatches && action && !animPlaying) {
+      this.restoreCamera();
+      return;
+    }
+
     if (isAnimActive) {
       const actTime = action.time >= 0 ? action.time : 0.0;
       const local = actTime - triggerTime;
@@ -2693,6 +3142,7 @@ export class VfxRuntime {
         this.elapsed = 0.0;
         this.lastSyncLocal = local;
         this.lastSyncTime = actTime;
+        this.restoreCamera();
         this._hideRunners();
         return;
       }
@@ -2727,26 +3177,28 @@ export class VfxRuntime {
     } else {
       this.lastSyncTime = null;
       this.lastSyncLocal = null;
-      this.elapsed += delta * this.speed * (this.isReversed ? -1 : 1);
-      if (this.elapsed >= this.playDuration) {
-        if (this.isLooping) {
-          this.elapsed %= this.playDuration;
-          for (const runner of this.runners) {
-            runner.resetCycle();
+      if (advance) {
+        this.elapsed += delta * this.speed * (this.isReversed ? -1 : 1);
+        if (this.elapsed >= this.playDuration) {
+          if (this.isLooping) {
+            this.elapsed %= this.playDuration;
+            for (const runner of this.runners) {
+              runner.resetCycle();
+            }
+          } else {
+            this._finishOneShot();
+            return;
           }
-        } else {
-          this._finishOneShot();
-          return;
-        }
-      } else if (this.elapsed < 0) {
-        if (this.isLooping) {
-          this.elapsed = this.playDuration - ((-this.elapsed) % this.playDuration);
-          for (const runner of this.runners) {
-            runner.resetCycle();
+        } else if (this.elapsed < 0) {
+          if (this.isLooping) {
+            this.elapsed = this.playDuration - ((-this.elapsed) % this.playDuration);
+            for (const runner of this.runners) {
+              runner.resetCycle();
+            }
+          } else {
+            this._finishOneShot();
+            return;
           }
-        } else {
-          this._finishOneShot();
-          return;
         }
       }
     }
@@ -2780,6 +3232,19 @@ export class VfxRuntime {
     for (const runner of this.runners) {
       runner.update(this.elapsed, delta * this.speed);
     }
+  }
+
+  /** Render an externally owned timeline without advancing this runtime. */
+  renderAt(time, { reset = false, delta = 0 } = {}) {
+    if (!this.root || !this.THREE || !Number.isFinite(time)) return;
+    const wasPlaying = this.isPlaying;
+    this.isPlaying = this.runners.length > 0;
+    this.elapsed = time;
+    if (reset) {
+      for (const runner of this.runners) runner.reset();
+    }
+    this.update(delta, { advance: false });
+    this.isPlaying = wasPlaying;
   }
 
   play() {
@@ -2855,6 +3320,34 @@ export class VfxRuntime {
     }
   }
 
+  dispose() {
+    this.stop();
+    if (this.root?.parent) this.root.parent.remove(this.root);
+    this.root = null;
+    this.fallbackTexture?.dispose();
+    this.fallbackTexture = null;
+    if (this.ownsTextureCache) {
+      for (const texture of this.textureCache.values()) texture.dispose();
+      this.textureCache.clear();
+    }
+    if (this.ownsModelCache) {
+      for (const model of this.modelCache.values()) {
+        model.traverse((object) => {
+          object.geometry?.dispose();
+          const materials = Array.isArray(object.material) ? object.material : [object.material];
+          for (const material of materials) {
+            if (!material) continue;
+            for (const value of Object.values(material)) {
+              if (value?.isTexture) value.dispose();
+            }
+            material.dispose();
+          }
+        });
+      }
+      this.modelCache.clear();
+    }
+  }
+
   setSpeed(speed) {
     this.speed = Math.max(0.1, Math.min(3.0, Number(speed) || 1.0));
   }
@@ -2905,6 +3398,7 @@ export class VfxCatalogController {
     getAnimClips = () => ({}),
     applyAnimation = () => {},
     getModel = () => null,
+    nativeEffectFactory = null,
     THREE = null,
   } = {}) {
     Object.assign(this, { models, loadModel, openModal, closeModal, refreshIcons });
@@ -2949,6 +3443,7 @@ export class VfxCatalogController {
       getAnimClips: () => (this.animationsReady ? (this.getAnimClips?.() || this.animClips || {}) : null),
       applyAnimation,
       getModel,
+      nativeEffectFactory,
       THREE,
     });
   }
@@ -3296,7 +3791,19 @@ export class VfxCatalogController {
         if (!data || !Array.isArray(data.effects)) continue;
         const effects = data.effects.map(normalizeEffect).filter(Boolean);
         if (data.effects.length && !effects.length) continue;
-        this.effects = effects;
+        let mergedEffects = effects;
+        try {
+          const recreatedResponse = await fetch(`assets/vfx/recreated.json?v=${Date.now()}`);
+          if (recreatedResponse.ok) {
+            const recreatedData = await recreatedResponse.json();
+            if (recreatedData?.format === 'mua2-vfx-recreated-v1') {
+              mergedEffects = mergeRecreatedEffects(effects, recreatedData.effects);
+            }
+          }
+        } catch {
+          // The authentic catalog remains fully usable without the overlay.
+        }
+        this.effects = mergedEffects;
         if (this.runtime) {
           this.runtime.effectsById = new Map(effects.map((effect) => [effect.id, effect]));
         }
@@ -3520,6 +4027,7 @@ export class VfxCatalogController {
   }
 
   populateAnimationPanel(panel, effects, name) {
+    if (panel.dataset.loaded === 'true') return;
     panel.replaceChildren();
     panel.dataset.loaded = 'true';
     for (const effect of effects) {
@@ -3535,15 +4043,17 @@ export class VfxCatalogController {
       button.setAttribute('aria-pressed', String(effect.id === this.selectedEffect?.id));
       const title = effectDisplayName(effect);
       const duration = effectDurationLabel(effect);
-      button.title = `Reproduzir ${title} em loop`;
-      button.setAttribute('aria-label', `Reproduzir ${title} em loop`);
+      const rowPlayable = effect.status !== 'metadata-only' && effect.status !== 'error';
+      const rowAction = rowPlayable ? `Reproduzir ${title} em loop` : `Inspecionar ${title} (metadados, sem reprodução)`;
+      button.title = rowAction;
+      button.setAttribute('aria-label', rowAction);
       button.innerHTML = `
         <span class="vfx-status-dot ${effect.status}" aria-hidden="true"></span>
         <span class="vfx-animation-copy">
           <span class="vfx-animation-name">${escapeHtml(title)}</span>
           ${duration ? `<span class="vfx-animation-duration">${escapeHtml(duration)}</span>` : ''}
         </span>
-        <i data-lucide="play" class="vfx-animation-active-icon" aria-hidden="true"></i>
+        <i data-lucide="${rowPlayable ? 'play' : 'file-search'}" class="vfx-animation-active-icon" aria-hidden="true"></i>
       `;
       button.addEventListener('click', () => this.selectEffect(effect, name, { autoPlay: true, showDetail: false }));
 
@@ -3569,6 +4079,7 @@ export class VfxCatalogController {
       if (showDetail) this.remember(name);
       this.surfaces[name].showDetail = showDetail;
       if (!showDetail) this.surfaces[name].detail.hidden = true;
+      this.surfaces[name].list.closest?.('.vfx-catalog')?.classList.toggle('showing-detail', showDetail);
     }
     this.selectedEffect = effect;
     if (name !== 'sidebar' || !wasExpanded) this.render('sidebar');
@@ -3789,7 +4300,9 @@ export class VfxCatalogController {
     const status = this.loadingModel
       ? 'Carregando personagem…'
       : selected
-        ? `${effectDisplayName(selected)} · ${this.runtime.isPlaying ? 'reproduzindo' : 'pausado'}${this.runtime.isReversed ? ' · reverso' : ''}`
+        ? playable
+          ? `${effectDisplayName(selected)} · ${this.runtime.isPlaying ? 'reproduzindo' : 'pausado'}${this.runtime.isReversed ? ' · reverso' : ''}`
+          : `${effectDisplayName(selected)} · ${selected.status === 'metadata-only' ? 'metadados apenas, sem reprodução' : 'reprodução suspensa'}`
         : 'Selecione uma animação';
 
     for (const surface of Object.values(this.surfaces)) {
@@ -3806,11 +4319,12 @@ export class VfxCatalogController {
         const action = button.dataset.vfxAction;
         if (action === 'play') {
           button.disabled = !playable;
-          button.classList.toggle('active', this.runtime.isPlaying);
-          button.setAttribute('aria-pressed', String(this.runtime.isPlaying));
+          button.classList.remove('active');
+          button.removeAttribute('aria-pressed');
         } else if (action === 'pause') {
           button.disabled = !this.runtime.isPlaying;
           button.classList.toggle('active', this.runtime.isPlaying);
+          button.removeAttribute('aria-pressed');
         } else if (action === 'reverse') {
           button.disabled = !playable;
           button.classList.toggle('active', this.runtime.isReversed);
@@ -3828,6 +4342,9 @@ export class VfxCatalogController {
     const effect = this.selectedEffect;
     for (const [name, surface] of Object.entries(this.surfaces)) {
       surface.detail.hidden = name === 'sidebar' && (!effect || !surface.showDetail);
+      if (name === 'sidebar') {
+        surface.list.closest?.('.vfx-catalog')?.classList.toggle('showing-detail', !surface.detail.hidden);
+      }
       if (!effect) {
         surface.detail.innerHTML = '<div class="vfx-empty">Selecione um efeito para ver os detalhes.</div>';
         continue;
@@ -4094,6 +4611,14 @@ export class VfxCatalogController {
     this.surfaces.sidebar.search.focus();
   }
 
+  /**
+   * Carrega o catálogo em segundo plano (sem focar nem trocar de aba) para o
+   * contador da navegação mostrar o total antes do primeiro clique.
+   */
+  preload() {
+    if (!this.hasLoaded) this.loadCatalog().then(() => this.refreshIcons()).catch(() => {});
+  }
+
   update(delta) {
     this.runtime.update(delta);
     this.syncPlaybackControls();
@@ -4287,7 +4812,8 @@ export function selfCheckVfxCatalog() {
   const mockThree = { AdditiveBlending: 201, MultiplyBlending: 204, SubtractiveBlending: 205, NormalBlending: 200 };
   check(resolveBlendMode(3, mockThree) === mockThree.AdditiveBlending, 'Mode 3 must resolve to AdditiveBlending');
   check(resolveBlendMode(0, mockThree, 'ScreenDistortion') === mockThree.AdditiveBlending, 'ScreenDistortion must resolve to AdditiveBlending');
-  check(resolveBlendMode(4, mockThree) === mockThree.MultiplyBlending, 'Mode 4 must resolve to MultiplyBlending');
+  check(resolveBlendMode(2, mockThree) === mockThree.MultiplyBlending, 'Mode 2 must resolve to MultiplyBlending');
+  check(resolveBlendMode(4, mockThree) === mockThree.AdditiveBlending, 'Mode 4 distortion must use the documented additive approximation');
 
   // Engine extensions: Camera shake
   const mockCam = { position: { x: 0, y: 1, z: 5, add(v) { this.x += v.x; this.y += v.y; this.z += v.z; }, sub(v) { this.x -= v.x; this.y -= v.y; this.z -= v.z; } } };

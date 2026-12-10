@@ -1659,6 +1659,7 @@
     "fusion_beamsplit_charge": "assets/vfx/sounds/fusion_bank/fusion_beamsplit_charge.wav",
     "fusion_beamsplit_flashexplode": "assets/vfx/sounds/fusion_bank/fusion_beamsplit_flashexplode.wav",
     "fusion_beamsplit_flashstart": "assets/vfx/sounds/fusion_bank/fusion_beamsplit_flashstart.wav",
+    "fusion_beamsplit_loop": "assets/vfx/sounds/fusion_bank/fusion_beamsplit_loop_end.wav",
     "fusion_beamsplit_loop_end": "assets/vfx/sounds/fusion_bank/fusion_beamsplit_loop_end.wav",
     "fusion_beamsplit_shoot": "assets/vfx/sounds/fusion_bank/fusion_beamsplit_shoot.wav",
     "fusion_hampsterball_ground_loop": "assets/vfx/sounds/fusion_bank/fusion_hampsterball_ground_loop.wav",
@@ -1678,6 +1679,7 @@
     "fusion_hamsterball_loop_01": "assets/vfx/sounds/fusion_bank/fusion_hamsterball_loop_01.wav",
     "fusion_hamsterball_loop_2d": "assets/vfx/sounds/fusion_bank/fusion_hamsterball_loop_2d_01.wav",
     "fusion_hamsterball_loop_2d_01": "assets/vfx/sounds/fusion_bank/fusion_hamsterball_loop_2d_01.wav",
+    "fusion_shared_beam_loop": "assets/vfx/sounds/fusion_bank/fusion_shared_beam_loop_v5.wav",
     "fusion_shared_beam_loop_v5": "assets/vfx/sounds/fusion_bank/fusion_shared_beam_loop_v5.wav",
     "fusion_shared_rockpull_nohands": "assets/vfx/sounds/fusion_bank/fusion_shared_rockpull_nohands.wav",
     "fusion_shared_rockpullout_nohands": "assets/vfx/sounds/fusion_bank/fusion_shared_rockpullout_nohands.wav",
@@ -1688,6 +1690,7 @@
     "fusion_shared_whippyquick_04": "assets/vfx/sounds/fusion_bank/fusion_shared_whippyquick_04.wav",
     "fusion_tornado_attack_loop": "assets/vfx/sounds/fusion_bank/fusion_tornado_attack_loop.wav",
     "fusion_tornado_create_loop": "assets/vfx/sounds/fusion_bank/fusion_tornado_create_loop.wav",
+    "fusion_tornado_twister": "assets/vfx/sounds/fusion_bank/fusion_tornado_attack_loop.wav",
     "fx_fireball_impact": "assets/vfx/sounds/fusion_bank/fx_fireball_impact.wav",
     "fx_stormlightningstrike": "assets/vfx/sounds/fusion_bank/fx_stormlightningstrike_01.wav",
     "fx_stormlightningstrike_01": "assets/vfx/sounds/fusion_bank/fx_stormlightningstrike_01.wav",
@@ -1736,7 +1739,8 @@
     "lukecage_p3_punchoneshot_02": "assets/vfx/sounds/fusion_bank/lukecage_p3_punchoneshot_02.wav",
     "lukecage_p3_punchoneshot_03": "assets/vfx/sounds/fusion_bank/lukecage_p3_punchoneshot_03.wav",
     "lukecage_p3_start": "assets/vfx/sounds/fusion_bank/lukecage_p3_start_01.wav",
-    "lukecage_p3_start_01": "assets/vfx/sounds/fusion_bank/lukecage_p3_start_01.wav"
+    "lukecage_p3_start_01": "assets/vfx/sounds/fusion_bank/lukecage_p3_start_01.wav",
+    "raincards_explosion_2d": "assets/vfx/sounds/fusion_bank/gambit_power_raincards_explosion_2d_1.wav"
   },
   "fusion_bank": {
     "blank_no_data_loop": "assets/vfx/sounds/fusion_bank/blank_no_data_loop_01.wav",
@@ -1777,6 +1781,7 @@
     "fusion_beamsplit_charge": "assets/vfx/sounds/fusion_bank/fusion_beamsplit_charge.wav",
     "fusion_beamsplit_flashexplode": "assets/vfx/sounds/fusion_bank/fusion_beamsplit_flashexplode.wav",
     "fusion_beamsplit_flashstart": "assets/vfx/sounds/fusion_bank/fusion_beamsplit_flashstart.wav",
+    "fusion_beamsplit_loop": "assets/vfx/sounds/fusion_bank/fusion_beamsplit_loop_end.wav",
     "fusion_beamsplit_loop_end": "assets/vfx/sounds/fusion_bank/fusion_beamsplit_loop_end.wav",
     "fusion_beamsplit_shoot": "assets/vfx/sounds/fusion_bank/fusion_beamsplit_shoot.wav",
     "fusion_hampsterball_ground_loop": "assets/vfx/sounds/fusion_bank/fusion_hampsterball_ground_loop.wav",
@@ -1796,6 +1801,7 @@
     "fusion_hamsterball_loop_01": "assets/vfx/sounds/fusion_bank/fusion_hamsterball_loop_01.wav",
     "fusion_hamsterball_loop_2d": "assets/vfx/sounds/fusion_bank/fusion_hamsterball_loop_2d_01.wav",
     "fusion_hamsterball_loop_2d_01": "assets/vfx/sounds/fusion_bank/fusion_hamsterball_loop_2d_01.wav",
+    "fusion_shared_beam_loop": "assets/vfx/sounds/fusion_bank/fusion_shared_beam_loop_v5.wav",
     "fusion_shared_beam_loop_v5": "assets/vfx/sounds/fusion_bank/fusion_shared_beam_loop_v5.wav",
     "fusion_shared_rockpull_nohands": "assets/vfx/sounds/fusion_bank/fusion_shared_rockpull_nohands.wav",
     "fusion_shared_rockpullout_nohands": "assets/vfx/sounds/fusion_bank/fusion_shared_rockpullout_nohands.wav",
@@ -1806,6 +1812,7 @@
     "fusion_shared_whippyquick_04": "assets/vfx/sounds/fusion_bank/fusion_shared_whippyquick_04.wav",
     "fusion_tornado_attack_loop": "assets/vfx/sounds/fusion_bank/fusion_tornado_attack_loop.wav",
     "fusion_tornado_create_loop": "assets/vfx/sounds/fusion_bank/fusion_tornado_create_loop.wav",
+    "fusion_tornado_twister": "assets/vfx/sounds/fusion_bank/fusion_tornado_attack_loop.wav",
     "fx_fireball_impact": "assets/vfx/sounds/fusion_bank/fx_fireball_impact.wav",
     "fx_stormlightningstrike": "assets/vfx/sounds/fusion_bank/fx_stormlightningstrike_01.wav",
     "fx_stormlightningstrike_01": "assets/vfx/sounds/fusion_bank/fx_stormlightningstrike_01.wav",
@@ -1854,7 +1861,8 @@
     "lukecage_p3_punchoneshot_02": "assets/vfx/sounds/fusion_bank/lukecage_p3_punchoneshot_02.wav",
     "lukecage_p3_punchoneshot_03": "assets/vfx/sounds/fusion_bank/lukecage_p3_punchoneshot_03.wav",
     "lukecage_p3_start": "assets/vfx/sounds/fusion_bank/lukecage_p3_start_01.wav",
-    "lukecage_p3_start_01": "assets/vfx/sounds/fusion_bank/lukecage_p3_start_01.wav"
+    "lukecage_p3_start_01": "assets/vfx/sounds/fusion_bank/lukecage_p3_start_01.wav",
+    "raincards_explosion_2d": "assets/vfx/sounds/fusion_bank/gambit_power_raincards_explosion_2d_1.wav"
   },
   "fx_arnaments_hit": {
     "pain_ammo_pile_02": "assets/vfx/sounds/fx_arnaments_hit_bank/pain_ammo_pile_02.wav",
@@ -1903,12 +1911,16 @@
     "spiderwoman_rangedattack_vfx_start_1": "assets/vfx/sounds/fx_blast_start_bank/spiderwoman_rangedattack_vfx_start_1.wav"
   },
   "fx_boost": {
+    "boost_defense": "assets/vfx/sounds/fx_boost_bank/fx_defense_01.wav",
+    "boost_ofense": "assets/vfx/sounds/fx_boost_bank/fx_offense_01.wav",
     "fx_defense": "assets/vfx/sounds/fx_boost_bank/fx_defense_01.wav",
     "fx_defense_01": "assets/vfx/sounds/fx_boost_bank/fx_defense_01.wav",
     "fx_offense": "assets/vfx/sounds/fx_boost_bank/fx_offense_01.wav",
     "fx_offense_01": "assets/vfx/sounds/fx_boost_bank/fx_offense_01.wav"
   },
   "fx_boost_bank": {
+    "boost_defense": "assets/vfx/sounds/fx_boost_bank/fx_defense_01.wav",
+    "boost_ofense": "assets/vfx/sounds/fx_boost_bank/fx_offense_01.wav",
     "fx_defense": "assets/vfx/sounds/fx_boost_bank/fx_defense_01.wav",
     "fx_defense_01": "assets/vfx/sounds/fx_boost_bank/fx_defense_01.wav",
     "fx_offense": "assets/vfx/sounds/fx_boost_bank/fx_offense_01.wav",
@@ -1931,6 +1943,7 @@
     "die_wall_brick_small_3": "assets/vfx/sounds/fx_brick_wall_smash_bank/die_wall_brick_small_3.wav"
   },
   "fx_bullet_riccochet": {
+    "bullet_ricochet": "assets/vfx/sounds/fx_bullet_riccochet_bank/ironman_power_bullet_ricochet_1.wav",
     "ironman_power_bullet_ricochet": "assets/vfx/sounds/fx_bullet_riccochet_bank/ironman_power_bullet_ricochet_1.wav",
     "ironman_power_bullet_ricochet_1": "assets/vfx/sounds/fx_bullet_riccochet_bank/ironman_power_bullet_ricochet_1.wav",
     "ironman_power_bullet_ricochet_2": "assets/vfx/sounds/fx_bullet_riccochet_bank/ironman_power_bullet_ricochet_2.wav",
@@ -1939,6 +1952,7 @@
     "ironman_power_bullet_ricochet_5": "assets/vfx/sounds/fx_bullet_riccochet_bank/ironman_power_bullet_ricochet_5.wav"
   },
   "fx_bullet_riccochet_bank": {
+    "bullet_ricochet": "assets/vfx/sounds/fx_bullet_riccochet_bank/ironman_power_bullet_ricochet_1.wav",
     "ironman_power_bullet_ricochet": "assets/vfx/sounds/fx_bullet_riccochet_bank/ironman_power_bullet_ricochet_1.wav",
     "ironman_power_bullet_ricochet_1": "assets/vfx/sounds/fx_bullet_riccochet_bank/ironman_power_bullet_ricochet_1.wav",
     "ironman_power_bullet_ricochet_2": "assets/vfx/sounds/fx_bullet_riccochet_bank/ironman_power_bullet_ricochet_2.wav",
@@ -2065,12 +2079,14 @@
     "fx_electrified_door_loop_end": "assets/vfx/sounds/fx_electric_door_bank/fx_electrified_door_loop_end.wav"
   },
   "fx_electric_impact": {
+    "electric_impact": "assets/vfx/sounds/fx_electric_impact_bank/ironman_power_photon_blast_impact_1.wav",
     "ironman_power_photon_blast_impact": "assets/vfx/sounds/fx_electric_impact_bank/ironman_power_photon_blast_impact_1.wav",
     "ironman_power_photon_blast_impact_1": "assets/vfx/sounds/fx_electric_impact_bank/ironman_power_photon_blast_impact_1.wav",
     "ironman_power_photon_blast_impact_2": "assets/vfx/sounds/fx_electric_impact_bank/ironman_power_photon_blast_impact_2.wav",
     "ironman_power_photon_blast_impact_3": "assets/vfx/sounds/fx_electric_impact_bank/ironman_power_photon_blast_impact_3.wav"
   },
   "fx_electric_impact_bank": {
+    "electric_impact": "assets/vfx/sounds/fx_electric_impact_bank/ironman_power_photon_blast_impact_1.wav",
     "ironman_power_photon_blast_impact": "assets/vfx/sounds/fx_electric_impact_bank/ironman_power_photon_blast_impact_1.wav",
     "ironman_power_photon_blast_impact_1": "assets/vfx/sounds/fx_electric_impact_bank/ironman_power_photon_blast_impact_1.wav",
     "ironman_power_photon_blast_impact_2": "assets/vfx/sounds/fx_electric_impact_bank/ironman_power_photon_blast_impact_2.wav",
@@ -2255,10 +2271,12 @@
     "die_explosion_generic_bright_03": "assets/vfx/sounds/fx_explosion_generic_bright_bank/die_explosion_generic_bright_03.wav"
   },
   "fx_explosion_generic_concussive": {
+    "die_explosion_generic_concussive": "assets/vfx/sounds/fx_explosion_generic_concussive_bank/die_explosion_generic_concussive_02.wav",
     "die_explosion_generic_concussive_02": "assets/vfx/sounds/fx_explosion_generic_concussive_bank/die_explosion_generic_concussive_02.wav",
     "die_explosion_generic_concussive_03": "assets/vfx/sounds/fx_explosion_generic_concussive_bank/die_explosion_generic_concussive_03.wav"
   },
   "fx_explosion_generic_concussive_bank": {
+    "die_explosion_generic_concussive": "assets/vfx/sounds/fx_explosion_generic_concussive_bank/die_explosion_generic_concussive_02.wav",
     "die_explosion_generic_concussive_02": "assets/vfx/sounds/fx_explosion_generic_concussive_bank/die_explosion_generic_concussive_02.wav",
     "die_explosion_generic_concussive_03": "assets/vfx/sounds/fx_explosion_generic_concussive_bank/die_explosion_generic_concussive_03.wav"
   },
@@ -2342,12 +2360,14 @@
     "fx_pny3_telegraph_gassy_tell": "assets/vfx/sounds/fx_fire_jet_burst_rh4/fx_pny3_telegraph_gassy_tell.wav"
   },
   "fx_fire_loop": {
+    "flameloop": "assets/vfx/sounds/fx_fire_loop_bank/humantorch_pwr1_flameloop_1.wav",
     "humantorch_pwr1_flameloop": "assets/vfx/sounds/fx_fire_loop_bank/humantorch_pwr1_flameloop_1.wav",
     "humantorch_pwr1_flameloop_1": "assets/vfx/sounds/fx_fire_loop_bank/humantorch_pwr1_flameloop_1.wav",
     "humantorch_pwr1_flameloopstop": "assets/vfx/sounds/fx_fire_loop_bank/humantorch_pwr1_flameloopstop_1.wav",
     "humantorch_pwr1_flameloopstop_1": "assets/vfx/sounds/fx_fire_loop_bank/humantorch_pwr1_flameloopstop_1.wav"
   },
   "fx_fire_loop_bank": {
+    "flameloop": "assets/vfx/sounds/fx_fire_loop_bank/humantorch_pwr1_flameloop_1.wav",
     "humantorch_pwr1_flameloop": "assets/vfx/sounds/fx_fire_loop_bank/humantorch_pwr1_flameloop_1.wav",
     "humantorch_pwr1_flameloop_1": "assets/vfx/sounds/fx_fire_loop_bank/humantorch_pwr1_flameloop_1.wav",
     "humantorch_pwr1_flameloopstop": "assets/vfx/sounds/fx_fire_loop_bank/humantorch_pwr1_flameloopstop_1.wav",
@@ -2667,6 +2687,7 @@
     "fx_green_laser_wall": "assets/vfx/sounds/fx_green_lazer_wall_bank/fx_green_laser_wall.wav"
   },
   "fx_grenade_explode": {
+    "grenade_explode": "assets/vfx/sounds/fx_grenade_explode_bank/latverian_agent_grenade_explode_1.wav",
     "latverian_agent_grenade_explode": "assets/vfx/sounds/fx_grenade_explode_bank/latverian_agent_grenade_explode_1.wav",
     "latverian_agent_grenade_explode_1": "assets/vfx/sounds/fx_grenade_explode_bank/latverian_agent_grenade_explode_1.wav",
     "latverian_agent_grenade_explode_2": "assets/vfx/sounds/fx_grenade_explode_bank/latverian_agent_grenade_explode_2.wav",
@@ -2675,6 +2696,7 @@
     "shield_agent_grenade_explode_2": "assets/vfx/sounds/fx_grenade_explode_bank/shield_agent_grenade_explode_2.wav"
   },
   "fx_grenade_explode_bank": {
+    "grenade_explode": "assets/vfx/sounds/fx_grenade_explode_bank/latverian_agent_grenade_explode_1.wav",
     "latverian_agent_grenade_explode": "assets/vfx/sounds/fx_grenade_explode_bank/latverian_agent_grenade_explode_1.wav",
     "latverian_agent_grenade_explode_1": "assets/vfx/sounds/fx_grenade_explode_bank/latverian_agent_grenade_explode_1.wav",
     "latverian_agent_grenade_explode_2": "assets/vfx/sounds/fx_grenade_explode_bank/latverian_agent_grenade_explode_2.wav",
@@ -2859,7 +2881,9 @@
   "fx_lucia_gas_turret_fire": {
     "fx_pny3_telegraph_gassy_fire": "assets/vfx/sounds/fx_lucia_gas_turret_fire/fx_pny3_telegraph_gassy_fire.wav",
     "fx_pny3_telegraph_gassy_tell": "assets/vfx/sounds/fx_lucia_gas_turret_fire/fx_pny3_telegraph_gassy_tell.wav",
-    "fx_scorcher_gas_blast": "assets/vfx/sounds/fx_lucia_gas_turret_fire/fx_scorcher_gas_blast.wav"
+    "fx_scorcher_gas_blast": "assets/vfx/sounds/fx_lucia_gas_turret_fire/fx_scorcher_gas_blast.wav",
+    "gassy_fire": "assets/vfx/sounds/fx_lucia_gas_turret_fire/fx_pny3_telegraph_gassy_fire.wav",
+    "gassy_tell": "assets/vfx/sounds/fx_lucia_gas_turret_fire/fx_pny3_telegraph_gassy_tell.wav"
   },
   "fx_lucia_magic": {
     "char_vonbardas_beam_end": "assets/vfx/sounds/fx_lucia_magic_bank/char_vonbardas_beam_end.wav",
@@ -2911,13 +2935,15 @@
     "capam_pwr4_impact": "assets/vfx/sounds/fx_metal_a_impact_bank/capam_pwr4_impact_1.wav",
     "capam_pwr4_impact_1": "assets/vfx/sounds/fx_metal_a_impact_bank/capam_pwr4_impact_1.wav",
     "capam_pwr4_impact_2": "assets/vfx/sounds/fx_metal_a_impact_bank/capam_pwr4_impact_2.wav",
-    "capam_pwr4_impact_3": "assets/vfx/sounds/fx_metal_a_impact_bank/capam_pwr4_impact_3.wav"
+    "capam_pwr4_impact_3": "assets/vfx/sounds/fx_metal_a_impact_bank/capam_pwr4_impact_3.wav",
+    "metal_impact": "assets/vfx/sounds/fx_metal_a_impact_bank/capam_pwr4_impact_1.wav"
   },
   "fx_metal_a_impact_bank": {
     "capam_pwr4_impact": "assets/vfx/sounds/fx_metal_a_impact_bank/capam_pwr4_impact_1.wav",
     "capam_pwr4_impact_1": "assets/vfx/sounds/fx_metal_a_impact_bank/capam_pwr4_impact_1.wav",
     "capam_pwr4_impact_2": "assets/vfx/sounds/fx_metal_a_impact_bank/capam_pwr4_impact_2.wav",
-    "capam_pwr4_impact_3": "assets/vfx/sounds/fx_metal_a_impact_bank/capam_pwr4_impact_3.wav"
+    "capam_pwr4_impact_3": "assets/vfx/sounds/fx_metal_a_impact_bank/capam_pwr4_impact_3.wav",
+    "metal_impact": "assets/vfx/sounds/fx_metal_a_impact_bank/capam_pwr4_impact_1.wav"
   },
   "fx_metal_explode": {
     "default": "assets/vfx/sounds/fx_metal_explode_bank/fx_metal_explode_01.wav",
@@ -2980,7 +3006,8 @@
     "hell_fire_impact_03": "assets/vfx/sounds/fx_moltenman_fire_bank/hell_fire_impact_03.wav",
     "humantorch_pwr1_flameloop": "assets/vfx/sounds/fx_moltenman_fire_bank/humantorch_pwr1_flameloop_1.wav",
     "humantorch_pwr1_flameloop_1": "assets/vfx/sounds/fx_moltenman_fire_bank/humantorch_pwr1_flameloop_1.wav",
-    "lava_drip_loop": "assets/vfx/sounds/fx_moltenman_fire_bank/lava_drip_loop.wav"
+    "lava_drip_loop": "assets/vfx/sounds/fx_moltenman_fire_bank/lava_drip_loop.wav",
+    "moltenman_fire_loop": "assets/vfx/sounds/fx_moltenman_fire_bank/humantorch_pwr1_flameloop_1.wav"
   },
   "fx_moltenman_fire_bank": {
     "hell_fire_impact": "assets/vfx/sounds/fx_moltenman_fire_bank/hell_fire_impact_01.wav",
@@ -2989,7 +3016,8 @@
     "hell_fire_impact_03": "assets/vfx/sounds/fx_moltenman_fire_bank/hell_fire_impact_03.wav",
     "humantorch_pwr1_flameloop": "assets/vfx/sounds/fx_moltenman_fire_bank/humantorch_pwr1_flameloop_1.wav",
     "humantorch_pwr1_flameloop_1": "assets/vfx/sounds/fx_moltenman_fire_bank/humantorch_pwr1_flameloop_1.wav",
-    "lava_drip_loop": "assets/vfx/sounds/fx_moltenman_fire_bank/lava_drip_loop.wav"
+    "lava_drip_loop": "assets/vfx/sounds/fx_moltenman_fire_bank/lava_drip_loop.wav",
+    "moltenman_fire_loop": "assets/vfx/sounds/fx_moltenman_fire_bank/humantorch_pwr1_flameloop_1.wav"
   },
   "fx_moonstone_psychicshield": {
     "default": "assets/vfx/sounds/fx_moonstone_psychicshield/moonstone_sheild_loop.wav",
@@ -3052,6 +3080,7 @@
     "nanite_nick_pro_to_bishop_01": "assets/vfx/sounds/fx_nanite_nick_fury_bishop/nanite_nick_pro_to_bishop_01.wav"
   },
   "fx_nanite_nick_fury_charge_up": {
+    "apparition": "assets/vfx/sounds/fx_nanite_nick_fury_charge_up/nanitenickfury_apparition.wav",
     "hercules_charge": "assets/vfx/sounds/fx_nanite_nick_fury_charge_up/hercules_charge_01.wav",
     "hercules_charge_01": "assets/vfx/sounds/fx_nanite_nick_fury_charge_up/hercules_charge_01.wav",
     "nanitenickfury_apparition": "assets/vfx/sounds/fx_nanite_nick_fury_charge_up/nanitenickfury_apparition.wav"
@@ -3501,6 +3530,7 @@
   "fx_songbird_powers": {
     "blank_no_data_loop": "assets/vfx/sounds/fx_songbird_powers_bank/blank_no_data_loop_01.wav",
     "blank_no_data_loop_01": "assets/vfx/sounds/fx_songbird_powers_bank/blank_no_data_loop_01.wav",
+    "fusion_specific_songbird_alleyoop_start": "assets/vfx/sounds/fx_songbird_powers_bank/sbird_sonicorbs_vfx_01.wav",
     "sbird_flight_wingsflap": "assets/vfx/sounds/fx_songbird_powers_bank/sbird_flight_wingsflap_01.wav",
     "sbird_flight_wingsflap_01": "assets/vfx/sounds/fx_songbird_powers_bank/sbird_flight_wingsflap_01.wav",
     "sbird_sirensnap_vfx_2d": "assets/vfx/sounds/fx_songbird_powers_bank/sbird_sirensnap_vfx_2d_01.wav",
@@ -3516,6 +3546,7 @@
   "fx_songbird_powers_bank": {
     "blank_no_data_loop": "assets/vfx/sounds/fx_songbird_powers_bank/blank_no_data_loop_01.wav",
     "blank_no_data_loop_01": "assets/vfx/sounds/fx_songbird_powers_bank/blank_no_data_loop_01.wav",
+    "fusion_specific_songbird_alleyoop_start": "assets/vfx/sounds/fx_songbird_powers_bank/sbird_sonicorbs_vfx_01.wav",
     "sbird_flight_wingsflap": "assets/vfx/sounds/fx_songbird_powers_bank/sbird_flight_wingsflap_01.wav",
     "sbird_flight_wingsflap_01": "assets/vfx/sounds/fx_songbird_powers_bank/sbird_flight_wingsflap_01.wav",
     "sbird_sirensnap_vfx_2d": "assets/vfx/sounds/fx_songbird_powers_bank/sbird_sirensnap_vfx_2d_01.wav",
@@ -3629,6 +3660,7 @@
     "tankbot_explosion_1": "assets/vfx/sounds/fx_tankbot_explosion_bank/tankbot_explosion_1.wav"
   },
   "fx_tankbot_laserbeam": {
+    "blank_loop": "assets/vfx/sounds/fx_tankbot_laserbeam_bank/tankbot_laser_loop_01.wav",
     "tankbot_laser_end": "assets/vfx/sounds/fx_tankbot_laserbeam_bank/tankbot_laser_end_01.wav",
     "tankbot_laser_end_01": "assets/vfx/sounds/fx_tankbot_laserbeam_bank/tankbot_laser_end_01.wav",
     "tankbot_laser_loop": "assets/vfx/sounds/fx_tankbot_laserbeam_bank/tankbot_laser_loop_01.wav",
@@ -3637,6 +3669,7 @@
     "tankbot_laser_start_01": "assets/vfx/sounds/fx_tankbot_laserbeam_bank/tankbot_laser_start_01.wav"
   },
   "fx_tankbot_laserbeam_bank": {
+    "blank_loop": "assets/vfx/sounds/fx_tankbot_laserbeam_bank/tankbot_laser_loop_01.wav",
     "tankbot_laser_end": "assets/vfx/sounds/fx_tankbot_laserbeam_bank/tankbot_laser_end_01.wav",
     "tankbot_laser_end_01": "assets/vfx/sounds/fx_tankbot_laserbeam_bank/tankbot_laser_end_01.wav",
     "tankbot_laser_loop": "assets/vfx/sounds/fx_tankbot_laserbeam_bank/tankbot_laser_loop_01.wav",
@@ -3723,11 +3756,13 @@
     "fx_vibranium_hit": "assets/vfx/sounds/fx_vibranium_bank/fx_vibranium_hit.wav"
   },
   "fx_victimonfire": {
+    "fx_victimonfireloop": "assets/vfx/sounds/fx_victimonfire_bank/victimonfireloop_1.wav",
     "victimonfireloop": "assets/vfx/sounds/fx_victimonfire_bank/victimonfireloop_1.wav",
     "victimonfireloop_1": "assets/vfx/sounds/fx_victimonfire_bank/victimonfireloop_1.wav",
     "victimonfireloop_2": "assets/vfx/sounds/fx_victimonfire_bank/victimonfireloop_2.wav"
   },
   "fx_victimonfire_bank": {
+    "fx_victimonfireloop": "assets/vfx/sounds/fx_victimonfire_bank/victimonfireloop_1.wav",
     "victimonfireloop": "assets/vfx/sounds/fx_victimonfire_bank/victimonfireloop_1.wav",
     "victimonfireloop_1": "assets/vfx/sounds/fx_victimonfire_bank/victimonfireloop_1.wav",
     "victimonfireloop_2": "assets/vfx/sounds/fx_victimonfire_bank/victimonfireloop_2.wav"
@@ -4056,6 +4091,7 @@
     "gambit_power_staffswipe_2d_2": "assets/vfx/sounds/gambit_bank/gambit_power_staffswipe_2d_2.wav"
   },
   "greengoblin": {
+    "fusion_specific_goblin_glidergrapplehook": "assets/vfx/sounds/greengoblin_bank/fusion_specific_goblin_grapplehook_01.wav",
     "fusion_specific_goblin_grapplehook": "assets/vfx/sounds/greengoblin_bank/fusion_specific_goblin_grapplehook_01.wav",
     "fusion_specific_goblin_grapplehook_01": "assets/vfx/sounds/greengoblin_bank/fusion_specific_goblin_grapplehook_01.wav",
     "fusion_specific_goblin_grapplehook_02": "assets/vfx/sounds/greengoblin_bank/fusion_specific_goblin_grapplehook_02.wav",
@@ -4173,6 +4209,7 @@
     "obj_metal_biometal_impact_f_02": "assets/vfx/sounds/greengoblin_bank/obj_metal_biometal_impact_f_02.wav"
   },
   "greengoblin_bank": {
+    "fusion_specific_goblin_glidergrapplehook": "assets/vfx/sounds/greengoblin_bank/fusion_specific_goblin_grapplehook_01.wav",
     "fusion_specific_goblin_grapplehook": "assets/vfx/sounds/greengoblin_bank/fusion_specific_goblin_grapplehook_01.wav",
     "fusion_specific_goblin_grapplehook_01": "assets/vfx/sounds/greengoblin_bank/fusion_specific_goblin_grapplehook_01.wav",
     "fusion_specific_goblin_grapplehook_02": "assets/vfx/sounds/greengoblin_bank/fusion_specific_goblin_grapplehook_02.wav",
@@ -4310,6 +4347,7 @@
     "helperbot_pain_02": "assets/vfx/sounds/helperbot_bank/helperbot_pain_02.wav"
   },
   "humantorch": {
+    "fusion_shared_beam_loop": "assets/vfx/sounds/humantorch_bank/humantorch_fire_loop_a_01.wav",
     "humantorch_attackknockback2": "assets/vfx/sounds/humantorch_bank/humantorch_attackknockback2_1.wav",
     "humantorch_attackknockback2_1": "assets/vfx/sounds/humantorch_bank/humantorch_attackknockback2_1.wav",
     "humantorch_bored1": "assets/vfx/sounds/humantorch_bank/humantorch_bored1_1.wav",
@@ -4385,6 +4423,7 @@
     "victimonfireloop_1": "assets/vfx/sounds/humantorch_bank/victimonfireloop_1.wav"
   },
   "humantorch_bank": {
+    "fusion_shared_beam_loop": "assets/vfx/sounds/humantorch_bank/humantorch_fire_loop_a_01.wav",
     "humantorch_attackknockback2": "assets/vfx/sounds/humantorch_bank/humantorch_attackknockback2_1.wav",
     "humantorch_attackknockback2_1": "assets/vfx/sounds/humantorch_bank/humantorch_attackknockback2_1.wav",
     "humantorch_bored1": "assets/vfx/sounds/humantorch_bank/humantorch_bored1_1.wav",
@@ -4784,6 +4823,8 @@
     "fx_nanite_pod_tell": "assets/vfx/sounds/nanite_bank/fx_nanite_pod_tell.wav",
     "fx_tinkerer_tele_out": "assets/vfx/sounds/nanite_bank/fx_tinkerer_tele_out_01.wav",
     "fx_tinkerer_tele_out_01": "assets/vfx/sounds/nanite_bank/fx_tinkerer_tele_out_01.wav",
+    "nanite_pod_impact": "assets/vfx/sounds/nanite_bank/fx_nanite_pod_impact.wav",
+    "nanite_pod_tell": "assets/vfx/sounds/nanite_bank/fx_nanite_pod_tell.wav",
     "nanitenickfury_power2_impact": "assets/vfx/sounds/nanite_bank/nanitenickfury_power2_impact_01.wav",
     "nanitenickfury_power2_impact_01": "assets/vfx/sounds/nanite_bank/nanitenickfury_power2_impact_01.wav",
     "nanitenickfury_power2_impact_02": "assets/vfx/sounds/nanite_bank/nanitenickfury_power2_impact_02.wav",
@@ -4806,6 +4847,8 @@
     "fx_nanite_pod_tell": "assets/vfx/sounds/nanite_bank/fx_nanite_pod_tell.wav",
     "fx_tinkerer_tele_out": "assets/vfx/sounds/nanite_bank/fx_tinkerer_tele_out_01.wav",
     "fx_tinkerer_tele_out_01": "assets/vfx/sounds/nanite_bank/fx_tinkerer_tele_out_01.wav",
+    "nanite_pod_impact": "assets/vfx/sounds/nanite_bank/fx_nanite_pod_impact.wav",
+    "nanite_pod_tell": "assets/vfx/sounds/nanite_bank/fx_nanite_pod_tell.wav",
     "nanitenickfury_power2_impact": "assets/vfx/sounds/nanite_bank/nanitenickfury_power2_impact_01.wav",
     "nanitenickfury_power2_impact_01": "assets/vfx/sounds/nanite_bank/nanitenickfury_power2_impact_01.wav",
     "nanitenickfury_power2_impact_02": "assets/vfx/sounds/nanite_bank/nanitenickfury_power2_impact_02.wav",
@@ -5760,6 +5803,7 @@
     "back_in_black_start_01": "assets/vfx/sounds/penance_bank/back_in_black_start_01.wav",
     "eye_for_eye_start_02": "assets/vfx/sounds/penance_bank/eye_for_eye_start_02.wav",
     "eye_for_eye_start_03": "assets/vfx/sounds/penance_bank/eye_for_eye_start_03.wav",
+    "fusion_specific_penance_absorbenergy": "assets/vfx/sounds/penance_bank/back_in_black_start_01.wav",
     "fusion_specific_penence_tornadoloop": "assets/vfx/sounds/penance_bank/fusion_specific_penence_tornadoloop_01.wav",
     "fusion_specific_penence_tornadoloop_01": "assets/vfx/sounds/penance_bank/fusion_specific_penence_tornadoloop_01.wav",
     "penance_block": "assets/vfx/sounds/penance_bank/penance_block.wav",
@@ -5836,6 +5880,7 @@
     "back_in_black_start_01": "assets/vfx/sounds/penance_bank/back_in_black_start_01.wav",
     "eye_for_eye_start_02": "assets/vfx/sounds/penance_bank/eye_for_eye_start_02.wav",
     "eye_for_eye_start_03": "assets/vfx/sounds/penance_bank/eye_for_eye_start_03.wav",
+    "fusion_specific_penance_absorbenergy": "assets/vfx/sounds/penance_bank/back_in_black_start_01.wav",
     "fusion_specific_penence_tornadoloop": "assets/vfx/sounds/penance_bank/fusion_specific_penence_tornadoloop_01.wav",
     "fusion_specific_penence_tornadoloop_01": "assets/vfx/sounds/penance_bank/fusion_specific_penence_tornadoloop_01.wav",
     "penance_block": "assets/vfx/sounds/penance_bank/penance_block.wav",
@@ -7031,6 +7076,7 @@
     "blank_no_data_loop": "assets/vfx/sounds/storm_bank/blank_no_data_loop_01.wav",
     "blank_no_data_loop_01": "assets/vfx/sounds/storm_bank/blank_no_data_loop_01.wav",
     "fusion_beamshared_storm": "assets/vfx/sounds/storm_bank/fusion_beamshared_storm.wav",
+    "fusion_specific_storm_twister": "assets/vfx/sounds/storm_bank/fusion_specific_stormtwister_loop_2d.wav",
     "fusion_specific_stormtwister_loop_2d": "assets/vfx/sounds/storm_bank/fusion_specific_stormtwister_loop_2d.wav",
     "fusionspecific_storm_begin": "assets/vfx/sounds/storm_bank/fusionspecific_storm_begin.wav",
     "fusionspecific_storm_lightningstrike": "assets/vfx/sounds/storm_bank/fusionspecific_storm_lightningstrike_1.wav",
@@ -7091,6 +7137,7 @@
     "blank_no_data_loop": "assets/vfx/sounds/storm_bank/blank_no_data_loop_01.wav",
     "blank_no_data_loop_01": "assets/vfx/sounds/storm_bank/blank_no_data_loop_01.wav",
     "fusion_beamshared_storm": "assets/vfx/sounds/storm_bank/fusion_beamshared_storm.wav",
+    "fusion_specific_storm_twister": "assets/vfx/sounds/storm_bank/fusion_specific_stormtwister_loop_2d.wav",
     "fusion_specific_stormtwister_loop_2d": "assets/vfx/sounds/storm_bank/fusion_specific_stormtwister_loop_2d.wav",
     "fusionspecific_storm_begin": "assets/vfx/sounds/storm_bank/fusionspecific_storm_begin.wav",
     "fusionspecific_storm_lightningstrike": "assets/vfx/sounds/storm_bank/fusionspecific_storm_lightningstrike_1.wav",

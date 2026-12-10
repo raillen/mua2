@@ -22,7 +22,8 @@ import subprocess
 import sys
 import tempfile
 from collections import Counter, defaultdict
-from typing import Any, Iterable
+from collections.abc import Iterable
+from typing import Any
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
@@ -30,7 +31,7 @@ if SCRIPT_DIR not in sys.path:
 
 from vfx_decode import CATALOG_FILENAME, load_effects_catalog
 
-IGX_RE = re.compile(r'<igx\s+name="([^"]+)"', re.I)
+IGX_RE = re.compile(r'<igx\s+name="([^"]+)"', re.IGNORECASE)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DEFAULT_DATA_BIN = os.path.join(ROOT, '_work', 'extracted', 'data.bin')
@@ -169,13 +170,13 @@ ORIGIN_BOLTS = {
     'EBOLT_BOLTBASE', 'EBOLT_BOLTEND', 'EBOLTON_NONE', 'EBOLTON_MAX',
 }
 
-OBJECT_RE = re.compile(r'<object\s+([^>]*?)(?:/>|>(.*?)</object>)', re.S)
+OBJECT_RE = re.compile(r'<object\s+([^>]*?)(?:/>|>(.*?)</object>)', re.DOTALL)
 ATTR_REFNAME_RE = re.compile(r'\brefname="([^"]+)"')
 ATTR_TYPE_RE = re.compile(r'\btype="([^"]+)"')
 VAR_RE = re.compile(r'<var\s+name="([^"]+)"\s+(?:(?:value="([^"]*)")|(?:ref="([^"]*)"))')
 LIST_RE = re.compile(r'<listitem\s+ref="([^"]+)"')
 
-PROP_SOURCE_RE = re.compile(r'(?:baton|bola|staff|chain|waldos|webmace|tongue|gambit_cards)', re.I)
+PROP_SOURCE_RE = re.compile(r'(?:baton|bola|staff|chain|waldos|webmace|tongue|gambit_cards)', re.IGNORECASE)
 SCENE_CHARACTERS = {'shared', 'sharedfusion', 'minion', 'nanite', 'naniteexp', 'coonspawn', 'grenade', 'hawk', 'krang', 'robotbomber', 'robotlarge'}
 SUFFIXES = ('hero', 'boss', 'miniboss', 'wakmb')
 
@@ -260,11 +261,18 @@ def parse_float(value: Any) -> float | None:
     return number
 
 
+EFFECT_NAME_ALIASES = {
+    'char/dardevil/daredevil_f_fb_throw_proj': 'char/daredevil/daredevil_f_fb_throw_proj',
+    'char/spidwm/grabsmash_victim': 'char/spidwm/spidwm_grabsmash_victim',
+}
+
+
 def normalize_effect_name(value: str | None) -> str | None:
     if not isinstance(value, str):
         return None
     name = value.strip().replace('\\', '/').lower()
     name = re.sub(r'\.igz$', '', name)
+    name = EFFECT_NAME_ALIASES.get(name, name)
     return name or None
 
 
@@ -326,7 +334,7 @@ def resolve_bolt_value(
         candidates = ['Bip01']
     elif label.lower().startswith('bip01 '):
         candidates.append(label.replace(' HAND', ' HandAttach').replace(' Hand', ' Hand'))
-    elif re.fullmatch(r'fx0?\d+', label, re.I):
+    elif re.fullmatch(r'fx0?\d+', label, re.IGNORECASE):
         index = int(re.sub(r'\D', '', label) or 1)
         candidates = [f'fx{index:02d}', 'Bip01 Spine2', 'Bip01 Spine']
     elif label.lower() == 'motion':
@@ -371,8 +379,7 @@ def resolve_ps_actor(ps_name: str, characters: set[str]) -> str | None:
             candidate = key[:-len(suffix)]
             if candidate in characters:
                 return candidate
-    if key.startswith('ps_'):
-        key = key[3:]
+    key = key.removeprefix('ps_')
     for candidate in sorted(characters, key=len, reverse=True):
         if len(candidate) >= 4 and key.startswith(candidate) and (candidate in characters):
             return candidate
@@ -649,7 +656,7 @@ def build_action_map(
     characters = {effect['character'] for effect in catalog if effect.get('character')}
     models_by_id = {model['id']: model for model in models}
 
-    model_to_characters, actor_clips, character_models, character_clip_list = build_actor_clips(
+    _model_to_characters, actor_clips, character_models, _character_clip_list = build_actor_clips(
         animation_index, animation_dir, catalog
     )
 

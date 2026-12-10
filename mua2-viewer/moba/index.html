@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-type="software">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Área interna de criação e balanceamento de personagens para o MOBA MUA2.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <title>MUA2 MOBA Lab — Criação de personagens</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="moba.css?v=4">
+  <script src="../vendor/lucide.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../vendor/three.module.js",
+        "three/addons/": "../vendor/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="moba-app">
+    <header class="moba-topbar">
+      <div class="moba-brand">
+        <span class="brand-mark">MUA<span>2</span></span>
+        <div>
+          <strong>MOBA LAB</strong>
+          <span>Personagens, skills e animações</span>
+        </div>
+      </div>
+      <div class="internal-flag">
+        <i data-lucide="lock-keyhole" aria-hidden="true"></i>
+        Área interna · não listada no site público
+      </div>
+      <button class="play-button" id="enter-play" type="button">
+        <i data-lucide="gamepad-2" aria-hidden="true"></i>
+        <span>Jogar</span>
+      </button>
+      <button class="global-button" id="open-global-mechanics" type="button">
+        <i data-lucide="globe-2" aria-hidden="true"></i>
+        <span>Mecânicas globais</span>
+      </button>
+      <button class="icon-button" id="reset-camera" type="button" title="Redefinir câmera" aria-label="Redefinir câmera">
+        <i data-lucide="focus" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <main class="moba-workspace">
+      <section class="stage-column" aria-label="Personagem selecionado">
+        <div class="viewport-shell">
+          <div id="viewport" role="img" aria-label="Viewport 3D do personagem selecionado"></div>
+
+          <div class="viewport-heading">
+            <div>
+              <span class="eyebrow">PERSONAGEM EM CRIAÇÃO</span>
+              <h1 id="character-name">Carregando…</h1>
+              <div class="character-meta">
+                <span id="character-class" class="class-badge">—</span>
+                <span id="character-costume" class="muted"></span>
+              </div>
+            </div>
+            <span id="character-source" class="source-badge">—</span>
+          </div>
+
+          <div class="viewport-controls" aria-label="Controles da viewport">
+            <button id="toggle-rotate" class="control-button active" type="button" aria-pressed="true">
+              <i data-lucide="rotate-cw" aria-hidden="true"></i>
+              <span>Orbitar</span>
+            </button>
+            <button id="play-animation" class="control-button" type="button" aria-label="Pausar animação">
+              <i data-lucide="pause" aria-hidden="true"></i>
+              <span>Pausar</span>
+            </button>
+            <button id="animation-speed" class="control-button" type="button" title="Alterar velocidade da animação">
+              <span>1.0×</span>
+            </button>
+          </div>
+
+          <div id="viewport-loading" class="viewport-loading" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="loading-text">Carregando personagem…</span>
+          </div>
+        </div>
+
+        <section class="skill-dock" aria-labelledby="skills-title">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">KIT DO PERSONAGEM</span>
+              <h2 id="skills-title">Skills</h2>
+            </div>
+            <p>Clique em uma skill para abrir a ficha de design.</p>
+          </div>
+          <div id="skill-cards" class="skill-cards" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <aside class="moba-sidebar" aria-label="Painéis de personagens e animações">
+        <section class="side-panel character-panel" aria-labelledby="characters-title">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">ROSTER</span>
+              <h2 id="characters-title">Personagens</h2>
+            </div>
+            <span id="character-count" class="count-badge">—</span>
+          </div>
+          <label class="search-field" for="character-search">
+            <i data-lucide="search" aria-hidden="true"></i>
+            <input id="character-search" type="search" placeholder="Buscar personagem…" autocomplete="off" aria-label="Buscar personagem">
+          </label>
+          <div id="character-grid" class="character-grid"></div>
+        </section>
+
+        <section class="side-panel animation-panel" aria-labelledby="animations-title">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">BIBLIOTECA</span>
+              <h2 id="animations-title">Animações</h2>
+            </div>
+            <span id="animation-count" class="count-badge">—</span>
+          </div>
+          <label class="filter-field" for="animation-filter">
+            <span>Categoria</span>
+            <select id="animation-filter">
+              <option value="all">Todas</option>
+            </select>
+          </label>
+          <div id="animation-list" class="animation-list"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="skill-modal" class="skill-modal" aria-labelledby="skill-modal-title">
+    <div class="modal-header">
+      <div class="skill-modal-key" id="skill-modal-key">P</div>
+      <div>
+        <span class="eyebrow" id="skill-modal-status">FICHA DE DESIGN</span>
+        <h2 id="skill-modal-title">Skill</h2>
+      </div>
+      <button id="close-skill-modal" class="icon-button" type="button" aria-label="Fechar ficha da skill">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div id="skill-modal-content" class="modal-content"></div>
+  </dialog>
+
+  <dialog id="global-modal" class="skill-modal" aria-labelledby="global-modal-title">
+    <div class="modal-header">
+      <div class="skill-modal-key"><i data-lucide="globe-2" aria-hidden="true"></i></div>
+      <div>
+        <span class="eyebrow">REGRAS DO JOGO</span>
+        <h2 id="global-modal-title">Mecânicas globais</h2>
+      </div>
+      <button id="close-global-modal" class="icon-button" type="button" aria-label="Fechar mecânicas globais">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div id="global-modal-content" class="modal-content"></div>
+  </dialog>
+
+  <div id="play-stage" class="play-stage" hidden>
+    <div id="play-viewport" class="play-viewport" aria-label="Arena de treino 3D"></div>
+    <div class="play-hud-top">
+      <div class="play-title"><i data-lucide="gamepad-2" aria-hidden="true"></i> MODO JOGAR · arena de treino</div>
+      <div class="play-dummy-status" id="play-dummy-status">Dummy: —</div>
+      <button class="play-exit" id="exit-play" type="button"><i data-lucide="x" aria-hidden="true"></i> Sair</button>
+    </div>
+    <div class="play-hud-skills" id="play-hud-skills" aria-label="Skills e cooldowns"></div>
+    <div class="play-hud-hints">
+      Botão direito: mover / atacar · Q (segurar): estilingue · W: chute · E: teia frontal · R: combo · Shift+R: casulo · S: parar
+    </div>
+    <div class="play-debug" id="play-debug"></div>
+    <div class="play-loading" id="play-loading"><span class="spinner" aria-hidden="true"></span><span id="play-loading-text">Montando arena…</span></div>
+  </div>
+
+  <script type="module" src="moba.js?v=4"></script>
+</body>
+</html>

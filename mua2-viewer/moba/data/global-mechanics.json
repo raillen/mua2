@@ -1,0 +1,11 @@
+{
+  "territorial_guard": {
+    "name": "Guarda territorial",
+    "scope": "global",
+    "trigger": "Início da partida, ao sair da base",
+    "summary": "Buff global de velocidade com rastros visuais que saem da tela.",
+    "description": "Assim como o buff de saída da base em League of Legends, esta mecânica pertence ao jogo e não a um personagem específico. O jogador recebe velocidade ao deixar a base. Para o Homem-Aranha, o rastro visual será composto por teias lançadas no ar e que atravessam a borda da câmera.",
+    "tags": ["Global", "Início de partida", "Movimento"],
+    "status": "defined"
+  }
+}

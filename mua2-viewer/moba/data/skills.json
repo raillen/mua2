@@ -1,0 +1,38 @@
+{
+  "spiderman": {
+    "class": "Lutador",
+    "role": "Duelista / iniciador",
+    "q": {
+      "name": "Estilingue Aranha",
+      "summary": "Lança duas teias no chão e se projeta para trás; quanto mais carrega, mais longe salta.",
+      "description": "O Homem-Aranha lança duas teias no chão e se inclina para trás, carregando o salto. Quanto mais ele se inclina e vai para trás, mais longe vai o pulo, aproximando-se do alvo. A mecânica de carga é similar ao E do Zac (Elastic Slingshot) de League of Legends. A fase de carregar ainda precisa de uma animação de hold; power_19 (0,57 s) cobre o disparo.",
+      "tags": ["Mobilidade", "Engajamento", "Carga", "Skillshot"],
+      "combos": "Q → W permite atacar pelas costas logo após a chegada. Q → E transforma o deslocamento em uma captura longa.",
+      "status": "defined"
+    },
+    "w": {
+      "name": "Chute de teia",
+      "summary": "Salta para trás do inimigo e o empurra na direção do chute.",
+      "description": "O Homem-Aranha contorna o alvo, posiciona-se atrás dele e aplica um chute com uma luva de teia. O golpe desloca o inimigo para longe do Homem-Aranha, abrindo espaço ou empurrando-o na direção desejada.",
+      "tags": ["Reposicionamento", "Empurrão", "Backline"],
+      "combos": "W pode separar um inimigo de seu time ou completar Q → W → E. Também funciona como fuga ao ser usado sem alvo válido.",
+      "status": "defined"
+    },
+    "e": {
+      "name": "Casulo de teia",
+      "summary": "Prende o inimigo em teia e o imobiliza por um tempo.",
+      "description": "Uma explosão de teia envolve o alvo e o prende no lugar. Enquanto estiver preso, o inimigo não pode se mover normalmente. A duração e o alcance ainda serão definidos no balanceamento.",
+      "tags": ["Controle", "Alvo", "Combo"],
+      "combos": "Q → W → E é o combo de engajamento completo. E também pode segurar um inimigo que tentou escapar depois de W.",
+      "status": "defined"
+    },
+    "r": {
+      "name": "Teia decisiva",
+      "summary": "Duas ultimates: casulo defensivo ou combo aéreo de quatro socos.",
+      "description": "O Homem-Aranha escolhe entre duas formas:\n\n1. Casulo protetor — protege uma porcentagem do dano recebido durante alguns segundos. Ao ser relançada ou terminar, o casulo explode e devolve parte de todo o dano mitigado.\n\n2. Luva de teia — arremessa o inimigo para o alto e aplica um combo de quatro socos com uma luva de teia, causando dano elevado.",
+      "tags": ["Ultimate", "Defesa", "Explosão", "Combo aéreo"],
+      "combos": "Casulo protetor combina com Q para entrar, absorver o burst inimigo e retaliar. A luva de teia funciona melhor depois de E, com o alvo imobilizado.",
+      "status": "defined"
+    }
+  }
+}
