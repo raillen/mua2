@@ -316,6 +316,41 @@
         "thanos_cos02"
       ],
       "clipCount": 88
+    },
+    "ant_man": {
+      "representativeModel": "ant_man",
+      "modelIds": [
+        "ant_man"
+      ],
+      "clipCount": 33
+    },
+    "cyclops": {
+      "representativeModel": "cyclops",
+      "modelIds": [
+        "cyclops"
+      ],
+      "clipCount": 49
+    },
+    "juggernaut": {
+      "representativeModel": "juggernaut",
+      "modelIds": [
+        "juggernaut"
+      ],
+      "clipCount": 63
+    },
+    "hela": {
+      "representativeModel": "hela",
+      "modelIds": [
+        "hela"
+      ],
+      "clipCount": 15
+    },
+    "modok": {
+      "representativeModel": "modok",
+      "modelIds": [
+        "modok"
+      ],
+      "clipCount": 95
     }
   },
   "actors": {},

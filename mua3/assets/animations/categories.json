@@ -262,5 +262,129 @@
   "0019_SPIDY_mot__0963": {
     "category": "referencia",
     "label": "Bind (ossos de teia 7)"
+  },
+  "0000_AMERICA_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0029_CRAWLER_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0023_DAREDEVIL_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0017_DRAX_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0037_ELSA_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0006_FALCON_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0016_GAMORA_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0016_GAMORA_mot__0962": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0016_GAMORA_mot__0963": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0038_GHOST_RIDER_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0038_GHOST_RIDER_mot__0960": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0038_GHOST_RIDER_mot__0961": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0038_GHOST_RIDER_mot__0962": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0038_GHOST_RIDER_mot__0963": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0018_GROOT_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0020_GWEN_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0020_GWEN_mot__0951": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0020_GWEN_mot__0960": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0020_GWEN_mot__0961": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0020_GWEN_mot__0962": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0020_GWEN_mot__0963": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0002_HAWKEYE_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0010_HULK_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0021_MILES_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0021_MILES_mot__0960": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0021_MILES_mot__0961": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0021_MILES_mot__0962": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0021_MILES_mot__0963": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0035_STRANGE_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0039_THANOS_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0022_VENOM_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
   }
 }

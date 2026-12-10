@@ -1217,6 +1217,86 @@
       "bones": 220,
       "accent": "#8b95a1",
       "thumb": "assets/models/thumbs/witch_cos02.png"
+    },
+    {
+      "id": "ant_man",
+      "name": "Ant-Man",
+      "costume": "Base",
+      "file": "assets/models/ant_man.glb?v=de5fc80a",
+      "source": "ACTION/MODEL/0101_ANT_MAN_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0101_ANT_MAN_mdl.bin.ZL_"
+      ],
+      "textures": 16,
+      "verts": 28650,
+      "tris": 35876,
+      "bones": 106,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/ant_man.png"
+    },
+    {
+      "id": "cyclops",
+      "name": "Cyclops",
+      "costume": "Base",
+      "file": "assets/models/cyclops.glb?v=67c87e91",
+      "source": "ACTION/MODEL/0110_CYCLOPS_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0110_CYCLOPS_mdl.bin.ZL_"
+      ],
+      "textures": 23,
+      "verts": 26983,
+      "tris": 38473,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/cyclops.png"
+    },
+    {
+      "id": "juggernaut",
+      "name": "Juggernaut",
+      "costume": "Base",
+      "file": "assets/models/juggernaut.glb?v=4aa56383",
+      "source": "ACTION/MODEL/0212_JUGGERNAUT_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0212_JUGGERNAUT_mdl.bin.ZL_"
+      ],
+      "textures": 23,
+      "verts": 40451,
+      "tris": 60898,
+      "bones": 217,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/juggernaut.png"
+    },
+    {
+      "id": "hela",
+      "name": "Hela",
+      "costume": "Base",
+      "file": "assets/models/hela.glb?v=51997589",
+      "source": "ACTION/MODEL/0222_HELA_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0222_HELA_mdl.bin.ZL_"
+      ],
+      "textures": 30,
+      "verts": 31014,
+      "tris": 38685,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/hela.png"
+    },
+    {
+      "id": "modok",
+      "name": "MODOK",
+      "costume": "Base",
+      "file": "assets/models/modok.glb?v=ef318d27",
+      "source": "ACTION/MODEL/0218_MODOK_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0218_MODOK_mdl.bin.ZL_"
+      ],
+      "textures": 52,
+      "verts": 25439,
+      "tris": 38528,
+      "bones": 236,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/modok.png"
     }
   ]
 }

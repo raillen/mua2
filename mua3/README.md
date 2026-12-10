@@ -50,7 +50,7 @@ não foram alterados.
 - [x] Categorias semânticas das 66 animações (idle, corrida, salto, ataque...).
 - [x] Pipeline generalizado por personagem; Wolverine construído de ponta a ponta.
 - [x] Pacotes PEFC divididos em membros (G1EM/G1T) e sub-efeitos G1FX catalogados.
-- [x] Pipeline generalizado por personagem (`--id`/`--name`, catálogos mesclados): os 40 personagens jogáveis do ROM base construídos e catalogados, mais 36 variantes COS02 (76 modelos no total; ver `tools/build_variants.py`).
+- [x] Pipeline generalizado por personagem (`--id`/`--name`, catálogos mesclados): os 40 personagens jogáveis do ROM base construídos e catalogados, mais 36 variantes COS02 e bosses/NPCs Ant-Man, Cyclops, Juggernaut, Hela e MODOK (81 modelos no total; ver `tools/build_variants.py`). War Machine é stub no ROM base e ficou de fora.
 
 Resultado do teste:
 
@@ -65,8 +65,10 @@ Resultado do teste:
   por `tools/build_variants.py`. COS03–COS06 são stubs idênticos no ROM base
   (disco de 10 cm + 4 texturas compartilhadas); os trajes reais provavelmente
   vêm de DLC/update.
-- Roster completo do ROM base: 40 personagens (76 modelos com variantes),
-  2.554 animações (279.494 tracks vinculadas) e 762 efeitos catalogados no total.
+- Roster completo do ROM base: 40 personagens jogáveis + 5 bosses/NPCs
+  (81 modelos com variantes), 2.809 animações (308.103 tracks vinculadas)
+  e 812 efeitos catalogados no total. 39 clips de referência (bind) marcados
+  automaticamente em todos os personagens (`tools/tag_reference_clips.py`).
 - PEFC dividido em G1EM + G1T + sub-efeitos G1FX por personagem; a
   reprodução de partículas continua pendente.
 
@@ -175,6 +177,8 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
 - Ossos de arma/esqueleto externo (ex.: Mjolnir do Thor) não estão no esqueleto principal exportado; suas tracks ficam fora da reprodução.
 - Arquivos ACTDATA: header de 16 bytes (contagem u32 + zeros) seguido de `count` registros de tamanho fixo por tipo — `AttachEffect` 112 B (Spider-Man: 47), `bullet` 368 B (82), `link` 144 B (110), `collision` 32 B (30), `trs` 96 B (13), `bullet_control` 256 B (43) — mas a semântica dos campos não foi confirmada (nenhum campo u16 tem 100% dos valores dentro dos IDs do esqueleto entre Spider-Man/Wolverine/Thor). Permanecem brutos no inventário, sem vínculo inventado no `action_map`.
 - Efeitos G1FX (`XF1G5200`): após magic/versão/tamanho há um campo `8` (seções?) e um bloco tipo matriz-identidade a partir do byte 24, sem magics internos nos primeiros 2 KB. Sem parser de referência no material auditado; reprodução de partículas continua pendente.
+- Geometria de efeito G1EM (`ME1G`): o template 010 existente não fecha com os dados reais (o campo lido como `vertexStride` dá 2546, implausível); header do Spider-Man indica 11 blocos de modelo e 38 meshes. Exportação pendente de validação contra o jogo.
+- War Machine é stub no ROM base (modelo de 509 bytes, esqueleto de 1 osso); o personagem completo provavelmente está no update/DLC, como Vision/Valkyrie/Bolt/Medusa nos clips.
 - Malhas de cloth/física (tipos 1/2) e o segundo conjunto de pesos (`JOINTS_1`/`WEIGHTS_1`) são omitidos na exportação, com aviso no relatório de build.
 - A identificação por nome é usada apenas para selecionar candidatos. O inventário registra caminho, tamanho e SHA-256; associações incertas ficam marcadas como incertas.
 - Os assets gerados em `mua3/assets/` são ignorados pelo Git e não devem ser redistribuídos.

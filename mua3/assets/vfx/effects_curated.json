@@ -13716,6 +13716,906 @@
         "sha256": "7a77e5249793577a52a54d81dd9de62da0234dbaca53d2b957ddbf00f3ed0657",
         "original": "decompiled/thanos/raw/Effect/ACTION/0039_THANOS_ae.bin.ZL_"
       }
+    },
+    {
+      "id": "decompiled/ant_man/raw/ACTION/ACTDATA/0101_ANT_MAN_AttachEffect.bin",
+      "name": "0101_ANT_MAN_AttachEffect",
+      "path": "ACTION/ACTDATA/0101_ANT_MAN_AttachEffect.bin",
+      "category": "gust",
+      "character": "ant_man",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 1136,
+        "sha256": "dcc3a0fb4cabf35947b72011c6baa3571f5bf2e58a34062365639b92103a9336",
+        "original": "decompiled/ant_man/raw/ACTION/ACTDATA/0101_ANT_MAN_AttachEffect.bin"
+      }
+    },
+    {
+      "id": "decompiled/ant_man/raw/Effect/ACTION/0101_ANT_MAN_ae.bin.ZL_",
+      "name": "0101_ANT_MAN_ae.bin",
+      "path": "Effect/ACTION/0101_ANT_MAN_ae.bin.ZL_",
+      "category": "gust",
+      "character": "ant_man",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 84,
+        "sha256": "08f34fbc2fe69c5b1d3d5405be739f15f626fa6f9585338b971caab9ca33bf0c",
+        "original": "decompiled/ant_man/raw/Effect/ACTION/0101_ANT_MAN_ae.bin.ZL_"
+      }
+    },
+    {
+      "id": "decompiled/cyclops/raw/ACTION/ACTDATA/0110_CYCLOPS_AttachEffect.bin",
+      "name": "0110_CYCLOPS_AttachEffect",
+      "path": "ACTION/ACTDATA/0110_CYCLOPS_AttachEffect.bin",
+      "category": "gust",
+      "character": "cyclops",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 1360,
+        "sha256": "0ec0dc6014317866b356c2b7deca1d049e0e13c804b308f425c0479e41f0a188",
+        "original": "decompiled/cyclops/raw/ACTION/ACTDATA/0110_CYCLOPS_AttachEffect.bin"
+      }
+    },
+    {
+      "id": "decompiled/cyclops/raw/Effect/ACTION/0110_CYCLOPS_ae.bin.ZL_",
+      "name": "0110_CYCLOPS_ae.bin",
+      "path": "Effect/ACTION/0110_CYCLOPS_ae.bin.ZL_",
+      "category": "gust",
+      "character": "cyclops",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 183,
+        "sha256": "2b3e96b22be460622153f50d8f5ce4228f379cc3d21997f2bfb1cd3b2cdebea4",
+        "original": "decompiled/cyclops/raw/Effect/ACTION/0110_CYCLOPS_ae.bin.ZL_"
+      }
+    },
+    {
+      "id": "decompiled/juggernaut/raw/ACTION/ACTDATA/0212_JUGGERNAUT_AttachEffect.bin",
+      "name": "0212_JUGGERNAUT_AttachEffect",
+      "path": "ACTION/ACTDATA/0212_JUGGERNAUT_AttachEffect.bin",
+      "category": "gust",
+      "character": "juggernaut",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 5504,
+        "sha256": "216b4d2c2904390e02956879db1e6507bcda0fdb4e889718d27733b564b5ebd3",
+        "original": "decompiled/juggernaut/raw/ACTION/ACTDATA/0212_JUGGERNAUT_AttachEffect.bin"
+      }
+    },
+    {
+      "id": "decompiled/juggernaut/unpacked/Effect/unpacked/212_juggernaut.pefc",
+      "name": "212_juggernaut",
+      "path": "Effect/212_juggernaut.pefc",
+      "category": "gust",
+      "character": "juggernaut",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "pefc",
+        "size": 271376,
+        "sha256": "8534e039a342d6e6af66dddc661eb4b019b4ce3c9ec79565da15655478394e6b",
+        "original": "decompiled/juggernaut/unpacked/Effect/unpacked/212_juggernaut.pefc"
+      }
+    },
+    {
+      "id": "decompiled/juggernaut/unpacked/Effect/unpacked/212_juggernaut__0000.g1em",
+      "name": "212_juggernaut__0000",
+      "path": "Effect/212_juggernaut.pefc",
+      "category": "gust",
+      "character": "juggernaut",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1em",
+        "size": 8680,
+        "sha256": "9da301681ef5ba0d6bc18deee392242f3d94f87417b5a260fbe1a9fd8747a756",
+        "original": "decompiled/juggernaut/unpacked/Effect/unpacked/212_juggernaut__0000.g1em"
+      }
+    },
+    {
+      "id": "decompiled/juggernaut/unpacked/Effect/unpacked/212_juggernaut__0002_00.g1fx",
+      "name": "212_juggernaut__0002_00",
+      "path": "Effect/212_juggernaut.pefc",
+      "category": "gust",
+      "character": "juggernaut",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 20496,
+        "sha256": "48d5babbcbf05c4fd5850946524194fd5e1a5bcdc067d4de9b30d1d4cab98352",
+        "original": "decompiled/juggernaut/unpacked/Effect/unpacked/212_juggernaut__0002_00.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/juggernaut/raw/Effect/ACTION/0212_JUGGERNAUT_ae.bin.ZL_",
+      "name": "0212_JUGGERNAUT_ae.bin",
+      "path": "Effect/ACTION/0212_JUGGERNAUT_ae.bin.ZL_",
+      "category": "gust",
+      "character": "juggernaut",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 135,
+        "sha256": "52311802e2125ea1a61e19ea225eba2e879861d4dc110ab20a54380b9f8cb3d1",
+        "original": "decompiled/juggernaut/raw/Effect/ACTION/0212_JUGGERNAUT_ae.bin.ZL_"
+      }
+    },
+    {
+      "id": "decompiled/hela/raw/ACTION/ACTDATA/0222_HELA_AttachEffect.bin",
+      "name": "0222_HELA_AttachEffect",
+      "path": "ACTION/ACTDATA/0222_HELA_AttachEffect.bin",
+      "category": "gust",
+      "character": "hela",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 240,
+        "sha256": "8c129e99000b89e015f4855756ebd26a7a5e800897d74e1d7f156a2b50366350",
+        "original": "decompiled/hela/raw/ACTION/ACTDATA/0222_HELA_AttachEffect.bin"
+      }
+    },
+    {
+      "id": "decompiled/hela/unpacked/Effect/unpacked/222_hela.pefc",
+      "name": "222_hela",
+      "path": "Effect/222_hela.pefc",
+      "category": "gust",
+      "character": "hela",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "pefc",
+        "size": 9724576,
+        "sha256": "9e7552a1d7fda0679788b63654b51c9a2950e3bb3f0f88e4a72af60b86eb091e",
+        "original": "decompiled/hela/unpacked/Effect/unpacked/222_hela.pefc"
+      }
+    },
+    {
+      "id": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0000.g1em",
+      "name": "222_hela__0000",
+      "path": "Effect/222_hela.pefc",
+      "category": "gust",
+      "character": "hela",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1em",
+        "size": 398766,
+        "sha256": "4cd354a23852c53661d6e19981a089a9aa4523840988bf86e0961660bad64cb2",
+        "original": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0000.g1em"
+      }
+    },
+    {
+      "id": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_00.g1fx",
+      "name": "222_hela__0002_00",
+      "path": "Effect/222_hela.pefc",
+      "category": "gust",
+      "character": "hela",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 42976,
+        "sha256": "924ada2641153c96c3bde36e29b65cd4718baed2ad66daa46c14d9e6ad9591ea",
+        "original": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_00.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_01.g1fx",
+      "name": "222_hela__0002_01",
+      "path": "Effect/222_hela.pefc",
+      "category": "gust",
+      "character": "hela",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 63024,
+        "sha256": "09afb9cbced58787c86aa138f0a773b88d40ef5c13321274998c989520609de8",
+        "original": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_01.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_02.g1fx",
+      "name": "222_hela__0002_02",
+      "path": "Effect/222_hela.pefc",
+      "category": "gust",
+      "character": "hela",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 46992,
+        "sha256": "a409da73b2ad0be1ba425158fd2bf3b4d79b56769e0c8175d8fa0d9ed98e8536",
+        "original": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_02.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_03.g1fx",
+      "name": "222_hela__0002_03",
+      "path": "Effect/222_hela.pefc",
+      "category": "gust",
+      "character": "hela",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 49184,
+        "sha256": "0c2dc4e96e66be94dd8a3978b5b6a6b46a7ab093ffd4ed5db6acb184d3845d65",
+        "original": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_03.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_04.g1fx",
+      "name": "222_hela__0002_04",
+      "path": "Effect/222_hela.pefc",
+      "category": "gust",
+      "character": "hela",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 15840,
+        "sha256": "99fbde5d9a0fe5eb5b2a26581b6e2b3e4f7fd1a05fe69128721b87915c32af96",
+        "original": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_04.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_05.g1fx",
+      "name": "222_hela__0002_05",
+      "path": "Effect/222_hela.pefc",
+      "category": "gust",
+      "character": "hela",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 4768,
+        "sha256": "a6322ae00d6e6d395aa0b8475f8a996e77986858cc1e1f7bbf21a9f876940999",
+        "original": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_05.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_06.g1fx",
+      "name": "222_hela__0002_06",
+      "path": "Effect/222_hela.pefc",
+      "category": "gust",
+      "character": "hela",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 21344,
+        "sha256": "d7371db86dd78b198f2261075544a2c0a0b5b0d2c09d541ee094d02d75c7b56d",
+        "original": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_06.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_07.g1fx",
+      "name": "222_hela__0002_07",
+      "path": "Effect/222_hela.pefc",
+      "category": "gust",
+      "character": "hela",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 25504,
+        "sha256": "0900dd5c3d7982dda48a9ae5da4034c9519ef68b6536fffd9c06e56d2aa762c5",
+        "original": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_07.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_08.g1fx",
+      "name": "222_hela__0002_08",
+      "path": "Effect/222_hela.pefc",
+      "category": "gust",
+      "character": "hela",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 19632,
+        "sha256": "aaed1145bd29bff5a4bc0533509810b4fb922a9d350ee88737db6ac5fd599460",
+        "original": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_08.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_09.g1fx",
+      "name": "222_hela__0002_09",
+      "path": "Effect/222_hela.pefc",
+      "category": "gust",
+      "character": "hela",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 16448,
+        "sha256": "0ab716caa42bb19d5abf58e0849541ad923389d08b0ad0e33100d66786aa3698",
+        "original": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_09.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_10.g1fx",
+      "name": "222_hela__0002_10",
+      "path": "Effect/222_hela.pefc",
+      "category": "gust",
+      "character": "hela",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 51664,
+        "sha256": "1faf85ef03f65c0e6bf93bf7143c59f50a99df3d5a4ebab7f2c4eda80268c91b",
+        "original": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_10.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_11.g1fx",
+      "name": "222_hela__0002_11",
+      "path": "Effect/222_hela.pefc",
+      "category": "gust",
+      "character": "hela",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 29824,
+        "sha256": "ecc4946cfc636100469db1f533d74337fab24530a299fca45bb508507414581d",
+        "original": "decompiled/hela/unpacked/Effect/unpacked/222_hela__0002_11.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/hela/raw/Effect/ACTION/0222_HELA_ae.bin.ZL_",
+      "name": "0222_HELA_ae.bin",
+      "path": "Effect/ACTION/0222_HELA_ae.bin.ZL_",
+      "category": "gust",
+      "character": "hela",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 143,
+        "sha256": "56aee183728755617d49a791a43a82284978f3a01b2e165c03f78a690821331f",
+        "original": "decompiled/hela/raw/Effect/ACTION/0222_HELA_ae.bin.ZL_"
+      }
+    },
+    {
+      "id": "decompiled/modok/raw/ACTION/ACTDATA/0218_MODOK_AttachEffect.bin",
+      "name": "0218_MODOK_AttachEffect",
+      "path": "ACTION/ACTDATA/0218_MODOK_AttachEffect.bin",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 1360,
+        "sha256": "dcb58204c64ae4329bd7f826657be3ca3d355f0fa8af5042b986ae4bc97a9044",
+        "original": "decompiled/modok/raw/ACTION/ACTDATA/0218_MODOK_AttachEffect.bin"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok.pefc",
+      "name": "218_modok",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "pefc",
+        "size": 11119840,
+        "sha256": "02363f6d08f0add6f4399e1711bfa60be2356dcd5a261a646895a143573416c1",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok.pefc"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0000.g1em",
+      "name": "218_modok__0000",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1em",
+        "size": 231730,
+        "sha256": "576890c29e299d8a41f4e399ae3d83abf891a94f9a9957216a79359dafad1fdd",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0000.g1em"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_00.g1fx",
+      "name": "218_modok__0002_00",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 41696,
+        "sha256": "2b6b6836d8b2dd613d6d03bcc5483f49539043f632abc9281237685da12f232a",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_00.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_01.g1fx",
+      "name": "218_modok__0002_01",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 31584,
+        "sha256": "7dc2832153a54bf2ac09ed2d4359eea8dc8d66522a76722c33ea79a26fe133d2",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_01.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_02.g1fx",
+      "name": "218_modok__0002_02",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 24384,
+        "sha256": "74ee3f08817975bb8c2140a7b1a0d0b12fd7f8df399bae1357fc3d42bf2e44dd",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_02.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_03.g1fx",
+      "name": "218_modok__0002_03",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 27072,
+        "sha256": "788763036aec1bd2c4c1aa3151444a0f40b6fe88f20023e53f496d465cf4dfe6",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_03.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_04.g1fx",
+      "name": "218_modok__0002_04",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 24356,
+        "sha256": "bf87b581534d5d75274de2c56014d1db0917a431a836d3db0438b3f92f22eba0",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_04.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_05.g1fx",
+      "name": "218_modok__0002_05",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 27056,
+        "sha256": "b79191ff7e76973af16b474173f3909a62f6feb84ffbba3e4f68a8f4e8c38306",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_05.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_06.g1fx",
+      "name": "218_modok__0002_06",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 29280,
+        "sha256": "5972d41981ef272e1bc9426c655e5bebe917dbaf81638bc6261f3c5681d63c48",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_06.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_07.g1fx",
+      "name": "218_modok__0002_07",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 29376,
+        "sha256": "e131d8d05e251747715170e77876035dc952eee997e3d54cf9b30d65cab25e25",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_07.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_08.g1fx",
+      "name": "218_modok__0002_08",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 29268,
+        "sha256": "f6ef8726373d57f61c8dbf7e11bc50f422a4536d924ae5fc36bc62f7a599c3d4",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_08.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_09.g1fx",
+      "name": "218_modok__0002_09",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 31360,
+        "sha256": "2ea78cd8d2a716ec6a48edf1a12737dbf21f780cdc6cb1a91719a36fc8697c48",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_09.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_10.g1fx",
+      "name": "218_modok__0002_10",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 37856,
+        "sha256": "c0db4bfebc19de75d3cea546d28b0a7785da48fc4b466c39109a06c08f7b4e32",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_10.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_11.g1fx",
+      "name": "218_modok__0002_11",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 29152,
+        "sha256": "0ecd572f689a0c03e9663cf1c5c8a4f25230441670dbc6963047f9f7a9950969",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_11.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_12.g1fx",
+      "name": "218_modok__0002_12",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 18976,
+        "sha256": "90af41d3bcc9432b70db4167351480e171500767a4b9c7be39a17b1c71c6b0a5",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_12.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_13.g1fx",
+      "name": "218_modok__0002_13",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 24608,
+        "sha256": "d5d65ae172dadf4405ed8998036bd731f5bee156b011c1c69e4b755e651a4bf2",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_13.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_14.g1fx",
+      "name": "218_modok__0002_14",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 18976,
+        "sha256": "086145d264a5f2abfeeceb4fcb3f8c1ea5ef5d2eb78d43aa9b09ecc82a809e4d",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_14.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_15.g1fx",
+      "name": "218_modok__0002_15",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 4896,
+        "sha256": "c9623bb9ddadd0687f61e76b8c1f35177a9cdbde9ea02e718894000ec34d678d",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_15.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_16.g1fx",
+      "name": "218_modok__0002_16",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 4896,
+        "sha256": "7c7bcf1e389b54c648d63789742788721dc0b89ef4a575f60d04a6ac6b65d7f4",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_16.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_17.g1fx",
+      "name": "218_modok__0002_17",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 4896,
+        "sha256": "1ae47ceba2c911471c611c365bb477fb77a665a098ecf054e53202b9c33f9284",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_17.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_18.g1fx",
+      "name": "218_modok__0002_18",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 4896,
+        "sha256": "5fdb2ae5d642090c7af96151fc201059ee7e2570b12cce200baff1c300fa8649",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_18.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_19.g1fx",
+      "name": "218_modok__0002_19",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 14096,
+        "sha256": "2e1062e17b970c572df9cfc0feb7d6b1e3bb75b3551028dad06c3249d51e3279",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_19.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_20.g1fx",
+      "name": "218_modok__0002_20",
+      "path": "Effect/218_modok.pefc",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 23984,
+        "sha256": "b6ac0a4542c16df53fbdd97342e0b229adbf4d6e33c6881a373c787dcf6a0e98",
+        "original": "decompiled/modok/unpacked/Effect/unpacked/218_modok__0002_20.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/modok/raw/Effect/ACTION/0218_MODOK_ae.bin.ZL_",
+      "name": "0218_MODOK_ae.bin",
+      "path": "Effect/ACTION/0218_MODOK_ae.bin.ZL_",
+      "category": "gust",
+      "character": "modok",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 538,
+        "sha256": "d246972543e6921bb952a2e2554336f2b189d3cb33b4dbddbad6d3cb7a38f882",
+        "original": "decompiled/modok/raw/Effect/ACTION/0218_MODOK_ae.bin.ZL_"
+      }
     }
   ]
 }
