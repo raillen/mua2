@@ -337,6 +337,886 @@
       "bones": 232,
       "accent": "#8b95a1",
       "thumb": "assets/models/thumbs/groot.png"
+    },
+    {
+      "id": "valkyrie",
+      "name": "Valkyrie",
+      "costume": "Base",
+      "file": "assets/models/valkyrie.glb?v=f972bc8a",
+      "source": "ACTION/MODEL/0013_VALKYRIE_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0013_VALKYRIE_mdl.bin.ZL_"
+      ],
+      "textures": 36,
+      "verts": 50519,
+      "tris": 74200,
+      "bones": 239,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/valkyrie.png"
+    },
+    {
+      "id": "ca_marvel",
+      "name": "Captain Marvel",
+      "costume": "Base",
+      "file": "assets/models/ca_marvel.glb?v=245a7653",
+      "source": "ACTION/MODEL/0014_CA_MARVEL_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0014_CA_MARVEL_mdl.bin.ZL_"
+      ],
+      "textures": 33,
+      "verts": 15518,
+      "tris": 23864,
+      "bones": 252,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/ca_marvel.png"
+    },
+    {
+      "id": "gwen",
+      "name": "Spider-Gwen",
+      "costume": "Base",
+      "file": "assets/models/gwen.glb?v=07cea72a",
+      "source": "ACTION/MODEL/0020_GWEN_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0020_GWEN_mdl.bin.ZL_"
+      ],
+      "textures": 27,
+      "verts": 10522,
+      "tris": 18450,
+      "bones": 227,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/gwen.png"
+    },
+    {
+      "id": "miles",
+      "name": "Miles Morales",
+      "costume": "Base",
+      "file": "assets/models/miles.glb?v=9c00689e",
+      "source": "ACTION/MODEL/0021_MILES_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0021_MILES_mdl.bin.ZL_"
+      ],
+      "textures": 15,
+      "verts": 10734,
+      "tris": 17350,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/miles.png"
+    },
+    {
+      "id": "daredevil",
+      "name": "Daredevil",
+      "costume": "Base",
+      "file": "assets/models/daredevil.glb?v=d7a97a6e",
+      "source": "ACTION/MODEL/0023_DAREDEVIL_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0023_DAREDEVIL_mdl.bin.ZL_"
+      ],
+      "textures": 19,
+      "verts": 27979,
+      "tris": 40285,
+      "bones": 227,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/daredevil.png"
+    },
+    {
+      "id": "luke_cage",
+      "name": "Luke Cage",
+      "costume": "Base",
+      "file": "assets/models/luke_cage.glb?v=297c88c1",
+      "source": "ACTION/MODEL/0024_LUKE_CAGE_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0024_LUKE_CAGE_mdl.bin.ZL_"
+      ],
+      "textures": 27,
+      "verts": 19516,
+      "tris": 29222,
+      "bones": 236,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/luke_cage.png"
+    },
+    {
+      "id": "iron_fist",
+      "name": "Iron Fist",
+      "costume": "Base",
+      "file": "assets/models/iron_fist.glb?v=9a96f8da",
+      "source": "ACTION/MODEL/0025_IRON_FIST_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0025_IRON_FIST_mdl.bin.ZL_"
+      ],
+      "textures": 17,
+      "verts": 17979,
+      "tris": 26008,
+      "bones": 217,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/iron_fist.png"
+    },
+    {
+      "id": "elektra",
+      "name": "Elektra",
+      "costume": "Base",
+      "file": "assets/models/elektra.glb?v=15b3cce4",
+      "source": "ACTION/MODEL/0026_ELEKTRA_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0026_ELEKTRA_mdl.bin.ZL_"
+      ],
+      "textures": 34,
+      "verts": 30863,
+      "tris": 53176,
+      "bones": 226,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/elektra.png"
+    },
+    {
+      "id": "psylocke",
+      "name": "Psylocke",
+      "costume": "Base",
+      "file": "assets/models/psylocke.glb?v=cd063d00",
+      "source": "ACTION/MODEL/0028_PSYLOCKE_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0028_PSYLOCKE_mdl.bin.ZL_"
+      ],
+      "textures": 33,
+      "verts": 28745,
+      "tris": 43690,
+      "bones": 219,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/psylocke.png"
+    },
+    {
+      "id": "crawler",
+      "name": "Nightcrawler",
+      "costume": "Base",
+      "file": "assets/models/crawler.glb?v=c56fab68",
+      "source": "ACTION/MODEL/0029_CRAWLER_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0029_CRAWLER_mdl.bin.ZL_"
+      ],
+      "textures": 29,
+      "verts": 18394,
+      "tris": 30454,
+      "bones": 242,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/crawler.png"
+    },
+    {
+      "id": "magneto",
+      "name": "Magneto",
+      "costume": "Base",
+      "file": "assets/models/magneto.glb?v=1d60cb4b",
+      "source": "ACTION/MODEL/0030_MAGNETO_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0030_MAGNETO_mdl.bin.ZL_"
+      ],
+      "textures": 37,
+      "verts": 29571,
+      "tris": 47464,
+      "bones": 224,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/magneto.png"
+    },
+    {
+      "id": "bolt",
+      "name": "Black Bolt",
+      "costume": "Base",
+      "file": "assets/models/bolt.glb?v=bf6c1057",
+      "source": "ACTION/MODEL/0031_BOLT_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0031_BOLT_mdl.bin.ZL_"
+      ],
+      "textures": 14,
+      "verts": 20177,
+      "tris": 27383,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/bolt.png"
+    },
+    {
+      "id": "medusa",
+      "name": "Medusa",
+      "costume": "Base",
+      "file": "assets/models/medusa.glb?v=451527ca",
+      "source": "ACTION/MODEL/0032_MEDUSA_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0032_MEDUSA_mdl.bin.ZL_"
+      ],
+      "textures": 23,
+      "verts": 29885,
+      "tris": 45150,
+      "bones": 198,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/medusa.png"
+    },
+    {
+      "id": "crystal",
+      "name": "Crystal",
+      "costume": "Base",
+      "file": "assets/models/crystal.glb?v=909b5bc9",
+      "source": "ACTION/MODEL/1165_CRYSTAL_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1165_CRYSTAL_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 31,
+      "verts": 27147,
+      "tris": 43316,
+      "bones": 223,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/crystal.png"
+    },
+    {
+      "id": "ms_marvel",
+      "name": "Ms. Marvel",
+      "costume": "Base",
+      "file": "assets/models/ms_marvel.glb?v=2d6c36e6",
+      "source": "ACTION/MODEL/0034_MS_MARVEL_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0034_MS_MARVEL_mdl.bin.ZL_"
+      ],
+      "textures": 35,
+      "verts": 19485,
+      "tris": 32059,
+      "bones": 257,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/ms_marvel.png"
+    },
+    {
+      "id": "strange",
+      "name": "Doctor Strange",
+      "costume": "Base",
+      "file": "assets/models/strange.glb?v=0cce62cb",
+      "source": "ACTION/MODEL/0035_STRANGE_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0035_STRANGE_mdl.bin.ZL_"
+      ],
+      "textures": 36,
+      "verts": 33352,
+      "tris": 54742,
+      "bones": 224,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/strange.png"
+    },
+    {
+      "id": "witch",
+      "name": "Scarlet Witch",
+      "costume": "Base",
+      "file": "assets/models/witch.glb?v=069838ad",
+      "source": "ACTION/MODEL/0036_WITCH_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0036_WITCH_mdl.bin.ZL_"
+      ],
+      "textures": 36,
+      "verts": 26716,
+      "tris": 43155,
+      "bones": 220,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/witch.png"
+    },
+    {
+      "id": "elsa",
+      "name": "Elsa Bloodstone",
+      "costume": "Base",
+      "file": "assets/models/elsa.glb?v=e628a237",
+      "source": "ACTION/MODEL/0037_ELSA_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0037_ELSA_mdl.bin.ZL_"
+      ],
+      "textures": 36,
+      "verts": 32202,
+      "tris": 49025,
+      "bones": 223,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/elsa.png"
+    },
+    {
+      "id": "ghost_rider",
+      "name": "Ghost Rider",
+      "costume": "Base",
+      "file": "assets/models/ghost_rider.glb?v=067dadd4",
+      "source": "ACTION/MODEL/0038_GHOST_RIDER_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0038_GHOST_RIDER_mdl.bin.ZL_"
+      ],
+      "textures": 26,
+      "verts": 40696,
+      "tris": 53725,
+      "bones": 242,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/ghost_rider.png"
+    },
+    {
+      "id": "thanos",
+      "name": "Thanos",
+      "costume": "Base",
+      "file": "assets/models/thanos.glb?v=ae18b6cc",
+      "source": "ACTION/MODEL/0039_THANOS_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0039_THANOS_mdl.bin.ZL_"
+      ],
+      "textures": 34,
+      "verts": 23613,
+      "tris": 36918,
+      "bones": 217,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/thanos.png"
+    },
+    {
+      "id": "iron_man_cos02",
+      "name": "Iron Man",
+      "costume": "COS02",
+      "file": "assets/models/iron_man_cos02.glb?v=27931106",
+      "source": "ACTION/MODEL/1005_IRON_MAN_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1005_IRON_MAN_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 18,
+      "verts": 57169,
+      "tris": 49096,
+      "bones": 118,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/iron_man_cos02.png"
+    },
+    {
+      "id": "america_cos02",
+      "name": "Captain America",
+      "costume": "COS02",
+      "file": "assets/models/america_cos02.glb?v=bb7d8693",
+      "source": "ACTION/MODEL/1000_AMERICA_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1000_AMERICA_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 34,
+      "verts": 32820,
+      "tris": 43838,
+      "bones": 217,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/america_cos02.png"
+    },
+    {
+      "id": "deadpool_cos02",
+      "name": "Deadpool",
+      "costume": "COS02",
+      "file": "assets/models/deadpool_cos02.glb?v=51d04530",
+      "source": "ACTION/MODEL/1045_DEADPOOL_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1045_DEADPOOL_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 29,
+      "verts": 45187,
+      "tris": 63145,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/deadpool_cos02.png"
+    },
+    {
+      "id": "falcon_cos02",
+      "name": "Falcon",
+      "costume": "COS02",
+      "file": "assets/models/falcon_cos02.glb?v=96eaf209",
+      "source": "ACTION/MODEL/1030_FALCON_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1030_FALCON_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 27,
+      "verts": 21271,
+      "tris": 33158,
+      "bones": 276,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/falcon_cos02.png"
+    },
+    {
+      "id": "hawkeye_cos02",
+      "name": "Hawkeye",
+      "costume": "COS02",
+      "file": "assets/models/hawkeye_cos02.glb?v=786314d1",
+      "source": "ACTION/MODEL/1010_HAWKEYE_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1010_HAWKEYE_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 37,
+      "verts": 41992,
+      "tris": 57407,
+      "bones": 221,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/hawkeye_cos02.png"
+    },
+    {
+      "id": "hulk_cos02",
+      "name": "Hulk",
+      "costume": "COS02",
+      "file": "assets/models/hulk_cos02.glb?v=a03738c3",
+      "source": "ACTION/MODEL/1050_HULK_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1050_HULK_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 35,
+      "verts": 31155,
+      "tris": 55110,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/hulk_cos02.png"
+    },
+    {
+      "id": "loki_cos02",
+      "name": "Loki",
+      "costume": "COS02",
+      "file": "assets/models/loki_cos02.glb?v=af14a14c",
+      "source": "ACTION/MODEL/1060_LOKI_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1060_LOKI_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 48,
+      "verts": 48832,
+      "tris": 70983,
+      "bones": 229,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/loki_cos02.png"
+    },
+    {
+      "id": "panther_cos02",
+      "name": "Black Panther",
+      "costume": "COS02",
+      "file": "assets/models/panther_cos02.glb?v=c5ca2290",
+      "source": "ACTION/MODEL/1035_PANTHER_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1035_PANTHER_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 13,
+      "verts": 32222,
+      "tris": 41150,
+      "bones": 106,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/panther_cos02.png"
+    },
+    {
+      "id": "storm_cos02",
+      "name": "Storm",
+      "costume": "COS02",
+      "file": "assets/models/storm_cos02.glb?v=2aef87d2",
+      "source": "ACTION/MODEL/1040_STORM_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1040_STORM_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 36,
+      "verts": 17991,
+      "tris": 28097,
+      "bones": 224,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/storm_cos02.png"
+    },
+    {
+      "id": "thor_cos02",
+      "name": "Thor",
+      "costume": "COS02",
+      "file": "assets/models/thor_cos02.glb?v=ee98ad70",
+      "source": "ACTION/MODEL/1055_THOR_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1055_THOR_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 37,
+      "verts": 42409,
+      "tris": 60578,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/thor_cos02.png"
+    },
+    {
+      "id": "wasp_cos02",
+      "name": "Wasp",
+      "costume": "COS02",
+      "file": "assets/models/wasp_cos02.glb?v=3ae98e8f",
+      "source": "ACTION/MODEL/1015_WASP_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1015_WASP_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 34,
+      "verts": 28623,
+      "tris": 46592,
+      "bones": 220,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/wasp_cos02.png"
+    },
+    {
+      "id": "widow_cos02",
+      "name": "Black Widow",
+      "costume": "COS02",
+      "file": "assets/models/widow_cos02.glb?v=ffaa5c7a",
+      "source": "ACTION/MODEL/1025_WIDOW_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1025_WIDOW_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 42,
+      "verts": 32919,
+      "tris": 49758,
+      "bones": 230,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/widow_cos02.png"
+    },
+    {
+      "id": "ca_marvel_cos02",
+      "name": "Captain Marvel",
+      "costume": "COS02",
+      "file": "assets/models/ca_marvel_cos02.glb?v=ea01c9a5",
+      "source": "ACTION/MODEL/1070_CA_MARVEL_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1070_CA_MARVEL_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 33,
+      "verts": 15518,
+      "tris": 23864,
+      "bones": 252,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/ca_marvel_cos02.png"
+    },
+    {
+      "id": "crawler_cos02",
+      "name": "Nightcrawler",
+      "costume": "COS02",
+      "file": "assets/models/crawler_cos02.glb?v=1ce11e1d",
+      "source": "ACTION/MODEL/1145_CRAWLER_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1145_CRAWLER_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 29,
+      "verts": 18394,
+      "tris": 30454,
+      "bones": 242,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/crawler_cos02.png"
+    },
+    {
+      "id": "daredevil_cos02",
+      "name": "Daredevil",
+      "costume": "COS02",
+      "file": "assets/models/daredevil_cos02.glb?v=64bfbd98",
+      "source": "ACTION/MODEL/1115_DAREDEVIL_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1115_DAREDEVIL_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 19,
+      "verts": 27979,
+      "tris": 40285,
+      "bones": 227,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/daredevil_cos02.png"
+    },
+    {
+      "id": "elektra_cos02",
+      "name": "Elektra",
+      "costume": "COS02",
+      "file": "assets/models/elektra_cos02.glb?v=b05649c8",
+      "source": "ACTION/MODEL/1130_ELEKTRA_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1130_ELEKTRA_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 34,
+      "verts": 30863,
+      "tris": 53176,
+      "bones": 226,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/elektra_cos02.png"
+    },
+    {
+      "id": "gwen_cos02",
+      "name": "Spider-Gwen",
+      "costume": "COS02",
+      "file": "assets/models/gwen_cos02.glb?v=4e2756ec",
+      "source": "ACTION/MODEL/1100_GWEN_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1100_GWEN_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 27,
+      "verts": 10522,
+      "tris": 18450,
+      "bones": 227,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/gwen_cos02.png"
+    },
+    {
+      "id": "iron_fist_cos02",
+      "name": "Iron Fist",
+      "costume": "COS02",
+      "file": "assets/models/iron_fist_cos02.glb?v=912e3a72",
+      "source": "ACTION/MODEL/1125_IRON_FIST_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1125_IRON_FIST_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 17,
+      "verts": 17979,
+      "tris": 26008,
+      "bones": 217,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/iron_fist_cos02.png"
+    },
+    {
+      "id": "luke_cage_cos02",
+      "name": "Luke Cage",
+      "costume": "COS02",
+      "file": "assets/models/luke_cage_cos02.glb?v=d68ff178",
+      "source": "ACTION/MODEL/1120_LUKE_CAGE_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1120_LUKE_CAGE_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 27,
+      "verts": 19516,
+      "tris": 29222,
+      "bones": 236,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/luke_cage_cos02.png"
+    },
+    {
+      "id": "miles_cos02",
+      "name": "Miles Morales",
+      "costume": "COS02",
+      "file": "assets/models/miles_cos02.glb?v=b19115a3",
+      "source": "ACTION/MODEL/1105_MILES_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1105_MILES_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 15,
+      "verts": 10734,
+      "tris": 17350,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/miles_cos02.png"
+    },
+    {
+      "id": "psylocke_cos02",
+      "name": "Psylocke",
+      "costume": "COS02",
+      "file": "assets/models/psylocke_cos02.glb?v=83145baa",
+      "source": "ACTION/MODEL/1140_PSYLOCKE_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1140_PSYLOCKE_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 33,
+      "verts": 28745,
+      "tris": 43690,
+      "bones": 219,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/psylocke_cos02.png"
+    },
+    {
+      "id": "venom_cos02",
+      "name": "Venom",
+      "costume": "COS02",
+      "file": "assets/models/venom_cos02.glb?v=981688e1",
+      "source": "ACTION/MODEL/1110_VENOM_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1110_VENOM_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 15,
+      "verts": 17400,
+      "tris": 29660,
+      "bones": 220,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/venom_cos02.png"
+    },
+    {
+      "id": "wolverine_cos02",
+      "name": "Wolverine",
+      "costume": "COS02",
+      "file": "assets/models/wolverine_cos02.glb?v=94658fb3",
+      "source": "ACTION/MODEL/1135_WOLVERINE_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1135_WOLVERINE_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 14,
+      "verts": 26008,
+      "tris": 36200,
+      "bones": 221,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/wolverine_cos02.png"
+    },
+    {
+      "id": "crystal_cos02",
+      "name": "Crystal",
+      "costume": "COS02",
+      "file": "assets/models/crystal_cos02.glb?v=909b5bc9",
+      "source": "ACTION/MODEL/1165_CRYSTAL_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1165_CRYSTAL_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 31,
+      "verts": 27147,
+      "tris": 43316,
+      "bones": 223,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/crystal_cos02.png"
+    },
+    {
+      "id": "drax_cos02",
+      "name": "Drax",
+      "costume": "COS02",
+      "file": "assets/models/drax_cos02.glb?v=d39fb79c",
+      "source": "ACTION/MODEL/1085_DRAX_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1085_DRAX_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 26,
+      "verts": 30685,
+      "tris": 46826,
+      "bones": 217,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/drax_cos02.png"
+    },
+    {
+      "id": "elsa_cos02",
+      "name": "Elsa Bloodstone",
+      "costume": "COS02",
+      "file": "assets/models/elsa_cos02.glb?v=2479be61",
+      "source": "ACTION/MODEL/1185_ELSA_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1185_ELSA_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 36,
+      "verts": 32202,
+      "tris": 49025,
+      "bones": 223,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/elsa_cos02.png"
+    },
+    {
+      "id": "gamora_cos02",
+      "name": "Gamora",
+      "costume": "COS02",
+      "file": "assets/models/gamora_cos02.glb?v=c4fc0947",
+      "source": "ACTION/MODEL/1080_GAMORA_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1080_GAMORA_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 43,
+      "verts": 30138,
+      "tris": 43338,
+      "bones": 222,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/gamora_cos02.png"
+    },
+    {
+      "id": "ghost_rider_cos02",
+      "name": "Ghost Rider",
+      "costume": "COS02",
+      "file": "assets/models/ghost_rider_cos02.glb?v=895c853e",
+      "source": "ACTION/MODEL/1190_GHOST_RIDER_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1190_GHOST_RIDER_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 26,
+      "verts": 40696,
+      "tris": 53725,
+      "bones": 242,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/ghost_rider_cos02.png"
+    },
+    {
+      "id": "groot_cos02",
+      "name": "Groot",
+      "costume": "COS02",
+      "file": "assets/models/groot_cos02.glb?v=a9940bb0",
+      "source": "ACTION/MODEL/1090_GROOT_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1090_GROOT_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 22,
+      "verts": 38073,
+      "tris": 59671,
+      "bones": 232,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/groot_cos02.png"
+    },
+    {
+      "id": "magneto_cos02",
+      "name": "Magneto",
+      "costume": "COS02",
+      "file": "assets/models/magneto_cos02.glb?v=5fa8730f",
+      "source": "ACTION/MODEL/1150_MAGNETO_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1150_MAGNETO_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 37,
+      "verts": 29571,
+      "tris": 47464,
+      "bones": 224,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/magneto_cos02.png"
+    },
+    {
+      "id": "ms_marvel_cos02",
+      "name": "Ms. Marvel",
+      "costume": "COS02",
+      "file": "assets/models/ms_marvel_cos02.glb?v=6021631e",
+      "source": "ACTION/MODEL/1170_MS_MARVEL_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1170_MS_MARVEL_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 35,
+      "verts": 19485,
+      "tris": 32059,
+      "bones": 257,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/ms_marvel_cos02.png"
+    },
+    {
+      "id": "star_lord_cos02",
+      "name": "Star-Lord",
+      "costume": "COS02",
+      "file": "assets/models/star_lord_cos02.glb?v=5e80efbd",
+      "source": "ACTION/MODEL/1075_STAR_LORD_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1075_STAR_LORD_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 35,
+      "verts": 42706,
+      "tris": 51421,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/star_lord_cos02.png"
+    },
+    {
+      "id": "strange_cos02",
+      "name": "Doctor Strange",
+      "costume": "COS02",
+      "file": "assets/models/strange_cos02.glb?v=dd1a8ccb",
+      "source": "ACTION/MODEL/1175_STRANGE_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1175_STRANGE_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 36,
+      "verts": 33352,
+      "tris": 54742,
+      "bones": 224,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/strange_cos02.png"
+    },
+    {
+      "id": "thanos_cos02",
+      "name": "Thanos",
+      "costume": "COS02",
+      "file": "assets/models/thanos_cos02.glb?v=25696855",
+      "source": "ACTION/MODEL/1195_THANOS_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1195_THANOS_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 34,
+      "verts": 23613,
+      "tris": 36918,
+      "bones": 217,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/thanos_cos02.png"
+    },
+    {
+      "id": "witch_cos02",
+      "name": "Scarlet Witch",
+      "costume": "COS02",
+      "file": "assets/models/witch_cos02.glb?v=13c49540",
+      "source": "ACTION/MODEL/1180_WITCH_COS02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/1180_WITCH_COS02_mdl.bin.ZL_"
+      ],
+      "textures": 36,
+      "verts": 26716,
+      "tris": 43155,
+      "bones": 220,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/witch_cos02.png"
     }
   ]
 }

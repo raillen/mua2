@@ -46,11 +46,11 @@ não foram alterados.
 - [x] Esqueleto encaixado no personagem (rig em pé, 172/172 ossos dentro da malha).
 - [x] 3 arquivos originais de VFX preservados e catalogados como `metadata-only`.
 - [x] Miniatura e validação do viewer no navegador.
-- [x] Variante COS02 do Spider-Man (mesma geometria, texturas próprias).
+- [x] Variantes COS02 para 36 dos 40 personagens (geometria e texturas próprias; Vision, Valkyrie, Bolt e Medusa só têm stubs no ROM base).
 - [x] Categorias semânticas das 66 animações (idle, corrida, salto, ataque...).
 - [x] Pipeline generalizado por personagem; Wolverine construído de ponta a ponta.
 - [x] Pacotes PEFC divididos em membros (G1EM/G1T) e sub-efeitos G1FX catalogados.
-- [x] Pipeline generalizado por personagem (`--id`/`--name`, catálogos mesclados): Wolverine, Iron Man, Captain America, Hulk, Thor, Deadpool, Venom, Hawkeye, Wasp, Vision, Black Widow, Falcon, Black Panther, Storm, Loki, Star-Lord, Gamora, Drax e Groot construídos e catalogados (21 modelos no total).
+- [x] Pipeline generalizado por personagem (`--id`/`--name`, catálogos mesclados): os 40 personagens jogáveis do ROM base construídos e catalogados, mais 36 variantes COS02 (76 modelos no total; ver `tools/build_variants.py`).
 
 Resultado do teste:
 
@@ -61,13 +61,14 @@ Resultado do teste:
 - 66 clips disponíveis no seletor; todas as 7.098 tracks estão vinculadas ao esqueleto.
 - Os G1MG auxiliares `0005–0008` foram preservados, mas não entram no modelo principal do viewer.
 - 14 arquivos de dados de ação não têm parser aplicável; as cópias brutas permanecem no inventário.
-- Traje COS02: mesma geometria, 6 texturas diferentes (terno preto/branco).
-  COS03–COS06 são stubs idênticos no ROM base (disco de 10 cm + 4 texturas
-  compartilhadas); os trajes reais provavelmente vêm de DLC/update.
-- Wolverine: 221 ossos, 26.008 vértices, 36.200 triângulos, 73 animações
-  (8.082 tracks vinculadas) e 18 efeitos catalogados.
-- PEFC dividido em G1EM + G1T + sub-efeitos G1FX (15 do Spider-Man,
-  14 do Wolverine); a reprodução de partículas continua pendente.
+- Trajes COS02 (36 personagens): geometria e texturas próprias exportadas
+  por `tools/build_variants.py`. COS03–COS06 são stubs idênticos no ROM base
+  (disco de 10 cm + 4 texturas compartilhadas); os trajes reais provavelmente
+  vêm de DLC/update.
+- Roster completo do ROM base: 40 personagens (76 modelos com variantes),
+  2.554 animações (279.494 tracks vinculadas) e 762 efeitos catalogados no total.
+- PEFC dividido em G1EM + G1T + sub-efeitos G1FX por personagem; a
+  reprodução de partículas continua pendente.
 
 ## Animações: o que já é certo e o que falta
 
@@ -169,10 +170,11 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
 - O decoder G2A foi validado com os clips reais do Spider-Man (66) e do Wolverine (73), com categorias visuais para os clips do Spider-Man. O caminho G1A mantém o `transpose()` legado e ainda não tem asset real validado neste dump.
 - Os tipos de textura do G1MM seguem o importador do Blender: `0` especular, `1` difusa, `2` máscara R=especular/B=metal, `3` normal, `5` oclusão (canal R), `19` emissiva e `61` máscara alpha. O tipo `2` **não** é emissivo; tratá-lo como emissivo tingia o traje inteiro de azul/rosa por causa do bloom. Especular e metal ainda não são usados no GLB (o motivo é o `metallicRoughness` do glTF exigir repack de canais).
 - Não há decoder público completo de partículas G1FX no conjunto de ferramentas analisado. Os pacotes PEFC são divididos em membros e sub-efeitos G1FX catalogados (metadados), mas as partículas ainda não são reproduzidas pelo viewer.
-- A Vision tem só 3 clips no ROM base (container de 277 KB, contra ~1,4–2 MB dos outros); o conjunto completo provavelmente está no update/DLC.
+- Vision (3 clips), Valkyrie, Bolt e Medusa (1 clip cada) têm containers de movimento mínimos no ROM base (contra ~1,4–2 MB dos outros); os conjuntos completos provavelmente estão no update/DLC.
 - Texturas G1T v1600 (Panther) empilham 4 frames: o pipeline exporta só o primeiro frame, que é o atlas base correto.
 - Ossos de arma/esqueleto externo (ex.: Mjolnir do Thor) não estão no esqueleto principal exportado; suas tracks ficam fora da reprodução.
-- Arquivos ACTDATA começam com a contagem (u32) seguida de registros de tamanho fixo (ex.: `AttachEffect` do Spider-Man: 47 registros × 112 bytes após header de 16 bytes), mas a semântica dos campos não foi confirmada (só 18/47 valores do primeiro campo são ossos do esqueleto). Permanecem brutos no inventário, sem vínculo inventado no `action_map`.
+- Arquivos ACTDATA: header de 16 bytes (contagem u32 + zeros) seguido de `count` registros de tamanho fixo por tipo — `AttachEffect` 112 B (Spider-Man: 47), `bullet` 368 B (82), `link` 144 B (110), `collision` 32 B (30), `trs` 96 B (13), `bullet_control` 256 B (43) — mas a semântica dos campos não foi confirmada (nenhum campo u16 tem 100% dos valores dentro dos IDs do esqueleto entre Spider-Man/Wolverine/Thor). Permanecem brutos no inventário, sem vínculo inventado no `action_map`.
+- Efeitos G1FX (`XF1G5200`): após magic/versão/tamanho há um campo `8` (seções?) e um bloco tipo matriz-identidade a partir do byte 24, sem magics internos nos primeiros 2 KB. Sem parser de referência no material auditado; reprodução de partículas continua pendente.
 - Malhas de cloth/física (tipos 1/2) e o segundo conjunto de pesos (`JOINTS_1`/`WEIGHTS_1`) são omitidos na exportação, com aviso no relatório de build.
 - A identificação por nome é usada apenas para selecionar candidatos. O inventário registra caminho, tamanho e SHA-256; associações incertas ficam marcadas como incertas.
 - Os assets gerados em `mua3/assets/` são ignorados pelo Git e não devem ser redistribuídos.
