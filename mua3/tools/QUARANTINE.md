@@ -25,3 +25,15 @@ O usuário autorizou execução direta dos parsers auditados. A execução será
 - O parser G1T extrai DDS, mas o repack tem erros conhecidos.
 - Não há decoder de partículas G1FX.
 - `MUA3_BIN` importa um módulo de áudio com problemas estáticos, mas esse caminho não é usado pelo nosso extrator próprio.
+
+## Patches locais (não versionados; `_work/` é ignorado pelo Git)
+
+Correções aplicadas na cópia local de `CLI/lib/lib_g1t.py` para os assets
+reais. Se o vendor for reclonado, reaplicar:
+
+1. `to_dds`: o campo `dxgiFormat` é gravado como inteiro (`int/getattr` com
+   fallback), inclusive no ramo sRGB — o upstream mistura enum e sentinela
+   `-2` e quebrava com `AttributeError`/`struct.error`.
+2. `g1t_to_dds`: texturas G1T v1600 empilham 4 frames (razão
+   `texture_size / expected == 4`); exportar só o primeiro frame em vez de
+   descartar a textura como cubemap inválido.
