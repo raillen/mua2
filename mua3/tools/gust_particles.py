@@ -14,6 +14,9 @@ O que NÃO é afirmado: a semântica fina de cada campo do prelude e a
 amostragem do emissor. A especificação resultante alimenta a recriação
 documentada como aproximada no viewer (emissor pontual com as curvas
 extraídas); valores crus ficam registrados para revisão futura.
+414 arquivos com seções aninhadas não têm curvas (t, v) sob os critérios
+atuais — o payload deles sugere outro stride de registro; relaxar os
+critérios produziria curvas espúrias, então ficam sem spec.
 """
 
 from __future__ import annotations
