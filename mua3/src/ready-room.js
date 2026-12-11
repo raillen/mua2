@@ -1,4 +1,4 @@
-import { ReadyRoomCatalogLoader } from './ready-room-loader.js';
+import { ReadyRoomCatalogLoader } from './ready-room-loader.js?v=2';
 import { ACTION_CATEGORY_LIST, RELATIONSHIP_STATUS } from './ready-room-data.js';
 import { ActionPlaybackController } from './action-playback.js';
 import { AttachmentManager } from './attachments.js';
@@ -253,7 +253,11 @@ export class ReadyRoomController {
       const count = this.characters.filter((character) => character.hasModel).length;
       document.getElementById('nav-ready-count').textContent = count;
       const stored = this.overrides.readyCharacter;
-      const defaultId = this.characters.some((character) => character.id === stored) ? stored : 'ironman';
+      // MUA3 roster ids (iron_man, not the MUA2-era 'ironman' default).
+      const fallbackId = this.characters.find((character) => character.id === 'iron_man')?.id
+        || this.characters.find((character) => character.hasModel)?.id
+        || this.characters[0]?.id;
+      const defaultId = this.characters.some((character) => character.id === stored) ? stored : fallbackId;
       await this.selectCharacter(defaultId, this.overrides.readyVariant || null);
     } catch (error) {
       console.error('[Ready Room] Falha ao carregar catálogos:', error);
@@ -289,7 +293,9 @@ export class ReadyRoomController {
       this.characterSelect.append(option);
     }
     const current = this.characters.find((character) => character.id === this.selectedCharacterId);
-    this.characterSelect.value = current?.id || 'ironman';
+    this.characterSelect.value = current?.id
+      || this.characters.find((character) => character.hasModel)?.id
+      || '';
     this.characterSelect.disabled = false;
   }
 

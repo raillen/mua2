@@ -9,7 +9,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { loadGameAnimations } from './animations.js?v=17';
 import { initVfxCatalog } from './vfx.js?v=6';
 import { createNativeEffectIfNeeded } from './vfx-native.js?v=6';
-import { initReadyRoom } from './ready-room.js';
+import { initReadyRoom } from './ready-room.js?v=2';
 import { initAnimationBrowser } from './animation-browser.js?v=3';
 
 // Lucide icon refresh helper

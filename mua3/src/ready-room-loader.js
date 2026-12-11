@@ -56,11 +56,13 @@ export class ReadyRoomCatalogLoader {
       ] = await Promise.all([
         fetchJson('assets/models/models.json'),
         fetchJson('assets/animations/index.json'),
-        this._optional('tools/animation_sources.json'),
+        // MUA2-era optional catalogs that do not exist in the MUA3 dump:
+        // skip them entirely instead of fetching 404s on every activation.
+        null,
         fetchJson('assets/vfx/action_map.json'),
         this._optional('assets/props/props.json'),
-        this._optional('assets/data/rpg_index.json'),
-        this._optional('assets/data/packages.json'),
+        null,
+        null,
         this._optional('assets/vfx/texture_map.json'),
         this._optional('assets/vfx/model_map.json'),
         this._optional('assets/vfx/sound_map.json'),
