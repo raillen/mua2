@@ -49,6 +49,21 @@ class GustEffectTest(unittest.TestCase):
         self.assertEqual(section.field7_signed, 56)
         self.assertEqual(section.field8, 56)
 
+    def test_inventory_accepts_loose_nested_chain(self) -> None:
+        # Seção aninhada com f12≠1 (padrão frouxo) só entra se a cadeia
+        # fechar exatamente no fim declarado.
+        total = 512
+        data = bytearray(total)
+        data[0:4] = b"XF1G"
+        data[4:8] = b"5200"
+        struct.pack_into("<I", data, 8, total)
+        struct.pack_into("<I", data, 16, 1)
+        struct.pack_into("<8I", data, 192, total - 192, 0, 1, 1, 1, 0, 56, 56)
+        struct.pack_into("<8I", data, 256, total - 256, 3, 0x162, 7, 1, 0, 0, 0)
+        inv = inventory_g1fx(bytes(data))
+        self.assertEqual([s.offset for s in inv.sections], [192, 256])
+        self.assertEqual(inv.sections[1].type_code, 3)
+
     def test_rejects_bad_magic(self) -> None:
         with self.assertRaises(GustEffectError):
             inventory_g1fx(b"XXXX" + b"\x00" * 64)

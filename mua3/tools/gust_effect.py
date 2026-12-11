@@ -17,7 +17,12 @@ descompactados):
   ``declared−192`` bytes (o payload interno tem estrutura própria —
   floats de emissor/curva ainda não mapeados); 67 arquivos têm
   declarado maior que o arquivo, e os multi-efeito (@16=2: 19, @16=3: 3)
-  fogem ao layout.
+  fogem ao layout. Dentro do bloco de topo há um prelude (912+ bytes,
+  tamanhos comuns 1056/1184/1296, provável bloco de parâmetros do
+  emissor) e então a seção aninhada (tipo 3 em 754 arquivos, 0 em 44,
+  1 em 6, 2 em 5), cuja cadeia fecha exatamente no fim declarado em
+  808/809 casos; 266 arquivos só têm a aninhada no padrão frouxo
+  (f12/f16≠1), aceita aqui somente com essa cadeia exata.
 
 O que NÃO está fechado: arquivos multi-efeito (campos @16>1) têm layout
 interno distinto (primeira seção longe de 192, tamanhos relativos ao
@@ -95,5 +100,37 @@ def inventory_g1fx(data: bytes) -> GustEffectInventory:
         if size_to_end not in (len(data) - offset, declared_size - offset):
             continue
         record(offset)
+    # Candidatos frouxos: 266 arquivos têm a seção aninhada com f12/f16≠1.
+    # Aceitos somente se encadearem exatamente até o fim declarado
+    # (808/809 arquivos com seção aninhada estrita fecham assim).
+    if not any(section.offset != 192 for section in candidates):
+        loose: dict[int, GustEffectSectionCandidate] = {}
+        limit = min(len(data) - 31, declared_size - 31)
+        for offset in range(224, limit, 4):
+            if offset in seen_offsets:
+                continue
+            size_to_end = _u32(data, offset)
+            type_code = _u32(data, offset + 4)
+            if type_code > 64 or size_to_end != declared_size - offset:
+                continue
+            flags = _u32(data, offset + 8)
+            field6, field7_signed, field8 = struct.unpack_from(
+                "<IiI", data, offset + 20
+            )
+            loose[offset] = GustEffectSectionCandidate(
+                offset, size_to_end, type_code, flags, field6, field7_signed, field8
+            )
+        for start in sorted(loose):
+            offset = start
+            chain: list[GustEffectSectionCandidate] = []
+            guard = 0
+            while offset in loose and guard < 100:
+                section = loose[offset]
+                chain.append(section)
+                offset += section.size_to_end
+                guard += 1
+            if chain and offset == declared_size:
+                candidates.extend(chain)
+                break
     candidates.sort(key=lambda section: section.offset)
     return GustEffectInventory(declared_size, field16, field20, tuple(candidates))

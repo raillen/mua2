@@ -433,7 +433,17 @@
       "declared_size": 68608,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 68416,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "001_iron_man__0002_01.g1fx": {
       "size": 45632,
@@ -508,7 +518,17 @@
       "declared_size": 36816,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 36384,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "001_iron_man__0002_05.g1fx": {
       "size": 17120,
@@ -618,7 +638,17 @@
       "declared_size": 46672,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 46176,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "001_iron_man__0002_10.g1fx": {
       "size": 46672,
@@ -901,14 +931,34 @@
       "declared_size": 37904,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 37712,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "002_hawkeye__0002_03.g1fx": {
       "size": 38160,
       "declared_size": 38160,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 36912,
+          "size_to_end": 1248,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -36744,
+          "field8": 548
+        }
+      ]
     },
     "002_hawkeye__0002_04.g1fx": {
       "size": 29040,
@@ -1309,7 +1359,17 @@
       "declared_size": 16576,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 16144,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "003_wasp__0002_01.g1fx": {
       "size": 4896,
@@ -2201,14 +2261,34 @@
       "declared_size": 17216,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 17024,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "003_wasp__0002_32.g1fx": {
       "size": 15232,
       "declared_size": 15216,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 15024,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "003_wasp__0002_33.g1fx": {
       "size": 14624,
@@ -2502,7 +2582,17 @@
       "declared_size": 51296,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 50064,
+          "size_to_end": 1232,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -49896,
+          "field8": 548
+        }
+      ]
     },
     "005_widow__0002_05.g1fx": {
       "size": 13104,
@@ -2553,7 +2643,17 @@
       "declared_size": 44912,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 44480,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "005_widow__0002_07.g1fx": {
       "size": 16768,
@@ -3225,7 +3325,17 @@
       "declared_size": 44592,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 44400,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "006_falcon__0002_19.g1fx": {
       "size": 4336,
@@ -3337,7 +3447,17 @@
       "declared_size": 75920,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 75616,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "006_falcon__0002_23.g1fx": {
       "size": 47968,
@@ -4034,7 +4154,17 @@
       "declared_size": 29568,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 28368,
+          "size_to_end": 1200,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -28200,
+          "field8": 548
+        }
+      ]
     },
     "008_storm__0002_03.g1fx": {
       "size": 24064,
@@ -4083,7 +4213,17 @@
       "declared_size": 26128,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 25120,
+          "size_to_end": 1008,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -24952,
+          "field8": 548
+        }
+      ]
     },
     "008_storm__0002_06.g1fx": {
       "size": 16544,
@@ -4833,14 +4973,34 @@
       "declared_size": 29744,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 28608,
+          "size_to_end": 1136,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -28440,
+          "field8": 548
+        }
+      ]
     },
     "009_deadpool__0002_07.g1fx": {
       "size": 60788,
       "declared_size": 60788,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 55476,
+          "size_to_end": 5312,
+          "type_code": 0,
+          "flags": 2,
+          "field6": 1,
+          "field7_signed": 56,
+          "field8": 60
+        }
+      ]
     },
     "009_deadpool__0002_08.g1fx": {
       "size": 41504,
@@ -4882,7 +5042,17 @@
       "declared_size": 70020,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 64692,
+          "size_to_end": 5328,
+          "type_code": 0,
+          "flags": 2,
+          "field6": 1,
+          "field7_signed": 56,
+          "field8": 60
+        }
+      ]
     },
     "009_deadpool__0002_10.g1fx": {
       "size": 52276,
@@ -5003,7 +5173,17 @@
       "declared_size": 61360,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 60928,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "010_hulk__0002_02.g1fx": {
       "size": 42864,
@@ -5045,14 +5225,34 @@
       "declared_size": 31728,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 31296,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "010_hulk__0002_04.g1fx": {
       "size": 45184,
       "declared_size": 45184,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 44992,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "010_hulk__0002_05.g1fx": {
       "size": 47360,
@@ -5138,7 +5338,17 @@
       "declared_size": 41568,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 41376,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "010_hulk__0002_08.g1fx": {
       "size": 19536,
@@ -5548,7 +5758,17 @@
       "declared_size": 85424,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 84816,
+          "size_to_end": 608,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 584,
+          "field8": 0
+        }
+      ]
     },
     "011_thor__0002_09.g1fx": {
       "size": 19200,
@@ -5616,7 +5836,17 @@
       "declared_size": 124948,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 119828,
+          "size_to_end": 5120,
+          "type_code": 0,
+          "flags": 2,
+          "field6": 1,
+          "field7_signed": 56,
+          "field8": 60
+        }
+      ]
     },
     "011_thor__0002_12.g1fx": {
       "size": 61008,
@@ -5815,7 +6045,17 @@
       "declared_size": 29808,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 28576,
+          "size_to_end": 1232,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -28408,
+          "field8": 548
+        }
+      ]
     },
     "012_loki__0002_03.g1fx": {
       "size": 34800,
@@ -6076,7 +6316,17 @@
       "declared_size": 67632,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 66336,
+          "size_to_end": 1296,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -66168,
+          "field8": 548
+        }
+      ]
     },
     "012_loki__0002_11.g1fx": {
       "size": 36308,
@@ -6135,7 +6385,17 @@
       "declared_size": 18928,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 18496,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "012_loki__0002_14.g1fx": {
       "size": 13104,
@@ -6177,7 +6437,17 @@
       "declared_size": 17904,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 17472,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "013_valkyrie__0002_00.g1fx": {
       "size": 20496,
@@ -6494,7 +6764,17 @@
       "declared_size": 28608,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 28176,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "014_ca_marvel__0002_12.g1fx": {
       "size": 10800,
@@ -6534,7 +6814,17 @@
       "declared_size": 18848,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 18656,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "014_ca_marvel__0002_15.g1fx": {
       "size": 5600,
@@ -6600,7 +6890,17 @@
       "declared_size": 33968,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 33536,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "014_ca_marvel__0002_19.g1fx": {
       "size": 22240,
@@ -6621,7 +6921,17 @@
       "declared_size": 40736,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 40240,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "014_ca_marvel__0002_22.g1fx": {
       "size": 62560,
@@ -6749,6 +7059,15 @@
           "field6": 1,
           "field7_signed": 56,
           "field8": 56
+        },
+        {
+          "offset": 2800,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
         }
       ]
     },
@@ -6898,7 +7217,17 @@
       "declared_size": 39664,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 39232,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "014_ca_marvel__0002_35.g1fx": {
       "size": 24480,
@@ -6940,14 +7269,34 @@
       "declared_size": 30336,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 30144,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "015_star_lord__0002_00.g1fx": {
       "size": 24544,
       "declared_size": 24544,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 24112,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "015_star_lord__0002_01.g1fx": {
       "size": 12608,
@@ -6996,7 +7345,17 @@
       "declared_size": 31248,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 30816,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "015_star_lord__0002_04.g1fx": {
       "size": 31248,
@@ -7624,7 +7983,17 @@
       "declared_size": 15696,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 15440,
+          "size_to_end": 256,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 232,
+          "field8": 0
+        }
+      ]
     },
     "018_groot__0002_05.g1fx": {
       "size": 8128,
@@ -8323,7 +8692,17 @@
       "declared_size": 12928,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 10752,
+          "size_to_end": 2176,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 636,
+          "field7_signed": -10584,
+          "field8": 564
+        }
+      ]
     },
     "019_spidy__0002_12.g1fx": {
       "size": 21040,
@@ -8374,6 +8753,15 @@
           "field6": 0,
           "field7_signed": 56,
           "field8": 56
+        },
+        {
+          "offset": 1552,
+          "size_to_end": 2128,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -1384,
+          "field8": 548
         }
       ]
     },
@@ -8417,7 +8805,17 @@
       "declared_size": 80336,
       "field16": 3,
       "field20": 32,
-      "sections": []
+      "sections": [
+        {
+          "offset": 30368,
+          "size_to_end": 49968,
+          "type_code": 0,
+          "flags": 2,
+          "field6": 1,
+          "field7_signed": 56,
+          "field8": 60
+        }
+      ]
     },
     "020_gwen__0002_01.g1fx": {
       "size": 108,
@@ -8466,14 +8864,34 @@
       "declared_size": 55852,
       "field16": 2,
       "field20": 28,
-      "sections": []
+      "sections": [
+        {
+          "offset": 46764,
+          "size_to_end": 9088,
+          "type_code": 0,
+          "flags": 3,
+          "field6": 0,
+          "field7_signed": 56,
+          "field8": 64
+        }
+      ]
     },
     "020_gwen__0002_04.g1fx": {
       "size": 13136,
       "declared_size": 13136,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 12944,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "020_gwen__0002_05.g1fx": {
       "size": 37364,
@@ -8743,7 +9161,17 @@
       "declared_size": 71696,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 71264,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "020_gwen__0002_13.g1fx": {
       "size": 33008,
@@ -8785,28 +9213,68 @@
       "declared_size": 6944,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 6512,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "021_miles__0002_00.g1fx": {
       "size": 34672,
       "declared_size": 34672,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 33616,
+          "size_to_end": 1056,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -33448,
+          "field8": 548
+        }
+      ]
     },
     "021_miles__0002_01.g1fx": {
       "size": 37488,
       "declared_size": 37488,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 36432,
+          "size_to_end": 1056,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -36264,
+          "field8": 548
+        }
+      ]
     },
     "021_miles__0002_02.g1fx": {
       "size": 15872,
       "declared_size": 15872,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 14640,
+          "size_to_end": 1232,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -14472,
+          "field8": 548
+        }
+      ]
     },
     "021_miles__0002_03.g1fx": {
       "size": 13296,
@@ -9189,7 +9657,17 @@
       "declared_size": 23760,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 22528,
+          "size_to_end": 1232,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -22360,
+          "field8": 548
+        }
+      ]
     },
     "021_miles__0002_15.g1fx": {
       "size": 7184,
@@ -9266,7 +9744,17 @@
       "declared_size": 32496,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 31344,
+          "size_to_end": 1152,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -31176,
+          "field8": 548
+        }
+      ]
     },
     "022_venom__0002_02.g1fx": {
       "size": 38016,
@@ -9352,7 +9840,17 @@
       "declared_size": 10944,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 9744,
+          "size_to_end": 1200,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -9576,
+          "field8": 548
+        }
+      ]
     },
     "022_venom__0002_05.g1fx": {
       "size": 9568,
@@ -9438,7 +9936,17 @@
       "declared_size": 30400,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 29248,
+          "size_to_end": 1152,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -29080,
+          "field8": 548
+        }
+      ]
     },
     "022_venom__0002_08.g1fx": {
       "size": 22608,
@@ -9480,7 +9988,17 @@
       "declared_size": 46000,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 44848,
+          "size_to_end": 1152,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -44680,
+          "field8": 548
+        }
+      ]
     },
     "022_venom__0002_10.g1fx": {
       "size": 5040,
@@ -9522,14 +10040,34 @@
       "declared_size": 13776,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 12768,
+          "size_to_end": 1008,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -12600,
+          "field8": 548
+        }
+      ]
     },
     "022_venom__0002_12.g1fx": {
       "size": 13968,
       "declared_size": 13968,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 12960,
+          "size_to_end": 1008,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -12792,
+          "field8": 548
+        }
+      ]
     },
     "022_venom__0002_13.g1fx": {
       "size": 15552,
@@ -9685,21 +10223,51 @@
       "declared_size": 20464,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 19280,
+          "size_to_end": 1184,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -19112,
+          "field8": 548
+        }
+      ]
     },
     "022_venom__0002_18.g1fx": {
       "size": 37248,
       "declared_size": 37248,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 36064,
+          "size_to_end": 1184,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -35896,
+          "field8": 548
+        }
+      ]
     },
     "022_venom__0002_19.g1fx": {
       "size": 74084,
       "declared_size": 74084,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 18132,
+          "size_to_end": 55952,
+          "type_code": 0,
+          "flags": 3,
+          "field6": 1,
+          "field7_signed": 56,
+          "field8": 64
+        }
+      ]
     },
     "022_venom__0002_20.g1fx": {
       "size": 28016,
@@ -9776,14 +10344,34 @@
       "declared_size": 19632,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 18448,
+          "size_to_end": 1184,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -18280,
+          "field8": 548
+        }
+      ]
     },
     "022_venom__0002_23.g1fx": {
       "size": 63892,
       "declared_size": 63892,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 56004,
+          "size_to_end": 7888,
+          "type_code": 0,
+          "flags": 3,
+          "field6": 0,
+          "field7_signed": 56,
+          "field8": 64
+        }
+      ]
     },
     "022_venom__0002_24.g1fx": {
       "size": 27552,
@@ -9825,42 +10413,102 @@
       "declared_size": 26128,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 24704,
+          "size_to_end": 1424,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -24536,
+          "field8": 548
+        }
+      ]
     },
     "022_venom__0002_26.g1fx": {
       "size": 30880,
       "declared_size": 30880,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 29696,
+          "size_to_end": 1184,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -29528,
+          "field8": 548
+        }
+      ]
     },
     "022_venom__0002_27.g1fx": {
       "size": 33936,
       "declared_size": 33936,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 32752,
+          "size_to_end": 1184,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -32584,
+          "field8": 548
+        }
+      ]
     },
     "022_venom__0002_28.g1fx": {
       "size": 22944,
       "declared_size": 22944,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 21760,
+          "size_to_end": 1184,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -21592,
+          "field8": 548
+        }
+      ]
     },
     "022_venom__0002_29.g1fx": {
       "size": 28768,
       "declared_size": 28768,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 27584,
+          "size_to_end": 1184,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -27416,
+          "field8": 548
+        }
+      ]
     },
     "022_venom__0002_30.g1fx": {
       "size": 28768,
       "declared_size": 28768,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 27584,
+          "size_to_end": 1184,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -27416,
+          "field8": 548
+        }
+      ]
     },
     "023_daredevil__0002_00.g1fx": {
       "size": 21664,
@@ -9988,7 +10636,17 @@
       "declared_size": 29312,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 28240,
+          "size_to_end": 1072,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -28072,
+          "field8": 548
+        }
+      ]
     },
     "023_daredevil__0002_05.g1fx": {
       "size": 13888,
@@ -10437,7 +11095,17 @@
       "declared_size": 34176,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 32944,
+          "size_to_end": 1232,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -32776,
+          "field8": 548
+        }
+      ]
     },
     "025_iron_fist__0002_07.g1fx": {
       "size": 18240,
@@ -10724,14 +11392,34 @@
       "declared_size": 45248,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 45056,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "026_elektra__0002_03.g1fx": {
       "size": 66464,
       "declared_size": 66464,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 66272,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "026_elektra__0002_04.g1fx": {
       "size": 15056,
@@ -10903,7 +11591,17 @@
       "declared_size": 33216,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 32912,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "027_wolverine__0002_03.g1fx": {
       "size": 33216,
@@ -11310,7 +12008,17 @@
       "declared_size": 10992,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 10560,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "028_psylocke__0002_02.g1fx": {
       "size": 10992,
@@ -11415,7 +12123,17 @@
       "declared_size": 46404,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 38772,
+          "size_to_end": 7632,
+          "type_code": 0,
+          "flags": 3,
+          "field6": 3,
+          "field7_signed": 56,
+          "field8": 64
+        }
+      ]
     },
     "028_psylocke__0002_09.g1fx": {
       "size": 46404,
@@ -11429,14 +12147,34 @@
       "declared_size": 50128,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 49632,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "028_psylocke__0002_11.g1fx": {
       "size": 30528,
       "declared_size": 30528,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 30096,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "028_psylocke__0002_12.g1fx": {
       "size": 20064,
@@ -11511,7 +12249,17 @@
       "declared_size": 34016,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 33824,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "028_psylocke__0002_16.g1fx": {
       "size": 34016,
@@ -11583,7 +12331,17 @@
       "declared_size": 36336,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 36032,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "028_psylocke__0002_21.g1fx": {
       "size": 36336,
@@ -11597,7 +12355,17 @@
       "declared_size": 31200,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 31008,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "028_psylocke__0002_23.g1fx": {
       "size": 31200,
@@ -11730,7 +12498,17 @@
       "declared_size": 36240,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 35808,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "029_crawler__0002_00.g1fx": {
       "size": 11008,
@@ -12361,7 +13139,17 @@
       "declared_size": 30464,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 30032,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "030_magneto__0002_09.g1fx": {
       "size": 14400,
@@ -12410,7 +13198,17 @@
       "declared_size": 18048,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 16032,
+          "size_to_end": 2016,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -15864,
+          "field8": 548
+        }
+      ]
     },
     "030_magneto__0002_12.g1fx": {
       "size": 18048,
@@ -12562,7 +13360,17 @@
       "declared_size": 22752,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 21680,
+          "size_to_end": 1072,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -21512,
+          "field8": 548
+        }
+      ]
     },
     "030_magneto__0002_19.g1fx": {
       "size": 22752,
@@ -12576,7 +13384,17 @@
       "declared_size": 35600,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 34528,
+          "size_to_end": 1072,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -34360,
+          "field8": 548
+        }
+      ]
     },
     "030_magneto__0002_21.g1fx": {
       "size": 14304,
@@ -12676,7 +13494,17 @@
       "declared_size": 12128,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 9920,
+          "size_to_end": 2208,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -9752,
+          "field8": 548
+        }
+      ]
     },
     "030_magneto__0002_26.g1fx": {
       "size": 12128,
@@ -12828,7 +13656,17 @@
       "declared_size": 40864,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 40432,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "033_crystal__0002_01.g1fx": {
       "size": 40496,
@@ -13098,21 +13936,51 @@
       "declared_size": 62228,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 29396,
+          "size_to_end": 32832,
+          "type_code": 0,
+          "flags": 3,
+          "field6": 1,
+          "field7_signed": 56,
+          "field8": 64
+        }
+      ]
     },
     "033_crystal__0002_09.g1fx": {
       "size": 62068,
       "declared_size": 62068,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 29236,
+          "size_to_end": 32832,
+          "type_code": 0,
+          "flags": 3,
+          "field6": 1,
+          "field7_signed": 56,
+          "field8": 64
+        }
+      ]
     },
     "033_crystal__0002_10.g1fx": {
       "size": 41072,
       "declared_size": 41072,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 40768,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "033_crystal__0002_11.g1fx": {
       "size": 24096,
@@ -13206,14 +14074,34 @@
       "declared_size": 81872,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 81440,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "033_crystal__0002_15.g1fx": {
       "size": 63696,
       "declared_size": 63696,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 63264,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "034_ms_marvel__0002_00.g1fx": {
       "size": 36928,
@@ -13255,7 +14143,17 @@
       "declared_size": 12960,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 12768,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "034_ms_marvel__0002_02.g1fx": {
       "size": 32528,
@@ -13306,56 +14204,136 @@
       "declared_size": 39728,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 39424,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "035_strange__0002_01.g1fx": {
       "size": 40096,
       "declared_size": 40096,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 39792,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "035_strange__0002_02.g1fx": {
       "size": 39728,
       "declared_size": 39728,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 39424,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "035_strange__0002_03.g1fx": {
       "size": 46192,
       "declared_size": 46192,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 45888,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "035_strange__0002_04.g1fx": {
       "size": 46192,
       "declared_size": 46192,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 45888,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "035_strange__0002_05.g1fx": {
       "size": 41072,
       "declared_size": 41072,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 40768,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "035_strange__0002_06.g1fx": {
       "size": 46560,
       "declared_size": 46560,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 46256,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "035_strange__0002_07.g1fx": {
       "size": 51040,
       "declared_size": 51040,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 50736,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "035_strange__0002_08.g1fx": {
       "size": 10928,
@@ -13467,49 +14445,119 @@
       "declared_size": 46192,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 45888,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "035_strange__0002_12.g1fx": {
       "size": 46192,
       "declared_size": 46192,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 45888,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "035_strange__0002_13.g1fx": {
       "size": 46192,
       "declared_size": 46192,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 45888,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "035_strange__0002_14.g1fx": {
       "size": 46192,
       "declared_size": 46192,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 45888,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "035_strange__0002_15.g1fx": {
       "size": 46192,
       "declared_size": 46192,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 45888,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "035_strange__0002_16.g1fx": {
       "size": 46192,
       "declared_size": 46192,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 45888,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "035_strange__0002_17.g1fx": {
       "size": 32656,
       "declared_size": 32656,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 32464,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "035_strange__0002_18.g1fx": {
       "size": 35296,
@@ -13551,7 +14599,17 @@
       "declared_size": 24512,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 24000,
+          "size_to_end": 512,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 488,
+          "field8": 0
+        }
+      ]
     },
     "035_strange__0002_20.g1fx": {
       "size": 44320,
@@ -13637,7 +14695,17 @@
       "declared_size": 29008,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 28816,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "035_strange__0002_23.g1fx": {
       "size": 17072,
@@ -13714,7 +14782,17 @@
       "declared_size": 30560,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 30016,
+          "size_to_end": 544,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 520,
+          "field8": 0
+        }
+      ]
     },
     "036_witch__0002_02.g1fx": {
       "size": 20160,
@@ -13791,7 +14869,17 @@
       "declared_size": 13728,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 12384,
+          "size_to_end": 1344,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 620,
+          "field7_signed": -12216,
+          "field8": 564
+        }
+      ]
     },
     "036_witch__0002_05.g1fx": {
       "size": 34208,
@@ -13956,7 +15044,17 @@
       "declared_size": 28176,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 26656,
+          "size_to_end": 1520,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 652,
+          "field7_signed": -26488,
+          "field8": 564
+        }
+      ]
     },
     "036_witch__0002_10.g1fx": {
       "size": 31712,
@@ -14077,7 +15175,17 @@
       "declared_size": 24272,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 24080,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "036_witch__0002_14.g1fx": {
       "size": 38672,
@@ -14294,28 +15402,68 @@
       "declared_size": 44288,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 43792,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "038_ghost_rider__0002_01.g1fx": {
       "size": 28512,
       "declared_size": 28512,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 28080,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "038_ghost_rider__0002_02.g1fx": {
       "size": 18400,
       "declared_size": 18384,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 17952,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "038_ghost_rider__0002_03.g1fx": {
       "size": 5664,
       "declared_size": 5664,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 5232,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "038_ghost_rider__0002_04.g1fx": {
       "size": 5664,
@@ -14725,7 +15873,17 @@
       "declared_size": 41072,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 40768,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "038_ghost_rider__0002_21.g1fx": {
       "size": 24048,
@@ -14994,14 +16152,34 @@
       "declared_size": 42672,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 41440,
+          "size_to_end": 1232,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -41272,
+          "field8": 548
+        }
+      ]
     },
     "039_thanos__0002_08.g1fx": {
       "size": 40208,
       "declared_size": 40208,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 39712,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "039_thanos__0002_09.g1fx": {
       "size": 18352,
@@ -15078,35 +16256,85 @@
       "declared_size": 18048,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 17616,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "039_thanos__0002_12.g1fx": {
       "size": 46336,
       "declared_size": 46336,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 45056,
+          "size_to_end": 1280,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -44888,
+          "field8": 548
+        }
+      ]
     },
     "039_thanos__0002_13.g1fx": {
       "size": 18576,
       "declared_size": 18576,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 18144,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "039_thanos__0002_14.g1fx": {
       "size": 46400,
       "declared_size": 46400,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 45120,
+          "size_to_end": 1280,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -44952,
+          "field8": 548
+        }
+      ]
     },
     "039_thanos__0002_15.g1fx": {
       "size": 18576,
       "declared_size": 18576,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 18144,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "039_thanos__0002_16.g1fx": {
       "size": 17264,
@@ -15148,7 +16376,17 @@
       "declared_size": 14480,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 14048,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "039_thanos__0002_18.g1fx": {
       "size": 25040,
@@ -15234,14 +16472,34 @@
       "declared_size": 46128,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 45696,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "200_ronan__0002_02.g1fx": {
       "size": 46160,
       "declared_size": 46160,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 45728,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "200_ronan__0002_03.g1fx": {
       "size": 20192,
@@ -15283,35 +16541,85 @@
       "declared_size": 36992,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 36560,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "200_ronan__0002_05.g1fx": {
       "size": 48160,
       "declared_size": 48160,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 47728,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "200_ronan__0002_06.g1fx": {
       "size": 39600,
       "declared_size": 39600,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 39168,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "200_ronan__0002_07.g1fx": {
       "size": 20256,
       "declared_size": 20256,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 19824,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "200_ronan__0002_08.g1fx": {
       "size": 39664,
       "declared_size": 39664,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 39232,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "200_ronan__0002_09.g1fx": {
       "size": 29248,
@@ -15353,14 +16661,34 @@
       "declared_size": 19904,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 18512,
+          "size_to_end": 1392,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 636,
+          "field7_signed": -18344,
+          "field8": 564
+        }
+      ]
     },
     "200_ronan__0002_11.g1fx": {
       "size": 35344,
       "declared_size": 35344,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 34848,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "200_ronan__0002_12.g1fx": {
       "size": 9616,
@@ -15437,7 +16765,17 @@
       "declared_size": 37008,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 35616,
+          "size_to_end": 1392,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 636,
+          "field7_signed": -35448,
+          "field8": 564
+        }
+      ]
     },
     "200_ronan__0002_15.g1fx": {
       "size": 94632,
@@ -15488,7 +16826,17 @@
       "declared_size": 38976,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 37584,
+          "size_to_end": 1392,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 636,
+          "field7_signed": -37416,
+          "field8": 564
+        }
+      ]
     },
     "200_ronan__0002_17.g1fx": {
       "size": 58132,
@@ -15618,21 +16966,51 @@
       "declared_size": 90004,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 82404,
+          "size_to_end": 7600,
+          "type_code": 0,
+          "flags": 3,
+          "field6": 0,
+          "field7_signed": 56,
+          "field8": 64
+        }
+      ]
     },
     "200_ronan__0002_21.g1fx": {
       "size": 90132,
       "declared_size": 90132,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 82532,
+          "size_to_end": 7600,
+          "type_code": 0,
+          "flags": 3,
+          "field6": 0,
+          "field7_signed": 56,
+          "field8": 64
+        }
+      ]
     },
     "200_ronan__0002_22.g1fx": {
       "size": 77616,
       "declared_size": 77616,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 77008,
+          "size_to_end": 608,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 584,
+          "field8": 0
+        }
+      ]
     },
     "200_ronan__0002_23.g1fx": {
       "size": 61456,
@@ -15709,21 +17087,51 @@
       "declared_size": 83584,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 82976,
+          "size_to_end": 608,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 584,
+          "field8": 0
+        }
+      ]
     },
     "200_ronan__0002_26.g1fx": {
       "size": 20528,
       "declared_size": 20528,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 20032,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "200_ronan__0002_27.g1fx": {
       "size": 20528,
       "declared_size": 20528,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 20032,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "201_nebula__0002_00.g1fx": {
       "size": 32608,
@@ -16054,28 +17462,68 @@
       "declared_size": 24288,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 23200,
+          "size_to_end": 1088,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -23032,
+          "field8": 548
+        }
+      ]
     },
     "204_electro__0002_01.g1fx": {
       "size": 73680,
       "declared_size": 73680,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 73248,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "204_electro__0002_02.g1fx": {
       "size": 18576,
       "declared_size": 18576,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 18080,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "204_electro__0002_03.g1fx": {
       "size": 35232,
       "declared_size": 35232,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 34080,
+          "size_to_end": 1152,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -33912,
+          "field8": 548
+        }
+      ]
     },
     "205_mysterio__0002_00.g1fx": {
       "size": 13408,
@@ -16652,7 +18100,17 @@
       "declared_size": 31840,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 31408,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "205_mysterio__0002_21.g1fx": {
       "size": 24704,
@@ -17434,63 +18892,153 @@
       "declared_size": 12752,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 11696,
+          "size_to_end": 1056,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -11528,
+          "field8": 548
+        }
+      ]
     },
     "206_sandman__0002_01.g1fx": {
       "size": 12752,
       "declared_size": 12752,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 11696,
+          "size_to_end": 1056,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -11528,
+          "field8": 548
+        }
+      ]
     },
     "206_sandman__0002_02.g1fx": {
       "size": 15584,
       "declared_size": 15584,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 14448,
+          "size_to_end": 1136,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -14280,
+          "field8": 548
+        }
+      ]
     },
     "206_sandman__0002_03.g1fx": {
       "size": 10304,
       "declared_size": 10304,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 8944,
+          "size_to_end": 1360,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 636,
+          "field7_signed": -8776,
+          "field8": 564
+        }
+      ]
     },
     "206_sandman__0002_04.g1fx": {
       "size": 8144,
       "declared_size": 8144,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 6784,
+          "size_to_end": 1360,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 636,
+          "field7_signed": -6616,
+          "field8": 564
+        }
+      ]
     },
     "206_sandman__0002_05.g1fx": {
       "size": 7648,
       "declared_size": 7648,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 6464,
+          "size_to_end": 1184,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -6296,
+          "field8": 548
+        }
+      ]
     },
     "206_sandman__0002_06.g1fx": {
       "size": 7888,
       "declared_size": 7888,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 6720,
+          "size_to_end": 1168,
+          "type_code": 1,
+          "flags": 608,
+          "field6": 620,
+          "field7_signed": -6552,
+          "field8": 548
+        }
+      ]
     },
     "206_sandman__0002_07.g1fx": {
       "size": 14064,
       "declared_size": 14064,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 12688,
+          "size_to_end": 1376,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 636,
+          "field7_signed": -12520,
+          "field8": 564
+        }
+      ]
     },
     "206_sandman__0002_08.g1fx": {
       "size": 10512,
       "declared_size": 10512,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 9472,
+          "size_to_end": 1040,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -9304,
+          "field8": 548
+        }
+      ]
     },
     "206_sandman__0002_09.g1fx": {
       "size": 17168,
@@ -17532,7 +19080,17 @@
       "declared_size": 22320,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 21280,
+          "size_to_end": 1040,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -21112,
+          "field8": 548
+        }
+      ]
     },
     "206_sandman__0002_11.g1fx": {
       "size": 19376,
@@ -17565,21 +19123,51 @@
       "declared_size": 14064,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 12688,
+          "size_to_end": 1376,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 636,
+          "field7_signed": -12520,
+          "field8": 564
+        }
+      ]
     },
     "206_sandman__0002_13.g1fx": {
       "size": 10512,
       "declared_size": 10512,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 9472,
+          "size_to_end": 1040,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -9304,
+          "field8": 548
+        }
+      ]
     },
     "206_sandman__0002_14.g1fx": {
       "size": 22320,
       "declared_size": 22320,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 21280,
+          "size_to_end": 1040,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -21112,
+          "field8": 548
+        }
+      ]
     },
     "206_sandman__0002_15.g1fx": {
       "size": 45552,
@@ -17760,14 +19348,34 @@
       "declared_size": 10288,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 9136,
+          "size_to_end": 1152,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -8968,
+          "field8": 548
+        }
+      ]
     },
     "206_sandman__0002_22.g1fx": {
       "size": 10096,
       "declared_size": 10096,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 8944,
+          "size_to_end": 1152,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -8776,
+          "field8": 548
+        }
+      ]
     },
     "206_sandman__0002_23.g1fx": {
       "size": 29776,
@@ -17808,14 +19416,34 @@
       "declared_size": 13424,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 11280,
+          "size_to_end": 2144,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -11112,
+          "field8": 548
+        }
+      ]
     },
     "206_sandman__0002_26.g1fx": {
       "size": 12592,
       "declared_size": 12592,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 11344,
+          "size_to_end": 1248,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 636,
+          "field7_signed": -11176,
+          "field8": 564
+        }
+      ]
     },
     "206_sandman__0002_27.g1fx": {
       "size": 10160,
@@ -17874,49 +19502,119 @@
       "declared_size": 48368,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 48176,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "207_ultron__0002_02.g1fx": {
       "size": 63248,
       "declared_size": 63248,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 63056,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "207_ultron__0002_03.g1fx": {
       "size": 39888,
       "declared_size": 39888,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 38384,
+          "size_to_end": 1504,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 636,
+          "field7_signed": -38216,
+          "field8": 564
+        }
+      ]
     },
     "207_ultron__0002_04.g1fx": {
       "size": 29376,
       "declared_size": 29376,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 28128,
+          "size_to_end": 1248,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -27960,
+          "field8": 548
+        }
+      ]
     },
     "207_ultron__0002_05.g1fx": {
       "size": 23520,
       "declared_size": 23520,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 22112,
+          "size_to_end": 1408,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 636,
+          "field7_signed": -21944,
+          "field8": 564
+        }
+      ]
     },
     "207_ultron__0002_06.g1fx": {
       "size": 41744,
       "declared_size": 41744,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 41312,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "207_ultron__0002_07.g1fx": {
       "size": 59136,
       "declared_size": 59136,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 58864,
+          "size_to_end": 272,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 248,
+          "field8": 0
+        }
+      ]
     },
     "207_ultron__0002_08.g1fx": {
       "size": 16480,
@@ -17958,7 +19656,17 @@
       "declared_size": 33312,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 31904,
+          "size_to_end": 1408,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 636,
+          "field7_signed": -31736,
+          "field8": 564
+        }
+      ]
     },
     "207_ultron__0002_10.g1fx": {
       "size": 32640,
@@ -18000,7 +19708,17 @@
       "declared_size": 49776,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 48272,
+          "size_to_end": 1504,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 636,
+          "field7_signed": -48104,
+          "field8": 564
+        }
+      ]
     },
     "208_ultimo__0002_00.g1fx": {
       "size": 7104,
@@ -18084,7 +19802,17 @@
       "declared_size": 28672,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 28176,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "208_ultimo__0002_04.g1fx": {
       "size": 28672,
@@ -18194,28 +19922,68 @@
       "declared_size": 44720,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 43488,
+          "size_to_end": 1232,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -43320,
+          "field8": 548
+        }
+      ]
     },
     "210_bullseye__0002_02.g1fx": {
       "size": 25968,
       "declared_size": 26880,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 25296,
+          "size_to_end": 1584,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 652,
+          "field7_signed": -25128,
+          "field8": 564
+        }
+      ]
     },
     "210_bullseye__0002_03.g1fx": {
       "size": 38080,
       "declared_size": 38080,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 36832,
+          "size_to_end": 1248,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -36664,
+          "field8": 548
+        }
+      ]
     },
     "210_bullseye__0002_04.g1fx": {
       "size": 24496,
       "declared_size": 24496,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 22912,
+          "size_to_end": 1584,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 652,
+          "field7_signed": -22744,
+          "field8": 564
+        }
+      ]
     },
     "211_mystique__0002_00.g1fx": {
       "size": 7536,
@@ -18414,7 +20182,17 @@
       "declared_size": 59888,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 59456,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "216_red_skull__0002_01.g1fx": {
       "size": 42304,
@@ -18930,7 +20708,17 @@
       "declared_size": 29136,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 28704,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "218_modok__0002_12.g1fx": {
       "size": 18976,
@@ -18972,7 +20760,17 @@
       "declared_size": 24592,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 22992,
+          "size_to_end": 1600,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -22824,
+          "field8": 548
+        }
+      ]
     },
     "218_modok__0002_14.g1fx": {
       "size": 18976,
@@ -19141,7 +20939,17 @@
       "declared_size": 34416,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 33296,
+          "size_to_end": 1120,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -33128,
+          "field8": 548
+        }
+      ]
     },
     "219_klaw__0002_01.g1fx": {
       "size": 29088,
@@ -19425,7 +21233,17 @@
       "declared_size": 18704,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 17696,
+          "size_to_end": 1008,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -17528,
+          "field8": 548
+        }
+      ]
     },
     "219_klaw__0002_11.g1fx": {
       "size": 18704,
@@ -19481,14 +21299,34 @@
       "declared_size": 25920,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 24672,
+          "size_to_end": 1248,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -24504,
+          "field8": 548
+        }
+      ]
     },
     "219_klaw__0002_15.g1fx": {
       "size": 21344,
       "declared_size": 21344,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 20912,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "219_klaw__0002_16.g1fx": {
       "size": 12256,
@@ -19544,7 +21382,17 @@
       "declared_size": 23504,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 22128,
+          "size_to_end": 1376,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 636,
+          "field7_signed": -21960,
+          "field8": 564
+        }
+      ]
     },
     "219_klaw__0002_20.g1fx": {
       "size": 23504,
@@ -19637,49 +21485,119 @@
       "declared_size": 30992,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 29744,
+          "size_to_end": 1248,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -29576,
+          "field8": 548
+        }
+      ]
     },
     "220_dormammu__0002_02.g1fx": {
       "size": 36128,
       "declared_size": 36128,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 35696,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "220_dormammu__0002_03.g1fx": {
       "size": 25216,
       "declared_size": 25216,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 23104,
+          "size_to_end": 2112,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -22936,
+          "field8": 548
+        }
+      ]
     },
     "220_dormammu__0002_04.g1fx": {
       "size": 33376,
       "declared_size": 33376,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 31264,
+          "size_to_end": 2112,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -31096,
+          "field8": 548
+        }
+      ]
     },
     "220_dormammu__0002_05.g1fx": {
       "size": 42320,
       "declared_size": 42320,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 40208,
+          "size_to_end": 2112,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -40040,
+          "field8": 548
+        }
+      ]
     },
     "220_dormammu__0002_06.g1fx": {
       "size": 52288,
       "declared_size": 52288,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 50176,
+          "size_to_end": 2112,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -50008,
+          "field8": 548
+        }
+      ]
     },
     "220_dormammu__0002_07.g1fx": {
       "size": 73044,
       "declared_size": 73044,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 65316,
+          "size_to_end": 7728,
+          "type_code": 0,
+          "flags": 3,
+          "field6": 1,
+          "field7_signed": 56,
+          "field8": 64
+        }
+      ]
     },
     "220_dormammu__0002_08.g1fx": {
       "size": 10704,
@@ -19791,14 +21709,34 @@
       "declared_size": 22016,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 21056,
+          "size_to_end": 960,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -20888,
+          "field8": 548
+        }
+      ]
     },
     "221_destroyer__0002_00.g1fx": {
       "size": 37248,
       "declared_size": 37248,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 36816,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "221_destroyer__0002_01.g1fx": {
       "size": 12992,
@@ -20426,7 +22364,17 @@
       "declared_size": 23040,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 22608,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "223_surtur__0002_01.g1fx": {
       "size": 22432,
@@ -20468,7 +22416,17 @@
       "declared_size": 37792,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 37360,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "223_surtur__0002_03.g1fx": {
       "size": 19264,
@@ -20589,14 +22547,34 @@
       "declared_size": 76544,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 76240,
+          "size_to_end": 304,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 280,
+          "field8": 0
+        }
+      ]
     },
     "224_glaive__0002_00.g1fx": {
       "size": 50752,
       "declared_size": 50752,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 50320,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "224_glaive__0002_01.g1fx": {
       "size": 36256,
@@ -20706,7 +22684,17 @@
       "declared_size": 101808,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 101376,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "225_midnight__0002_01.g1fx": {
       "size": 33264,
@@ -20748,14 +22736,34 @@
       "declared_size": 26944,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 25520,
+          "size_to_end": 1424,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 636,
+          "field7_signed": -25352,
+          "field8": 564
+        }
+      ]
     },
     "225_midnight__0002_03.g1fx": {
       "size": 72688,
       "declared_size": 72688,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 72256,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "225_midnight__0002_04.g1fx": {
       "size": 75956,
@@ -20920,14 +22928,34 @@
       "declared_size": 75772,
       "field16": 2,
       "field20": 28,
-      "sections": []
+      "sections": [
+        {
+          "offset": 41628,
+          "size_to_end": 34144,
+          "type_code": 0,
+          "flags": 2,
+          "field6": 0,
+          "field7_signed": 56,
+          "field8": 60
+        }
+      ]
     },
     "226_supergiant__0002_02.g1fx": {
       "size": 42144,
       "declared_size": 42144,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 41952,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "226_supergiant__0002_03.g1fx": {
       "size": 10224,
@@ -20969,21 +22997,51 @@
       "declared_size": 42144,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 41952,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "226_supergiant__0002_05.g1fx": {
       "size": 42144,
       "declared_size": 42144,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 41952,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "226_supergiant__0002_06.g1fx": {
       "size": 42144,
       "declared_size": 42144,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 41952,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "227_dwarf__0002_00.g1fx": {
       "size": 27360,
@@ -21147,14 +23205,34 @@
       "declared_size": 25488,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 25056,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "228_maw__0002_01.g1fx": {
       "size": 26752,
       "declared_size": 26752,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 26320,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "228_maw__0002_02.g1fx": {
       "size": 25488,
@@ -21187,14 +23265,34 @@
       "declared_size": 26112,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 25072,
+          "size_to_end": 1040,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 588,
+          "field7_signed": -24904,
+          "field8": 532
+        }
+      ]
     },
     "228_maw__0002_04.g1fx": {
       "size": 27232,
       "declared_size": 27216,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 26080,
+          "size_to_end": 1136,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -25912,
+          "field8": 548
+        }
+      ]
     },
     "228_maw__0002_05.g1fx": {
       "size": 26112,
@@ -21667,14 +23765,34 @@
       "declared_size": 42336,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 41904,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "229_inf_thane__0002_13.g1fx": {
       "size": 42336,
       "declared_size": 42336,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 41904,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "229_inf_thane__0002_14.g1fx": {
       "size": 6688,
@@ -49546,7 +51664,17 @@
       "declared_size": 21296,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 20800,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "400_dlc_00__0002_01.g1fx": {
       "size": 67888,
@@ -49597,7 +51725,17 @@
       "declared_size": 32176,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 31744,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "400_dlc_00__0002_03.g1fx": {
       "size": 13824,
@@ -49639,14 +51777,34 @@
       "declared_size": 47984,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 47792,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "400_dlc_00__0002_05.g1fx": {
       "size": 24944,
       "declared_size": 24944,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 24448,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "400_dlc_00__0002_06.g1fx": {
       "size": 42532,
@@ -49688,21 +51846,51 @@
       "declared_size": 43984,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 43488,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "400_dlc_00__0002_08.g1fx": {
       "size": 79856,
       "declared_size": 79856,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 79664,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "400_dlc_00__0002_09.g1fx": {
       "size": 41600,
       "declared_size": 41600,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 41104,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "400_dlc_00__0002_10.g1fx": {
       "size": 59040,
@@ -49744,14 +51932,34 @@
       "declared_size": 84112,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 83616,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "400_dlc_00__0002_12.g1fx": {
       "size": 23648,
       "declared_size": 23648,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 23152,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "400_dlc_00__0002_13.g1fx": {
       "size": 17152,
@@ -49793,7 +52001,17 @@
       "declared_size": 73296,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 73104,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "400_dlc_00__0002_15.g1fx": {
       "size": 31136,
@@ -49835,7 +52053,17 @@
       "declared_size": 42080,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 41584,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "400_dlc_00__0002_17.g1fx": {
       "size": 17696,
@@ -50164,7 +52392,17 @@
       "declared_size": 25760,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 25568,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "401_dlc_01__0002_08.g1fx": {
       "size": 25216,
@@ -50739,21 +52977,51 @@
       "declared_size": 32320,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 32128,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "402_dlc_02__0002_12.g1fx": {
       "size": 27072,
       "declared_size": 27072,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 26880,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "402_dlc_02__0002_13.g1fx": {
       "size": 70016,
       "declared_size": 70016,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 69824,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "402_dlc_02__0002_14.g1fx": {
       "size": 41952,
@@ -51875,7 +54143,17 @@
       "declared_size": 17088,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 15152,
+          "size_to_end": 1936,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -14984,
+          "field8": 548
+        }
+      ]
     },
     "404_dlc_04__0002_00.g1fx": {
       "size": 17552,
@@ -52477,7 +54755,17 @@
       "declared_size": 49184,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 47968,
+          "size_to_end": 1216,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -47800,
+          "field8": 548
+        }
+      ]
     },
     "404_dlc_04__0002_18.g1fx": {
       "size": 23904,
@@ -52712,7 +55000,17 @@
       "declared_size": 29136,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 26992,
+          "size_to_end": 2144,
+          "type_code": 1,
+          "flags": 65632,
+          "field6": 620,
+          "field7_signed": -26824,
+          "field8": 548
+        }
+      ]
     },
     "405_dlc_05__0002_06.g1fx": {
       "size": 28112,
@@ -52961,7 +55259,17 @@
       "declared_size": 30880,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 29568,
+          "size_to_end": 1312,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 620,
+          "field7_signed": -29400,
+          "field8": 564
+        }
+      ]
     },
     "405_dlc_05__0002_15.g1fx": {
       "size": 16000,
@@ -53073,7 +55381,17 @@
       "declared_size": 43888,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 43456,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "406_dlc_06__0002_02.g1fx": {
       "size": 18672,
@@ -53209,28 +55527,68 @@
       "declared_size": 28640,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 28208,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "406_dlc_06__0002_08.g1fx": {
       "size": 57664,
       "declared_size": 57664,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 57232,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "406_dlc_06__0002_09.g1fx": {
       "size": 25856,
       "declared_size": 25856,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 25424,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "406_dlc_06__0002_10.g1fx": {
       "size": 38272,
       "declared_size": 38256,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 37824,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "406_dlc_06__0002_11.g1fx": {
       "size": 25856,
@@ -53597,7 +55955,17 @@
       "declared_size": 13584,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 13152,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "406_dlc_06__0002_26.g1fx": {
       "size": 128,
@@ -54411,7 +56779,17 @@
       "declared_size": 33732,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 28420,
+          "size_to_end": 5312,
+          "type_code": 0,
+          "flags": 2,
+          "field6": 1,
+          "field7_signed": 56,
+          "field8": 60
+        }
+      ]
     },
     "407_dlc_07__0002_21.g1fx": {
       "size": 33732,
@@ -54682,14 +57060,34 @@
       "declared_size": 26800,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 25808,
+          "size_to_end": 992,
+          "type_code": 1,
+          "flags": 66400,
+          "field6": 604,
+          "field7_signed": -25640,
+          "field8": 548
+        }
+      ]
     },
     "408_dlc_08__0002_07.g1fx": {
       "size": 17312,
       "declared_size": 17312,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 16336,
+          "size_to_end": 976,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 604,
+          "field7_signed": -16168,
+          "field8": 548
+        }
+      ]
     },
     "408_dlc_08__0002_08.g1fx": {
       "size": 17312,
@@ -55118,6 +57516,15 @@
           "field6": 0,
           "field7_signed": 56,
           "field8": 56
+        },
+        {
+          "offset": 1456,
+          "size_to_end": 1312,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -1288,
+          "field8": 548
         }
       ]
     },
@@ -55472,7 +57879,17 @@
       "declared_size": 37216,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 37024,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "409_dlc_09__0002_07.g1fx": {
       "size": 4608,
@@ -55549,21 +57966,51 @@
       "declared_size": 50256,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 49008,
+          "size_to_end": 1248,
+          "type_code": 1,
+          "flags": 66144,
+          "field6": 620,
+          "field7_signed": -48840,
+          "field8": 548
+        }
+      ]
     },
     "409_dlc_09__0002_10.g1fx": {
       "size": 64480,
       "declared_size": 64480,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 63984,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "409_dlc_09__0002_11.g1fx": {
       "size": 81260,
       "declared_size": 81260,
       "field16": 2,
       "field20": 28,
-      "sections": []
+      "sections": [
+        {
+          "offset": 50508,
+          "size_to_end": 30752,
+          "type_code": 0,
+          "flags": 4,
+          "field6": 1,
+          "field7_signed": 56,
+          "field8": 68
+        }
+      ]
     },
     "409_dlc_09__0002_12.g1fx": {
       "size": 33696,
@@ -55649,21 +58096,51 @@
       "declared_size": 62928,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 62736,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "409_dlc_09__0002_15.g1fx": {
       "size": 29488,
       "declared_size": 29488,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 28336,
+          "size_to_end": 1152,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -28168,
+          "field8": 548
+        }
+      ]
     },
     "409_dlc_09__0002_16.g1fx": {
       "size": 65936,
       "declared_size": 65936,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 65440,
+          "size_to_end": 496,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 472,
+          "field8": 0
+        }
+      ]
     },
     "409_dlc_09__0002_17.g1fx": {
       "size": 60332,
@@ -55740,7 +58217,17 @@
       "declared_size": 37408,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 36176,
+          "size_to_end": 1232,
+          "type_code": 0,
+          "flags": 66144,
+          "field6": 636,
+          "field7_signed": -36008,
+          "field8": 564
+        }
+      ]
     },
     "409_dlc_09__0002_20.g1fx": {
       "size": 28336,
@@ -55782,14 +58269,34 @@
       "declared_size": 37088,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 36896,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "409_dlc_09__0002_22.g1fx": {
       "size": 58832,
       "declared_size": 58832,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 58640,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "409_dlc_09__0002_23.g1fx": {
       "size": 31904,
@@ -55998,7 +58505,17 @@
       "declared_size": 29808,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 28608,
+          "size_to_end": 1200,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -28440,
+          "field8": 548
+        }
+      ]
     },
     "410_dlc_10__0002_02.g1fx": {
       "size": 41920,
@@ -56268,7 +58785,17 @@
       "declared_size": 15872,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 14640,
+          "size_to_end": 1232,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -14472,
+          "field8": 548
+        }
+      ]
     },
     "411_dlc_11__0002_02.g1fx": {
       "size": 16480,
@@ -56572,21 +59099,51 @@
       "declared_size": 30320,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 30128,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "411_dlc_11__0002_12.g1fx": {
       "size": 12480,
       "declared_size": 12480,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 12288,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "411_dlc_11__0002_13.g1fx": {
       "size": 35552,
       "declared_size": 35552,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 34320,
+          "size_to_end": 1232,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -34152,
+          "field8": 548
+        }
+      ]
     },
     "411_dlc_11__0002_14.g1fx": {
       "size": 18000,
@@ -56645,14 +59202,34 @@
       "declared_size": 46176,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 45744,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "411_dlc_11__0002_17.g1fx": {
       "size": 32876,
       "declared_size": 32876,
       "field16": 2,
       "field20": 28,
-      "sections": []
+      "sections": [
+        {
+          "offset": 15500,
+          "size_to_end": 17376,
+          "type_code": 0,
+          "flags": 2,
+          "field6": 0,
+          "field7_signed": 56,
+          "field8": 60
+        }
+      ]
     },
     "411_dlc_11__0002_18.g1fx": {
       "size": 21984,
@@ -56720,7 +59297,17 @@
       "declared_size": 19696,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 19264,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "412_dlc_12__0002_02.g1fx": {
       "size": 19696,
@@ -56734,7 +59321,17 @@
       "declared_size": 28944,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 28512,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "412_dlc_12__0002_04.g1fx": {
       "size": 28032,
@@ -56816,7 +59413,17 @@
       "declared_size": 54720,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 54528,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "412_dlc_12__0002_09.g1fx": {
       "size": 54720,
@@ -56891,7 +59498,17 @@
       "declared_size": 44880,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 44448,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "412_dlc_12__0002_13.g1fx": {
       "size": 38176,
@@ -56933,7 +59550,17 @@
       "declared_size": 37556,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 32148,
+          "size_to_end": 5408,
+          "type_code": 0,
+          "flags": 2,
+          "field6": 1,
+          "field7_signed": 56,
+          "field8": 60
+        }
+      ]
     },
     "412_dlc_12__0002_15.g1fx": {
       "size": 37556,
@@ -57068,21 +59695,51 @@
       "declared_size": 54976,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 54544,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "412_dlc_12__0002_21.g1fx": {
       "size": 23136,
       "declared_size": 23136,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 21872,
+          "size_to_end": 1264,
+          "type_code": 2,
+          "flags": 608,
+          "field6": 604,
+          "field7_signed": -21704,
+          "field8": 548
+        }
+      ]
     },
     "412_dlc_12__0002_22.g1fx": {
       "size": 23136,
       "declared_size": 73028,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 15092,
+          "size_to_end": 57936,
+          "type_code": 0,
+          "flags": 2,
+          "field6": 0,
+          "field7_signed": 56,
+          "field8": 60
+        }
+      ]
     },
     "412_dlc_12__0002_23.g1fx": {
       "size": 3136,
@@ -57098,6 +59755,15 @@
           "field6": 1,
           "field7_signed": 56,
           "field8": 56
+        },
+        {
+          "offset": 2688,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
         }
       ]
     },
@@ -57165,7 +59831,17 @@
       "declared_size": 15568,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 15136,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "412_dlc_12__0002_28.g1fx": {
       "size": 15568,
@@ -57179,7 +59855,17 @@
       "declared_size": 24832,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 24400,
+          "size_to_end": 432,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 408,
+          "field8": 0
+        }
+      ]
     },
     "412_dlc_12__0002_30.g1fx": {
       "size": 24160,
@@ -57771,7 +60457,17 @@
       "declared_size": 32416,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 32224,
+          "size_to_end": 192,
+          "type_code": 0,
+          "flags": 0,
+          "field6": 0,
+          "field7_signed": 168,
+          "field8": 0
+        }
+      ]
     },
     "414_dlc_14__0002_09.g1fx": {
       "size": 11952,
@@ -58023,7 +60719,17 @@
       "declared_size": 39588,
       "field16": 1,
       "field20": 24,
-      "sections": []
+      "sections": [
+        {
+          "offset": 34180,
+          "size_to_end": 5408,
+          "type_code": 0,
+          "flags": 2,
+          "field6": 0,
+          "field7_signed": 56,
+          "field8": 60
+        }
+      ]
     },
     "414_dlc_14__0002_21.g1fx": {
       "size": 2272,

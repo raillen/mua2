@@ -238,12 +238,17 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
   o fim do arquivo (tipo u32 pequeno, flags 0x162/0x10162). Em 1.151 dos
   1.240 arquivos com campo @16=1 há uma única seção de topo tipo 0 em
   192 cobrindo todo o restante declarado; 67 têm declarado maior que o
-  arquivo. Arquivos multi-efeito (@16=2/3: 22) fogem a esse layout, o
-  payload interno do bloco tipo 0 (floats de emissor/curva) não foi
-  mapeado e a semântica das partículas segue não reversa — sem parser de
-  referência no material auditado, a reprodução continua pendente. O
-  inventário (`tools/gust_effect.py`) usa os dois invariantes (arquivo e
-  declarado) mais a seção de topo: 2.858 sub-efeitos, 4.104 seções.
+  arquivo. Arquivos multi-efeito (@16=2/3: 22) fogem a esse layout.
+  Dentro do bloco de topo há um prelude de parâmetros (912+ B; comuns
+  1056/1184/1296) e a seção aninhada (tipo 3 em 754 arquivos), cuja
+  cadeia fecha exatamente no fim declarado em 808/809 casos com padrão
+  estrito (266 arquivos só no padrão frouxo, aceitos com a mesma
+  validação de cadeia). O payload do prelude (floats de emissor/curva)
+  não foi mapeado e a semântica das partículas segue não reversa — sem
+  parser de referência no material auditado, a reprodução continua
+  pendente. O inventário (`tools/gust_effect.py`) usa os dois
+  invariantes (arquivo e declarado), a seção de topo e a cadeia frouxa
+  validada: 2.858 sub-efeitos, 4.375 seções.
 - Geometria de efeito G1EM (`ME1G`): formato reverso e exportação concluídos
   (`tools/gust_effect_model.py`, template 010 corrigido — o campo lido como
   `vertexStride` era na verdade o segundo modelo; o campo `unk` de cada
