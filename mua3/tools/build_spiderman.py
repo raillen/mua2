@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, cast
 
-from animation_categories import category_for_clip
+from animation_categories import category_for_clip, category_for_suffix
 from gust_animation import decode_animation
 from gust_bones import inspect_g1m
 from gust_model import (
@@ -305,7 +305,12 @@ def build_animations(
                     for index in range(0, len(positions) - 2, 3):
                         for axis in range(3):
                             positions[index + axis] += rig_offset[axis]
-            category = category_for_clip(str(clip["name"])) if apply_categories else None
+            if not apply_categories:
+                category = None
+            elif character_id == "spiderman":
+                category = category_for_clip(str(clip["name"]))
+            else:
+                category = category_for_suffix(str(clip["name"])[-4:])
             if category is not None:
                 clip_record = cast(dict[str, Any], clip)
                 clip_record["category"] = category[0]
@@ -455,7 +460,7 @@ def main() -> None:
         args.rotation_mode,
         rest_rotations,
         character_id,
-        character_id == "spiderman",
+        True,
     )
     if animations["clip_count"] == 0 and not args.allow_no_animations:
         raise ValueError("Nenhuma animação pôde ser vinculada ao esqueleto")

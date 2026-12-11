@@ -483,24 +483,6 @@
       "thumb": "assets/models/thumbs/ultimo.png"
     },
     {
-      "id": "thor",
-      "name": "Thor",
-      "costume": "Base",
-      "file": "assets/models/thor.glb?v=f3405209",
-      "source": "ACTION/MODEL/0011_THOR_mdl.bin.ZL_",
-      "geometry_sources": [
-        "ACTION/MODEL/0011_THOR_mdl.bin.ZL_",
-        "ACTION/MODEL/0011_THOR_mdl.bin.ZL_",
-        "ACTION/MODEL/0011_THOR_mdl.bin.ZL_"
-      ],
-      "textures": 37,
-      "verts": 78016,
-      "tris": 94294,
-      "bones": 215,
-      "accent": "#8b95a1",
-      "thumb": "assets/models/thumbs/thor.png"
-    },
-    {
       "id": "dlc01",
       "name": "Colossus",
       "costume": "Base",
@@ -1919,24 +1901,6 @@
       "bones": 215,
       "accent": "#8b95a1",
       "thumb": "assets/models/thumbs/hydra.png"
-    },
-    {
-      "id": "america",
-      "name": "Captain America",
-      "costume": "Base",
-      "file": "assets/models/america.glb?v=b69e04ba",
-      "source": "ACTION/MODEL/0000_AMERICA_mdl.bin.ZL_",
-      "geometry_sources": [
-        "ACTION/MODEL/0000_AMERICA_mdl.bin.ZL_",
-        "ACTION/MODEL/0000_AMERICA_mdl.bin.ZL_",
-        "ACTION/MODEL/0000_AMERICA_mdl.bin.ZL_"
-      ],
-      "textures": 34,
-      "verts": 38658,
-      "tris": 50102,
-      "bones": 217,
-      "accent": "#8b95a1",
-      "thumb": "assets/models/thumbs/america.png"
     },
     {
       "id": "hulk",
@@ -5759,6 +5723,42 @@
       "bones": 75,
       "accent": "#8b95a1",
       "thumb": "assets/models/thumbs/dlc43.png"
+    },
+    {
+      "id": "thor",
+      "name": "Thor",
+      "costume": "Base",
+      "file": "assets/models/thor.glb?v=f3405209",
+      "source": "ACTION/MODEL/0011_THOR_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0011_THOR_mdl.bin.ZL_",
+        "ACTION/MODEL/0011_THOR_mdl.bin.ZL_",
+        "ACTION/MODEL/0011_THOR_mdl.bin.ZL_"
+      ],
+      "textures": 37,
+      "verts": 78016,
+      "tris": 94294,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/thor.png"
+    },
+    {
+      "id": "america",
+      "name": "Captain America",
+      "costume": "Base",
+      "file": "assets/models/america.glb?v=b69e04ba",
+      "source": "ACTION/MODEL/0000_AMERICA_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0000_AMERICA_mdl.bin.ZL_",
+        "ACTION/MODEL/0000_AMERICA_mdl.bin.ZL_",
+        "ACTION/MODEL/0000_AMERICA_mdl.bin.ZL_"
+      ],
+      "textures": 34,
+      "verts": 38658,
+      "tris": 50102,
+      "bones": 217,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/america.png"
     }
   ]
 }

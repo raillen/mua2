@@ -86,3 +86,32 @@ def category_for_clip(clip_name: str) -> tuple[str, str] | None:
     if not suffix.isdecimal():
         return None
     return ANIMATION_CATEGORIES.get(suffix)
+
+
+# Rótulos genéricos por categoria para personagens além do Spider-Man: os
+# sufixos têm significado universal no motor (validado visualmente em
+# Wolverine/Cyclops: __0003=corrida, __0020=salto, __0412=idle, __0415=pose),
+# mas rótulos específicos ("Idle de teia") só valem para o Spider-Man.
+GENERIC_CATEGORY_LABELS: dict[str, str] = {
+    "idle": "Idle",
+    "corrida": "Corrida",
+    "salto": "Salto",
+    "balanco": "Balanço",
+    "ataque": "Ataque",
+    "combo": "Combo",
+    "dano": "Dano",
+    "levantar": "Levantando",
+    "pose": "Pose",
+    "referencia": "Pose de referência (bind)",
+}
+
+
+def category_for_suffix(suffix: str) -> tuple[str, str] | None:
+    """Categoria genérica de um sufixo numérico (qualquer personagem)."""
+    if len(suffix) != 4 or not suffix.isdecimal():
+        return None
+    entry = ANIMATION_CATEGORIES.get(suffix)
+    if entry is None:
+        return None
+    category = entry[0]
+    return category, GENERIC_CATEGORY_LABELS.get(category, entry[1])

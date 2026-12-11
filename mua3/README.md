@@ -47,7 +47,7 @@ não foram alterados.
 - [x] 3 arquivos originais de VFX preservados e catalogados como `metadata-only`.
 - [x] Miniatura e validação do viewer no navegador.
 - [x] Variantes COS02 para 36 dos 40 personagens (geometria e texturas próprias; Vision, Valkyrie, Bolt e Medusa só têm stubs no ROM base).
-- [x] Categorias semânticas das 66 animações (idle, corrida, salto, ataque...).
+- [x] Categorias semânticas das animações: os sufixos numéricos dos clips são universais no motor (validado visualmente em Spider-Man, Wolverine e Cyclops) e agora são aplicados a todo o roster (5.220 clips), com rótulos específicos para o Spider-Man e genéricos para os demais (`tools/tag_animation_categories.py`).
 - [x] Pipeline generalizado por personagem; Wolverine construído de ponta a ponta.
 - [x] Pacotes PEFC divididos em membros (G1EM/G1T) e sub-efeitos G1FX catalogados.
 - [x] Pipeline generalizado por personagem (`--id`/`--name`, catálogos mesclados): os 40 personagens jogáveis do ROM base construídos e catalogados, mais 36 variantes COS02, 41 bosses/NPCs nomeados (Ant-Man, Cyclops, Juggernaut, Hela, MODOK, Fury, Odin, Rocket, Ronan, Ultron, Dormammu, Surtur etc.), 16 tipos de inimigo (0300–0315, animações mescladas das variantes) e os NPCs genéricos reais das séries ACT_OTHER/LD_OTHER — 151 modelos no total (ver `tools/build_variants.py`). Stubs de 497–518 bytes (War Machine, DLC 0400–0449, Blank1/2, LD_OTHER_04–49, ACT_OTHER restantes) são placeholders do ROM base e ficaram de fora.
@@ -250,7 +250,8 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
   conhecida, então as geometrias saem sem textura (o G1T irmão não é
   resolvido) — geometria íntegra, material branco double-sided.
 - War Machine é stub no ROM base E no update v524288 (modelo de 509 bytes, motion de 8 bytes); os slots DLC 0415/0416/0423/0447/0448 (Inf. Thanos, Dark Phoenix, Beast de jaleco, Professor) também seguem stubs de 497 B no update. Slots só-geometria (modelos reais sem motion próprio: God Doom, DLC 31/33/34, balões do Reed 41–43, atores ACT 16/17/21/22) foram catalogados com 1 clip bind via `--allow-no-animations`.
-- Malhas de cloth/física (tipos 1/2) e o segundo conjunto de pesos (`JOINTS_1`/`WEIGHTS_1`) são omitidos na exportação, com aviso no relatório de build. Identificação (Thor): a malha tipo 1 é a mesma submesh nos dois conjuntos de camadas (PBB/SM) de todos os LODs, com bounds assimétricos de pano e `JOINTS` referenciando paleta inexistente no esqueleto do corpo — pertence ao mesmo sistema de camadas externas das tracks não vinculadas acima.
+- Malhas de cloth/física (tipos 1/2) são omitidas na exportação, com aviso no relatório de build. Identificação (Thor): a malha tipo 1 é a mesma submesh nos dois conjuntos de camadas (PBB/SM) de todos os LODs, com bounds assimétricos de pano e `JOINTS` referenciando paleta inexistente no esqueleto do corpo — pertence ao mesmo sistema de camadas externas das tracks não vinculadas acima.
+- O segundo conjunto de pesos (`JOINTS_1`/`WEIGHTS_1`) é mesclado ao primeiro: as influências da camada 1 entram no mesmo pool e ficam as 4 maiores por vértice (o máximo do glTF), com aviso de quantos vértices perderam influência além do top-4. 76 personagens têm pesos reais na camada 1 (varredura de todos os G1M); os GLBs existentes foram atualizados sem re-exportar texturas com `tools/merge_joints1_glb.py` (re-exporta só a geometria e copia os buffers de skin).
 - A identificação por nome é usada apenas para selecionar candidatos. O inventário registra caminho, tamanho e SHA-256; associações incertas ficam marcadas como incertas.
 - Os assets gerados em `mua3/assets/` são ignorados pelo Git e não devem ser redistribuídos.
 

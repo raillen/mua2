@@ -1367,10 +1367,10 @@ def _export_g1m_data(
                             f"Submesh {submesh_index}: atributo {semantic} omitido"
                         )
                         continue
-                    if semantic in {"JOINTS", "WEIGHTS"} and attribute.layer != 0:
+                    if semantic in {"JOINTS", "WEIGHTS"} and attribute.layer > 1:
                         context.warn(
                             f"Submesh {submesh_index}: {semantic}_{attribute.layer} omitido; "
-                            "glTF suporta somente JOINTS_0/WEIGHTS_0"
+                            "glTF suporta somente JOINTS_0/WEIGHTS_0 (+1 mesclado)"
                         )
                         continue
                     if (
@@ -1568,6 +1568,51 @@ def _export_g1m_data(
                         converted_weights[:, : weights.shape[1]] = weights.astype(
                             np.float32
                         )
+                        # Camada 1 (JOINTS_1/WEIGHTS_1): mescla as influências
+                        # reais da segunda camada às da primeira e mantém as
+                        # 4 maiores por vértice (limite do glTF). Pesos fora
+                        # do top-4 são descartados com aviso; a renormalização
+                        # abaixo segue a mesma regra já usada para a camada 0.
+                        joints1 = semantic_values.get(("JOINTS", 1))
+                        weights1 = semantic_values.get(("WEIGHTS", 1))
+                        if (joints1 is None) != (weights1 is None):
+                            context.warn(
+                                f"Submesh {submesh_index}: JOINTS_1/WEIGHTS_1 "
+                                "incompletos; camada 1 ignorada"
+                            )
+                        elif joints1 is not None and weights1 is not None:
+                            raw1 = joints1.astype(np.int64)
+                            if np.any(raw1 < 0):
+                                raise G1MFormatError("JOINTS_1 contém valor negativo")
+                            pal1 = raw1 // 3
+                            if np.any(pal1 >= len(palette)):
+                                raise G1MFormatError(
+                                    "JOINTS_1 referencia paleta inexistente"
+                                )
+                            w1 = np.zeros(
+                                (count, joints1.shape[1]), dtype=np.float32
+                            )
+                            take1 = min(weights1.shape[1], joints1.shape[1])
+                            w1[:, :take1] = weights1[:, :take1].astype(np.float32)
+                            merged_idx = np.concatenate([palette_indices, pal1], axis=1)
+                            merged_w = np.concatenate([converted_weights, w1], axis=1)
+                            if merged_w.shape[1] > 4:
+                                order = np.argsort(-merged_w, axis=1, kind="stable")[:, :4]
+                                dropped = np.take_along_axis(merged_w, order, axis=1)
+                                kept_sum = dropped.sum(axis=1)
+                                total_sum = merged_w.sum(axis=1)
+                                lost = int(np.count_nonzero(total_sum - kept_sum > 1e-6))
+                                if lost:
+                                    context.warn(
+                                        f"Submesh {submesh_index}: JOINTS_1 mesclado; "
+                                        f"influências além do top-4 descartadas em {lost} vértices"
+                                    )
+                                palette_indices = np.take_along_axis(merged_idx, order, axis=1)
+                                converted_weights = dropped
+                            else:
+                                palette_indices = merged_idx
+                                converted_weights = merged_w
+                            component_count = converted_weights.shape[1]
                         if not np.isfinite(converted_weights).all() or np.any(
                             converted_weights < 0
                         ):

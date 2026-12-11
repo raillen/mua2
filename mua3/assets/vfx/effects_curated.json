@@ -3638,42 +3638,6 @@
       }
     },
     {
-      "id": "decompiled/thor/raw/ACTION/ACTDATA/0011_THOR_AttachEffect.bin",
-      "name": "0011_THOR_AttachEffect",
-      "path": "ACTION/ACTDATA/0011_THOR_AttachEffect.bin",
-      "category": "gust",
-      "character": "thor",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "raw",
-        "size": 5728,
-        "sha256": "7ca6ae8ebeb599174913ceab4fb0c1bcb069a4e9110c97f7bdb8b0eea43e8d91",
-        "original": "decompiled/thor/raw/ACTION/ACTDATA/0011_THOR_AttachEffect.bin"
-      }
-    },
-    {
-      "id": "decompiled/thor/raw/Effect/ACTION/0011_THOR_ae.bin.ZL_",
-      "name": "0011_THOR_ae.bin",
-      "path": "Effect/ACTION/0011_THOR_ae.bin.ZL_",
-      "category": "gust",
-      "character": "thor",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "raw",
-        "size": 265,
-        "sha256": "aeb4949f9d7cd7f555d88e57b651146802952e3fe6cf6b4cf2417f9df28a6031",
-        "original": "decompiled/thor/raw/Effect/ACTION/0011_THOR_ae.bin.ZL_"
-      }
-    },
-    {
       "id": "decompiled/dlc01/raw/ACTION/ACTDATA/0401_DLC_01_AttachEffect.bin",
       "name": "0401_DLC_01_AttachEffect",
       "path": "ACTION/ACTDATA/0401_DLC_01_AttachEffect.bin",
@@ -13018,365 +12982,6 @@
         "size": 198,
         "sha256": "d7e69baf88368fb73f17e4fdb1b5f6179c420d7e142966dac35a2bf121c28ef0",
         "original": "decompiled/hydra/raw/Effect/ACTION/0308_HYDRA_04_ae.bin.ZL_"
-      }
-    },
-    {
-      "id": "decompiled/america/raw/ACTION/ACTDATA/0000_AMERICA_AttachEffect.bin",
-      "name": "0000_AMERICA_AttachEffect",
-      "path": "ACTION/ACTDATA/0000_AMERICA_AttachEffect.bin",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "raw",
-        "size": 7184,
-        "sha256": "4e4441303fafb7f74b3648361c56604ba68148521a73fbb754c0ac51feea2018",
-        "original": "decompiled/america/raw/ACTION/ACTDATA/0000_AMERICA_AttachEffect.bin"
-      }
-    },
-    {
-      "id": "decompiled/america/unpacked/Effect/unpacked/000_america.pefc",
-      "name": "000_america",
-      "path": "Effect/000_america.pefc",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "pefc",
-        "size": 8455312,
-        "sha256": "fbdde281ce23681d126d0292bef75605aa3993ddf06c0af855d2ff295893d917",
-        "original": "decompiled/america/unpacked/Effect/unpacked/000_america.pefc"
-      },
-      "geometry": "assets/vfx/geometry/000_america.glb"
-    },
-    {
-      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0000.g1em",
-      "name": "000_america__0000",
-      "path": "Effect/000_america.pefc",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "g1em",
-        "size": 435668,
-        "sha256": "9c3601f46bec51947120217668d45717fb78e87ba83f9964dd682ca425e7b975",
-        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0000.g1em"
-      },
-      "geometry": "assets/vfx/geometry/000_america.glb"
-    },
-    {
-      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_00.g1fx",
-      "name": "000_america__0002_00",
-      "path": "Effect/000_america.pefc",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "g1fx",
-        "size": 50112,
-        "sha256": "7b22806f63ea3f16436b6904c93d733794114cb041c8bb6ef713b8322e0486f2",
-        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_00.g1fx"
-      },
-      "geometry": "assets/vfx/geometry/000_america.glb"
-    },
-    {
-      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_01.g1fx",
-      "name": "000_america__0002_01",
-      "path": "Effect/000_america.pefc",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "g1fx",
-        "size": 14240,
-        "sha256": "f36582ff9451611f6cebd3a6e77f516967d8c798f6d6d9bbfc98814feb008aeb",
-        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_01.g1fx"
-      },
-      "geometry": "assets/vfx/geometry/000_america.glb"
-    },
-    {
-      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_02.g1fx",
-      "name": "000_america__0002_02",
-      "path": "Effect/000_america.pefc",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "g1fx",
-        "size": 14224,
-        "sha256": "8394a3d77175d0c950bed4a07754d2e7d7dd495c675fceeab1e1bde3a246fc24",
-        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_02.g1fx"
-      },
-      "geometry": "assets/vfx/geometry/000_america.glb"
-    },
-    {
-      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_03.g1fx",
-      "name": "000_america__0002_03",
-      "path": "Effect/000_america.pefc",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "g1fx",
-        "size": 16064,
-        "sha256": "933e900385549391bb9229c4010ddf9dd3f5ce735cc4249780b80bede8624424",
-        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_03.g1fx"
-      },
-      "geometry": "assets/vfx/geometry/000_america.glb"
-    },
-    {
-      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_04.g1fx",
-      "name": "000_america__0002_04",
-      "path": "Effect/000_america.pefc",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "g1fx",
-        "size": 26480,
-        "sha256": "460217d1ad98715aab4d316bdb2be7efe23032f6ad0a28103250d28afa1f9411",
-        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_04.g1fx"
-      },
-      "geometry": "assets/vfx/geometry/000_america.glb"
-    },
-    {
-      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_05.g1fx",
-      "name": "000_america__0002_05",
-      "path": "Effect/000_america.pefc",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "g1fx",
-        "size": 9664,
-        "sha256": "09b03fe864912483db8b95a6b190af11bc5467b528d82cc7af897d882d30e275",
-        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_05.g1fx"
-      },
-      "geometry": "assets/vfx/geometry/000_america.glb"
-    },
-    {
-      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_06.g1fx",
-      "name": "000_america__0002_06",
-      "path": "Effect/000_america.pefc",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "g1fx",
-        "size": 9664,
-        "sha256": "67e3b5395a33db683c0c6f8cd718bb3b02f90907428cf4ddda2150a21f4b4e73",
-        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_06.g1fx"
-      },
-      "geometry": "assets/vfx/geometry/000_america.glb"
-    },
-    {
-      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_07.g1fx",
-      "name": "000_america__0002_07",
-      "path": "Effect/000_america.pefc",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "g1fx",
-        "size": 18496,
-        "sha256": "ec10cc7c52460d2c311c6a5ad43dc93bae4c155c4f0ba0cb0b79d21d37d9c88b",
-        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_07.g1fx"
-      },
-      "geometry": "assets/vfx/geometry/000_america.glb"
-    },
-    {
-      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_08.g1fx",
-      "name": "000_america__0002_08",
-      "path": "Effect/000_america.pefc",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "g1fx",
-        "size": 18480,
-        "sha256": "a17b3b699d83ab7bef5ebcf4d858bf9e6965f241ff863d73561fd24d481fa390",
-        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_08.g1fx"
-      },
-      "geometry": "assets/vfx/geometry/000_america.glb"
-    },
-    {
-      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_09.g1fx",
-      "name": "000_america__0002_09",
-      "path": "Effect/000_america.pefc",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "g1fx",
-        "size": 23744,
-        "sha256": "2f0d6a9fec8abc9a019bde34e2818ef99c4f6b9ce4a58839d166dd778a1c88fc",
-        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_09.g1fx"
-      },
-      "geometry": "assets/vfx/geometry/000_america.glb"
-    },
-    {
-      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_10.g1fx",
-      "name": "000_america__0002_10",
-      "path": "Effect/000_america.pefc",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "g1fx",
-        "size": 23728,
-        "sha256": "d35f74fefe4c203ef99a4b031210a4b7ead8211ccbc47a295b585ecc8f428c04",
-        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_10.g1fx"
-      },
-      "geometry": "assets/vfx/geometry/000_america.glb"
-    },
-    {
-      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_11.g1fx",
-      "name": "000_america__0002_11",
-      "path": "Effect/000_america.pefc",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "g1fx",
-        "size": 7552,
-        "sha256": "e7fbdfe8c3ec7ae25131c0de5214705102ab35d36a3073e322ff02cff45bc39c",
-        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_11.g1fx"
-      },
-      "geometry": "assets/vfx/geometry/000_america.glb"
-    },
-    {
-      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_12.g1fx",
-      "name": "000_america__0002_12",
-      "path": "Effect/000_america.pefc",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "g1fx",
-        "size": 7552,
-        "sha256": "4f599f12995265642648908cb868ae427177df473c1835f509284e9462a6ba23",
-        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_12.g1fx"
-      },
-      "geometry": "assets/vfx/geometry/000_america.glb"
-    },
-    {
-      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_13.g1fx",
-      "name": "000_america__0002_13",
-      "path": "Effect/000_america.pefc",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "g1fx",
-        "size": 43088,
-        "sha256": "0d66e193d1d645f7fa8bb4aec1149445eddffb9ad7fa6dba7cea53645cf52b52",
-        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_13.g1fx"
-      },
-      "geometry": "assets/vfx/geometry/000_america.glb"
-    },
-    {
-      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_14.g1fx",
-      "name": "000_america__0002_14",
-      "path": "Effect/000_america.pefc",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "g1fx",
-        "size": 29584,
-        "sha256": "92aaad9b73c5a61e477006f8d7b958d0baa3b45c791dde3bc11ac3b03ed949a8",
-        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_14.g1fx"
-      },
-      "geometry": "assets/vfx/geometry/000_america.glb"
-    },
-    {
-      "id": "decompiled/america/raw/Effect/ACTION/0000_AMERICA_ae.bin.ZL_",
-      "name": "0000_AMERICA_ae.bin",
-      "path": "Effect/ACTION/0000_AMERICA_ae.bin.ZL_",
-      "category": "gust",
-      "character": "america",
-      "textures": [],
-      "status": "metadata-only",
-      "unsupported": [
-        "Gust particle decoder unavailable"
-      ],
-      "definition": {
-        "format": "raw",
-        "size": 297,
-        "sha256": "82eef20ad61aae93757a001f9eaccc6f67db44a34c36aee4a663fb5ae61724b6",
-        "original": "decompiled/america/raw/Effect/ACTION/0000_AMERICA_ae.bin.ZL_"
       }
     },
     {
@@ -23171,6 +22776,690 @@
         "size": 48,
         "sha256": "4b32cc909b4f5659efbb560dc909a07a7b1db302770919af65410f753eb13c1a",
         "original": "decompiled/dlc43/raw/Effect/ACTION/0443_DLC_43_ae.bin.ZL_"
+      }
+    },
+    {
+      "id": "decompiled/thor/raw/ACTION/ACTDATA/0011_THOR_AttachEffect.bin",
+      "name": "0011_THOR_AttachEffect",
+      "path": "ACTION/ACTDATA/0011_THOR_AttachEffect.bin",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 5728,
+        "sha256": "7ca6ae8ebeb599174913ceab4fb0c1bcb069a4e9110c97f7bdb8b0eea43e8d91",
+        "original": "decompiled/thor/raw/ACTION/ACTDATA/0011_THOR_AttachEffect.bin"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor.pefc",
+      "name": "011_thor",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "pefc",
+        "size": 8752448,
+        "sha256": "b8f0b13e94d2f622ab73f68d877fe2793a1b22e38d978a91ce3b8d33c0c3c7a4",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor.pefc"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0000.g1em",
+      "name": "011_thor__0000",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1em",
+        "size": 800500,
+        "sha256": "2d4613f660eddd28100dfdea2868ad4bebf4ea11cfbe532b174222edf54c7e84",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0000.g1em"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_00.g1fx",
+      "name": "011_thor__0002_00",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 6288,
+        "sha256": "f73e0165bce4ccea38e32fb490ba91327464ba520f58749f0032b111b4b2a13c",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_00.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_01.g1fx",
+      "name": "011_thor__0002_01",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 13696,
+        "sha256": "90ed7c5018edcc1dd60fb4e1dc96b1d81e7663b9c527743a166c8a11aba0b5c0",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_01.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_02.g1fx",
+      "name": "011_thor__0002_02",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 24240,
+        "sha256": "aa596d26d8c0bae28e733a10e883765e837a4b4def6c88e5707c8493a9088806",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_02.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_03.g1fx",
+      "name": "011_thor__0002_03",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 23984,
+        "sha256": "1f93ab0de844abdc8acc33f9d77b593843f8fc857bc4c6281370e8325cbfe4e6",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_03.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_04.g1fx",
+      "name": "011_thor__0002_04",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 22208,
+        "sha256": "6418a77d51e26ff282234e796c0039316569aaa8c3891f8c35db434e335bd093",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_04.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_05.g1fx",
+      "name": "011_thor__0002_05",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 6752,
+        "sha256": "af1a10dc314d69a584e12744611fd7657c8aae561cef9286bd77b8868e20e2d2",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_05.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_06.g1fx",
+      "name": "011_thor__0002_06",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 26144,
+        "sha256": "21b6c7a259ad82933f12b165bca0866075be8c22beeef3740b35d4f654301262",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_06.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_07.g1fx",
+      "name": "011_thor__0002_07",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 53584,
+        "sha256": "1080be6ec561be6c6d2957337d1660acfb3732d5532c865feed7971a92aa2238",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_07.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_08.g1fx",
+      "name": "011_thor__0002_08",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 85424,
+        "sha256": "d2442f9478941136fa8675ed4356faa1e22eb149fa1f532a6888b059ff5ff7e4",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_08.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_09.g1fx",
+      "name": "011_thor__0002_09",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 19200,
+        "sha256": "ef51770fd9ba304e8b15d2e5252ab7aef19deaadd0387d44aef08cd6bc17bafd",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_09.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_10.g1fx",
+      "name": "011_thor__0002_10",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 65600,
+        "sha256": "73f4d15cf9421cd4cbe5a040830a5e00b14e9066403e7b8ecbce6baa7e729ffe",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_10.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_11.g1fx",
+      "name": "011_thor__0002_11",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 124948,
+        "sha256": "a88205e33469c86ab73ce97028cc5756f3b5a82b4af0abae662de76b13fbe445",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_11.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_12.g1fx",
+      "name": "011_thor__0002_12",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 61008,
+        "sha256": "4a08087729efe6df1e9d2982f43494de8bd310547cf938a353254ea0118768f2",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_12.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_13.g1fx",
+      "name": "011_thor__0002_13",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 83744,
+        "sha256": "9c959991927af97aed093f0c3103bde2c70d8c0143f82a139b54e2ed3a8054ca",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_13.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_14.g1fx",
+      "name": "011_thor__0002_14",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 53844,
+        "sha256": "d52919bb569edbc13ca6f5961e5f6c906c9a3d530ef3815aba5c53ba71449ca3",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_14.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_15.g1fx",
+      "name": "011_thor__0002_15",
+      "path": "Effect/011_thor.pefc",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 24896,
+        "sha256": "8c9dcb697fccabf8529c0cb68099748a1c92ce82aedf41ad51d41a6d6ed6b164",
+        "original": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_15.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/thor/raw/Effect/ACTION/0011_THOR_ae.bin.ZL_",
+      "name": "0011_THOR_ae.bin",
+      "path": "Effect/ACTION/0011_THOR_ae.bin.ZL_",
+      "category": "gust",
+      "character": "thor",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 265,
+        "sha256": "aeb4949f9d7cd7f555d88e57b651146802952e3fe6cf6b4cf2417f9df28a6031",
+        "original": "decompiled/thor/raw/Effect/ACTION/0011_THOR_ae.bin.ZL_"
+      }
+    },
+    {
+      "id": "decompiled/america/raw/ACTION/ACTDATA/0000_AMERICA_AttachEffect.bin",
+      "name": "0000_AMERICA_AttachEffect",
+      "path": "ACTION/ACTDATA/0000_AMERICA_AttachEffect.bin",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 7184,
+        "sha256": "4e4441303fafb7f74b3648361c56604ba68148521a73fbb754c0ac51feea2018",
+        "original": "decompiled/america/raw/ACTION/ACTDATA/0000_AMERICA_AttachEffect.bin"
+      }
+    },
+    {
+      "id": "decompiled/america/unpacked/Effect/unpacked/000_america.pefc",
+      "name": "000_america",
+      "path": "Effect/000_america.pefc",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "pefc",
+        "size": 8455312,
+        "sha256": "fbdde281ce23681d126d0292bef75605aa3993ddf06c0af855d2ff295893d917",
+        "original": "decompiled/america/unpacked/Effect/unpacked/000_america.pefc"
+      }
+    },
+    {
+      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0000.g1em",
+      "name": "000_america__0000",
+      "path": "Effect/000_america.pefc",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1em",
+        "size": 435668,
+        "sha256": "9c3601f46bec51947120217668d45717fb78e87ba83f9964dd682ca425e7b975",
+        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0000.g1em"
+      }
+    },
+    {
+      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_00.g1fx",
+      "name": "000_america__0002_00",
+      "path": "Effect/000_america.pefc",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 50112,
+        "sha256": "7b22806f63ea3f16436b6904c93d733794114cb041c8bb6ef713b8322e0486f2",
+        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_00.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_01.g1fx",
+      "name": "000_america__0002_01",
+      "path": "Effect/000_america.pefc",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 14240,
+        "sha256": "f36582ff9451611f6cebd3a6e77f516967d8c798f6d6d9bbfc98814feb008aeb",
+        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_01.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_02.g1fx",
+      "name": "000_america__0002_02",
+      "path": "Effect/000_america.pefc",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 14224,
+        "sha256": "8394a3d77175d0c950bed4a07754d2e7d7dd495c675fceeab1e1bde3a246fc24",
+        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_02.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_03.g1fx",
+      "name": "000_america__0002_03",
+      "path": "Effect/000_america.pefc",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 16064,
+        "sha256": "933e900385549391bb9229c4010ddf9dd3f5ce735cc4249780b80bede8624424",
+        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_03.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_04.g1fx",
+      "name": "000_america__0002_04",
+      "path": "Effect/000_america.pefc",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 26480,
+        "sha256": "460217d1ad98715aab4d316bdb2be7efe23032f6ad0a28103250d28afa1f9411",
+        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_04.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_05.g1fx",
+      "name": "000_america__0002_05",
+      "path": "Effect/000_america.pefc",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 9664,
+        "sha256": "09b03fe864912483db8b95a6b190af11bc5467b528d82cc7af897d882d30e275",
+        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_05.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_06.g1fx",
+      "name": "000_america__0002_06",
+      "path": "Effect/000_america.pefc",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 9664,
+        "sha256": "67e3b5395a33db683c0c6f8cd718bb3b02f90907428cf4ddda2150a21f4b4e73",
+        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_06.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_07.g1fx",
+      "name": "000_america__0002_07",
+      "path": "Effect/000_america.pefc",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 18496,
+        "sha256": "ec10cc7c52460d2c311c6a5ad43dc93bae4c155c4f0ba0cb0b79d21d37d9c88b",
+        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_07.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_08.g1fx",
+      "name": "000_america__0002_08",
+      "path": "Effect/000_america.pefc",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 18480,
+        "sha256": "a17b3b699d83ab7bef5ebcf4d858bf9e6965f241ff863d73561fd24d481fa390",
+        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_08.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_09.g1fx",
+      "name": "000_america__0002_09",
+      "path": "Effect/000_america.pefc",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 23744,
+        "sha256": "2f0d6a9fec8abc9a019bde34e2818ef99c4f6b9ce4a58839d166dd778a1c88fc",
+        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_09.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_10.g1fx",
+      "name": "000_america__0002_10",
+      "path": "Effect/000_america.pefc",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 23728,
+        "sha256": "d35f74fefe4c203ef99a4b031210a4b7ead8211ccbc47a295b585ecc8f428c04",
+        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_10.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_11.g1fx",
+      "name": "000_america__0002_11",
+      "path": "Effect/000_america.pefc",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 7552,
+        "sha256": "e7fbdfe8c3ec7ae25131c0de5214705102ab35d36a3073e322ff02cff45bc39c",
+        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_11.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_12.g1fx",
+      "name": "000_america__0002_12",
+      "path": "Effect/000_america.pefc",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 7552,
+        "sha256": "4f599f12995265642648908cb868ae427177df473c1835f509284e9462a6ba23",
+        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_12.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_13.g1fx",
+      "name": "000_america__0002_13",
+      "path": "Effect/000_america.pefc",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "g1fx",
+        "size": 43088,
+        "sha256": "0d66e193d1d645f7fa8bb4aec1149445eddffb9ad7fa6dba7cea53645cf52b52",
+        "original": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_13.g1fx"
+      }
+    },
+    {
+      "id": "decompiled/america/raw/Effect/ACTION/0000_AMERICA_ae.bin.ZL_",
+      "name": "0000_AMERICA_ae.bin",
+      "path": "Effect/ACTION/0000_AMERICA_ae.bin.ZL_",
+      "category": "gust",
+      "character": "america",
+      "textures": [],
+      "status": "metadata-only",
+      "unsupported": [
+        "Gust particle decoder unavailable"
+      ],
+      "definition": {
+        "format": "raw",
+        "size": 297,
+        "sha256": "82eef20ad61aae93757a001f9eaccc6f67db44a34c36aee4a663fb5ae61724b6",
+        "original": "decompiled/america/raw/Effect/ACTION/0000_AMERICA_ae.bin.ZL_"
       }
     }
   ]
