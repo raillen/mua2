@@ -603,6 +603,244 @@
         "maw"
       ],
       "clipCount": 56
+    },
+    "kree": {
+      "representativeModel": "kree",
+      "modelIds": [
+        "kree"
+      ],
+      "clipCount": 27
+    },
+    "outrider": {
+      "representativeModel": "outrider",
+      "modelIds": [
+        "outrider"
+      ],
+      "clipCount": 34
+    },
+    "prisoner": {
+      "representativeModel": "prisoner",
+      "modelIds": [
+        "prisoner"
+      ],
+      "clipCount": 66
+    },
+    "sentry": {
+      "representativeModel": "sentry",
+      "modelIds": [
+        "sentry"
+      ],
+      "clipCount": 5
+    },
+    "proto": {
+      "representativeModel": "proto",
+      "modelIds": [
+        "proto"
+      ],
+      "clipCount": 5
+    },
+    "hand": {
+      "representativeModel": "hand",
+      "modelIds": [
+        "hand"
+      ],
+      "clipCount": 126
+    },
+    "sentinel": {
+      "representativeModel": "sentinel",
+      "modelIds": [
+        "sentinel"
+      ],
+      "clipCount": 74
+    },
+    "primitive": {
+      "representativeModel": "primitive",
+      "modelIds": [
+        "primitive"
+      ],
+      "clipCount": 69
+    },
+    "hydra": {
+      "representativeModel": "hydra",
+      "modelIds": [
+        "hydra"
+      ],
+      "clipCount": 51
+    },
+    "milaje": {
+      "representativeModel": "milaje",
+      "modelIds": [
+        "milaje"
+      ],
+      "clipCount": 48
+    },
+    "aim": {
+      "representativeModel": "aim",
+      "modelIds": [
+        "aim"
+      ],
+      "clipCount": 51
+    },
+    "demon": {
+      "representativeModel": "demon",
+      "modelIds": [
+        "demon"
+      ],
+      "clipCount": 51
+    },
+    "mindless": {
+      "representativeModel": "mindless",
+      "modelIds": [
+        "mindless"
+      ],
+      "clipCount": 37
+    },
+    "viking": {
+      "representativeModel": "viking",
+      "modelIds": [
+        "viking"
+      ],
+      "clipCount": 33
+    },
+    "asgardian": {
+      "representativeModel": "asgardian",
+      "modelIds": [
+        "asgardian"
+      ],
+      "clipCount": 49
+    },
+    "nova_corps": {
+      "representativeModel": "nova_corps",
+      "modelIds": [
+        "nova_corps"
+      ],
+      "clipCount": 5
+    },
+    "act_other": {
+      "representativeModel": "act_other",
+      "modelIds": [
+        "act_other"
+      ],
+      "clipCount": 60
+    },
+    "ld_other01": {
+      "representativeModel": "ld_other01",
+      "modelIds": [
+        "ld_other01"
+      ],
+      "clipCount": 1
+    },
+    "act_other01": {
+      "representativeModel": "act_other01",
+      "modelIds": [
+        "act_other01"
+      ],
+      "clipCount": 7
+    },
+    "act_other02": {
+      "representativeModel": "act_other02",
+      "modelIds": [
+        "act_other02"
+      ],
+      "clipCount": 1
+    },
+    "act_other03": {
+      "representativeModel": "act_other03",
+      "modelIds": [
+        "act_other03"
+      ],
+      "clipCount": 1
+    },
+    "act_other04": {
+      "representativeModel": "act_other04",
+      "modelIds": [
+        "act_other04"
+      ],
+      "clipCount": 1
+    },
+    "act_other05": {
+      "representativeModel": "act_other05",
+      "modelIds": [
+        "act_other05"
+      ],
+      "clipCount": 1
+    },
+    "act_other06": {
+      "representativeModel": "act_other06",
+      "modelIds": [
+        "act_other06"
+      ],
+      "clipCount": 16
+    },
+    "act_other09": {
+      "representativeModel": "act_other09",
+      "modelIds": [
+        "act_other09"
+      ],
+      "clipCount": 1
+    },
+    "act_other10": {
+      "representativeModel": "act_other10",
+      "modelIds": [
+        "act_other10"
+      ],
+      "clipCount": 1
+    },
+    "act_other11": {
+      "representativeModel": "act_other11",
+      "modelIds": [
+        "act_other11"
+      ],
+      "clipCount": 1
+    },
+    "act_other12": {
+      "representativeModel": "act_other12",
+      "modelIds": [
+        "act_other12"
+      ],
+      "clipCount": 1
+    },
+    "act_other13": {
+      "representativeModel": "act_other13",
+      "modelIds": [
+        "act_other13"
+      ],
+      "clipCount": 1
+    },
+    "act_other15": {
+      "representativeModel": "act_other15",
+      "modelIds": [
+        "act_other15"
+      ],
+      "clipCount": 1
+    },
+    "act_other20": {
+      "representativeModel": "act_other20",
+      "modelIds": [
+        "act_other20"
+      ],
+      "clipCount": 1
+    },
+    "act_other30": {
+      "representativeModel": "act_other30",
+      "modelIds": [
+        "act_other30"
+      ],
+      "clipCount": 1
+    },
+    "ld_other02": {
+      "representativeModel": "ld_other02",
+      "modelIds": [
+        "ld_other02"
+      ],
+      "clipCount": 1
+    },
+    "ld_other03": {
+      "representativeModel": "ld_other03",
+      "modelIds": [
+        "ld_other03"
+      ],
+      "clipCount": 1
     }
   },
   "actors": {},

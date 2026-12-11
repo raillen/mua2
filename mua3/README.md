@@ -50,7 +50,7 @@ não foram alterados.
 - [x] Categorias semânticas das 66 animações (idle, corrida, salto, ataque...).
 - [x] Pipeline generalizado por personagem; Wolverine construído de ponta a ponta.
 - [x] Pacotes PEFC divididos em membros (G1EM/G1T) e sub-efeitos G1FX catalogados.
-- [x] Pipeline generalizado por personagem (`--id`/`--name`, catálogos mesclados): os 40 personagens jogáveis do ROM base construídos e catalogados, mais 36 variantes COS02 e 41 bosses/NPCs nomeados (Ant-Man, Cyclops, Juggernaut, Hela, MODOK, Fury, Odin, Rocket, Ronan, Ultron, Dormammu, Surtur etc.) — 117 modelos no total (ver `tools/build_variants.py`). War Machine é stub no ROM base e ficou de fora.
+- [x] Pipeline generalizado por personagem (`--id`/`--name`, catálogos mesclados): os 40 personagens jogáveis do ROM base construídos e catalogados, mais 36 variantes COS02, 41 bosses/NPCs nomeados (Ant-Man, Cyclops, Juggernaut, Hela, MODOK, Fury, Odin, Rocket, Ronan, Ultron, Dormammu, Surtur etc.), 16 tipos de inimigo (0300–0315, animações mescladas das variantes) e os NPCs genéricos reais das séries ACT_OTHER/LD_OTHER — 151 modelos no total (ver `tools/build_variants.py`). Stubs de 497–518 bytes (War Machine, DLC 0400–0449, Blank1/2, LD_OTHER_04–49, ACT_OTHER restantes) são placeholders do ROM base e ficaram de fora.
 
 Resultado do teste:
 
@@ -66,10 +66,16 @@ Resultado do teste:
   (disco de 10 cm + 4 texturas compartilhadas); os trajes reais provavelmente
   vêm de DLC/update.
 - Roster completo do ROM base: 40 personagens jogáveis + 41 bosses/NPCs
-  nomeados (117 modelos com variantes), 4.371 animações (467.515 tracks
-  vinculadas) e 1.203 efeitos catalogados no total. 61 clips de referência
-  (bind) marcados automaticamente em todos os personagens
-  (`tools/tag_reference_clips.py`).
+  nomeados + 16 tipos de inimigo + 18 NPCs genéricos ACT/LD (151 modelos com
+  variantes), 5.200 animações (546.454 tracks vinculadas, zero falhas de
+  decode e zero texturas faltando em todo o roster) e 1.405 efeitos
+  catalogados no total. 62 clips de referência (bind) marcados
+  automaticamente em todos os personagens
+  (`tools/tag_reference_clips.py`). Texturas G1T v1600 com frames animados
+  empilhados (razão 5 no Sandman/Ultimo, 4 no Panther) exportam o primeiro
+  frame; varredura dos 732 G1T de modelo do RomFS não encontrou outros
+  descartes. Props LD com JOINTS de influência única e sem WEIGHTS no arquivo
+  são exportados como skin rígida (1 osso/vértice), com aviso no relatório.
 - PEFC dividido em G1EM + G1T + sub-efeitos G1FX por personagem; a
   reprodução de partículas continua pendente.
 
@@ -174,7 +180,7 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
 - Os tipos de textura do G1MM seguem o importador do Blender: `0` especular, `1` difusa, `2` máscara R=especular/B=metal, `3` normal, `5` oclusão (canal R), `19` emissiva e `61` máscara alpha. O tipo `2` **não** é emissivo; tratá-lo como emissivo tingia o traje inteiro de azul/rosa por causa do bloom. Especular e metal ainda não são usados no GLB (o motivo é o `metallicRoughness` do glTF exigir repack de canais).
 - Não há decoder público completo de partículas G1FX no conjunto de ferramentas analisado. Os pacotes PEFC são divididos em membros e sub-efeitos G1FX catalogados (metadados), mas as partículas ainda não são reproduzidas pelo viewer.
 - Vision (3 clips), Valkyrie, Bolt e Medusa (1 clip cada) têm containers de movimento mínimos no ROM base (contra ~1,4–2 MB dos outros); os conjuntos completos provavelmente estão no update/DLC.
-- Texturas G1T v1600 (Panther) empilham 4 frames: o pipeline exporta só o primeiro frame, que é o atlas base correto.
+- Texturas G1T v1600 com frames animados empilhados (Panther: 4; Sandman/Ultimo: 5): o pipeline exporta só o primeiro frame, que é o atlas base correto (validado visualmente; ver `tools/QUARANTINE.md`).
 - Ossos de arma/esqueleto externo (ex.: Mjolnir do Thor) não estão no esqueleto principal exportado; suas tracks ficam fora da reprodução.
 - Arquivos ACTDATA: header de 16 bytes (contagem u32 + zeros) seguido de `count` registros de tamanho fixo por tipo — `AttachEffect` 112 B (Spider-Man: 47), `bullet` 368 B (82), `link` 144 B (110), `collision` 32 B (30), `trs` 96 B (13), `bullet_control` 256 B (43) — mas a semântica dos campos não foi confirmada (nenhum campo u16 tem 100% dos valores dentro dos IDs do esqueleto entre Spider-Man/Wolverine/Thor). Permanecem brutos no inventário, sem vínculo inventado no `action_map`.
 - Efeitos G1FX (`XF1G5200`): após magic/versão/tamanho há um campo `8` (seções?) e um bloco tipo matriz-identidade a partir do byte 24, sem magics internos nos primeiros 2 KB. Sem parser de referência no material auditado; reprodução de partículas continua pendente.

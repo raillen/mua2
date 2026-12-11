@@ -474,5 +474,9 @@
   "0229_INF_THANE_mot__0950": {
     "category": "referencia",
     "label": "Pose de referência (bind)"
+  },
+  "0600_ACT_OTHER_00_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
   }
 }

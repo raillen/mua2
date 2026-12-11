@@ -34,6 +34,8 @@ reais. Se o vendor for reclonado, reaplicar:
 1. `to_dds`: o campo `dxgiFormat` é gravado como inteiro (`int/getattr` com
    fallback), inclusive no ramo sRGB — o upstream mistura enum e sentinela
    `-2` e quebrava com `AttributeError`/`struct.error`.
-2. `g1t_to_dds`: texturas G1T v1600 empilham 4 frames (razão
-   `texture_size / expected == 4`); exportar só o primeiro frame em vez de
-   descartar a textura como cubemap inválido.
+2. `g1t_to_dds`: texturas G1T v1600 empilham frames animados da mesma
+   textura (razões exatas 4 no Panther e 5 no Sandman/Ultimo; varredura dos
+   732 G1T de modelo do RomFS: razões só 1/4/5, nenhum outro problema);
+   exportar só o primeiro frame (atlas base, validado visualmente) em vez
+   de descartar a textura como cubemap inválido. Razão 6 continua cubemap.

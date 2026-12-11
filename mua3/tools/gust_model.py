@@ -1512,9 +1512,26 @@ def _export_g1m_data(
                 joints = semantic_values.get(("JOINTS", 0))
                 weights = semantic_values.get(("WEIGHTS", 0))
                 if joints is not None or weights is not None:
-                    if joints is None or weights is None:
+                    if joints is None:
                         raise G1MFormatError(
                             "JOINTS_0 e WEIGHTS_0 devem existir em pares"
+                        )
+                    if weights is None:
+                        # Props Gust (ex.: torres LD_OTHER) gravam JOINTS de
+                        # influência única por vértice (slots 1.. zerados) e
+                        # nenhum WEIGHTS: skin rígida no 1º slot, sem inventar
+                        # distribuição. Qualquer 2ª influência volta ao erro.
+                        rigid = np.zeros_like(joints)
+                        rigid[:, 0] = joints[:, 0]
+                        if not np.array_equal(rigid, joints):
+                            raise G1MFormatError(
+                                "JOINTS_0 e WEIGHTS_0 devem existir em pares"
+                            )
+                        weights = np.zeros(joints.shape, dtype=np.float32)
+                        weights[:, 0] = 1.0
+                        context.warn(
+                            f"Submesh {submesh_index}: JOINTS sem WEIGHTS no "
+                            "arquivo-fonte; exportado como skin rígida (1 osso/vértice)"
                         )
                     if skeleton_export is None:
                         context.warn(

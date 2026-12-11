@@ -1571,22 +1571,6 @@
       "thumb": "assets/models/thumbs/mysterio.png"
     },
     {
-      "id": "sandman",
-      "name": "Sandman",
-      "costume": "Base",
-      "file": "assets/models/sandman.glb?v=27e5a680",
-      "source": "ACTION/MODEL/0206_SANDMAN_mdl.bin.ZL_",
-      "geometry_sources": [
-        "ACTION/MODEL/0206_SANDMAN_mdl.bin.ZL_"
-      ],
-      "textures": 6,
-      "verts": 14797,
-      "tris": 27782,
-      "bones": 218,
-      "accent": "#8b95a1",
-      "thumb": "assets/models/thumbs/sandman.png"
-    },
-    {
       "id": "ultron",
       "name": "Ultron",
       "costume": "Base",
@@ -1601,22 +1585,6 @@
       "bones": 106,
       "accent": "#8b95a1",
       "thumb": "assets/models/thumbs/ultron.png"
-    },
-    {
-      "id": "ultimo",
-      "name": "Ultimo",
-      "costume": "Base",
-      "file": "assets/models/ultimo.glb?v=9cd28650",
-      "source": "ACTION/MODEL/0208_ULTIMO_mdl.bin.ZL_",
-      "geometry_sources": [
-        "ACTION/MODEL/0208_ULTIMO_mdl.bin.ZL_"
-      ],
-      "textures": 15,
-      "verts": 61555,
-      "tris": 67358,
-      "bones": 215,
-      "accent": "#8b95a1",
-      "thumb": "assets/models/thumbs/ultimo.png"
     },
     {
       "id": "kingpin",
@@ -1873,6 +1841,582 @@
       "bones": 215,
       "accent": "#8b95a1",
       "thumb": "assets/models/thumbs/maw.png"
+    },
+    {
+      "id": "kree",
+      "name": "Kree Soldier",
+      "costume": "Base",
+      "file": "assets/models/kree.glb?v=761101d3",
+      "source": "ACTION/MODEL/0300_KREE_00_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0300_KREE_00_mdl.bin.ZL_"
+      ],
+      "textures": 22,
+      "verts": 26816,
+      "tris": 35050,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/kree.png"
+    },
+    {
+      "id": "outrider",
+      "name": "Outrider",
+      "costume": "Base",
+      "file": "assets/models/outrider.glb?v=0dc93e4e",
+      "source": "ACTION/MODEL/0301_OUTRIDER_04_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0301_OUTRIDER_04_mdl.bin.ZL_"
+      ],
+      "textures": 17,
+      "verts": 25998,
+      "tris": 37498,
+      "bones": 159,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/outrider.png"
+    },
+    {
+      "id": "prisoner",
+      "name": "Prisoner",
+      "costume": "Base",
+      "file": "assets/models/prisoner.glb?v=058c41ec",
+      "source": "ACTION/MODEL/0302_PRISONER_02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0302_PRISONER_02_mdl.bin.ZL_"
+      ],
+      "textures": 26,
+      "verts": 22981,
+      "tris": 36821,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/prisoner.png"
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "costume": "Base",
+      "file": "assets/models/sentry.glb?v=7ab0797f",
+      "source": "ACTION/MODEL/0303_SENTRY_00_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0303_SENTRY_00_mdl.bin.ZL_"
+      ],
+      "textures": 12,
+      "verts": 78753,
+      "tris": 64156,
+      "bones": 106,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/sentry.png"
+    },
+    {
+      "id": "proto",
+      "name": "Proto",
+      "costume": "Base",
+      "file": "assets/models/proto.glb?v=6d4536b5",
+      "source": "ACTION/MODEL/0304_PROTO_00_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0304_PROTO_00_mdl.bin.ZL_"
+      ],
+      "textures": 11,
+      "verts": 54146,
+      "tris": 46518,
+      "bones": 106,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/proto.png"
+    },
+    {
+      "id": "hand",
+      "name": "Hand Ninja",
+      "costume": "Base",
+      "file": "assets/models/hand.glb?v=e4dd8faf",
+      "source": "ACTION/MODEL/0305_HAND_03_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0305_HAND_03_mdl.bin.ZL_"
+      ],
+      "textures": 34,
+      "verts": 42363,
+      "tris": 61503,
+      "bones": 216,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/hand.png"
+    },
+    {
+      "id": "sentinel",
+      "name": "Sentinel",
+      "costume": "Base",
+      "file": "assets/models/sentinel.glb?v=9233beeb",
+      "source": "ACTION/MODEL/0306_SENTINEL_00_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0306_SENTINEL_00_mdl.bin.ZL_"
+      ],
+      "textures": 18,
+      "verts": 55857,
+      "tris": 66186,
+      "bones": 216,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/sentinel.png"
+    },
+    {
+      "id": "primitive",
+      "name": "Primitive",
+      "costume": "Base",
+      "file": "assets/models/primitive.glb?v=be881f75",
+      "source": "ACTION/MODEL/0307_PRIMITIVE_04_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0307_PRIMITIVE_04_mdl.bin.ZL_"
+      ],
+      "textures": 28,
+      "verts": 25742,
+      "tris": 39246,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/primitive.png"
+    },
+    {
+      "id": "hydra",
+      "name": "Hydra Soldier",
+      "costume": "Base",
+      "file": "assets/models/hydra.glb?v=bed2e537",
+      "source": "ACTION/MODEL/0308_HYDRA_00_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0308_HYDRA_00_mdl.bin.ZL_"
+      ],
+      "textures": 23,
+      "verts": 29256,
+      "tris": 39218,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/hydra.png"
+    },
+    {
+      "id": "milaje",
+      "name": "Dora Milaje",
+      "costume": "Base",
+      "file": "assets/models/milaje.glb?v=78428189",
+      "source": "ACTION/MODEL/0309_MILAJE_00_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0309_MILAJE_00_mdl.bin.ZL_"
+      ],
+      "textures": 25,
+      "verts": 25505,
+      "tris": 39804,
+      "bones": 217,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/milaje.png"
+    },
+    {
+      "id": "aim",
+      "name": "A.I.M. Soldier",
+      "costume": "Base",
+      "file": "assets/models/aim.glb?v=86f7dc1c",
+      "source": "ACTION/MODEL/0310_AIM_04_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0310_AIM_04_mdl.bin.ZL_"
+      ],
+      "textures": 18,
+      "verts": 3276,
+      "tris": 2634,
+      "bones": 106,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/aim.png"
+    },
+    {
+      "id": "demon",
+      "name": "Demon",
+      "costume": "Base",
+      "file": "assets/models/demon.glb?v=4e6b5108",
+      "source": "ACTION/MODEL/0311_DEMON_00_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0311_DEMON_00_mdl.bin.ZL_"
+      ],
+      "textures": 33,
+      "verts": 27099,
+      "tris": 47354,
+      "bones": 214,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/demon.png"
+    },
+    {
+      "id": "mindless",
+      "name": "Mindless One",
+      "costume": "Base",
+      "file": "assets/models/mindless.glb?v=b125c5d9",
+      "source": "ACTION/MODEL/0312_MINDLESS_01_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0312_MINDLESS_01_mdl.bin.ZL_"
+      ],
+      "textures": 16,
+      "verts": 18106,
+      "tris": 28293,
+      "bones": 106,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/mindless.png"
+    },
+    {
+      "id": "viking",
+      "name": "Viking",
+      "costume": "Base",
+      "file": "assets/models/viking.glb?v=eaa2158c",
+      "source": "ACTION/MODEL/0313_VIKING_00_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0313_VIKING_00_mdl.bin.ZL_"
+      ],
+      "textures": 34,
+      "verts": 46537,
+      "tris": 64103,
+      "bones": 219,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/viking.png"
+    },
+    {
+      "id": "asgardian",
+      "name": "Asgardian",
+      "costume": "Base",
+      "file": "assets/models/asgardian.glb?v=bd2f4ded",
+      "source": "ACTION/MODEL/0314_ASGARDIAN_00_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0314_ASGARDIAN_00_mdl.bin.ZL_"
+      ],
+      "textures": 25,
+      "verts": 27828,
+      "tris": 41762,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/asgardian.png"
+    },
+    {
+      "id": "nova_corps",
+      "name": "Nova Corps",
+      "costume": "Base",
+      "file": "assets/models/nova_corps.glb?v=e73d6c16",
+      "source": "ACTION/MODEL/0315_NOVA_CORP_02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0315_NOVA_CORP_02_mdl.bin.ZL_"
+      ],
+      "textures": 30,
+      "verts": 19366,
+      "tris": 30324,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/nova_corps.png"
+    },
+    {
+      "id": "act_other",
+      "name": "ACT NPC 00",
+      "costume": "Base",
+      "file": "assets/models/act_other.glb?v=5166948f",
+      "source": "ACTION/MODEL/0600_ACT_OTHER_00_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0600_ACT_OTHER_00_mdl.bin.ZL_"
+      ],
+      "textures": 24,
+      "verts": 36633,
+      "tris": 49068,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/act_other.png"
+    },
+    {
+      "id": "ld_other01",
+      "name": "LD NPC 01",
+      "costume": "Base",
+      "file": "assets/models/ld_other01.glb?v=3d675a19",
+      "source": "ACTION/MODEL/0501_LD_OTHER_01_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0501_LD_OTHER_01_mdl.bin.ZL_"
+      ],
+      "textures": 13,
+      "verts": 8990,
+      "tris": 5861,
+      "bones": 5,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/ld_other01.png"
+    },
+    {
+      "id": "act_other01",
+      "name": "ACT NPC 01",
+      "costume": "Base",
+      "file": "assets/models/act_other01.glb?v=ccedd798",
+      "source": "ACTION/MODEL/0601_ACT_OTHER_01_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0601_ACT_OTHER_01_mdl.bin.ZL_"
+      ],
+      "textures": 5,
+      "verts": 8469,
+      "tris": 13296,
+      "bones": 110,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/act_other01.png"
+    },
+    {
+      "id": "act_other02",
+      "name": "ACT NPC 02",
+      "costume": "Base",
+      "file": "assets/models/act_other02.glb?v=184e8764",
+      "source": "ACTION/MODEL/0602_ACT_OTHER_02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0602_ACT_OTHER_02_mdl.bin.ZL_"
+      ],
+      "textures": 15,
+      "verts": 4221,
+      "tris": 6770,
+      "bones": 181,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/act_other02.png"
+    },
+    {
+      "id": "act_other03",
+      "name": "ACT NPC 03",
+      "costume": "Base",
+      "file": "assets/models/act_other03.glb?v=da075007",
+      "source": "ACTION/MODEL/0603_ACT_OTHER_03_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0603_ACT_OTHER_03_mdl.bin.ZL_"
+      ],
+      "textures": 18,
+      "verts": 42353,
+      "tris": 58984,
+      "bones": 77,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/act_other03.png"
+    },
+    {
+      "id": "act_other04",
+      "name": "ACT NPC 04",
+      "costume": "Base",
+      "file": "assets/models/act_other04.glb?v=9bce9bbc",
+      "source": "ACTION/MODEL/0604_ACT_OTHER_04_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0604_ACT_OTHER_04_mdl.bin.ZL_"
+      ],
+      "textures": 29,
+      "verts": 78649,
+      "tris": 81913,
+      "bones": 6,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/act_other04.png"
+    },
+    {
+      "id": "act_other05",
+      "name": "ACT NPC 05",
+      "costume": "Base",
+      "file": "assets/models/act_other05.glb?v=1c7e7b1b",
+      "source": "ACTION/MODEL/0605_ACT_OTHER_05_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0605_ACT_OTHER_05_mdl.bin.ZL_"
+      ],
+      "textures": 6,
+      "verts": 8922,
+      "tris": 9932,
+      "bones": 3,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/act_other05.png"
+    },
+    {
+      "id": "act_other06",
+      "name": "ACT NPC 06",
+      "costume": "Base",
+      "file": "assets/models/act_other06.glb?v=0c237cc1",
+      "source": "ACTION/MODEL/0606_ACT_OTHER_06_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0606_ACT_OTHER_06_mdl.bin.ZL_"
+      ],
+      "textures": 11,
+      "verts": 1688,
+      "tris": 1506,
+      "bones": 3,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/act_other06.png"
+    },
+    {
+      "id": "act_other09",
+      "name": "ACT NPC 09",
+      "costume": "Base",
+      "file": "assets/models/act_other09.glb?v=4752aee0",
+      "source": "ACTION/MODEL/0609_ACT_OTHER_09_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0609_ACT_OTHER_09_mdl.bin.ZL_"
+      ],
+      "textures": 46,
+      "verts": 56857,
+      "tris": 48986,
+      "bones": 229,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/act_other09.png"
+    },
+    {
+      "id": "act_other10",
+      "name": "ACT NPC 10",
+      "costume": "Base",
+      "file": "assets/models/act_other10.glb?v=3e62fca6",
+      "source": "ACTION/MODEL/0610_ACT_OTHER_10_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0610_ACT_OTHER_10_mdl.bin.ZL_"
+      ],
+      "textures": 38,
+      "verts": 50115,
+      "tris": 69624,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/act_other10.png"
+    },
+    {
+      "id": "act_other11",
+      "name": "ACT NPC 11",
+      "costume": "Base",
+      "file": "assets/models/act_other11.glb?v=69b9f34e",
+      "source": "ACTION/MODEL/0611_ACT_OTHER_11_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0611_ACT_OTHER_11_mdl.bin.ZL_"
+      ],
+      "textures": 41,
+      "verts": 44571,
+      "tris": 62445,
+      "bones": 219,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/act_other11.png"
+    },
+    {
+      "id": "act_other12",
+      "name": "ACT NPC 12",
+      "costume": "Base",
+      "file": "assets/models/act_other12.glb?v=0c237cc1",
+      "source": "ACTION/MODEL/0612_ACT_OTHER_12_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0612_ACT_OTHER_12_mdl.bin.ZL_"
+      ],
+      "textures": 11,
+      "verts": 1688,
+      "tris": 1506,
+      "bones": 3,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/act_other12.png"
+    },
+    {
+      "id": "act_other13",
+      "name": "ACT NPC 13",
+      "costume": "Base",
+      "file": "assets/models/act_other13.glb?v=0c237cc1",
+      "source": "ACTION/MODEL/0613_ACT_OTHER_13_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0613_ACT_OTHER_13_mdl.bin.ZL_"
+      ],
+      "textures": 11,
+      "verts": 1688,
+      "tris": 1506,
+      "bones": 3,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/act_other13.png"
+    },
+    {
+      "id": "act_other15",
+      "name": "ACT NPC 15",
+      "costume": "Base",
+      "file": "assets/models/act_other15.glb?v=ed352376",
+      "source": "ACTION/MODEL/0615_ACT_OTHER_15_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0615_ACT_OTHER_15_mdl.bin.ZL_"
+      ],
+      "textures": 31,
+      "verts": 31898,
+      "tris": 49873,
+      "bones": 238,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/act_other15.png"
+    },
+    {
+      "id": "act_other20",
+      "name": "ACT NPC 20",
+      "costume": "Base",
+      "file": "assets/models/act_other20.glb?v=454b37e0",
+      "source": "ACTION/MODEL/0620_ACT_OTHER_20_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0620_ACT_OTHER_20_mdl.bin.ZL_"
+      ],
+      "textures": 5,
+      "verts": 8469,
+      "tris": 13296,
+      "bones": 110,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/act_other20.png"
+    },
+    {
+      "id": "act_other30",
+      "name": "ACT NPC 30",
+      "costume": "Base",
+      "file": "assets/models/act_other30.glb?v=7c54f6ff",
+      "source": "ACTION/MODEL/0630_ACT_OTHER_30_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0630_ACT_OTHER_30_mdl.bin.ZL_"
+      ],
+      "textures": 34,
+      "verts": 34192,
+      "tris": 45898,
+      "bones": 217,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/act_other30.png"
+    },
+    {
+      "id": "ld_other02",
+      "name": "LD NPC 02",
+      "costume": "Base",
+      "file": "assets/models/ld_other02.glb?v=fee27428",
+      "source": "ACTION/MODEL/0502_LD_OTHER_02_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0502_LD_OTHER_02_mdl.bin.ZL_"
+      ],
+      "textures": 7,
+      "verts": 7541,
+      "tris": 5094,
+      "bones": 5,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/ld_other02.png"
+    },
+    {
+      "id": "ld_other03",
+      "name": "LD NPC 03",
+      "costume": "Base",
+      "file": "assets/models/ld_other03.glb?v=df8dc1aa",
+      "source": "ACTION/MODEL/0503_LD_OTHER_03_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0503_LD_OTHER_03_mdl.bin.ZL_"
+      ],
+      "textures": 3,
+      "verts": 668,
+      "tris": 612,
+      "bones": 5,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/ld_other03.png"
+    },
+    {
+      "id": "sandman",
+      "name": "Sandman",
+      "costume": "Base",
+      "file": "assets/models/sandman.glb?v=e411cf76",
+      "source": "ACTION/MODEL/0206_SANDMAN_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0206_SANDMAN_mdl.bin.ZL_"
+      ],
+      "textures": 16,
+      "verts": 14797,
+      "tris": 27782,
+      "bones": 218,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/sandman.png"
+    },
+    {
+      "id": "ultimo",
+      "name": "Ultimo",
+      "costume": "Base",
+      "file": "assets/models/ultimo.glb?v=5c5c32df",
+      "source": "ACTION/MODEL/0208_ULTIMO_mdl.bin.ZL_",
+      "geometry_sources": [
+        "ACTION/MODEL/0208_ULTIMO_mdl.bin.ZL_"
+      ],
+      "textures": 29,
+      "verts": 61555,
+      "tris": 67358,
+      "bones": 215,
+      "accent": "#8b95a1",
+      "thumb": "assets/models/thumbs/ultimo.png"
     }
   ]
 }
