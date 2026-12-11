@@ -8,7 +8,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { loadGameAnimations } from './animations.js?v=2';
 import { buildAnimationCycles, resolveCycleId } from './animation-cycles.js';
-import { initVfxCatalog } from './vfx.js';
+import { initVfxCatalog, distortionSceneState, hasVisibleDistortionMeshes } from './vfx.js';
 import { createNativeEffectIfNeeded } from './vfx-native.js';
 import { initReadyRoom } from './ready-room.js?v=2';
 import { initAnimationBrowser } from './animation-browser.js?v=4';
@@ -320,6 +320,53 @@ const bloomPass = new UnrealBloomPass(
 composer.addPass(bloomPass);
 composer.addPass(new OutputPass());
 let bloomOn = settings.bloom;
+
+// ========================================================
+// SCREEN DISTORTION REFRACTION SNAPSHOT (Fase C-1)
+// ========================================================
+// Materiais de refração (vfx.js) amostram a cena sem os próprios quads de
+// distorção. O snapshot é um render extra da cena para um alvo linear
+// (HalfFloat, mesma semântica do buffer do composer), feito só quando há
+// malha de distorção visível — cena típica do viewer é um personagem, custo
+// baixo. O shader de refração inclui tonemapping/colorspace_fragment, que o
+// three r170 só aplica fora de render target: no caminho composer o
+// OutputPass converte, no caminho direto a conversão acontece no shader.
+let distortionRenderTarget = null;
+const distortionBufferSize = new THREE.Vector2();
+function renderDistortionSnapshot() {
+  if (!hasVisibleDistortionMeshes()) return;
+  renderer.getDrawingBufferSize(distortionBufferSize);
+  const width = Math.max(1, distortionBufferSize.x);
+  const height = Math.max(1, distortionBufferSize.y);
+  if (!distortionRenderTarget) {
+    distortionRenderTarget = new THREE.WebGLRenderTarget(width, height, {
+      type: THREE.HalfFloatType,
+      colorSpace: THREE.NoColorSpace,
+      samples: 4,
+    });
+  } else if (distortionRenderTarget.width !== width || distortionRenderTarget.height !== height) {
+    distortionRenderTarget.setSize(width, height);
+  }
+  const hiddenMeshes = [];
+  for (const mesh of distortionSceneState.meshes) {
+    let obj = mesh;
+    let visible = true;
+    while (obj) {
+      if (!obj.visible) { visible = false; break; }
+      obj = obj.parent;
+    }
+    if (visible) {
+      mesh.visible = false;
+      hiddenMeshes.push(mesh);
+    }
+  }
+  const previousTarget = renderer.getRenderTarget();
+  renderer.setRenderTarget(distortionRenderTarget);
+  renderer.render(scene, camera);
+  renderer.setRenderTarget(previousTarget);
+  for (const mesh of hiddenMeshes) mesh.visible = true;
+  distortionSceneState.sceneUniform.value = distortionRenderTarget.texture;
+}
 btnBloom.classList.toggle('active', bloomOn);
 btnBloom.setAttribute('aria-pressed', String(bloomOn));
 
@@ -2044,6 +2091,7 @@ renderer.setAnimationLoop(() => {
     animBrowser?.update();
     vfxCatalog?.update(delta);
   }
+  renderDistortionSnapshot();
   if (bloomOn) composer.render(delta);
   else renderer.render(scene, camera);
   if (readyRoom?.isActive()) readyRoom.restoreCamera();

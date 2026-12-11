@@ -251,6 +251,113 @@ export function resolveBlendMode(mode, THREE, shaderName = null) {
 }
 
 // ========================================================
+// SCREEN DISTORTION REFRACTION (Fase C-1, VFX_REWRITE_ANALYSIS §5/6)
+// ========================================================
+// Primitivos ScreenDistortion renderizavam como aditivo (ver resolveBlendMode):
+// o quad de distorção adicionava brilho em vez de refratar o fundo. Aqui o
+// material amostra um snapshot linear da cena (preparado por main.js a cada
+// frame em distortionSceneState) e desloca a UV de tela pelo vetor da textura
+// de distorção (R/G centrados em 0,5 — medido no catálogo: desvio ±0,04–0,46
+// conforme a textura), modulado pela máscara (slot *mask*: forma no alpha) e
+// pelo alpha da curva rqAlpha (vertex color). Sem textura de distorção
+// resolvida, o runner mantém o fallback aditivo anterior.
+//
+// Escopo C-1: apenas primitivos de quad pool (SPRITE/ORIENTED_SPRITE/FLARE/
+// SCREEN_SPRITE/HAVOK_SPRITE/SPARK/CLOUD/WEATHERFX = 1.773 primitivos), que têm
+// atributo color vec4. CYLINDER/LINE/BEZIER/TRAIL/MODEL ScreenDistortion seguem
+// no fallback aditivo até C-1b/C-2.
+export const DISTORTION_REFRACTION_STRENGTH = 0.04;
+
+export const distortionSceneState = {
+  // Uniform entry compartilhado por todos os materiais de refração: main.js
+  // aponta .value para a textura do snapshot da cena a cada frame.
+  sceneUniform: { value: null },
+  // Meshes de quad pool com material de refração (para ocultar no snapshot).
+  meshes: new Set(),
+};
+
+export function hasVisibleDistortionMeshes() {
+  for (const mesh of distortionSceneState.meshes) {
+    let obj = mesh;
+    let visible = true;
+    while (obj) {
+      if (!obj.visible) { visible = false; break; }
+      obj = obj.parent;
+    }
+    if (visible) return true;
+  }
+  return false;
+}
+
+const DISTORTION_VERTEX_SHADER = /* glsl */`
+varying vec2 vUv;
+varying vec4 vColor;
+varying vec2 vScreenUv;
+void main() {
+  vUv = uv;
+  #ifdef USE_COLOR_ALPHA
+    vColor = color;
+  #elif defined( USE_COLOR )
+    vColor = vec4( color, 1.0 );
+  #else
+    vColor = vec4( 1.0 );
+  #endif
+  vec4 clipPosition = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+  vScreenUv = clipPosition.xy / clipPosition.w * 0.5 + 0.5;
+  gl_Position = clipPosition;
+}`;
+
+const DISTORTION_FRAGMENT_SHADER = /* glsl */`
+uniform sampler2D tScene;
+uniform sampler2D tDistort;
+uniform sampler2D tMask;
+uniform float uStrength;
+uniform float uHasMask;
+uniform vec2 uUvOffset;
+uniform float uUvScale;
+varying vec2 vUv;
+varying vec4 vColor;
+varying vec2 vScreenUv;
+void main() {
+  vec2 duv = vUv * uUvScale + uUvOffset;
+  vec2 offset = ( texture2D( tDistort, duv ).rg - 0.5 ) * 2.0 * uStrength;
+  float mask = uHasMask > 0.5 ? texture2D( tMask, duv ).a : 1.0;
+  // Feather na borda do quad: sem máscara dedicada (598 primitivos no
+  // catálogo), o B da textura de distorção é ~constante (medido) e não serve
+  // como forma — a borda macia evita a costura do retângulo.
+  float edge = smoothstep( 0.0, 0.15, vUv.x ) * smoothstep( 1.0, 0.85, vUv.x )
+             * smoothstep( 0.0, 0.15, vUv.y ) * smoothstep( 1.0, 0.85, vUv.y );
+  float strength = clamp( mask * edge, 0.0, 1.0 ) * clamp( vColor.a, 0.0, 1.0 );
+  vec2 sceneUv = clamp( vScreenUv + offset * strength, 0.0, 1.0 );
+  gl_FragColor = vec4( texture2D( tScene, sceneUv ).rgb, strength );
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`;
+
+export function createDistortionRefractionMaterial(THREE, { distortTexture, maskTexture = null, depthTest = true } = {}) {
+  if (!THREE?.ShaderMaterial || !distortTexture) return null;
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      tScene: distortionSceneState.sceneUniform,
+      tDistort: { value: distortTexture },
+      tMask: { value: maskTexture || distortTexture },
+      uStrength: { value: DISTORTION_REFRACTION_STRENGTH },
+      uHasMask: { value: maskTexture ? 1 : 0 },
+      uUvOffset: { value: THREE.Vector2 ? new THREE.Vector2(0, 0) : { x: 0, y: 0 } },
+      uUvScale: { value: 1 },
+    },
+    vertexShader: DISTORTION_VERTEX_SHADER,
+    fragmentShader: DISTORTION_FRAGMENT_SHADER,
+    vertexColors: true,
+    transparent: true,
+    blending: THREE.NormalBlending,
+    depthTest: depthTest !== false,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+}
+
+// ========================================================
 // BONE ATTACHMENT RESOLUTION
 // ========================================================
 
@@ -867,6 +974,29 @@ class VfxPrimitiveRunner {
     }
     this.blendMode = resolveBlendMode(primitive.blendMode, this.THREE, primitive.shaderName);
 
+    // Refração (Fase C-1): resolve a textura vetorial (*distort*, R/G) e a
+    // máscara (*mask*, forma no alpha) pelos slots do primitivo. Sem thumb de
+    // fallback aqui — nome não resolvido no mapa não vira textura errada.
+    this.distortionTexture = null;
+    this.maskTexture = null;
+    this.refractionMaterial = null;
+    this._refractionOffset = { x: 0, y: 0 };
+    this._refractionScale = 1;
+    if (this.isDistortion && typeof runtime.resolveTexturePath === 'function' && typeof runtime.loadTexture === 'function') {
+      const slotValues = primitive.shaderTextureSlots && typeof primitive.shaderTextureSlots === 'object'
+        ? Object.entries(primitive.shaderTextureSlots).sort(([a], [b]) => Number(a) - Number(b)).map(([, v]) => v)
+        : [];
+      const candidates = [...slotValues, ...(Array.isArray(primitive.maskTextures) ? primitive.maskTextures : []), ...shaderTexs];
+      const pick = (test) => {
+        const name = candidates.find((c) => typeof c === 'string' && test(c.toLowerCase()));
+        if (!name) return null;
+        const path = runtime.resolveTexturePath([name]);
+        return path && !path.startsWith('procedural:') ? runtime.loadTexture(path) : null;
+      };
+      this.distortionTexture = pick((n) => n.includes('distort') && !n.includes('mask'));
+      this.maskTexture = pick((n) => n.includes('mask'));
+    }
+
     this._createMesh();
     this._setupChildren();
   }
@@ -1018,18 +1148,30 @@ class VfxPrimitiveRunner {
     geom.setDrawRange(0, 0);
 
     const depthTest = p.renderFlags?.depthTest !== false;
-    const mat = new THREE.MeshBasicMaterial({
-      map: this.texture,
-      vertexColors: true,
-      transparent: true,
-      blending: this.blendMode,
-      depthTest,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-    });
+    let mat = null;
+    if (this.isDistortion && this.distortionTexture) {
+      mat = createDistortionRefractionMaterial(THREE, {
+        distortTexture: this.distortionTexture,
+        maskTexture: this.maskTexture,
+        depthTest,
+      });
+      if (mat) this.refractionMaterial = mat;
+    }
+    if (!mat) {
+      mat = new THREE.MeshBasicMaterial({
+        map: this.texture,
+        vertexColors: true,
+        transparent: true,
+        blending: this.blendMode,
+        depthTest,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+    }
     this.ownedGeometries.push(geom);
     this.ownedMaterials.push(mat);
     this.mesh = new THREE.Mesh(geom, mat);
+    if (this.refractionMaterial) distortionSceneState.meshes.add(this.mesh);
     this.mesh.frustumCulled = false;
     this.renderMode = isOriented ? 'oriented_pool' : 'quad_pool';
   }
@@ -1441,9 +1583,31 @@ class VfxPrimitiveRunner {
     const raw = p.rqAlphaVar && p.rqAlpha?.length === 5
       ? evaluateRangedQuadratic(p.rqAlpha, progress, fallbackAlpha, p.rqAlphaVar, u)
       : evaluateQuadratic(p.rqAlpha, progress, fallbackAlpha);
+    // Com refração real (C-1) o alpha é força de deslocamento/mistura, não
+    // brilho aditivo: o teto de 0,15 anti-blowout vale só para o fallback.
     return this.isDistortion
-      ? Math.max(0, Math.min(raw, 0.15))
+      ? Math.max(0, Math.min(raw, this.refractionMaterial ? 1 : 0.15))
       : Math.max(0, Math.min(1, raw));
+  }
+
+  // O scroll/rqUVScroll/rqUVScale do runner atualizam o ownedTexture (clone);
+  // o material de refração amosta as texturas compartilhadas do cache, então
+  // o offset/escala são espelhados nos uniforms a cada update/reset. Quando
+  // não há ownedTexture (textura principal não resolvida), o estado local
+  // _refractionOffset/_refractionScale acumula o mesmo scroll no update().
+  _syncRefractionUv() {
+    const uniforms = this.refractionMaterial?.uniforms;
+    if (!uniforms?.uUvOffset?.value) return;
+    const ownedOffset = this.ownedTexture?.offset;
+    uniforms.uUvOffset.value.x = ownedOffset ? (ownedOffset.x || 0) : (this._refractionOffset?.x || 0);
+    uniforms.uUvOffset.value.y = ownedOffset ? (ownedOffset.y || 0) : (this._refractionOffset?.y || 0);
+    if (uniforms.uUvScale) uniforms.uUvScale.value = this.ownedTexture?.repeat?.x || this._refractionScale || 1;
+  }
+
+  _resetRefractionUv() {
+    this._refractionOffset = { x: 0, y: 0 };
+    this._refractionScale = 1;
+    this._syncRefractionUv();
   }
 
   _resolveFlipbookUV(age, inst) {
@@ -1602,6 +1766,20 @@ class VfxPrimitiveRunner {
         this.ownedTexture.repeat.set(r, r);
       }
     }
+    if (this.refractionMaterial && !this.ownedTexture?.offset) {
+      const local = this._refractionOffset || (this._refractionOffset = { x: 0, y: 0 });
+      if (scroll[0] !== 0 || scroll[1] !== 0) {
+        local.x = (local.x + scroll[0] * delta) % 1.0;
+        local.y = (local.y + scroll[1] * delta) % 1.0;
+      } else if (p.rqUVScroll) {
+        local.x = evaluateRangedQuadratic(p.rqUVScroll, progress, 0) % 1.0;
+      }
+      if (p.rqUVScale) {
+        const rep = evaluateRangedQuadratic(p.rqUVScale, progress, 1);
+        this._refractionScale = Math.abs(rep) > 1e-3 ? rep : 1;
+      }
+    }
+    this._syncRefractionUv();
 
     const baseSize = this._fallbackSize();
     const sizeCurve = this._curveSize(progress, 0.5);
@@ -2374,6 +2552,7 @@ class VfxPrimitiveRunner {
     if (this.ownedTexture?.offset) {
       this.ownedTexture.offset.set(0, 0);
     }
+    this._resetRefractionUv();
     if (this.trail) {
       this.trail.points.length = 0;
       this.trail.clock = 0;
@@ -2408,6 +2587,7 @@ class VfxPrimitiveRunner {
     if (this.ownedTexture?.offset) {
       this.ownedTexture.offset.set(0, 0);
     }
+    this._resetRefractionUv();
   }
 
   dispose() {
@@ -2420,6 +2600,7 @@ class VfxPrimitiveRunner {
       ch.runner.dispose();
     }
     this.childRunners = [];
+    if (this.mesh) distortionSceneState.meshes.delete(this.mesh);
     if (this.mesh && this.mesh.parent) {
       this.mesh.parent.remove(this.mesh);
     }

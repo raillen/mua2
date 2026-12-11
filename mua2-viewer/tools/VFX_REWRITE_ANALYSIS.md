@@ -164,3 +164,35 @@ real de artefato de amostragem:
 
 Suítes: runtime 126 assertions (5 novas cobrindo os 4 itens acima),
 interpretador (varredura dos 5.235) e demais verdes.
+
+## Adendo (2026-12-11): Fase C-1 — refração real para ScreenDistortion (quad pools)
+
+Aplicado em `src/vfx.js` + snapshot em `src/main.js`:
+
+- **Escopo**: primitivos ScreenDistortion de quad pool (SPRITE 1.097,
+  ORIENTED_SPRITE 662, FLARE/SCREEN_SPRITE/HAVOK_SPRITE/SPARK/CLOUD/WEATHERFX —
+  1.773 no total) usam `ShaderMaterial` de refração quando a textura vetorial
+  (`*distort*`, slots `shaderTextureSlots`) resolve; sem ela, mantêm o fallback
+  aditivo com o teto de alpha 0,15 da Fase B. CYLINDER/LINE/BEZIER/TRAIL (961)
+  e MODEL (227) seguem no fallback até C-1b.
+- **Shader**: amostra o snapshot linear da cena (render extra para
+  `WebGLRenderTarget` HalfFloat no loop principal, só quando há malha de
+  distorção visível, com os quads ocultos) e desloca a UV de tela por
+  `(textura.rg − 0,5) × 2 × 0,04`, modulado pela máscara do slot `*mask*`
+  (forma no alpha; sem máscara — 598 primitivos — feather de borda do quad,
+  já que o canal B da textura de distorção é ~constante, medido) e pelo alpha
+  da curva. `#include <tonemapping_fragment>` +
+  `<colorspace_fragment>`: no caminho composer o OutputPass converte; no
+  caminho direto a conversão acontece no shader (three r170 só aplica
+  tonemapping/colorspace fora de render target).
+- **Scroll**: `scrollVelocity`/`rqUVScroll`/`rqUVScale` (presentes em 97% dos
+  primitivos do escopo) são espelhados em uniforms `uUvOffset`/`uUvScale` a
+  cada update/reset, do `ownedTexture` clonado ou de estado local quando não
+  há clone.
+- **Verificação**: suíte de runtime com 145 assertions (19 novas: factory,
+  uniforms compartilhados, registro/dispose, alpha sem o teto aditivo, sync de
+  scroll) e demais suítes verdes. No browser (Playwright/SwiftShader):
+  `hulk_clap_impact` sem o blowout branco documentado (frame capturado com o
+  prim visível via polling em rAF) e `cable_energyshield` com snapshot ativo
+  em todas as amostras, com e sem Bloom; nenhum erro de compilação de shader
+  no console.

@@ -10,6 +10,10 @@ import {
   mergeRecreatedEffects,
   normalizeEffect,
   resolveBlendMode,
+  createDistortionRefractionMaterial,
+  DISTORTION_REFRACTION_STRENGTH,
+  distortionSceneState,
+  hasVisibleDistortionMeshes,
 } from '../src/vfx.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -172,6 +176,56 @@ function makeRuntime(options = {}) {
   const flashOpacity = hdr.runtime.runners[0].mesh.material.opacity;
   check(flashOpacity <= 0.35, `HDR flash opacity must be capped, got ${flashOpacity}`);
   hdr.runtime.stop();
+}
+
+// 3e. ScreenDistortion refraction (Fase C-1): quad pools with a resolved
+// distortion texture use the refraction ShaderMaterial; without one they keep
+// the additive fallback and its alpha cap (3d).
+{
+  check(createDistortionRefractionMaterial(THREE, {}) === null, 'Refraction material must require a distortion texture');
+  check(createDistortionRefractionMaterial({}, { distortTexture: new THREE.Texture() }) === null, 'Refraction material must require ShaderMaterial support');
+  const distortTex = new THREE.Texture();
+  const maskTex = new THREE.Texture();
+  const mat = createDistortionRefractionMaterial(THREE, { distortTexture: distortTex, maskTexture: maskTex });
+  check(mat instanceof THREE.ShaderMaterial, 'Refraction material must be a ShaderMaterial');
+  check(mat.uniforms.tScene === distortionSceneState.sceneUniform, 'Refraction tScene uniform must be the shared scene entry');
+  check(mat.uniforms.tDistort.value === distortTex && mat.uniforms.tMask.value === maskTex, 'Refraction uniforms must bind distort/mask textures');
+  check(mat.uniforms.uHasMask.value === 1, 'Refraction with mask must set uHasMask=1');
+  check(mat.uniforms.uStrength.value === DISTORTION_REFRACTION_STRENGTH, 'Refraction strength must be the catalog constant');
+  check(mat.fragmentShader.includes('<tonemapping_fragment>') && mat.fragmentShader.includes('tScene'), 'Refraction shader must convert output only outside render targets');
+  const noMask = createDistortionRefractionMaterial(THREE, { distortTexture: distortTex });
+  check(noMask.uniforms.uHasMask.value === 0, 'Refraction without mask must set uHasMask=0 (edge feather only)');
+
+  const ctx = makeRuntime();
+  ctx.runtime.textureMap = {
+    'materials/effects/distortion/fxt_distort_ring01.tga': 'assets/vfx/textures/ring01.png',
+    'textures/nextgen/distort_mask1.tga': 'assets/vfx/textures/mask1.png',
+  };
+  ctx.runtime.setEffect(effect([primitive({
+    shaderName: 'ScreenDistortion',
+    count: 2,
+    rqAlpha: [0, 0, 1, 0, 1],
+    scrollVelocity: [0.5, 0.25, 0],
+    shaderTextures: ['materials/effects/misc/fxt_default_d.tga'],
+    shaderTextureSlots: { '0': 'textures/nextgen/distort_mask1.tga', '1': 'materials/effects/distortion/fxt_distort_ring01.tga' },
+  })]));
+  const runner = ctx.runtime.runners[0];
+  check(Boolean(runner.distortionTexture), 'Runner must resolve the distortion vector texture from slots');
+  check(Boolean(runner.maskTexture), 'Runner must resolve the mask texture from slots');
+  check(Boolean(runner.refractionMaterial), 'Quad-pool distortion runner must get a refraction material');
+  check(runner.refractionMaterial.uniforms.tMask.value === runner.maskTexture, 'Runner refraction must bind the resolved mask');
+  check(distortionSceneState.meshes.has(runner.mesh), 'Refraction mesh must register for the scene snapshot');
+  check(runner._evalAlpha(0.5, 1, 0.5) > 0.15, 'Refraction alpha must not keep the additive 0.15 blowout cap');
+  ctx.runtime.update(0.1);
+  check(runner.refractionMaterial.uniforms.uUvOffset.value.x > 0, 'Scroll must sync into refraction UV offset uniform');
+  let chain = runner.mesh;
+  while (chain) { chain.visible = true; chain = chain.parent; }
+  check(hasVisibleDistortionMeshes(), 'Visible refraction mesh must report snapshot need');
+  runner.mesh.visible = false;
+  check(!hasVisibleDistortionMeshes(), 'Hidden refraction mesh must not need a snapshot');
+  const meshRef = runner.mesh;
+  ctx.runtime.stop();
+  check(!distortionSceneState.meshes.has(meshRef), 'Dispose must unregister the refraction mesh');
 }
 
 // 4. Child effect IDs normalize and children hide recursively at completion.
