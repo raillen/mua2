@@ -12,6 +12,7 @@ import { initVfxCatalog } from './vfx.js';
 import { createNativeEffectIfNeeded } from './vfx-native.js';
 import { initReadyRoom } from './ready-room.js?v=2';
 import { initAnimationBrowser } from './animation-browser.js?v=4';
+import { downloadModelPackage } from './model-download.js';
 
 // Lucide icon refresh helper
 function refreshIcons() {
@@ -155,6 +156,7 @@ const galleryLaunchCount = document.getElementById('gallery-launch-count');
 const nameEl = document.getElementById('model-name');
 const costumeTagEl = document.getElementById('model-costume-tag');
 const metaEl = document.getElementById('model-meta');
+const btnDownloadModel = document.getElementById('btn-download-model');
 
 // Animation controls
 const btnAnimPlay = document.getElementById('btn-anim-play');
@@ -348,6 +350,7 @@ let characterGroups = new Map(); // name -> { name, items: [], accent, thumb }
 let current = null;
 let currentEntry = null;
 let modelLoadSerial = 0;
+let modelLoading = false;
 
 // Display flags (initialized from persistent settings)
 let spin = settings.rotate && !prefersReducedMotion;
@@ -451,6 +454,36 @@ sidebarOverlay.addEventListener('click', () => setSidebarOpen(false));
 function setLoading(on, text = 'Carregando modelo…') {
   loadingText.textContent = text;
   loading.classList.toggle('hidden', !on);
+}
+
+async function requestModelDownload(entry, button) {
+  if (!entry) return;
+  const trigger = button || btnDownloadModel;
+  if (trigger?.dataset.busy === '1') return;
+
+  if (trigger) {
+    trigger.dataset.busy = '1';
+    trigger.disabled = true;
+    trigger.classList.add('downloading');
+    trigger.setAttribute('aria-busy', 'true');
+  }
+
+  try {
+    const result = await downloadModelPackage(entry, {
+      onStatus: (message) => { statusEl.textContent = message; },
+    });
+    statusEl.textContent = `download pronto · ${result.filename}`;
+  } catch (error) {
+    console.error('Falha no download:', error);
+    statusEl.textContent = 'falha no download';
+  } finally {
+    if (trigger) {
+      trigger.dataset.busy = '0';
+      trigger.classList.remove('downloading');
+      trigger.removeAttribute('aria-busy');
+      trigger.disabled = trigger === btnDownloadModel && (!current || modelLoading);
+    }
+  }
 }
 
 function clearModel() {
@@ -703,6 +736,9 @@ function prepare(model, entry) {
   metaEl.textContent = `${sourceLabel}  ·  ${tris.toLocaleString('pt-BR')} tris  ·  ${texCount} texturas`
     + (nb ? `  ·  ${nb} ossos` : '') + '  ·  IGZ v6';
 
+  modelLoading = false;
+  btnDownloadModel.disabled = false;
+  btnDownloadModel.title = `Baixar ${entry.name} com texturas e animações (.zip)`;
   statusEl.textContent = 'pronto';
   return animationReady;
 }
@@ -712,6 +748,8 @@ function loadEntry(entry) {
   const token = ++modelLoadSerial;
   currentEntry = entry;
   syncUrl();
+  modelLoading = true;
+  btnDownloadModel.disabled = true;
   setLoading(true, `Carregando ${entry.name}…`);
   statusEl.textContent = 'carregando…';
 
@@ -749,6 +787,7 @@ function loadEntry(entry) {
         return;
       }
       console.error(err);
+      modelLoading = false;
       loadingText.textContent = `Falha ao carregar ${entry.name}`;
       reject(err);
     });
@@ -1039,7 +1078,11 @@ function appendGroup(group, itemsToRender, container, isCards, q) {
 }
 
 function createModelButton(m, isCards, isVariation = false) {
+  const row = document.createElement('div');
+  row.className = 'model-row';
+
   const b = document.createElement('button');
+  b.type = 'button';
   b.className = 'model-btn';
   b.dataset.id = m.id;
   if (currentEntry && m.id === currentEntry.id) b.classList.add('active');
@@ -1084,7 +1127,20 @@ function createModelButton(m, isCards, isVariation = false) {
     }
   });
 
-  return b;
+  const download = document.createElement('button');
+  download.type = 'button';
+  download.className = 'model-download-btn';
+  download.title = `Baixar ${m.name} com texturas e animações (.zip)`;
+  download.setAttribute('aria-label', download.title);
+  download.innerHTML = '<i data-lucide="download"></i>';
+  download.addEventListener('click', (e) => {
+    e.stopPropagation();
+    requestModelDownload(m, download);
+  });
+
+  row.appendChild(b);
+  row.appendChild(download);
+  return row;
 }
 
 // View toggle handlers
@@ -1261,6 +1317,8 @@ function buildGalleryGrid() {
     : `Exibindo ${filtered.length} de ${entries.length} modelos`;
 
   visible.forEach((m) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'gallery-card-wrap';
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'gallery-card';
@@ -1286,7 +1344,20 @@ function buildGalleryGrid() {
       closeGalleryModal();
     });
 
-    galleryGrid.appendChild(card);
+    const download = document.createElement('button');
+    download.type = 'button';
+    download.className = 'gallery-download-btn';
+    download.title = `Baixar ${m.name} com texturas e animações (.zip)`;
+    download.setAttribute('aria-label', download.title);
+    download.innerHTML = '<i data-lucide="download"></i>';
+    download.addEventListener('click', (e) => {
+      e.stopPropagation();
+      requestModelDownload(m, download);
+    });
+
+    wrap.appendChild(card);
+    wrap.appendChild(download);
+    galleryGrid.appendChild(wrap);
   });
 
   if (modelCatalog === 'scenery' && visible.length < filtered.length) {
@@ -1472,6 +1543,8 @@ navBtnVfx.addEventListener('click', () => {
 navBtnReady.addEventListener('click', () => {
   switchSidebarTab('ready');
 });
+
+btnDownloadModel.addEventListener('click', () => requestModelDownload(currentEntry, btnDownloadModel));
 
 // ========================================================
 // BOTTOM TOOLBAR CONTROLS & PERSISTENCE (Requirement 4 & 5)

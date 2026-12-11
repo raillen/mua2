@@ -50,8 +50,8 @@ para montar, visualizar, validar e exportar Character Packages parciais ou compl
 Desde a v0.7.0 a interface do MUA2 acompanha o viewer do MUA3: **navegador de
 animações** com busca, grupos, transporte e timeline, **deep links**
 (`?tab=&model=&anim=`), atalhos de teclado, layout mobile em duas linhas e
-acessibilidade (`prefers-reduced-motion`, skip link).
-
+acessibilidade (`prefers-reduced-motion`, skip link). e **download de cada modelo** em `.zip` com texturas PNG
+e animações embutidas no glTF, pronto para Blender.
 ## Pipeline
 
 ```

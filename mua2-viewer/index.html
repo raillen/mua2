@@ -6,7 +6,7 @@
   <meta name="description" content="Viewer 3D de modelos, props, cenários e efeitos extraídos de Marvel: Ultimate Alliance 2.">
   <title>MUA2 // Alchemy Asset Viewer</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="src/style.css?v=16">
+  <link rel="stylesheet" href="src/style.css?v=17">
   <script src="vendor/lucide.min.js"></script>
   <script type="importmap">
     {
@@ -275,6 +275,10 @@
         <div class="caption-title-row">
           <span id="model-name">—</span>
           <span id="model-costume-tag" class="costume-badge" style="display:none;"></span>
+          <button id="btn-download-model" class="caption-download" type="button" title="Baixar modelo com texturas e animações (.zip)" aria-label="Baixar modelo com texturas e animações" disabled>
+            <i data-lucide="download"></i>
+            <span>Baixar</span>
+          </button>
         </div>
         <div id="model-meta" class="meta"></div>
       </div>
@@ -669,6 +673,19 @@
             </article>
             <article class="changelog-entry">
               <div class="changelog-version">
+                <span class="version-tag">0.6.1</span>
+                <span class="version-date">Out 2026</span>
+              </div>
+              <h3>Download de modelos com texturas e animações</h3>
+              <ul>
+                <li>Botão <b>Baixar</b> no palco e ícone de download em cada card, linha e item da galeria.</li>
+                <li>Pacote <code>.zip</code> com o <code>.glb</code>, texturas PNG extraídas e os clipes Havok decodificados.</li>
+                <li>Animações embutidas no glTF (<code>gltf.animations</code>) quando o modelo tem clipes catalogados.</li>
+                <li><code>metadata.json</code> e <code>README.txt</code> com origem, contagens e mapeamento das texturas.</li>
+              </ul>
+            </article>
+            <article class="changelog-entry">
+              <div class="changelog-version">
                 <span class="version-tag">0.5.0</span>
                 <span class="version-date">Out 2026</span>
               </div>
@@ -934,6 +951,6 @@
     </div>
   </div>
 
-  <script type="module" src="src/main.js?v=18"></script>
+  <script type="module" src="src/main.js?v=19"></script>
 </body>
 </html>

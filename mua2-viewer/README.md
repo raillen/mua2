@@ -35,6 +35,7 @@ Controles:
 | Toggle do Rig (ossos) | `B` ou botão `🦴 Rig` |
 | Auto-rotação | `Espaço` |
 | Galeria VFX | botão `✦ VFX` |
+| Baixar modelo | botão **Baixar** no canto superior esquerdo ou ícone ↓ em cada card/linha |
 
 ## O que está incluído
 
@@ -45,6 +46,12 @@ Controles:
   Tocha Humana, Ms. Marvel, Nick Fury, Luke Cage, Duende Verde,
   Mulher Invisível, She-Hulk, Colossus, Goliath, Hércules, O Coisa
   e outros. Use a busca da barra lateral para filtrar.
+- **Download por modelo**: o botão **Baixar** (ou o ícone ↓ nos cards) gera um
+  `.zip` com o modelo `.glb`, as texturas extraídas em PNG e os clipes Havok.
+  Quando há animações catalogadas, elas também são embutidas no `.glb`
+  (`gltf.animations`), pronto para importar no Blender.
+- **Galeria VFX** com 54 efeitos e as texturas originais extraídas de
+  `effects_igx.bin` (`assets/vfx/effects_curated.json`).
 - **Galeria VFX** com 5.235 efeitos decodificados, 90 recreações de combate
   identificadas e intérprete nativo no navegador para emissores, partículas,
   texturas, áudio e vínculos com atores.
@@ -67,8 +74,7 @@ Controles:
 - **Props & Armas** com 71 modelos exportados em `assets/props/props.json`.
 - **Cenários & Arenas** com 2.857 GLBs exportados de 2.858 fontes,
   incluindo mapas, chunks destrutíveis e assets de mundo em
-  `assets/scenery/scenery.json`.
-- **Esqueleto & Rig integrados**: cada modelo agora carrega sua
+  `assets/scenery/scenery.json`.- **Esqueleto & Rig integrados**: cada modelo agora carrega sua
   hierarquia completa de ossos (`skins` glTF 2.0, `JOINTS_0` + `WEIGHTS_0`)
   extraída do `igSkeleton2` e `igSkeletonBoneList` da Alchemy 6.
   Use o botão **🦴 Rig** ou a tecla <kbd>B</kbd> para ligar a visualização
@@ -131,6 +137,7 @@ node mua2-viewer/tools/test_ready_room.mjs
 node mua2-viewer/tools/test_action_playback.mjs
 node mua2-viewer/tools/test_ready_room_export.mjs
 node mua2-viewer/tools/test_animation_cycles.mjs
+node mua2-viewer/tools/test_model_download.mjs
 ```
 
 ## Limitações conhecidas
@@ -149,8 +156,7 @@ node mua2-viewer/tools/test_animation_cycles.mjs
   de game-ready quando faltam clipes ou dependências essenciais.
 - **Cenários**: materiais são aproximados para PBR. Lightmaps, reflexos,
   splats, física destrutível e spawn de entidades em tempo de execução não
-  são reconstruídos.
-- Alguns atlas têm regiões cinzas que aparecem como manchas em certos
+  são reconstruídos.- Alguns atlas têm regiões cinzas que aparecem como manchas em certos
   modelos (ex.: antebraço do Spider-Man); o inpainting reduz, mas não
   elimina 100%.
 - Texturas DXT1 são decodificadas no modo 4 cores (o jogo usa esse modo,
