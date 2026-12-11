@@ -245,11 +245,17 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
   estrito (266 arquivos só no padrão frouxo, aceitos com a mesma
   validação de cadeia). O prelude é um template quase fixo (283/296
   slots constantes na variante de 1184 B entre 453 arquivos; ~13
-  variáveis sem rótulo confirmado) e a semântica das partículas segue
-  não reversa — sem parser de referência no material auditado, a
-  reprodução continua pendente. O inventário (`tools/gust_effect.py`) usa os dois
-  invariantes (arquivo e declarado), a seção de topo e a cadeia frouxa
-  validada: 2.858 sub-efeitos, 4.375 seções.
+  variáveis sem rótulo confirmado). Desse payload extraímos as curvas
+  (pares (t, v) monotônicos nas seções aninhadas) com
+  `tools/gust_particles.py` e as anexamos ao catálogo via
+  `tools/export_g1fx_particles.py` (827 entradas, status `partial`): o
+  viewer as reproduz como recriação aproximada (emissor contínuo de
+  pontos dirigido pelas curvas extraídas, `G1fxParticlesEffect` em
+  `src/vfx-native.js`), rotulada como parcial — a semântica autêntica de
+  emissores/texturas segue não reversa. O inventário
+  (`tools/gust_effect.py`) usa os dois invariantes (arquivo e declarado),
+  a seção de topo e a cadeia frouxa validada: 2.858 sub-efeitos, 4.375
+  seções.
 - Geometria de efeito G1EM (`ME1G`): formato reverso e exportação concluídos
   (`tools/gust_effect_model.py`, template 010 corrigido — o campo lido como
   `vertexStride` era na verdade o segundo modelo; o campo `unk` de cada

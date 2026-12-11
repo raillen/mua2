@@ -264,6 +264,9 @@ export function shouldUseNativeEffect(effect) {
   return Boolean(effect && (
     NATIVE_OVERRIDES.has(effect.id)
     || (typeof effect.path === 'string' && NATIVE_OVERRIDES.has(effect.path))
+    // G1FX particle specs (curves extracted by tools/gust_particles.py)
+    // are recreated procedurally — see G1fxParticlesEffect.
+    || (effect.particles && Array.isArray(effect.particles.curves) && effect.particles.curves.length > 0)
   ));
 }
 
@@ -803,7 +806,173 @@ class NativeEffect {
   }
 }
 
+// ---------------------------------------------------------------------------
+// G1FX particle recreation (tools/gust_particles.py)
+//
+// The authentic G1FX particle semantics (emitter sampling, curve roles) are
+// not confirmed; what IS extracted from the file are the (t, v) curves in
+// the nested sections and a few raw prelude slots. This runner recreates a
+// continuous point emitter driven by those curves: curve[0] modulates
+// particle size over life, curve[1] (if present) modulates alpha. It is
+// labelled "partial" in the catalog and must not be read as authentic
+// playback.
+// ---------------------------------------------------------------------------
+
+const G1FX_PARTICLE_COUNT = 260;
+
+// Normalised (t, v) sampler over an extracted curve: values are scaled by
+// the curve's max |v| so size/alpha modulation is relative, never absolute.
+function makeCurveSampler(curve) {
+  if (!curve || !curve.length) return () => 1;
+  let maxAbs = 0;
+  for (const point of curve) maxAbs = Math.max(maxAbs, Math.abs(point[1]) || 0);
+  // All-zero table region: treat as "no modulation", not as alpha 0.
+  if (maxAbs <= 1e-6) return () => 1;
+  const norm = 1 / maxAbs;
+  return (t) => {
+    let v = curve[curve.length - 1][1];
+    for (let k = 0; k < curve.length - 1; k += 1) {
+      const [t0, v0] = curve[k];
+      const [t1, v1] = curve[k + 1];
+      if (t < t0) { v = v0; break; }
+      if (t >= t0 && t <= t1) {
+        const span = t1 - t0;
+        v = span > 1e-9 ? v0 + (v1 - v0) * ((t - t0) / span) : v0;
+        break;
+      }
+    }
+    return Math.max(0, Math.min(1, Math.abs(v) * norm));
+  };
+}
+
+function makeSoftDotTexture(THREE) {
+  const size = 64;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  gradient.addColorStop(0, 'rgba(255,255,255,1)');
+  gradient.addColorStop(0.4, 'rgba(255,255,255,0.55)');
+  gradient.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, size, size);
+  const texture = new THREE.CanvasTexture(canvas);
+  return texture;
+}
+
+class G1fxParticlesEffect {
+  constructor(spec, runtime, group) {
+    const THREE = runtime.THREE;
+    this.spec = spec;
+    this.runtime = runtime;
+    this.loop = true;
+    this.duration = Math.max(0.4, Math.min(4, Number(spec.life) || 1));
+    this.mesh = group;
+    this.sizeSampler = makeCurveSampler(spec.curves[0]);
+    this.alphaSampler = makeCurveSampler(spec.curves[1]);
+    const preludeScale = Number(spec.prelude?.f32_12);
+    this.speedBase = 0.55 * (Number.isFinite(preludeScale) && preludeScale > 0 ? 0.6 + preludeScale : 1);
+
+    const count = G1FX_PARTICLE_COUNT;
+    this.count = count;
+    this.particles = [];
+    for (let i = 0; i < count; i += 1) {
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      this.particles.push({
+        dir: new THREE.Vector3(
+          Math.sin(phi) * Math.cos(theta),
+          Math.cos(phi),
+          Math.sin(phi) * Math.sin(theta),
+        ),
+        phase: Math.random(),
+        speed: 0.5 + Math.random() * 0.9,
+        size: 0.6 + Math.random() * 0.9,
+      });
+    }
+    this.positions = new Float32Array(count * 3);
+    this.colors = new Float32Array(count * 3);
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(this.positions, 3));
+    geometry.setAttribute('color', new THREE.BufferAttribute(this.colors, 3));
+    this.texture = makeSoftDotTexture(THREE);
+    this.material = new THREE.PointsMaterial({
+      size: 0.014,
+      map: this.texture,
+      vertexColors: true,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      sizeAttenuation: true,
+    });
+    this.points = new THREE.Points(geometry, this.material);
+    this.points.frustumCulled = false;
+    group.add(this.points);
+  }
+
+  update(cycleTime) {
+    if (this.mesh) this.mesh.visible = true;
+    const scale = this.runtime.worldScale || 0.0254;
+    // Match the legacy points convention: authored metres × worldScale.
+    this.material.size = Math.max(scale * 0.22, 0.003);
+    const life = this.duration;
+    const posAttr = this.points.geometry.attributes.position;
+    const colAttr = this.points.geometry.attributes.color;
+    for (let i = 0; i < this.count; i += 1) {
+      const p = this.particles[i];
+      const age = ((cycleTime + p.phase * life) % life + life) % life;
+      const frac = age / life;
+      const travel = p.speed * this.speedBase * age * scale;
+      const fadeIn = Math.min(1, frac / 0.12);
+      const fadeOut = Math.min(1, (1 - frac) / 0.3);
+      const alpha = this.alphaSampler(frac) * fadeIn * fadeOut;
+      const sizeBoost = 0.4 + this.sizeSampler(frac);
+      posAttr.array[i * 3] = p.dir.x * travel;
+      posAttr.array[i * 3 + 1] = p.dir.y * travel - 0.22 * scale * age * age * 0.5;
+      posAttr.array[i * 3 + 2] = p.dir.z * travel;
+      // Additive blending: colour carries the alpha (black = invisible).
+      const shade = alpha * (0.35 + 0.65 * p.size * sizeBoost);
+      colAttr.array[i * 3] = shade;
+      colAttr.array[i * 3 + 1] = shade * 0.88;
+      colAttr.array[i * 3 + 2] = shade * 0.66;
+    }
+    posAttr.needsUpdate = true;
+    colAttr.needsUpdate = true;
+  }
+
+  reset() {
+    this.positions.fill(0);
+    this.colors.fill(0);
+    if (this.points) {
+      this.points.geometry.attributes.position.needsUpdate = true;
+      this.points.geometry.attributes.color.needsUpdate = true;
+    }
+  }
+
+  resetCycle() {
+    this.reset();
+  }
+
+  dispose() {
+    this.points?.geometry?.dispose();
+    this.material?.dispose();
+    this.texture?.dispose();
+    this.points?.parent?.remove(this.points);
+    this.mesh?.parent?.remove(this.mesh);
+    this.points = null;
+    this.mesh = null;
+  }
+}
+
 export function createNativeEffect(effect, runtime) {
+  if (effect && effect.particles && Array.isArray(effect.particles.curves) && effect.particles.curves.length > 0) {
+    if (!runtime || !runtime.THREE || !runtime.root) return null;
+    const group = new runtime.THREE.Group();
+    group.name = `G1fxParticles:${effect.id}`;
+    runtime.root.add(group);
+    return new G1fxParticlesEffect(effect.particles, runtime, group);
+  }
   const preset = effect && (
     Object.hasOwn(NATIVE_PRESETS, effect.id)
       ? NATIVE_PRESETS[effect.id]

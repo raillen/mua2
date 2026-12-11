@@ -40,6 +40,12 @@ export function normalizeEffect(raw) {
     unsupported: raw.unsupported ?? [],
     recreated: Boolean(raw.recreated),
     recreationTemplate: typeof raw.recreationTemplate === 'string' ? raw.recreationTemplate : null,
+    // G1FX particle spec extracted by tools/gust_particles.py (curves are
+    // the only required shape; the native runner recreates playback).
+    particles: (
+      raw.particles && typeof raw.particles === 'object' && !Array.isArray(raw.particles)
+      && Array.isArray(raw.particles.curves) && raw.particles.curves.length > 0
+    ) ? raw.particles : null,
   };
 }
 
@@ -4145,7 +4151,11 @@ export class VfxCatalogController {
     this.pendingBinding = { effect, plan };
     // A plan that still needs its owning model is not rendered on the wrong
     // character, even if the automatic load failed.
-    const playable = Boolean(effect.definition?.primitives?.length)
+    const playable = Boolean(
+      effect.definition?.primitives?.length
+      // G1FX particle specs are recreated by the native runner (partial).
+      || (effect.particles && Array.isArray(effect.particles.curves) && effect.particles.curves.length > 0),
+    )
       && !plan.suspended
       && !plan.requiresModelLoad;
     this.runtime.setEffect(playable ? effect : null, { binding: plan });

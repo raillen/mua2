@@ -7,8 +7,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { loadGameAnimations } from './animations.js?v=17';
-import { initVfxCatalog } from './vfx.js?v=3';
-import { createNativeEffectIfNeeded } from './vfx-native.js';
+import { initVfxCatalog } from './vfx.js?v=5';
+import { createNativeEffectIfNeeded } from './vfx-native.js?v=6';
 import { initReadyRoom } from './ready-room.js';
 import { initAnimationBrowser } from './animation-browser.js?v=3';
 
