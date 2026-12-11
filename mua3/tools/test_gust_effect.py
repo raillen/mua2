@@ -33,6 +33,22 @@ class GustEffectTest(unittest.TestCase):
         self.assertEqual(section.flags, 0x162)
         self.assertEqual(section.field7_signed, -1240)
 
+    def test_inventory_finds_declared_relative_top_section(self) -> None:
+        # Variante real: declarado = arquivo + 16; a seção de topo tipo 0
+        # em 192 cobre declared−192 (maior que os bytes restantes).
+        data = bytearray(build_synthetic_g1fx())
+        struct.pack_into("<I", data, 8, len(data) + 16)
+        struct.pack_into("<8I", data, 192, len(data) + 16 - 192, 0, 1, 1, 1, 0, 56, 56)
+        inv = inventory_g1fx(bytes(data))
+        self.assertEqual(len(inv.sections), 1)
+        section = inv.sections[0]
+        self.assertEqual(section.offset, 192)
+        self.assertEqual(section.type_code, 0)
+        self.assertEqual(section.size_to_end, len(data) + 16 - 192)
+        self.assertEqual(section.field6, 0)
+        self.assertEqual(section.field7_signed, 56)
+        self.assertEqual(section.field8, 56)
+
     def test_rejects_bad_magic(self) -> None:
         with self.assertRaises(GustEffectError):
             inventory_g1fx(b"XXXX" + b"\x00" * 64)

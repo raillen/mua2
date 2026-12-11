@@ -234,11 +234,16 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
   via `tools/gust_effect.py`): header 24 B (tamanho declarado = arquivo ou
   arquivo−16 conforme a variante; campo @16 = 1 no formato simples),
   matriz identidade em 24..88 e seções encadeadas a partir de 192 cujo
-  header começa com os bytes restantes até o fim do arquivo (tipo u32
-  pequeno, flags 0x162/0x10162). Arquivos multi-efeito fogem a esse layout
-  e a semântica das partículas (emissores/curvas/texturas) segue não
-  reversa — sem parser de referência no material auditado, a reprodução
-  continua pendente.
+  header começa com os bytes restantes até o fim DECLARADO (@8), não até
+  o fim do arquivo (tipo u32 pequeno, flags 0x162/0x10162). Em 1.151 dos
+  1.240 arquivos com campo @16=1 há uma única seção de topo tipo 0 em
+  192 cobrindo todo o restante declarado; 67 têm declarado maior que o
+  arquivo. Arquivos multi-efeito (@16=2/3: 22) fogem a esse layout, o
+  payload interno do bloco tipo 0 (floats de emissor/curva) não foi
+  mapeado e a semântica das partículas segue não reversa — sem parser de
+  referência no material auditado, a reprodução continua pendente. O
+  inventário (`tools/gust_effect.py`) usa os dois invariantes (arquivo e
+  declarado) mais a seção de topo: 2.858 sub-efeitos, 4.104 seções.
 - Geometria de efeito G1EM (`ME1G`): formato reverso e exportação concluídos
   (`tools/gust_effect_model.py`, template 010 corrigido — o campo lido como
   `vertexStride` era na verdade o segundo modelo; o campo `unk` de cada
