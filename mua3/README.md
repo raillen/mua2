@@ -76,7 +76,8 @@ Resultado do teste:
   frame; varredura dos 732 G1T de modelo do RomFS não encontrou outros
   descartes. Props LD com JOINTS de influência única e sem WEIGHTS no arquivo
   são exportados como skin rígida (1 osso/vértice), com aviso no relatório.
-- PEFC dividido em G1EM + G1T + sub-efeitos G1FX por personagem; a
+- PEFC dividido em G1EM + G1T + sub-efeitos G1FX por personagem; geometria
+  G1EM exportada para GLB em `assets/vfx/geometry/` (91 pacotes); a
   reprodução de partículas continua pendente.
 
 ## Animações: o que já é certo e o que falta
@@ -156,6 +157,8 @@ Ferramentas:
 - `tools/gust_model.py` — exporta G1M para GLB com esqueleto, skins e texturas.
 - `tools/gust_animation.py` — decodifica G1A/G2A para o JSON do viewer.
 - `tools/build_spiderman.py` — gera os catálogos e a thumbnail do site.
+- `tools/gust_effect_model.py` — parser/exportador G1EM → GLB (geometria de efeito).
+- `tools/export_effect_geometry.py` — exporta todos os G1EM do RomFS e liga o catálogo de efeitos.
 - `_work/mua3-tools/MUA3_Tools` — parsers de formato Gust, usados apenas após auditoria estática.
 
 ## Verificação
@@ -193,7 +196,16 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
   conferidas (bind do Thor íntegro, sem embaralhamento).
 - Arquivos ACTDATA: header de 16 bytes (contagem u32 + zeros) seguido de `count` registros de tamanho fixo por tipo — `AttachEffect` 112 B (Spider-Man: 47), `bullet` 368 B (82), `link` 144 B (110), `collision` 32 B (30), `trs` 96 B (13), `bullet_control` 256 B (43) — mas a semântica dos campos não foi confirmada. Varredura exaustiva em 8 personagens × 9 tipos: nenhum campo u16 ou u32 tem os valores dentro do conjunto de IDs do esqueleto com distribuição de ossos (os únicos acertos são enums de 4–14 valores distintos); `AttachEffect` não tem nenhum acerto. O vínculo osso↔efeito provavelmente está no `_act.bin` comprimido (sem parser). Permanecem brutos no inventário, sem vínculo inventado no `action_map`.
 - Efeitos G1FX (`XF1G5200`): após magic/versão/tamanho há um campo `8` (seções?) e um bloco tipo matriz-identidade a partir do byte 24, sem magics internos nos primeiros 2 KB. Sem parser de referência no material auditado; reprodução de partículas continua pendente.
-- Geometria de efeito G1EM (`ME1G`): o template 010 existente não fecha com os dados reais (o campo lido como `vertexStride` dá 2546, implausível); header do Spider-Man indica 11 blocos de modelo e 38 meshes. Exportação pendente de validação contra o jogo.
+- Geometria de efeito G1EM (`ME1G`): formato reverso e exportação concluídos
+  (`tools/gust_effect_model.py`, template 010 corrigido — o campo lido como
+  `vertexStride` era na verdade o segundo modelo; o campo `unk` de cada
+  modelo é o tamanho do índice: 1=u16, 2=u32). Os 91 PEFCs com G1EM do RomFS
+  foram exportados para `assets/vfx/geometry/*.glb` (índice em
+  `assets/vfx/geometry/index.json`; 1.033 entradas do catálogo ligadas via
+  campo `geometry`), com índices triangle-strip convertidos para lista e
+  posições em cm→m como no G1M. O trailer de 20 B/mesh segue sem semântica
+  conhecida, então as geometrias saem sem textura (o G1T irmão não é
+  resolvido) — geometria íntegra, material branco double-sided.
 - War Machine é stub no ROM base (modelo de 509 bytes, esqueleto de 1 osso); o personagem completo provavelmente está no update/DLC, como Vision/Valkyrie/Bolt/Medusa nos clips.
 - Malhas de cloth/física (tipos 1/2) e o segundo conjunto de pesos (`JOINTS_1`/`WEIGHTS_1`) são omitidos na exportação, com aviso no relatório de build. Identificação (Thor): a malha tipo 1 é a mesma submesh nos dois conjuntos de camadas (PBB/SM) de todos os LODs, com bounds assimétricos de pano e `JOINTS` referenciando paleta inexistente no esqueleto do corpo — pertence ao mesmo sistema de camadas externas das tracks não vinculadas acima.
 - A identificação por nome é usada apenas para selecionar candidatos. O inventário registra caminho, tamanho e SHA-256; associações incertas ficam marcadas como incertas.

@@ -1,0 +1,642 @@
+{
+  "format": "mua3-effect-geometry-v1",
+  "geometry": [
+    {
+      "pefc": "Effect/000_america.pefc",
+      "file": "assets/vfx/geometry/000_america.glb",
+      "submodels": 17,
+      "meshes": 70,
+      "bytes": 1239084
+    },
+    {
+      "pefc": "Effect/001_iron_man.pefc",
+      "file": "assets/vfx/geometry/001_iron_man.glb",
+      "submodels": 17,
+      "meshes": 87,
+      "bytes": 1270156
+    },
+    {
+      "pefc": "Effect/002_hawkeye.pefc",
+      "file": "assets/vfx/geometry/002_hawkeye.glb",
+      "submodels": 15,
+      "meshes": 40,
+      "bytes": 604472
+    },
+    {
+      "pefc": "Effect/003_wasp.pefc",
+      "file": "assets/vfx/geometry/003_wasp.glb",
+      "submodels": 20,
+      "meshes": 61,
+      "bytes": 1579128
+    },
+    {
+      "pefc": "Effect/004_vision.pefc",
+      "file": "assets/vfx/geometry/004_vision.glb",
+      "submodels": 1,
+      "meshes": 4,
+      "bytes": 27628
+    },
+    {
+      "pefc": "Effect/005_widow.pefc",
+      "file": "assets/vfx/geometry/005_widow.glb",
+      "submodels": 11,
+      "meshes": 41,
+      "bytes": 886744
+    },
+    {
+      "pefc": "Effect/006_falcon.pefc",
+      "file": "assets/vfx/geometry/006_falcon.glb",
+      "submodels": 16,
+      "meshes": 54,
+      "bytes": 1169152
+    },
+    {
+      "pefc": "Effect/007_panther.pefc",
+      "file": "assets/vfx/geometry/007_panther.glb",
+      "submodels": 25,
+      "meshes": 65,
+      "bytes": 1611444
+    },
+    {
+      "pefc": "Effect/008_storm.pefc",
+      "file": "assets/vfx/geometry/008_storm.glb",
+      "submodels": 23,
+      "meshes": 103,
+      "bytes": 1760856
+    },
+    {
+      "pefc": "Effect/009_deadpool.pefc",
+      "file": "assets/vfx/geometry/009_deadpool.glb",
+      "submodels": 13,
+      "meshes": 97,
+      "bytes": 4388684
+    },
+    {
+      "pefc": "Effect/010_hulk.pefc",
+      "file": "assets/vfx/geometry/010_hulk.glb",
+      "submodels": 15,
+      "meshes": 60,
+      "bytes": 1904044
+    },
+    {
+      "pefc": "Effect/011_thor.pefc",
+      "file": "assets/vfx/geometry/011_thor.glb",
+      "submodels": 16,
+      "meshes": 109,
+      "bytes": 2267948
+    },
+    {
+      "pefc": "Effect/012_loki.pefc",
+      "file": "assets/vfx/geometry/012_loki.glb",
+      "submodels": 21,
+      "meshes": 73,
+      "bytes": 1639508
+    },
+    {
+      "pefc": "Effect/013_valkyrie.pefc",
+      "file": "assets/vfx/geometry/013_valkyrie.glb",
+      "submodels": 1,
+      "meshes": 4,
+      "bytes": 27628
+    },
+    {
+      "pefc": "Effect/014_ca_marvel.pefc",
+      "file": "assets/vfx/geometry/014_ca_marvel.glb",
+      "submodels": 29,
+      "meshes": 115,
+      "bytes": 2639268
+    },
+    {
+      "pefc": "Effect/015_star_lord.pefc",
+      "file": "assets/vfx/geometry/015_star_lord.glb",
+      "submodels": 19,
+      "meshes": 62,
+      "bytes": 1037124
+    },
+    {
+      "pefc": "Effect/016_gamora.pefc",
+      "file": "assets/vfx/geometry/016_gamora.glb",
+      "submodels": 4,
+      "meshes": 16,
+      "bytes": 719116
+    },
+    {
+      "pefc": "Effect/017_drax.pefc",
+      "file": "assets/vfx/geometry/017_drax.glb",
+      "submodels": 9,
+      "meshes": 64,
+      "bytes": 1792836
+    },
+    {
+      "pefc": "Effect/018_groot.pefc",
+      "file": "assets/vfx/geometry/018_groot.glb",
+      "submodels": 11,
+      "meshes": 38,
+      "bytes": 2762824
+    },
+    {
+      "pefc": "Effect/019_spidy.pefc",
+      "file": "assets/vfx/geometry/019_spidy.glb",
+      "submodels": 11,
+      "meshes": 38,
+      "bytes": 1822136
+    },
+    {
+      "pefc": "Effect/020_gwen.pefc",
+      "file": "assets/vfx/geometry/020_gwen.glb",
+      "submodels": 14,
+      "meshes": 56,
+      "bytes": 1006708
+    },
+    {
+      "pefc": "Effect/021_miles.pefc",
+      "file": "assets/vfx/geometry/021_miles.glb",
+      "submodels": 18,
+      "meshes": 116,
+      "bytes": 2912904
+    },
+    {
+      "pefc": "Effect/022_venom.pefc",
+      "file": "assets/vfx/geometry/022_venom.glb",
+      "submodels": 23,
+      "meshes": 199,
+      "bytes": 15050212
+    },
+    {
+      "pefc": "Effect/023_daredevil.pefc",
+      "file": "assets/vfx/geometry/023_daredevil.glb",
+      "submodels": 13,
+      "meshes": 55,
+      "bytes": 873580
+    },
+    {
+      "pefc": "Effect/024_luke_cage.pefc",
+      "file": "assets/vfx/geometry/024_luke_cage.glb",
+      "submodels": 6,
+      "meshes": 11,
+      "bytes": 254564
+    },
+    {
+      "pefc": "Effect/025_iron_fist.pefc",
+      "file": "assets/vfx/geometry/025_iron_fist.glb",
+      "submodels": 17,
+      "meshes": 36,
+      "bytes": 959576
+    },
+    {
+      "pefc": "Effect/026_elektra.pefc",
+      "file": "assets/vfx/geometry/026_elektra.glb",
+      "submodels": 11,
+      "meshes": 47,
+      "bytes": 895356
+    },
+    {
+      "pefc": "Effect/027_wolverine.pefc",
+      "file": "assets/vfx/geometry/027_wolverine.glb",
+      "submodels": 12,
+      "meshes": 73,
+      "bytes": 1074988
+    },
+    {
+      "pefc": "Effect/028_psylocke.pefc",
+      "file": "assets/vfx/geometry/028_psylocke.glb",
+      "submodels": 34,
+      "meshes": 113,
+      "bytes": 2198512
+    },
+    {
+      "pefc": "Effect/029_crawler.pefc",
+      "file": "assets/vfx/geometry/029_crawler.glb",
+      "submodels": 9,
+      "meshes": 25,
+      "bytes": 612548
+    },
+    {
+      "pefc": "Effect/030_magneto.pefc",
+      "file": "assets/vfx/geometry/030_magneto.glb",
+      "submodels": 31,
+      "meshes": 116,
+      "bytes": 3292560
+    },
+    {
+      "pefc": "Effect/031_bolt.pefc",
+      "file": "assets/vfx/geometry/031_bolt.glb",
+      "submodels": 1,
+      "meshes": 4,
+      "bytes": 27628
+    },
+    {
+      "pefc": "Effect/032_medusa.pefc",
+      "file": "assets/vfx/geometry/032_medusa.glb",
+      "submodels": 1,
+      "meshes": 4,
+      "bytes": 27628
+    },
+    {
+      "pefc": "Effect/033_crystal.pefc",
+      "file": "assets/vfx/geometry/033_crystal.glb",
+      "submodels": 23,
+      "meshes": 174,
+      "bytes": 13173684
+    },
+    {
+      "pefc": "Effect/034_ms_marvel.pefc",
+      "file": "assets/vfx/geometry/034_ms_marvel.glb",
+      "submodels": 5,
+      "meshes": 17,
+      "bytes": 404580
+    },
+    {
+      "pefc": "Effect/035_strange.pefc",
+      "file": "assets/vfx/geometry/035_strange.glb",
+      "submodels": 17,
+      "meshes": 61,
+      "bytes": 974160
+    },
+    {
+      "pefc": "Effect/036_witch.pefc",
+      "file": "assets/vfx/geometry/036_witch.glb",
+      "submodels": 23,
+      "meshes": 155,
+      "bytes": 2566228
+    },
+    {
+      "pefc": "Effect/037_elsa.pefc",
+      "file": "assets/vfx/geometry/037_elsa.glb",
+      "submodels": 1,
+      "meshes": 4,
+      "bytes": 27628
+    },
+    {
+      "pefc": "Effect/038_ghost_rider.pefc",
+      "file": "assets/vfx/geometry/038_ghost_rider.glb",
+      "submodels": 19,
+      "meshes": 63,
+      "bytes": 1239652
+    },
+    {
+      "pefc": "Effect/039_thanos.pefc",
+      "file": "assets/vfx/geometry/039_thanos.glb",
+      "submodels": 22,
+      "meshes": 109,
+      "bytes": 2309504
+    },
+    {
+      "pefc": "Effect/200_ronan.pefc",
+      "file": "assets/vfx/geometry/200_ronan.glb",
+      "submodels": 29,
+      "meshes": 127,
+      "bytes": 3244288
+    },
+    {
+      "pefc": "Effect/201_nebula.pefc",
+      "file": "assets/vfx/geometry/201_nebula.glb",
+      "submodels": 2,
+      "meshes": 7,
+      "bytes": 158020
+    },
+    {
+      "pefc": "Effect/202_goblin.pefc",
+      "file": "assets/vfx/geometry/202_goblin.glb",
+      "submodels": 5,
+      "meshes": 13,
+      "bytes": 238188
+    },
+    {
+      "pefc": "Effect/203_octopus.pefc",
+      "file": "assets/vfx/geometry/203_octopus.glb",
+      "submodels": 1,
+      "meshes": 4,
+      "bytes": 14080
+    },
+    {
+      "pefc": "Effect/204_electro.pefc",
+      "file": "assets/vfx/geometry/204_electro.glb",
+      "submodels": 6,
+      "meshes": 39,
+      "bytes": 493936
+    },
+    {
+      "pefc": "Effect/205_mysterio.pefc",
+      "file": "assets/vfx/geometry/205_mysterio.glb",
+      "submodels": 20,
+      "meshes": 49,
+      "bytes": 1570968
+    },
+    {
+      "pefc": "Effect/206_sandman.pefc",
+      "file": "assets/vfx/geometry/206_sandman.glb",
+      "submodels": 14,
+      "meshes": 54,
+      "bytes": 585340
+    },
+    {
+      "pefc": "Effect/207_ultron.pefc",
+      "file": "assets/vfx/geometry/207_ultron.glb",
+      "submodels": 16,
+      "meshes": 54,
+      "bytes": 1207204
+    },
+    {
+      "pefc": "Effect/208_ultimo.pefc",
+      "file": "assets/vfx/geometry/208_ultimo.glb",
+      "submodels": 8,
+      "meshes": 18,
+      "bytes": 223956
+    },
+    {
+      "pefc": "Effect/209_kingpin.pefc",
+      "file": "assets/vfx/geometry/209_kingpin.glb",
+      "submodels": 1,
+      "meshes": 1,
+      "bytes": 3008
+    },
+    {
+      "pefc": "Effect/210_bullseye.pefc",
+      "file": "assets/vfx/geometry/210_bullseye.glb",
+      "submodels": 8,
+      "meshes": 37,
+      "bytes": 1042148
+    },
+    {
+      "pefc": "Effect/211_mystique.pefc",
+      "file": "assets/vfx/geometry/211_mystique.glb",
+      "submodels": 1,
+      "meshes": 1,
+      "bytes": 60576
+    },
+    {
+      "pefc": "Effect/212_juggernaut.pefc",
+      "file": "assets/vfx/geometry/212_juggernaut.glb",
+      "submodels": 1,
+      "meshes": 4,
+      "bytes": 27628
+    },
+    {
+      "pefc": "Effect/213_power_sentinel.pefc",
+      "file": "assets/vfx/geometry/213_power_sentinel.glb",
+      "submodels": 3,
+      "meshes": 15,
+      "bytes": 275656
+    },
+    {
+      "pefc": "Effect/214_maximus.pefc",
+      "file": "assets/vfx/geometry/214_maximus.glb",
+      "submodels": 1,
+      "meshes": 4,
+      "bytes": 27628
+    },
+    {
+      "pefc": "Effect/215_gorgon.pefc",
+      "file": "assets/vfx/geometry/215_gorgon.glb",
+      "submodels": 1,
+      "meshes": 4,
+      "bytes": 27628
+    },
+    {
+      "pefc": "Effect/216_red_skull.pefc",
+      "file": "assets/vfx/geometry/216_red_skull.glb",
+      "submodels": 14,
+      "meshes": 57,
+      "bytes": 887504
+    },
+    {
+      "pefc": "Effect/217_Blank2.pefc",
+      "file": "assets/vfx/geometry/217_Blank2.glb",
+      "submodels": 1,
+      "meshes": 4,
+      "bytes": 27628
+    },
+    {
+      "pefc": "Effect/218_modok.pefc",
+      "file": "assets/vfx/geometry/218_modok.glb",
+      "submodels": 21,
+      "meshes": 48,
+      "bytes": 655532
+    },
+    {
+      "pefc": "Effect/219_klaw.pefc",
+      "file": "assets/vfx/geometry/219_klaw.glb",
+      "submodels": 21,
+      "meshes": 67,
+      "bytes": 1261004
+    },
+    {
+      "pefc": "Effect/220_dormammu.pefc",
+      "file": "assets/vfx/geometry/220_dormammu.glb",
+      "submodels": 13,
+      "meshes": 44,
+      "bytes": 645884
+    },
+    {
+      "pefc": "Effect/221_destroyer.pefc",
+      "file": "assets/vfx/geometry/221_destroyer.glb",
+      "submodels": 9,
+      "meshes": 28,
+      "bytes": 319444
+    },
+    {
+      "pefc": "Effect/222_hela.pefc",
+      "file": "assets/vfx/geometry/222_hela.glb",
+      "submodels": 15,
+      "meshes": 34,
+      "bytes": 1142812
+    },
+    {
+      "pefc": "Effect/223_surtur.pefc",
+      "file": "assets/vfx/geometry/223_surtur.glb",
+      "submodels": 10,
+      "meshes": 39,
+      "bytes": 1618500
+    },
+    {
+      "pefc": "Effect/224_glaive.pefc",
+      "file": "assets/vfx/geometry/224_glaive.glb",
+      "submodels": 7,
+      "meshes": 21,
+      "bytes": 297776
+    },
+    {
+      "pefc": "Effect/225_midnight.pefc",
+      "file": "assets/vfx/geometry/225_midnight.glb",
+      "submodels": 9,
+      "meshes": 56,
+      "bytes": 541212
+    },
+    {
+      "pefc": "Effect/226_supergiant.pefc",
+      "file": "assets/vfx/geometry/226_supergiant.glb",
+      "submodels": 8,
+      "meshes": 40,
+      "bytes": 675784
+    },
+    {
+      "pefc": "Effect/227_dwarf.pefc",
+      "file": "assets/vfx/geometry/227_dwarf.glb",
+      "submodels": 8,
+      "meshes": 46,
+      "bytes": 455292
+    },
+    {
+      "pefc": "Effect/228_maw.pefc",
+      "file": "assets/vfx/geometry/228_maw.glb",
+      "submodels": 13,
+      "meshes": 34,
+      "bytes": 1201620
+    },
+    {
+      "pefc": "Effect/229_inf_thane.pefc",
+      "file": "assets/vfx/geometry/229_inf_thane.glb",
+      "submodels": 12,
+      "meshes": 48,
+      "bytes": 928280
+    },
+    {
+      "pefc": "Effect/509_ld_other_09.pefc",
+      "file": "assets/vfx/geometry/509_ld_other_09.glb",
+      "submodels": 8,
+      "meshes": 29,
+      "bytes": 691348
+    },
+    {
+      "pefc": "Effect/510_ld_other_10.pefc",
+      "file": "assets/vfx/geometry/510_ld_other_10.glb",
+      "submodels": 7,
+      "meshes": 28,
+      "bytes": 688572
+    },
+    {
+      "pefc": "Effect/511_ld_other_11.pefc",
+      "file": "assets/vfx/geometry/511_ld_other_11.glb",
+      "submodels": 7,
+      "meshes": 28,
+      "bytes": 688572
+    },
+    {
+      "pefc": "Effect/611_act_other_11.pefc",
+      "file": "assets/vfx/geometry/611_act_other_11.glb",
+      "submodels": 12,
+      "meshes": 95,
+      "bytes": 6699832
+    },
+    {
+      "pefc": "Effect/620_act_other_20.pefc",
+      "file": "assets/vfx/geometry/620_act_other_20.glb",
+      "submodels": 24,
+      "meshes": 200,
+      "bytes": 15062736
+    },
+    {
+      "pefc": "Effect/ST000.pefc",
+      "file": "assets/vfx/geometry/ST000.glb",
+      "submodels": 67,
+      "meshes": 181,
+      "bytes": 7427740
+    },
+    {
+      "pefc": "Effect/ST010.pefc",
+      "file": "assets/vfx/geometry/ST010.glb",
+      "submodels": 58,
+      "meshes": 201,
+      "bytes": 11783064
+    },
+    {
+      "pefc": "Effect/ST020.pefc",
+      "file": "assets/vfx/geometry/ST020.glb",
+      "submodels": 29,
+      "meshes": 239,
+      "bytes": 16644664
+    },
+    {
+      "pefc": "Effect/ST030.pefc",
+      "file": "assets/vfx/geometry/ST030.glb",
+      "submodels": 25,
+      "meshes": 53,
+      "bytes": 1112876
+    },
+    {
+      "pefc": "Effect/ST040.pefc",
+      "file": "assets/vfx/geometry/ST040.glb",
+      "submodels": 62,
+      "meshes": 113,
+      "bytes": 2008032
+    },
+    {
+      "pefc": "Effect/ST050.pefc",
+      "file": "assets/vfx/geometry/ST050.glb",
+      "submodels": 12,
+      "meshes": 21,
+      "bytes": 965032
+    },
+    {
+      "pefc": "Effect/ST060.pefc",
+      "file": "assets/vfx/geometry/ST060.glb",
+      "submodels": 24,
+      "meshes": 68,
+      "bytes": 5103636
+    },
+    {
+      "pefc": "Effect/ST070.pefc",
+      "file": "assets/vfx/geometry/ST070.glb",
+      "submodels": 2,
+      "meshes": 7,
+      "bytes": 458676
+    },
+    {
+      "pefc": "Effect/ST080.pefc",
+      "file": "assets/vfx/geometry/ST080.glb",
+      "submodels": 16,
+      "meshes": 30,
+      "bytes": 583020
+    },
+    {
+      "pefc": "Effect/ST081.pefc",
+      "file": "assets/vfx/geometry/ST081.glb",
+      "submodels": 27,
+      "meshes": 66,
+      "bytes": 1799484
+    },
+    {
+      "pefc": "Effect/ST082.pefc",
+      "file": "assets/vfx/geometry/ST082.glb",
+      "submodels": 20,
+      "meshes": 55,
+      "bytes": 937040
+    },
+    {
+      "pefc": "Effect/ST090.pefc",
+      "file": "assets/vfx/geometry/ST090.glb",
+      "submodels": 13,
+      "meshes": 128,
+      "bytes": 13794276
+    },
+    {
+      "pefc": "Effect/ST091.pefc",
+      "file": "assets/vfx/geometry/ST091.glb",
+      "submodels": 28,
+      "meshes": 74,
+      "bytes": 3703724
+    },
+    {
+      "pefc": "Effect/ST100.pefc",
+      "file": "assets/vfx/geometry/ST100.glb",
+      "submodels": 14,
+      "meshes": 37,
+      "bytes": 984060
+    },
+    {
+      "pefc": "Effect/ST101.pefc",
+      "file": "assets/vfx/geometry/ST101.glb",
+      "submodels": 27,
+      "meshes": 83,
+      "bytes": 6564940
+    },
+    {
+      "pefc": "Effect/c00_cmn.pefc",
+      "file": "assets/vfx/geometry/c00_cmn.glb",
+      "submodels": 328,
+      "meshes": 1063,
+      "bytes": 40475748
+    }
+  ]
+}
