@@ -263,7 +263,55 @@
     "category": "referencia",
     "label": "Bind (ossos de teia 7)"
   },
+  "0019_TE_SPIDY_mot__0000": {
+    "category": "idle",
+    "label": "Idle agachado"
+  },
+  "0019_TE_SPIDY_mot__0001": {
+    "category": null,
+    "label": null
+  },
+  "0019_TE_SPIDY_mot__0002": {
+    "category": "corrida",
+    "label": "Corrida (transição)"
+  },
+  "0019_TE_SPIDY_mot__0010": {
+    "category": "idle",
+    "label": "Idle de teia"
+  },
+  "0019_TE_SPIDY_mot__0011": {
+    "category": "idle",
+    "label": "Idle de teia 2"
+  },
+  "0019_TE_SPIDY_mot__0012": {
+    "category": "idle",
+    "label": "Idle de teia 3"
+  },
+  "0019_TE_SPIDY_mot__0100": {
+    "category": "levantar",
+    "label": "Levantando (queda)"
+  },
+  "0019_TE_SPIDY_mot__0900": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0019_TE_SPIDY_mot__0903": {
+    "category": null,
+    "label": null
+  },
+  "0019_TE_SPIDY_mot__0905": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0019_TE_SPIDY_mot__0999": {
+    "category": null,
+    "label": null
+  },
   "0000_AMERICA_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0210_BULLSEYE_mot__0950": {
     "category": "referencia",
     "label": "Pose de referência (bind)"
   },
@@ -271,7 +319,55 @@
     "category": "referencia",
     "label": "Pose de referência (bind)"
   },
+  "0029_TE_CRAWLER_mot__0900": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
   "0023_DAREDEVIL_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0023_TE_DAREDEVIL_mot__0900": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0009_TE_DEADPOOL_mot__0903": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0400_DLC_00_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0400_DLC_00_mot__0960": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0401_DLC_01_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0401_DLC_01_mot__0960": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0401_DLC_01_mot__0961": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0403_DLC_03_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0403_DLC_03_mot__0960": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0403_DLC_03_mot__0961": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0440_DLC_40_mot__0583": {
     "category": "referencia",
     "label": "Pose de referência (bind)"
   },
@@ -279,11 +375,23 @@
     "category": "referencia",
     "label": "Pose de referência (bind)"
   },
+  "0227_DWARF_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
   "0037_ELSA_mot__0950": {
     "category": "referencia",
     "label": "Pose de referência (bind)"
   },
+  "0037_TE_ELSA_mot__0900": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
   "0006_FALCON_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0006_TE_FALCON_mot__0900": {
     "category": "referencia",
     "label": "Pose de referência (bind)"
   },
@@ -319,7 +427,27 @@
     "category": "referencia",
     "label": "Pose de referência (bind)"
   },
+  "0038_TE_GHOST_RIDER_mot__0900": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0224_GLAIVE_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0202_GOBLIN_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0215_GORGON_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
   "0018_GROOT_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0018_TE_GROOT_mot__0900": {
     "category": "referencia",
     "label": "Pose de referência (bind)"
   },
@@ -347,11 +475,47 @@
     "category": "referencia",
     "label": "Pose de referência (bind)"
   },
+  "0020_TE_GWEN_mot__0900": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0020_TE_GWEN_mot__0903": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0020_TE_GWEN_mot__0905": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
   "0002_HAWKEYE_mot__0950": {
     "category": "referencia",
     "label": "Pose de referência (bind)"
   },
+  "0002_TE_HAWKEYE_mot__0900": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
   "0010_HULK_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0212_JUGGERNAUT_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0209_KINGPIN_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0214_MAXIMUS_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0032_TE_MEDUSA_mot__0900": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0225_MIDNIGHT_mot__0950": {
     "category": "referencia",
     "label": "Pose de referência (bind)"
   },
@@ -375,67 +539,7 @@
     "category": "referencia",
     "label": "Pose de referência (bind)"
   },
-  "0035_STRANGE_mot__0950": {
-    "category": "referencia",
-    "label": "Pose de referência (bind)"
-  },
-  "0039_THANOS_mot__0950": {
-    "category": "referencia",
-    "label": "Pose de referência (bind)"
-  },
-  "0022_VENOM_mot__0950": {
-    "category": "referencia",
-    "label": "Pose de referência (bind)"
-  },
-  "0210_BULLSEYE_mot__0950": {
-    "category": "referencia",
-    "label": "Pose de referência (bind)"
-  },
-  "0220_DORMAMMU_mot__0950": {
-    "category": "referencia",
-    "label": "Pose de referência (bind)"
-  },
-  "0227_DWARF_mot__0950": {
-    "category": "referencia",
-    "label": "Pose de referência (bind)"
-  },
-  "0204_ELECTRO_mot__0950": {
-    "category": "referencia",
-    "label": "Pose de referência (bind)"
-  },
-  "0224_GLAIVE_mot__0950": {
-    "category": "referencia",
-    "label": "Pose de referência (bind)"
-  },
-  "0202_GOBLIN_mot__0950": {
-    "category": "referencia",
-    "label": "Pose de referência (bind)"
-  },
-  "0215_GORGON_mot__0950": {
-    "category": "referencia",
-    "label": "Pose de referência (bind)"
-  },
-  "0212_JUGGERNAUT_mot__0950": {
-    "category": "referencia",
-    "label": "Pose de referência (bind)"
-  },
-  "0209_KINGPIN_mot__0950": {
-    "category": "referencia",
-    "label": "Pose de referência (bind)"
-  },
-  "0219_KLAW_mot__0950": {
-    "category": "referencia",
-    "label": "Pose de referência (bind)"
-  },
-  "0228_MAW_mot__0950": {
-    "category": "referencia",
-    "label": "Pose de referência (bind)"
-  },
-  "0214_MAXIMUS_mot__0950": {
-    "category": "referencia",
-    "label": "Pose de referência (bind)"
-  },
-  "0225_MIDNIGHT_mot__0950": {
+  "0021_TE_MILES_mot__0900": {
     "category": "referencia",
     "label": "Pose de referência (bind)"
   },
@@ -463,7 +567,15 @@
     "category": "referencia",
     "label": "Pose de referência (bind)"
   },
-  "0226_SUPERGIANT_mot__0950": {
+  "0035_STRANGE_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0035_TE_STRANGE_mot__0900": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0035_TE_STRANGE_mot__0903": {
     "category": "referencia",
     "label": "Pose de referência (bind)"
   },
@@ -471,11 +583,15 @@
     "category": "referencia",
     "label": "Pose de referência (bind)"
   },
-  "0229_INF_THANE_mot__0950": {
+  "0039_THANOS_mot__0950": {
     "category": "referencia",
     "label": "Pose de referência (bind)"
   },
-  "0600_ACT_OTHER_00_mot__0950": {
+  "0022_VENOM_mot__0950": {
+    "category": "referencia",
+    "label": "Pose de referência (bind)"
+  },
+  "0022_TE_VENOM_mot__0900": {
     "category": "referencia",
     "label": "Pose de referência (bind)"
   }

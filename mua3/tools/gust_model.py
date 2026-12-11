@@ -1138,7 +1138,10 @@ def _select_submeshes(
                         submesh_index, mesh.name or f"Mesh_{submesh_index}"
                     )
         if not selected:
-            raise G1MFormatError(f"G1MG {geometry_index} não contém meshes LOD0")
+            # Geometrias secundárias de pacote podem ser só cloth/LOD>0:
+            # ignorar com aviso em vez de abortar o personagem inteiro.
+            context.warn(f"G1MG {geometry_index} sem meshes LOD0 exportáveis; ignorado")
+            return [], True
         return [
             (index, geometry.submeshes[index], mesh_names[index]) for index in selected
         ], True

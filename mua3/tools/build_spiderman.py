@@ -7,6 +7,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import re
 import struct
 import subprocess
 from dataclasses import dataclass
@@ -134,26 +135,32 @@ def choose_model_bundle(
         if any(inspections[asset.output].internal_skeleton_count for asset in complete):
             geometries: list[InventoryAsset] = []
         elif complete:
-            # Os demais G1MGs do mesmo pacote são peças auxiliares/cloth. O
-            # personagem principal é a geometria com mais submeshes LOD.
-            primary = max(
-                complete,
-                key=lambda asset: (
-                    inspections[asset.output].submesh_count,
-                    inspections[asset.output].texture_reference_count,
-                    asset.size,
-                ),
-            )
-            geometries = [primary]
+            # Todas as geometrias do pacote são peças do mesmo personagem
+            # (cabeça, membros, arma e cloth em arquivos separados — ex.:
+            # cabeça do Colossus, corpo do Reed Richards). LODs ficam dentro
+            # de cada G1MG (meshGroups), não entre arquivos.
+            geometries = complete
         else:
             geometries = []
+        # Métricas da geometria primária (como antes de incluir todas): a
+        # soma sobre todas as peças distorcia a escolha entre grupos
+        # base/COS e entre variantes _00-_04 de inimigos.
+        primary = (
+            max(geometries, key=lambda asset: inspections[asset.output].submesh_count)
+            if geometries
+            else None
+        )
+        # O build "base" nunca deve cair num grupo COS*: trajes do update
+        # têm esqueletos reais com mais juntas e venceriam pelos critérios
+        # geométricos (como acontecia com os stubs do RomFS base, que
+        # perdiam por terem 1 junta).
         score = (
+            0 if re.search(r"_COS\d", Path(source).name.upper()) else 1,
             info.joint_count,
-            len(geometries),
-            sum(inspections[asset.output].submesh_count for asset in geometries),
-            sum(inspections[asset.output].texture_reference_count for asset in geometries),
+            1 if geometries else 0,
+            inspections[primary.output].submesh_count if primary else 0,
+            inspections[primary.output].texture_reference_count if primary else 0,
             sum(asset.size for asset in group),
-            1 if "_COS" not in Path(source).name.upper() else 0,
         )
         scored.append((*score, skeleton, geometries, info))
     if not scored:
@@ -391,6 +398,11 @@ def main() -> None:
     parser.add_argument("--tools", type=Path, default=Path("_work/mua3-tools/MUA3_Tools/py_source"))
     parser.add_argument("--no-thumbnail", action="store_true")
     parser.add_argument(
+        "--allow-no-animations",
+        action="store_true",
+        help="Permite modelos sem clips vinculados (slots só-geometria, ex.: atores de cutscene e boss forms)",
+    )
+    parser.add_argument(
         "--rotation-mode",
         choices=("delta", "absolute"),
         default="absolute",
@@ -445,7 +457,7 @@ def main() -> None:
         character_id,
         character_id == "spiderman",
     )
-    if animations["clip_count"] == 0:
+    if animations["clip_count"] == 0 and not args.allow_no_animations:
         raise ValueError("Nenhuma animação pôde ser vinculada ao esqueleto")
     animation_gzip = animation_out.with_suffix(".json.gz")
     with gzip.open(animation_gzip, "wt", encoding="utf-8", compresslevel=6) as stream:

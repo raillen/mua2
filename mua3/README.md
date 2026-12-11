@@ -51,6 +51,7 @@ não foram alterados.
 - [x] Pipeline generalizado por personagem; Wolverine construído de ponta a ponta.
 - [x] Pacotes PEFC divididos em membros (G1EM/G1T) e sub-efeitos G1FX catalogados.
 - [x] Pipeline generalizado por personagem (`--id`/`--name`, catálogos mesclados): os 40 personagens jogáveis do ROM base construídos e catalogados, mais 36 variantes COS02, 41 bosses/NPCs nomeados (Ant-Man, Cyclops, Juggernaut, Hela, MODOK, Fury, Odin, Rocket, Ronan, Ultron, Dormammu, Surtur etc.), 16 tipos de inimigo (0300–0315, animações mescladas das variantes) e os NPCs genéricos reais das séries ACT_OTHER/LD_OTHER — 151 modelos no total (ver `tools/build_variants.py`). Stubs de 497–518 bytes (War Machine, DLC 0400–0449, Blank1/2, LD_OTHER_04–49, ACT_OTHER restantes) são placeholders do ROM base e ficaram de fora.
+- [x] Dump do update/DLC v524288 + Expansion Pass: 23 personagens DLC construídos e identificados (Cyclops→Doctor Doom, Annihilus, Celestial, Human Torch normal, formas balão do Mr. Fantastic, criaturas da Zona Negativa), variantes COS02–COS04 dos DLCs e COS03/COS04 (+COS05/06 do Deadpool) da base, 11 slots só-geometria catalogados — 302 modelos no total. O bundle de modelo passou a incluir TODAS as geometrias do pacote (cabeças, membros e armas vivem em arquivos secundários — ex.: Mjolnir do Thor, cabeça do Colossus), corrigindo GLBs incompletos.
 
 Resultado do teste:
 
@@ -65,13 +66,22 @@ Resultado do teste:
   por `tools/build_variants.py`. COS03–COS06 são stubs idênticos no ROM base
   (disco de 10 cm + 4 texturas compartilhadas); os trajes reais provavelmente
   vêm de DLC/update.
-- Roster completo do ROM base: 40 personagens jogáveis + 41 bosses/NPCs
-  nomeados + 16 tipos de inimigo + 18 NPCs genéricos ACT/LD (151 modelos com
-  variantes), 5.200 animações (546.454 tracks vinculadas, zero falhas de
-  decode e zero texturas faltando em todo o roster) e 1.405 efeitos
-  catalogados no total. 62 clips de referência (bind) marcados
-  automaticamente em todos os personagens
-  (`tools/tag_reference_clips.py`). Texturas G1T v1600 com frames animados
+- Roster completo (base + update/DLC): 40 personagens jogáveis + 41
+  bosses/NPCs nomeados + 16 tipos de inimigo + 18 NPCs genéricos ACT/LD +
+  23 personagens do Expansion Pass (Cyclops, Colossus, Blade, Moon Knight,
+  Punisher, Morbius, Phoenix, Gambit, Iceman, Cable, Mr. Fantastic e seus
+  variantes, Invisible Woman, Human Torch (chama e normal), Thing, Doctor
+  Doom, Annihilus, Celestial e formas exclusivas) + 11 slots só-geometria
+  (God Doom, robôs do Doom, balões do Reed, cabeças symbiote, atores Rocket)
+  — 302 modelos com variantes (149 base + 153 trajes), 7.165 animações
+  (754.927 tracks vinculadas; zero texturas faltando) e 1.242 efeitos
+  catalogados (816 com geometria GLB ligada). 82 clips de referência (bind)
+  marcados automaticamente em todos os personagens
+  (`tools/tag_reference_clips.py`). Atualização v524288 e Expansion Pass
+  extraídos localmente (NSP→PFS0→BKTR sobre a base; ver seção abaixo);
+  COS03/COS04 reais para ~32 personagens da base, COS05/COS06 seguem stubs
+  (exceto Deadpool COS05/06). War Machine continua stub mesmo no update.
+  Texturas G1T v1600 com frames animados
   empilhados (razão 5 no Sandman/Ultimo, 4 no Panther) exportam o primeiro
   frame; varredura dos 732 G1T de modelo do RomFS não encontrou outros
   descartes. Props LD com JOINTS de influência única e sem WEIGHTS no arquivo
@@ -120,6 +130,30 @@ python3 mua3/tools/extract_romfs.py \
   --nca _work/mua3/secure/c99b4f7ee1a5794e707528d908a2b49b.nca \
   --out _work/mua3/romfs
 ```
+
+### Dump do update/DLC (v524288)
+
+O update NSP traz `.tik` junto: os 16 bytes em `0x180` do ticket são o valor
+que o hactool aceita via `--titlekey` (gravado em `_work/mua3/keys/title.keys`
+como `<rights_id> = <valor>`, fora do Git). A RomFS do update é BKTR (patch
+sobre a base), então a extração usa a NCA base como `--basenca`:
+
+```bash
+# 1) NSP completo (o .nsp avulso pode vir truncado; o .7z é a fonte íntegra)
+7z x -o_work/mua3/update "<update>.7z"
+# 2) Fatiar os NCAs do PFS0 (entradas de 24 B: offset u64, size u64, nameOff u32;
+#    dados após header+entradas+tabela de nomes) — cópia em blocos, sem ler
+#    o arquivo inteiro na RAM.
+# 3) Program NCA base via tools/extract_secure_nca.py do XCI, e então:
+_work/mua3-tools/hactool/hactool -x --disablekeywarns \
+  -k _work/mua3/keys/prod.keys --titlekey="$(sed -n 's/.*= //p' _work/mua3/keys/title.keys)" \
+  --basenca=_work/mua3/secure/c99b4f7ee1a5794e707528d908a2b49b.nca \
+  --section1dir=_work/mua3/romfs_update _work/mua3/update/ncas/<program>.nca
+```
+
+Os personagens DLC 0400–0414/0420/0421/0430/0435/0440/0446 e as variantes
+COS02–COS04 vêm dessa RomFS; os slots 0415/0416/0423/0447/0448 seguem stubs
+de 497 B mesmo no update.
 
 ## Pipeline
 
@@ -182,9 +216,9 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
 - O decoder G2A foi validado com os clips reais do Spider-Man (66) e do Wolverine (73), com categorias visuais para os clips do Spider-Man. O caminho G1A mantém o `transpose()` legado e ainda não tem asset real validado neste dump.
 - Os tipos de textura do G1MM seguem o importador do Blender: `0` especular, `1` difusa, `2` máscara R=especular/B=metal, `3` normal, `5` oclusão (canal R), `19` emissiva e `61` máscara alpha. O tipo `2` **não** é emissivo; tratá-lo como emissivo tingia o traje inteiro de azul/rosa por causa do bloom. Especular e metal ainda não são usados no GLB (o motivo é o `metallicRoughness` do glTF exigir repack de canais).
 - Não há decoder público completo de partículas G1FX no conjunto de ferramentas analisado. Os pacotes PEFC são divididos em membros e sub-efeitos G1FX catalogados (metadados), mas as partículas ainda não são reproduzidas pelo viewer.
-- Vision (3 clips), Valkyrie, Bolt e Medusa (1 clip cada) têm containers de movimento mínimos no ROM base (contra ~1,4–2 MB dos outros); os conjuntos completos provavelmente estão no update/DLC.
+- Vision, Valkyrie, Bolt e Medusa têm containers de movimento mínimos também no update (tamanhos idênticos ao ROM base; os clips reconstruídos a partir da RomFS do update somam 23/15/7/36 animações vinculadas, incluindo packs de trajes) — aparentemente é o conteúdo real deles no jogo.
 - Texturas G1T v1600 com frames animados empilhados (Panther: 4; Sandman/Ultimo: 5): o pipeline exporta só o primeiro frame, que é o atlas base correto (validado visualmente; ver `tools/QUARANTINE.md`).
-- Ossos de camadas/esqueleto externo: 1.910 tracks de 5.200 clips apontam para
+- Ossos de camadas/esqueleto externo: 3.961 tracks de 7.165 clips apontam para
   ossos globais sem junta no chunk G1MS principal (Thor 650, Captain Marvel
   550, Glaive 376, Midnight 108, Thane 104, Prisoner 84, Thanos 24 e 14 em
   NPCs ACT). Investigação: o índice do G1MS referencia 330 ossos globais, mas
@@ -215,7 +249,7 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
   posições em cm→m como no G1M. O trailer de 20 B/mesh segue sem semântica
   conhecida, então as geometrias saem sem textura (o G1T irmão não é
   resolvido) — geometria íntegra, material branco double-sided.
-- War Machine é stub no ROM base (modelo de 509 bytes, esqueleto de 1 osso); o personagem completo provavelmente está no update/DLC, como Vision/Valkyrie/Bolt/Medusa nos clips.
+- War Machine é stub no ROM base E no update v524288 (modelo de 509 bytes, motion de 8 bytes); os slots DLC 0415/0416/0423/0447/0448 (Inf. Thanos, Dark Phoenix, Beast de jaleco, Professor) também seguem stubs de 497 B no update. Slots só-geometria (modelos reais sem motion próprio: God Doom, DLC 31/33/34, balões do Reed 41–43, atores ACT 16/17/21/22) foram catalogados com 1 clip bind via `--allow-no-animations`.
 - Malhas de cloth/física (tipos 1/2) e o segundo conjunto de pesos (`JOINTS_1`/`WEIGHTS_1`) são omitidos na exportação, com aviso no relatório de build. Identificação (Thor): a malha tipo 1 é a mesma submesh nos dois conjuntos de camadas (PBB/SM) de todos os LODs, com bounds assimétricos de pano e `JOINTS` referenciando paleta inexistente no esqueleto do corpo — pertence ao mesmo sistema de camadas externas das tracks não vinculadas acima.
 - A identificação por nome é usada apenas para selecionar candidatos. O inventário registra caminho, tamanho e SHA-256; associações incertas ficam marcadas como incertas.
 - Os assets gerados em `mua3/assets/` são ignorados pelo Git e não devem ser redistribuídos.

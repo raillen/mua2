@@ -5,47 +5,57 @@
       "representativeModel": "spiderman",
       "modelIds": [
         "spiderman",
-        "spiderman_cos02"
+        "spiderman_cos02",
+        "spiderman_cos03",
+        "spiderman_cos04"
       ],
-      "clipCount": 66
+      "clipCount": 77
     },
     "wolverine": {
       "representativeModel": "wolverine",
       "modelIds": [
         "wolverine",
+        "wolverine_cos03",
+        "wolverine_cos04",
         "wolverine_cos02"
       ],
-      "clipCount": 73
+      "clipCount": 160
     },
     "iron_man": {
       "representativeModel": "iron_man",
       "modelIds": [
         "iron_man",
+        "iron_man_cos03",
+        "iron_man_cos04",
         "iron_man_cos02"
       ],
-      "clipCount": 83
+      "clipCount": 97
     },
     "america": {
       "representativeModel": "america",
       "modelIds": [
         "america",
+        "america_cos03",
+        "america_cos04",
         "america_cos02"
       ],
-      "clipCount": 61
+      "clipCount": 71
     },
     "hulk": {
       "representativeModel": "hulk",
       "modelIds": [
         "hulk",
-        "hulk_cos02"
+        "hulk_cos03",
+        "hulk_cos04"
       ],
-      "clipCount": 73
+      "clipCount": 89
     },
     "thor": {
       "representativeModel": "thor",
       "modelIds": [
         "thor",
-        "thor_cos02"
+        "thor_cos03",
+        "thor_cos04"
       ],
       "clipCount": 72
     },
@@ -53,276 +63,330 @@
       "representativeModel": "deadpool",
       "modelIds": [
         "deadpool",
+        "deadpool_cos04",
+        "deadpool_cos05",
+        "deadpool_cos06",
         "deadpool_cos02"
       ],
-      "clipCount": 75
+      "clipCount": 180
     },
     "venom": {
       "representativeModel": "venom",
       "modelIds": [
         "venom",
+        "venom_cos03",
+        "venom_cos04",
         "venom_cos02"
       ],
-      "clipCount": 77
+      "clipCount": 89
     },
     "hawkeye": {
       "representativeModel": "hawkeye",
       "modelIds": [
         "hawkeye",
+        "hawkeye_cos03",
+        "hawkeye_cos04",
         "hawkeye_cos02"
       ],
-      "clipCount": 62
+      "clipCount": 78
     },
     "wasp": {
       "representativeModel": "wasp",
       "modelIds": [
         "wasp",
+        "wasp_cos03",
+        "wasp_cos04",
         "wasp_cos02"
       ],
-      "clipCount": 82
+      "clipCount": 95
     },
     "vision": {
       "representativeModel": "vision",
       "modelIds": [
         "vision"
       ],
-      "clipCount": 3
+      "clipCount": 23
     },
     "widow": {
       "representativeModel": "widow",
       "modelIds": [
         "widow",
+        "widow_cos03",
+        "widow_cos04",
         "widow_cos02"
       ],
-      "clipCount": 59
+      "clipCount": 75
     },
     "falcon": {
       "representativeModel": "falcon",
       "modelIds": [
         "falcon",
+        "falcon_cos03",
+        "falcon_cos04",
         "falcon_cos02"
       ],
-      "clipCount": 77
+      "clipCount": 92
     },
     "panther": {
       "representativeModel": "panther",
       "modelIds": [
         "panther",
-        "panther_cos02"
+        "panther_cos03",
+        "panther_cos04"
       ],
-      "clipCount": 69
+      "clipCount": 85
     },
     "storm": {
       "representativeModel": "storm",
       "modelIds": [
         "storm",
+        "storm_cos03",
+        "storm_cos04",
         "storm_cos02"
       ],
-      "clipCount": 63
+      "clipCount": 82
     },
     "loki": {
       "representativeModel": "loki",
       "modelIds": [
         "loki",
+        "loki_cos03",
+        "loki_cos04",
         "loki_cos02"
       ],
-      "clipCount": 85
+      "clipCount": 105
     },
     "star_lord": {
       "representativeModel": "star_lord",
       "modelIds": [
         "star_lord",
+        "star_lord_cos03",
+        "star_lord_cos04",
         "star_lord_cos02"
       ],
-      "clipCount": 58
+      "clipCount": 74
     },
     "gamora": {
       "representativeModel": "gamora",
       "modelIds": [
         "gamora",
+        "gamora_cos03",
+        "gamora_cos04",
         "gamora_cos02"
       ],
-      "clipCount": 61
+      "clipCount": 76
     },
     "drax": {
       "representativeModel": "drax",
       "modelIds": [
         "drax",
+        "drax_cos03",
+        "drax_cos04",
         "drax_cos02"
       ],
-      "clipCount": 63
+      "clipCount": 85
     },
     "groot": {
       "representativeModel": "groot",
       "modelIds": [
         "groot",
+        "groot_cos03",
+        "groot_cos04",
         "groot_cos02"
       ],
-      "clipCount": 56
+      "clipCount": 62
     },
     "valkyrie": {
       "representativeModel": "valkyrie",
       "modelIds": [
         "valkyrie"
       ],
-      "clipCount": 1
+      "clipCount": 15
     },
     "ca_marvel": {
       "representativeModel": "ca_marvel",
       "modelIds": [
         "ca_marvel",
+        "ca_marvel_cos03",
+        "ca_marvel_cos04",
         "ca_marvel_cos02"
       ],
-      "clipCount": 66
+      "clipCount": 82
     },
     "gwen": {
       "representativeModel": "gwen",
       "modelIds": [
         "gwen",
+        "gwen_cos03",
+        "gwen_cos04",
         "gwen_cos02"
       ],
-      "clipCount": 80
+      "clipCount": 91
     },
     "miles": {
       "representativeModel": "miles",
       "modelIds": [
         "miles",
-        "miles_cos02"
+        "miles_cos03",
+        "miles_cos04"
       ],
-      "clipCount": 70
+      "clipCount": 81
     },
     "daredevil": {
       "representativeModel": "daredevil",
       "modelIds": [
         "daredevil",
+        "daredevil_cos03",
+        "daredevil_cos04",
         "daredevil_cos02"
       ],
-      "clipCount": 63
+      "clipCount": 79
     },
     "luke_cage": {
       "representativeModel": "luke_cage",
       "modelIds": [
         "luke_cage",
+        "luke_cage_cos03",
+        "luke_cage_cos04",
         "luke_cage_cos02"
       ],
-      "clipCount": 94
+      "clipCount": 106
     },
     "iron_fist": {
       "representativeModel": "iron_fist",
       "modelIds": [
         "iron_fist",
-        "iron_fist_cos02"
+        "iron_fist_cos03",
+        "iron_fist_cos04"
       ],
-      "clipCount": 58
+      "clipCount": 72
     },
     "elektra": {
       "representativeModel": "elektra",
       "modelIds": [
         "elektra",
+        "elektra_cos03",
+        "elektra_cos04",
         "elektra_cos02"
       ],
-      "clipCount": 64
+      "clipCount": 82
     },
     "psylocke": {
       "representativeModel": "psylocke",
       "modelIds": [
         "psylocke",
+        "psylocke_cos03",
+        "psylocke_cos04",
         "psylocke_cos02"
       ],
-      "clipCount": 61
+      "clipCount": 80
     },
     "crawler": {
       "representativeModel": "crawler",
       "modelIds": [
         "crawler",
+        "crawler_cos03",
+        "crawler_cos04",
         "crawler_cos02"
       ],
-      "clipCount": 78
+      "clipCount": 91
     },
     "magneto": {
       "representativeModel": "magneto",
       "modelIds": [
         "magneto",
-        "magneto_cos02"
+        "magneto_cos03",
+        "magneto_cos04"
       ],
-      "clipCount": 95
+      "clipCount": 98
     },
     "bolt": {
       "representativeModel": "bolt",
       "modelIds": [
         "bolt"
       ],
-      "clipCount": 1
+      "clipCount": 7
     },
     "medusa": {
       "representativeModel": "medusa",
       "modelIds": [
         "medusa"
       ],
-      "clipCount": 1
+      "clipCount": 36
     },
     "crystal": {
       "representativeModel": "crystal",
       "modelIds": [
         "crystal",
-        "crystal_cos02"
+        "crystal_cos03",
+        "crystal_cos04"
       ],
-      "clipCount": 67
+      "clipCount": 88
     },
     "ms_marvel": {
       "representativeModel": "ms_marvel",
       "modelIds": [
         "ms_marvel",
+        "ms_marvel_cos03",
+        "ms_marvel_cos04",
         "ms_marvel_cos02"
       ],
-      "clipCount": 65
+      "clipCount": 94
     },
     "strange": {
       "representativeModel": "strange",
       "modelIds": [
         "strange",
-        "strange_cos02"
+        "strange_cos03",
+        "strange_cos04"
       ],
-      "clipCount": 74
+      "clipCount": 93
     },
     "witch": {
       "representativeModel": "witch",
       "modelIds": [
         "witch",
-        "witch_cos02"
+        "witch_cos03",
+        "witch_cos04"
       ],
-      "clipCount": 74
+      "clipCount": 93
     },
     "elsa": {
       "representativeModel": "elsa",
       "modelIds": [
         "elsa",
+        "elsa_cos03",
+        "elsa_cos04",
         "elsa_cos02"
       ],
-      "clipCount": 61
+      "clipCount": 80
     },
     "ghost_rider": {
       "representativeModel": "ghost_rider",
       "modelIds": [
         "ghost_rider",
+        "ghost_rider_cos03",
+        "ghost_rider_cos04",
         "ghost_rider_cos02"
       ],
-      "clipCount": 75
+      "clipCount": 78
     },
     "thanos": {
       "representativeModel": "thanos",
       "modelIds": [
         "thanos",
+        "thanos_cos03",
+        "thanos_cos04",
         "thanos_cos02"
       ],
-      "clipCount": 88
+      "clipCount": 90
     },
     "ant_man": {
       "representativeModel": "ant_man",
       "modelIds": [
         "ant_man"
       ],
-      "clipCount": 33
+      "clipCount": 43
     },
     "cyclops": {
       "representativeModel": "cyclops",
@@ -385,7 +449,7 @@
       "modelIds": [
         "nova"
       ],
-      "clipCount": 11
+      "clipCount": 6
     },
     "cosmo": {
       "representativeModel": "cosmo",
@@ -427,7 +491,7 @@
       "modelIds": [
         "thane"
       ],
-      "clipCount": 112
+      "clipCount": 43
     },
     "ronan": {
       "representativeModel": "ronan",
@@ -651,7 +715,7 @@
       "modelIds": [
         "sentinel"
       ],
-      "clipCount": 74
+      "clipCount": 41
     },
     "primitive": {
       "representativeModel": "primitive",
@@ -672,7 +736,7 @@
       "modelIds": [
         "milaje"
       ],
-      "clipCount": 48
+      "clipCount": 60
     },
     "aim": {
       "representativeModel": "aim",
@@ -839,6 +903,288 @@
       "representativeModel": "ld_other03",
       "modelIds": [
         "ld_other03"
+      ],
+      "clipCount": 1
+    },
+    "dlc00": {
+      "representativeModel": "dlc00",
+      "modelIds": [
+        "dlc00",
+        "dlc00_cos02",
+        "dlc00_cos03",
+        "dlc00_cos04"
+      ],
+      "clipCount": 58
+    },
+    "dlc01": {
+      "representativeModel": "dlc01",
+      "modelIds": [
+        "dlc01",
+        "dlc01_cos02",
+        "dlc01_cos03",
+        "dlc01_cos04"
+      ],
+      "clipCount": 65
+    },
+    "dlc02": {
+      "representativeModel": "dlc02",
+      "modelIds": [
+        "dlc02",
+        "dlc02_cos02",
+        "dlc02_cos03",
+        "dlc02_cos04"
+      ],
+      "clipCount": 78
+    },
+    "dlc03": {
+      "representativeModel": "dlc03",
+      "modelIds": [
+        "dlc03",
+        "dlc03_cos02",
+        "dlc03_cos03",
+        "dlc03_cos04"
+      ],
+      "clipCount": 60
+    },
+    "dlc04": {
+      "representativeModel": "dlc04",
+      "modelIds": [
+        "dlc04",
+        "dlc04_cos02",
+        "dlc04_cos03",
+        "dlc04_cos04"
+      ],
+      "clipCount": 60
+    },
+    "dlc05": {
+      "representativeModel": "dlc05",
+      "modelIds": [
+        "dlc05",
+        "dlc05_cos02",
+        "dlc05_cos03",
+        "dlc05_cos04"
+      ],
+      "clipCount": 70
+    },
+    "dlc06": {
+      "representativeModel": "dlc06",
+      "modelIds": [
+        "dlc06",
+        "dlc06_cos02",
+        "dlc06_cos03",
+        "dlc06_cos04"
+      ],
+      "clipCount": 70
+    },
+    "dlc07": {
+      "representativeModel": "dlc07",
+      "modelIds": [
+        "dlc07",
+        "dlc07_cos02",
+        "dlc07_cos03",
+        "dlc07_cos04"
+      ],
+      "clipCount": 57
+    },
+    "dlc08": {
+      "representativeModel": "dlc08",
+      "modelIds": [
+        "dlc08",
+        "dlc08_cos02",
+        "dlc08_cos03",
+        "dlc08_cos04"
+      ],
+      "clipCount": 60
+    },
+    "dlc09": {
+      "representativeModel": "dlc09",
+      "modelIds": [
+        "dlc09",
+        "dlc09_cos02",
+        "dlc09_cos03",
+        "dlc09_cos04"
+      ],
+      "clipCount": 77
+    },
+    "dlc10": {
+      "representativeModel": "dlc10",
+      "modelIds": [
+        "dlc10",
+        "dlc10_cos02",
+        "dlc10_cos03",
+        "dlc10_cos04"
+      ],
+      "clipCount": 75
+    },
+    "dlc11": {
+      "representativeModel": "dlc11",
+      "modelIds": [
+        "dlc11",
+        "dlc11_cos02",
+        "dlc11_cos03",
+        "dlc11_cos04"
+      ],
+      "clipCount": 64
+    },
+    "dlc12": {
+      "representativeModel": "dlc12",
+      "modelIds": [
+        "dlc12",
+        "dlc12_cos02",
+        "dlc12_cos03",
+        "dlc12_cos04"
+      ],
+      "clipCount": 71
+    },
+    "dlc13": {
+      "representativeModel": "dlc13",
+      "modelIds": [
+        "dlc13",
+        "dlc13_cos02",
+        "dlc13_cos03",
+        "dlc13_cos04"
+      ],
+      "clipCount": 67
+    },
+    "dlc14": {
+      "representativeModel": "dlc14",
+      "modelIds": [
+        "dlc14",
+        "dlc14_cos03",
+        "dlc14_cos04"
+      ],
+      "clipCount": 105
+    },
+    "dlc20": {
+      "representativeModel": "dlc20",
+      "modelIds": [
+        "dlc20"
+      ],
+      "clipCount": 61
+    },
+    "dlc21": {
+      "representativeModel": "dlc21",
+      "modelIds": [
+        "dlc21"
+      ],
+      "clipCount": 39
+    },
+    "dlc30": {
+      "representativeModel": "dlc30",
+      "modelIds": [
+        "dlc30"
+      ],
+      "clipCount": 58
+    },
+    "dlc35": {
+      "representativeModel": "dlc35",
+      "modelIds": [
+        "dlc35"
+      ],
+      "clipCount": 31
+    },
+    "dlc36": {
+      "representativeModel": "dlc36",
+      "modelIds": [
+        "dlc36"
+      ],
+      "clipCount": 18
+    },
+    "dlc39": {
+      "representativeModel": "dlc39",
+      "modelIds": [
+        "dlc39"
+      ],
+      "clipCount": 26
+    },
+    "dlc40": {
+      "representativeModel": "dlc40",
+      "modelIds": [
+        "dlc40"
+      ],
+      "clipCount": 14
+    },
+    "dlc46": {
+      "representativeModel": "dlc46",
+      "modelIds": [
+        "dlc46"
+      ],
+      "clipCount": 6
+    },
+    "act_other16": {
+      "representativeModel": "act_other16",
+      "modelIds": [
+        "act_other16"
+      ],
+      "clipCount": 1
+    },
+    "act_other17": {
+      "representativeModel": "act_other17",
+      "modelIds": [
+        "act_other17"
+      ],
+      "clipCount": 1
+    },
+    "act_other21": {
+      "representativeModel": "act_other21",
+      "modelIds": [
+        "act_other21"
+      ],
+      "clipCount": 1
+    },
+    "act_other22": {
+      "representativeModel": "act_other22",
+      "modelIds": [
+        "act_other22"
+      ],
+      "clipCount": 1
+    },
+    "dlc22": {
+      "representativeModel": "dlc22",
+      "modelIds": [
+        "dlc22"
+      ],
+      "clipCount": 1
+    },
+    "dlc31": {
+      "representativeModel": "dlc31",
+      "modelIds": [
+        "dlc31"
+      ],
+      "clipCount": 1
+    },
+    "dlc33": {
+      "representativeModel": "dlc33",
+      "modelIds": [
+        "dlc33"
+      ],
+      "clipCount": 1
+    },
+    "dlc34": {
+      "representativeModel": "dlc34",
+      "modelIds": [
+        "dlc34"
+      ],
+      "clipCount": 1
+    },
+    "dlc41": {
+      "representativeModel": "dlc41",
+      "modelIds": [
+        "dlc41"
+      ],
+      "clipCount": 1
+    },
+    "dlc42": {
+      "representativeModel": "dlc42",
+      "modelIds": [
+        "dlc42"
+      ],
+      "clipCount": 1
+    },
+    "dlc43": {
+      "representativeModel": "dlc43",
+      "modelIds": [
+        "dlc43"
       ],
       "clipCount": 1
     }
