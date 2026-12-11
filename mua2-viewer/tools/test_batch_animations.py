@@ -26,8 +26,8 @@ def test_manifest_coverage():
     empty_sources = {k for k, v in sources.items() if not v}
     mapped_sources = {k for k, v in sources.items() if bool(v)}
 
-    assert len(empty_sources) == 14, f"Expected 14 empty models, got {len(empty_sources)}"
-    assert len(mapped_sources) == 170, f"Expected 170 mapped models, got {len(mapped_sources)}"
+    assert len(empty_sources) == 4, f"Expected 4 empty models, got {len(empty_sources)}"
+    assert len(mapped_sources) == 180, f"Expected 180 mapped models, got {len(mapped_sources)}"
 
     # Check null mapping for empty models
     for k in empty_sources:
@@ -43,8 +43,8 @@ def test_manifest_coverage():
         assert target_path.is_file(), f"Canonical animation file {target} missing for model {k}"
         canonical_files.add(target)
 
-    assert len(canonical_files) == 126, f"Expected 126 canonical export files, got {len(canonical_files)}"
-    print(f"PASS: 184 manifest entries verified (170 mapped to 126 canonical files, 14 null)")
+    assert len(canonical_files) == 136, f"Expected 136 canonical export files, got {len(canonical_files)}"
+    print(f"PASS: 184 manifest entries verified (180 mapped to 136 canonical files, 4 null)")
 
 
 def test_canonical_json_structure():
@@ -95,7 +95,7 @@ def test_canonical_json_structure():
                     s_times = tr.get('sclTimes') or tr.get('times') or times
                     assert len(tr['scales']) == len(s_times) * 3, f"Scale count mismatch in {cfile}:{bname}"
 
-    print(f"PASS: All 126 canonical export files structurally valid with authentic tracks")
+    print(f"PASS: All 136 canonical export files structurally valid with authentic tracks")
 
 
 def test_animations_js_routing():

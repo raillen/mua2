@@ -417,6 +417,8 @@ The 2026-11-27 attack/skill sweep confirmed that all 5.333 source files are cata
 - 149 primitive texture references remain unresolved; 63 have semantic procedural textures and the rest use the existing glow/thumbnail fallback.
 - 193 unique bank/sound pairs remain unresolved and use procedural Web Audio fallback.
 - 186 model references remain unresolved (mostly `.igb` chunk/effect models such as `models/chunks/*`). Verified 2026-12: their stems are absent from the extracted `_work/igz`, `_work/igz_actors`, `_work/igz_materials` and `_work/maps` trees (only 5 hits), so recovery requires extracting the `maps.bin` chunk tables — a separate pipeline, not a scan fix. 140 of them have procedural fallback meshes; the rest use the semantic proxy already documented above.
+- 149 texture references remain unresolved. Verified 2026-12: only 1 of the 86 without procedural fallback has an exact basename hit in `_work/texture_index.json`; the rest are absent from the extracted material/texture trees under their effect paths, so recovery needs the same unextracted container subtrees as the `.igb` models above.
+- 193 bank/sound pairs remain unresolved but every bank exists in `sound_map.json`: the effect names are FMOD *event* names (e.g. `Fusion_ChargeProjectile_RockBlast_2d`), while the decoded banks hold physical sample names (`fus_chargeprojectile_rockexplosion_2d_1`). The event→sample layer lives in the FMOD event data inside the sound `.pak` files, which is not decoded; all 193 pairs have the procedural Web Audio fallback.
 - Two literal action-name aliases were repaired: `dardevil` → `daredevil`, and `spidwm/grabsmash_victim` → `spidwm/spidwm_grabsmash_victim`.
 
 ### Recreation overlay

@@ -14,7 +14,17 @@ B) Variante de família já roteada: precedente do próprio
    `spiderman`). Só para variantes cujo irmão roteado existe e cujo pacote
    não declara animdb próprio.
 
-Modelos sem nenhuma das duas fontes permanecem `null` (documentado no
+C) Numeração do próprio jogo: o número do ator (`actors/<charnum><variante>`)
+   codifica o personagem (`charnum`), e os arquivos de animação de personagem
+   usam esse prefixo (`222_ped_officemale_large.hkx` para o ator `22201`).
+   Em todos os modelos roteados com arquivos numerados essa correspondência
+   se confirma (126 casos; exceções são rotas por pacote/família). Só entra
+   quando o nome do arquivo também corresponde ao modelo (pedestres) ou o
+   tamanho nomeado bate (prisioneiros: heavy↔large 63, medium↔small 64) e os
+   conjuntos de ossos do GLB são idênticos aos do rig de referência —
+   tabela explícita `CHARNUM` abaixo, sem busca por nome genérica.
+
+Modelos sem nenhuma das três fontes permanecem `null` (documentado no
 relatório impresso). Exporta apenas os grupos novos via
 `export_animations.export_character_animations` e atualiza
 `tools/animation_sources.json` + `assets/animations/index.json` somente para
@@ -49,6 +59,22 @@ FAMILY_SHARE = {
     'tinkerer_anti_head_1_3': 'tinkerer_anti_head_1',
     # Líder da mesma família 109 (ator 10902 × 10901 roteado).
     'cyborgbladeleader_1': 'latveriancyborg_blade_pro_1',
+}
+
+# C) Numeração ator→animação do próprio jogo (ver docstring). Só modelos cujos
+# pacotes não declaram havokanimdb (ambientais) e cujo arquivo numerado existe.
+CHARNUM = {
+    'ped_officemale_large_1': ['222_ped_officemale_large.hkx'],
+    # Mesmo personagem/rig do 22201 (joints idênticos); ator 22501 sem arquivo próprio.
+    'ped_officemale_large_1_2': ['222_ped_officemale_large.hkx'],
+    'pedf1_lower': ['223_ped_female_1.hkx'],
+    'pedf2_lower': ['224_ped_female_2.hkx'],
+    'escapedprisonerheavy1_anti_1': ['63_naniteinmate_large.hkx', '63_naniteinmate_large_4_combat.hkx'],
+    'escapedprisonerheavy2_anti_1': ['63_naniteinmate_large.hkx', '63_naniteinmate_large_4_combat.hkx'],
+    'escapedprisonerheavy3_anti_1': ['63_naniteinmate_large.hkx', '63_naniteinmate_large_4_combat.hkx'],
+    'escapedprisonermedium1_anti_1': ['64_naniteinmate_small.hkx', '64_naniteinmate_small_4_combat.hkx'],
+    'escapedprisonermedium2_anti_1': ['64_naniteinmate_small.hkx', '64_naniteinmate_small_4_combat.hkx'],
+    'escapedprisonermedium3_anti_1': ['64_naniteinmate_small.hkx', '64_naniteinmate_small_4_combat.hkx'],
 }
 
 
@@ -99,15 +125,19 @@ def main() -> int:
         pkg_files = []
         if num_match:
             pkg_files = [f for f in by_num.get(num_match.group(1), []) if f in hkx_on_disk]
+        charnum_files = [f for f in CHARNUM.get(model_id, []) if f in hkx_on_disk]
         if pkg_files:
             planned[model_id] = (pkg_files, 'packages')
         elif model_id in FAMILY_SHARE and sources.get(FAMILY_SHARE[model_id]):
             planned[model_id] = (list(sources[FAMILY_SHARE[model_id]]), 'family-share')
+        elif charnum_files:
+            planned[model_id] = (charnum_files, 'charnum')
         else:
-            skipped[model_id] = 'sem pacote com havokanimdb nem irmão roteado'
+            skipped[model_id] = 'sem pacote com havokanimdb, irmão roteado ou arquivo por numeração'
 
     print(f"Planejados: {len(planned)} (packages: {sum(1 for _, r in planned.values() if r == 'packages')}, "
-          f"family-share: {sum(1 for _, r in planned.values() if r == 'family-share')}); pulados: {len(skipped)}")
+          f"family-share: {sum(1 for _, r in planned.values() if r == 'family-share')}, "
+          f"charnum: {sum(1 for _, r in planned.values() if r == 'charnum')}); pulados: {len(skipped)}")
 
     # Grupos canônicos novos (mesma chave do batch_export), excluindo os que só
     # compartilham lista de família já exportada (só precisam de mapeamento).

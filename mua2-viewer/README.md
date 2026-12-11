@@ -142,9 +142,9 @@ node mua2-viewer/tools/test_model_download.mjs
 
 ## Limitações conhecidas
 
-- **Animações e variantes**: 170 modelos têm rota de animação autêntica; 14
-  não têm (pedestres/policias/prisioneiros ambientais sem `havokanimdb` nos
-  pacotes — ver `tools/recover_missing_animations.py`). Alguns clipes
+- **Animações e variantes**: 180 modelos têm rota de animação autêntica; 4
+  não têm (policiais ambientais sem arquivo de animação no disco e variantes
+  cujos irmãos divergem — ver `tools/recover_missing_animations.py`). Alguns clipes
   compartilhados perdem tracks de ossos ausentes em variantes específicas.
   A Ready Room e os packages exportados relatam essas perdas em vez de gerar
   animações substitutas.

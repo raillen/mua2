@@ -67,10 +67,10 @@ Dependências proibidas:
 | Área | Cobertura real |
 |---|---:|
 | Modelos | 184 IDs únicos |
-| Modelos com rota de animação | 170 |
-| Modelos sem rota de animação | 14 |
-| Arquivos canônicos de animação | 126 |
-| Clipes exportados | 7.273 |
+| Modelos com rota de animação | 180 |
+| Modelos sem rota de animação | 4 |
+| Arquivos canônicos de animação | 136 |
+| Clipes exportados | 7.394 |
 | Personagens canônicos no action map | 79 |
 | Efeitos com actions autênticas | 1.595 |
 | Entradas de action map | 7.998 |
@@ -88,8 +88,10 @@ Relacionamentos confirmados:
 
 Lacunas preservadas:
 
-- 14 modelos sem animação (ambientais sem `havokanimdb` nos pacotes; os demais
-  37 foram recuperados por `tools/recover_missing_animations.py`).
+- 4 modelos sem animação (policiais ambientais sem arquivo numerado no disco;
+  `intmerclight_anti_2` e `capekiller_pro_1_4`, cujos irmãos divergem entre si).
+  Os demais 47 foram recuperados por `tools/recover_missing_animations.py`
+  (pacotes, família roteada e numeração ator→arquivo do próprio jogo).
 - Tracks descartados quando o osso não existe na variante.
 - Actions com `clip=null` ou tempo desconhecido.
 - Efeitos parciais, modelos e samples ausentes.

@@ -155,12 +155,30 @@
     "60_equinox.hkx",
     "60_equinox_4_combat.hkx"
   ],
-  "escapedprisonerheavy1_anti_1": [],
-  "escapedprisonerheavy2_anti_1": [],
-  "escapedprisonerheavy3_anti_1": [],
-  "escapedprisonermedium1_anti_1": [],
-  "escapedprisonermedium2_anti_1": [],
-  "escapedprisonermedium3_anti_1": [],
+  "escapedprisonerheavy1_anti_1": [
+    "63_naniteinmate_large.hkx",
+    "63_naniteinmate_large_4_combat.hkx"
+  ],
+  "escapedprisonerheavy2_anti_1": [
+    "63_naniteinmate_large.hkx",
+    "63_naniteinmate_large_4_combat.hkx"
+  ],
+  "escapedprisonerheavy3_anti_1": [
+    "63_naniteinmate_large.hkx",
+    "63_naniteinmate_large_4_combat.hkx"
+  ],
+  "escapedprisonermedium1_anti_1": [
+    "64_naniteinmate_small.hkx",
+    "64_naniteinmate_small_4_combat.hkx"
+  ],
+  "escapedprisonermedium2_anti_1": [
+    "64_naniteinmate_small.hkx",
+    "64_naniteinmate_small_4_combat.hkx"
+  ],
+  "escapedprisonermedium3_anti_1": [
+    "64_naniteinmate_small.hkx",
+    "64_naniteinmate_small_4_combat.hkx"
+  ],
   "firestar_anti_1": [
     "49_firestar.hkx",
     "49_firestar_4_combat.hkx",
@@ -491,10 +509,18 @@
     "56_patriot_4_combat.hkx",
     "56_patriot_4_conv.hkx"
   ],
-  "ped_officemale_large_1": [],
-  "ped_officemale_large_1_2": [],
-  "pedf1_lower": [],
-  "pedf2_lower": [],
+  "ped_officemale_large_1": [
+    "222_ped_officemale_large.hkx"
+  ],
+  "ped_officemale_large_1_2": [
+    "222_ped_officemale_large.hkx"
+  ],
+  "pedf1_lower": [
+    "223_ped_female_1.hkx"
+  ],
+  "pedf2_lower": [
+    "224_ped_female_2.hkx"
+  ],
   "penance_alt_1": [
     "18_penance.hkx",
     "18_penance_4_combat.hkx",
