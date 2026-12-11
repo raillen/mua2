@@ -243,10 +243,11 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
   1056/1184/1296) e a seção aninhada (tipo 3 em 754 arquivos), cuja
   cadeia fecha exatamente no fim declarado em 808/809 casos com padrão
   estrito (266 arquivos só no padrão frouxo, aceitos com a mesma
-  validação de cadeia). O payload do prelude (floats de emissor/curva)
-  não foi mapeado e a semântica das partículas segue não reversa — sem
-  parser de referência no material auditado, a reprodução continua
-  pendente. O inventário (`tools/gust_effect.py`) usa os dois
+  validação de cadeia). O prelude é um template quase fixo (283/296
+  slots constantes na variante de 1184 B entre 453 arquivos; ~13
+  variáveis sem rótulo confirmado) e a semântica das partículas segue
+  não reversa — sem parser de referência no material auditado, a
+  reprodução continua pendente. O inventário (`tools/gust_effect.py`) usa os dois
   invariantes (arquivo e declarado), a seção de topo e a cadeia frouxa
   validada: 2.858 sub-efeitos, 4.375 seções.
 - Geometria de efeito G1EM (`ME1G`): formato reverso e exportação concluídos

@@ -22,7 +22,11 @@ descompactados):
   emissor) e então a seção aninhada (tipo 3 em 754 arquivos, 0 em 44,
   1 em 6, 2 em 5), cuja cadeia fecha exatamente no fim declarado em
   808/809 casos; 266 arquivos só têm a aninhada no padrão frouxo
-  (f12/f16≠1), aceita aqui somente com essa cadeia exata.
+  (f12/f16≠1), aceita aqui somente com essa cadeia exata. O prelude é
+  um template quase fixo: na variante de 1184 B, 283 dos 296 slots u32
+  são constantes entre 453 arquivos (sobram ~13 variáveis — p.ex. um
+  float {0.125, 0.2} e contadores pequenos); sem rótulos confirmados,
+  seus campos não recebem nomes.
 
 O que NÃO está fechado: arquivos multi-efeito (campos @16>1) têm layout
 interno distinto (primeira seção longe de 192, tamanhos relativos ao
