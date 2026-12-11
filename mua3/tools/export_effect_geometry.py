@@ -15,9 +15,11 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
+from gust_effect import GustEffectError, inventory_g1fx
 from gust_effect_model import export_g1em_to_glb
 from unpack_spiderman import split_pefc
 
@@ -51,6 +53,7 @@ def main() -> None:
 
     args.out.mkdir(parents=True, exist_ok=True)
     index: list[dict[str, Any]] = []
+    g1fx_inventory: dict[str, Any] = {}
     exported = linked = skipped = 0
     for pefc_path in sorted(effect_dir.glob("*.pefc")):
         raw = pefc_path.read_bytes()
@@ -59,6 +62,22 @@ def main() -> None:
         except ValueError:
             skipped += 1
             continue
+        for member_name, blob, kind in members:
+            if kind != "g1fx":
+                continue
+            key = f"{pefc_path.stem}__{member_name}"
+            try:
+                inv = inventory_g1fx(blob)
+            except GustEffectError:
+                g1fx_inventory[key] = {"size": len(blob), "error": "magic/version"}
+                continue
+            g1fx_inventory[key] = {
+                "size": len(blob),
+                "declared_size": inv.declared_size,
+                "field16": inv.field16,
+                "field20": inv.field20,
+                "sections": [asdict(section) for section in inv.sections],
+            }
         g1em = next((blob for _name, blob, kind in members if kind == "g1em"), None)
         if g1em is None:
             skipped += 1
@@ -93,7 +112,21 @@ def main() -> None:
     )
     with gzip.open(ROOT / "assets/vfx/effects.json.gz", "wt", encoding="utf-8", compresslevel=6) as stream:
         json.dump({"format": "mua3-vfx-catalog-v1", "effects": effects}, stream, ensure_ascii=False)
-    print(f"Exportados: {exported} | entradas ligadas: {linked} | PEFC sem G1EM: {skipped}", flush=True)
+    inventory_path = ROOT / "assets/vfx/g1fx_inventory.json"
+    inventory_path.write_text(
+        json.dumps(
+            {"format": "mua3-g1fx-inventory-v1", "effects": g1fx_inventory},
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    print(
+        f"Exportados: {exported} | entradas ligadas: {linked} | PEFC sem G1EM: {skipped} "
+        f"| G1FX inventariados: {len(g1fx_inventory)}",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

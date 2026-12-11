@@ -195,7 +195,16 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
   fora da reprodução — nada é inventado. As poses vinculadas foram
   conferidas (bind do Thor íntegro, sem embaralhamento).
 - Arquivos ACTDATA: header de 16 bytes (contagem u32 + zeros) seguido de `count` registros de tamanho fixo por tipo — `AttachEffect` 112 B (Spider-Man: 47), `bullet` 368 B (82), `link` 144 B (110), `collision` 32 B (30), `trs` 96 B (13), `bullet_control` 256 B (43) — mas a semântica dos campos não foi confirmada. Varredura exaustiva em 8 personagens × 9 tipos: nenhum campo u16 ou u32 tem os valores dentro do conjunto de IDs do esqueleto com distribuição de ossos (os únicos acertos são enums de 4–14 valores distintos); `AttachEffect` não tem nenhum acerto. O vínculo osso↔efeito provavelmente está no `_act.bin` comprimido (sem parser). Permanecem brutos no inventário, sem vínculo inventado no `action_map`.
-- Efeitos G1FX (`XF1G5200`): após magic/versão/tamanho há um campo `8` (seções?) e um bloco tipo matriz-identidade a partir do byte 24, sem magics internos nos primeiros 2 KB. Sem parser de referência no material auditado; reprodução de partículas continua pendente.
+- Efeitos G1FX (`XF1G5200`): estrutura parcial reversa e inventário completo
+  em `assets/vfx/g1fx_inventory.json` (2.514 sub-efeitos de todos os PEFCs,
+  via `tools/gust_effect.py`): header 24 B (tamanho declarado = arquivo ou
+  arquivo−16 conforme a variante; campo @16 = 1 no formato simples),
+  matriz identidade em 24..88 e seções encadeadas a partir de 192 cujo
+  header começa com os bytes restantes até o fim do arquivo (tipo u32
+  pequeno, flags 0x162/0x10162). Arquivos multi-efeito fogem a esse layout
+  e a semântica das partículas (emissores/curvas/texturas) segue não
+  reversa — sem parser de referência no material auditado, a reprodução
+  continua pendente.
 - Geometria de efeito G1EM (`ME1G`): formato reverso e exportação concluídos
   (`tools/gust_effect_model.py`, template 010 corrigido — o campo lido como
   `vertexStride` era na verdade o segundo modelo; o campo `unk` de cada
