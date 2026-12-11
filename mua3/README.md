@@ -230,7 +230,7 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
   conferidas (bind do Thor íntegro, sem embaralhamento).
 - Arquivos ACTDATA: header de 16 bytes (contagem u32 + zeros) seguido de `count` registros de tamanho fixo por tipo — `AttachEffect` 112 B (Spider-Man: 47), `bullet` 368 B (82), `link` 144 B (110), `collision` 32 B (30), `trs` 96 B (13), `bullet_control` 256 B (43) — mas a semântica dos campos não foi confirmada. Varredura exaustiva em 8 personagens × 9 tipos: nenhum campo u16 ou u32 tem os valores dentro do conjunto de IDs do esqueleto com distribuição de ossos (os únicos acertos são enums de 4–14 valores distintos); `AttachEffect` não tem nenhum acerto. O `_act.bin.ZL_` descompressa com o decoder ZL_ existente (Spider-Man: 188.176 B = header 16 B com contagem 336 + 336 registros de 560 B, com floats 1000.0 e sentinelas `0xFFFFFFFF`), mas a mesma varredura nos campos u32/u16 dos registros não encontra campo com distribuição de IDs de osso (só dois u16 candidatos com faixas ≤161, abaixo do total de ossos). Permanecem brutos no inventário, sem vínculo inventado no `action_map`.
 - Efeitos G1FX (`XF1G5200`): estrutura parcial reversa e inventário completo
-  em `assets/vfx/g1fx_inventory.json` (2.514 sub-efeitos de todos os PEFCs,
+  em `assets/vfx/g1fx_inventory.json` (2.858 sub-efeitos de todos os PEFCs,
   via `tools/gust_effect.py`): header 24 B (tamanho declarado = arquivo ou
   arquivo−16 conforme a variante; campo @16 = 1 no formato simples),
   matriz identidade em 24..88 e seções encadeadas a partir de 192 cujo

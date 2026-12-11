@@ -71,6 +71,7 @@ export function initAnimationBrowser(adapter) {
   const dockClose = document.getElementById('anim-dock-close');
   const searchInput = document.getElementById('anim-dock-search');
   const searchClear = document.getElementById('anim-dock-clear');
+  const categorySelect = document.getElementById('anim-dock-category');
   const listEl = document.getElementById('anim-dock-list');
   const resultText = document.getElementById('anim-dock-results');
   const scrubber = document.getElementById('anim-scrubber');
@@ -84,6 +85,7 @@ export function initAnimationBrowser(adapter) {
 
   let orderedNames = [];
   let query = '';
+  let categoryFilter = '';
   let open = false;
   let loading = false;
   let scrubbing = false;
@@ -96,11 +98,46 @@ export function initAnimationBrowser(adapter) {
   // ---------------------------------------------------------------
   // Lista: busca + grupos por bloco de ID
   // ---------------------------------------------------------------
+  const CATEGORY_LABELS = {
+    idle: 'Idle',
+    corrida: 'Corrida',
+    salto: 'Salto',
+    balanco: 'Balanço',
+    ataque: 'Ataque',
+    combo: 'Combo',
+    dano: 'Dano',
+    levantar: 'Levantando',
+    pose: 'Pose',
+    rastejo: 'Rastejo',
+    referencia: 'Referência (bind)',
+  };
+
+  function refreshCategoryOptions() {
+    if (!categorySelect) return;
+    const counts = new Map();
+    for (const name of orderedNames) {
+      const category = getClips()?.[name]?.category;
+      if (category) counts.set(category, (counts.get(category) || 0) + 1);
+    }
+    if (categoryFilter && !counts.has(categoryFilter)) categoryFilter = '';
+    const categories = [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a));
+    categorySelect.innerHTML = '<option value="">Todas as categorias</option>';
+    for (const category of categories) {
+      const option = document.createElement('option');
+      option.value = category;
+      option.textContent = `${CATEGORY_LABELS[category] || category} (${counts.get(category)})`;
+      categorySelect.appendChild(option);
+    }
+    categorySelect.value = categoryFilter;
+    categorySelect.disabled = categories.length === 0;
+  }
+
   function visibleNames() {
-    if (!query) return orderedNames;
     return orderedNames.filter((name) => {
-      const { display } = splitClipName(name);
       const clip = getClips()?.[name];
+      if (categoryFilter && clip?.category !== categoryFilter) return false;
+      if (!query) return true;
+      const { display } = splitClipName(name);
       const label = `${clip?.label || ''} ${clip?.category || ''}`;
       return name.toLowerCase().includes(query)
         || display.toLowerCase().includes(query)
@@ -116,7 +153,7 @@ export function initAnimationBrowser(adapter) {
     if (resultText) {
       resultText.textContent = loading
         ? 'Carregando animações…'
-        : query
+        : (query || categoryFilter)
           ? `${names.length} de ${orderedNames.length} animações`
           : `${orderedNames.length} animações`;
     }
@@ -131,7 +168,12 @@ export function initAnimationBrowser(adapter) {
       return;
     }
     if (!names.length) {
-      listEl.innerHTML = `<div class="anim-dock-empty">Nenhum resultado para “${escapeHtml(query)}”.</div>`;
+      const detail = query
+        ? ` para “${escapeHtml(query)}”`
+        : categoryFilter
+          ? ` na categoria ${escapeHtml(CATEGORY_LABELS[categoryFilter] || categoryFilter)}`
+          : '';
+      listEl.innerHTML = `<div class="anim-dock-empty">Nenhum resultado${detail}.</div>`;
       refreshIcons?.();
       return;
     }
@@ -312,6 +354,7 @@ export function initAnimationBrowser(adapter) {
 
   function refresh() {
     orderedNames = Object.keys(getClips() || {});
+    refreshCategoryOptions();
     renderList();
     sync();
   }
@@ -362,6 +405,10 @@ export function initAnimationBrowser(adapter) {
   searchInput?.addEventListener('input', () => {
     query = searchInput.value.trim().toLowerCase();
     if (searchClear) searchClear.style.display = query ? '' : 'none';
+    renderList();
+  });
+  categorySelect?.addEventListener('change', () => {
+    categoryFilter = categorySelect.value;
     renderList();
   });
   searchClear?.addEventListener('click', () => {

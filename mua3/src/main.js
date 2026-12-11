@@ -10,7 +10,7 @@ import { loadGameAnimations } from './animations.js?v=17';
 import { initVfxCatalog } from './vfx.js?v=3';
 import { createNativeEffectIfNeeded } from './vfx-native.js';
 import { initReadyRoom } from './ready-room.js';
-import { initAnimationBrowser } from './animation-browser.js?v=2';
+import { initAnimationBrowser } from './animation-browser.js?v=3';
 
 // Lucide icon refresh helper
 function refreshIcons() {

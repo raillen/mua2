@@ -6,7 +6,7 @@
   <meta name="description" content="Viewer 3D de modelos, animações, texturas e efeitos extraídos de Marvel Ultimate Alliance 3: The Black Order.">
   <title>MUA3 // Gust Asset Viewer</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="src/style.css?v=17">
+  <link rel="stylesheet" href="src/style.css?v=18">
   <script src="vendor/lucide.min.js"></script>
   <script type="importmap">
     {
@@ -317,6 +317,10 @@
           </button>
         </div>
         <div class="anim-dock-summary">
+          <label class="sr-only" for="anim-dock-category">Categoria</label>
+          <select id="anim-dock-category" class="anim-dock-category" aria-label="Filtrar por categoria">
+            <option value="">Todas as categorias</option>
+          </select>
           <span id="anim-dock-results" role="status" aria-live="polite">0 animações</span>
           <span class="anim-dock-hint">← → navega · P play · L loop</span>
         </div>
@@ -940,6 +944,6 @@
     </div>
   </div>
 
-  <script type="module" src="src/main.js?v=17"></script>
+  <script type="module" src="src/main.js?v=18"></script>
 </body>
 </html>
