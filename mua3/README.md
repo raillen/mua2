@@ -181,12 +181,21 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
 - Não há decoder público completo de partículas G1FX no conjunto de ferramentas analisado. Os pacotes PEFC são divididos em membros e sub-efeitos G1FX catalogados (metadados), mas as partículas ainda não são reproduzidas pelo viewer.
 - Vision (3 clips), Valkyrie, Bolt e Medusa (1 clip cada) têm containers de movimento mínimos no ROM base (contra ~1,4–2 MB dos outros); os conjuntos completos provavelmente estão no update/DLC.
 - Texturas G1T v1600 com frames animados empilhados (Panther: 4; Sandman/Ultimo: 5): o pipeline exporta só o primeiro frame, que é o atlas base correto (validado visualmente; ver `tools/QUARANTINE.md`).
-- Ossos de arma/esqueleto externo (ex.: Mjolnir do Thor) não estão no esqueleto principal exportado; suas tracks ficam fora da reprodução.
-- Arquivos ACTDATA: header de 16 bytes (contagem u32 + zeros) seguido de `count` registros de tamanho fixo por tipo — `AttachEffect` 112 B (Spider-Man: 47), `bullet` 368 B (82), `link` 144 B (110), `collision` 32 B (30), `trs` 96 B (13), `bullet_control` 256 B (43) — mas a semântica dos campos não foi confirmada (nenhum campo u16 tem 100% dos valores dentro dos IDs do esqueleto entre Spider-Man/Wolverine/Thor). Permanecem brutos no inventário, sem vínculo inventado no `action_map`.
+- Ossos de camadas/esqueleto externo: 1.910 tracks de 5.200 clips apontam para
+  ossos globais sem junta no chunk G1MS principal (Thor 650, Captain Marvel
+  550, Glaive 376, Midnight 108, Thane 104, Prisoner 84, Thanos 24 e 14 em
+  NPCs ACT). Investigação: o índice do G1MS referencia 330 ossos globais, mas
+  o chunk principal só define 215 juntas (verificado byte a byte — não há
+  registros extras); as demais pertencem às camadas externas do Gust
+  (chunks `__0005`–`__0007`, sistema de layering que o vendor marca como
+  não implementado). Sem o TRS de repouso dessas juntas, as tracks ficam
+  fora da reprodução — nada é inventado. As poses vinculadas foram
+  conferidas (bind do Thor íntegro, sem embaralhamento).
+- Arquivos ACTDATA: header de 16 bytes (contagem u32 + zeros) seguido de `count` registros de tamanho fixo por tipo — `AttachEffect` 112 B (Spider-Man: 47), `bullet` 368 B (82), `link` 144 B (110), `collision` 32 B (30), `trs` 96 B (13), `bullet_control` 256 B (43) — mas a semântica dos campos não foi confirmada. Varredura exaustiva em 8 personagens × 9 tipos: nenhum campo u16 ou u32 tem os valores dentro do conjunto de IDs do esqueleto com distribuição de ossos (os únicos acertos são enums de 4–14 valores distintos); `AttachEffect` não tem nenhum acerto. O vínculo osso↔efeito provavelmente está no `_act.bin` comprimido (sem parser). Permanecem brutos no inventário, sem vínculo inventado no `action_map`.
 - Efeitos G1FX (`XF1G5200`): após magic/versão/tamanho há um campo `8` (seções?) e um bloco tipo matriz-identidade a partir do byte 24, sem magics internos nos primeiros 2 KB. Sem parser de referência no material auditado; reprodução de partículas continua pendente.
 - Geometria de efeito G1EM (`ME1G`): o template 010 existente não fecha com os dados reais (o campo lido como `vertexStride` dá 2546, implausível); header do Spider-Man indica 11 blocos de modelo e 38 meshes. Exportação pendente de validação contra o jogo.
 - War Machine é stub no ROM base (modelo de 509 bytes, esqueleto de 1 osso); o personagem completo provavelmente está no update/DLC, como Vision/Valkyrie/Bolt/Medusa nos clips.
-- Malhas de cloth/física (tipos 1/2) e o segundo conjunto de pesos (`JOINTS_1`/`WEIGHTS_1`) são omitidos na exportação, com aviso no relatório de build.
+- Malhas de cloth/física (tipos 1/2) e o segundo conjunto de pesos (`JOINTS_1`/`WEIGHTS_1`) são omitidos na exportação, com aviso no relatório de build. Identificação (Thor): a malha tipo 1 é a mesma submesh nos dois conjuntos de camadas (PBB/SM) de todos os LODs, com bounds assimétricos de pano e `JOINTS` referenciando paleta inexistente no esqueleto do corpo — pertence ao mesmo sistema de camadas externas das tracks não vinculadas acima.
 - A identificação por nome é usada apenas para selecionar candidatos. O inventário registra caminho, tamanho e SHA-256; associações incertas ficam marcadas como incertas.
 - Os assets gerados em `mua3/assets/` são ignorados pelo Git e não devem ser redistribuídos.
 
