@@ -129,6 +129,51 @@ function makeRuntime(options = {}) {
   check(filterEffectPrimitives([masked], { fxLevel: 1 }).length === 0, 'All-masked fxLevel fell back to visible');
 }
 
+// 3b. Runtime falls back to unfiltered prims when the binding fxLevel matches none
+// (flameon: prims only carry the level-6 mask bit, catalog entry is level 1).
+{
+  const { runtime } = makeRuntime();
+  const masked = primitive({ flags: { primitive: '0xdf000000', primitive2: '0x00000000', spawn: '0x00000000' } });
+  runtime.setEffect(effect([masked]), {
+    binding: { hasAction: true, compatible: true, anchorMode: 'bone', bone: 'Bip01 Spine2', fxLevel: 1, triggerTime: 0 },
+  });
+  check(runtime.isPlaying && runtime.runners.length === 1, 'fxLevel mismatch must fall back to unfiltered prims instead of invisible effect');
+  runtime.stop();
+}
+
+// 3c. LIGHT intensity is clamped and decay is legacy-linear (no physical blowout).
+{
+  const { runtime } = makeRuntime();
+  runtime.setEffect(effect([primitive({
+    type: 15,
+    typeName: 'FXPRIM_TYPE_LIGHT',
+    lightIntensity: [0, 0, 100, 0, 100, 0, 0, 0],
+    rqAlpha: [0, 0, 1, 0, 1],
+  })]));
+  const light = runtime.runners[0].mesh;
+  check(light.decay === 1, `LIGHT decay must be legacy-linear, got ${light.decay}`);
+  runtime.update(0.5);
+  check(light.intensity <= 8, `LIGHT intensity must be clamped, got ${light.intensity}`);
+  runtime.stop();
+}
+
+// 3d. ScreenDistortion alpha cap and HDR/screenflash opacity caps.
+{
+  const { runtime } = makeRuntime();
+  runtime.setEffect(effect([primitive({ shaderName: 'ScreenDistortion', rqAlpha: [0, 0, 1, 0, 1] })]));
+  check(runtime.runners[0]._evalAlpha(0.5, 1, 0.5) <= 0.15, 'Distortion alpha must stay subtle (no refraction pass)');
+  runtime.stop();
+
+  const hdr = makeRuntime();
+  hdr.runtime.setEffect(effect([primitive({
+    type: 23, typeName: 'FXPRIM_TYPE_HDR', rqAlpha: [0, 0, 1, 0, 1],
+  })]));
+  hdr.runtime.update(0.5);
+  const flashOpacity = hdr.runtime.runners[0].mesh.material.opacity;
+  check(flashOpacity <= 0.35, `HDR flash opacity must be capped, got ${flashOpacity}`);
+  hdr.runtime.stop();
+}
+
 // 4. Child effect IDs normalize and children hide recursively at completion.
 {
   const { runtime } = makeRuntime();

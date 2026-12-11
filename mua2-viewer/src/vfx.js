@@ -877,7 +877,9 @@ class VfxPrimitiveRunner {
     for (const cid of childIds) {
       const target = this.runtime.resolveEffect(cid);
       if (!target?.definition?.primitives?.length) continue;
-      for (const cp of filterEffectPrimitives(target.definition.primitives, this.runtime.binding)) {
+      const childFiltered = filterEffectPrimitives(target.definition.primitives, this.runtime.binding);
+      const childPrims = childFiltered.length ? childFiltered : target.definition.primitives;
+      for (const cp of childPrims) {
         const cr = new VfxPrimitiveRunner(cp, this.runtime, target.thumb, this.depth + 1);
         this.childRunners.push({
           trigger: cid === this.primitive.deathFx ? 'death' : 'interval',
@@ -1329,6 +1331,7 @@ class VfxPrimitiveRunner {
           new THREE.Color(color.r, color.g, color.b),
           1.5,
           Math.max(this.runtime.worldScale * 24, baseSize * 5),
+          1, // decay linear (não físico): curvas de intensidade foram autoradas para o falloff legado do motor
         );
         const inst = this.instances[0];
         if (inst) light.position.set(inst.ox, inst.oy, inst.oz);
@@ -1439,7 +1442,7 @@ class VfxPrimitiveRunner {
       ? evaluateRangedQuadratic(p.rqAlpha, progress, fallbackAlpha, p.rqAlphaVar, u)
       : evaluateQuadratic(p.rqAlpha, progress, fallbackAlpha);
     return this.isDistortion
-      ? Math.max(0, Math.min(raw, 0.25))
+      ? Math.max(0, Math.min(raw, 0.15))
       : Math.max(0, Math.min(1, raw));
   }
 
@@ -1608,7 +1611,7 @@ class VfxPrimitiveRunner {
 
     // Lightweight fallback path when update() is exercised on bare mocks (selfCheckVfxCatalog).
     if (!this.instances || !this.instances.length) {
-      if (p.typeName === 'FXPRIM_TYPE_SCREENFLASH') {
+      if (p.typeName === 'FXPRIM_TYPE_SCREENFLASH' || p.typeName === 'FXPRIM_TYPE_HDR' || p.typeName === 'FXPRIM_TYPE_POST_PROCESS') {
         this._updateScreenFlash(curAlpha, color);
       } else if (p.typeName === 'FXPRIM_TYPE_HAVOKMODEL' || p.typeName === 'FXPRIM_TYPE_MODEL') {
         const rawSize = evaluateQuadratic(p.rqSize, progress, null);
@@ -2117,7 +2120,9 @@ class VfxPrimitiveRunner {
       ? Math.abs(evaluateRangedQuadratic(p.rqAttenuation, progress, 0)) * scale
       : 0;
     this.mesh.color.setRGB(color.r, color.g, color.b);
-    this.mesh.intensity = Math.max(0, intensity);
+    // Clamp: picos de curva chegam a 100 no catálogo (p90=10); sem teto a luz
+    // estoura para branco no corpo do personagem.
+    this.mesh.intensity = Math.min(8, Math.max(0, intensity));
     this.mesh.distance = atten > 0.05 ? atten : Math.max(scale * 24, size * 5);
   }
 
@@ -2315,7 +2320,10 @@ class VfxPrimitiveRunner {
   _updateScreenFlash(alpha, color) {
     if (!this.mesh) return;
     this.mesh.material.color.setRGB(color.r, color.g, color.b);
-    this.mesh.material.opacity = alpha;
+    // Quad de tela cheia aditivo: sem teto vira whiteout (ex.: HDR de 10s do
+    // bishop_fusion_puzzle_power). SCREENFLASH aceita mais que HDR/post.
+    const cap = this.primitive?.typeName === 'FXPRIM_TYPE_SCREENFLASH' ? 0.6 : 0.35;
+    this.mesh.material.opacity = Math.max(0, Math.min(1, alpha)) * cap;
     const camera = this.runtime.camera;
     if (!camera?.position) {
       this.mesh.position.set(0, 0, 0);
@@ -2875,7 +2883,12 @@ export class VfxRuntime {
 
     const tmpl = effect.definition.templates?.[0];
     const rawPrims = Array.isArray(effect.definition.primitives) ? effect.definition.primitives : [];
-    const prims = filterEffectPrimitives(rawPrims, binding);
+    // O binding do catálogo pode vir de um gatilho cujo fxLevel não corresponde
+    // a nenhum primitivo (ex.: flameon — prims só com máscara do nível 6,
+    // binding de entrada nível 1). Nesse caso a prévia mostra o efeito inteiro
+    // em vez de nada; a semântica do filtro em si não muda.
+    const filteredPrims = filterEffectPrimitives(rawPrims, binding);
+    const prims = filteredPrims.length || !rawPrims.length ? filteredPrims : rawPrims;
     this.primitives = prims;
 
     let loopTime = tmpl && typeof tmpl.loopTime === 'number' && tmpl.loopTime > 0 ? tmpl.loopTime : 0;

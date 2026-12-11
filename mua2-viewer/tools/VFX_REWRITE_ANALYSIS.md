@@ -136,3 +136,31 @@ engine C++ nunca escreveu nos arquivos.
 
 Evidências: `tools/vfx-audit-shots/contact_1..3.png` (35 efeitos) e
 `thor_/humantorch_/bishop_/console_nanite_swarm_*_strip.png` (multi-frame).
+
+## Adendo (2026-12-11): Fase B aplicada no runner atual
+
+Diagnóstico por-primitivo em Node (`VfxRuntime` + THREE real) separou bug
+real de artefato de amostragem:
+
+- **`flameon` invisível = filtro `fxLevel`**: o binding de entrada do catálogo
+  tem nível 1, mas os 7 primitivos só têm a máscara do nível 6
+  (`flags.primitive=0xdf000000`) → filtro zerava tudo. Com `fxLevel=null` os
+  7 sprites renderizam (alpha 0,25–1,0). Correção: em `setEffect` (e nos
+  filhos), se o filtro esvazia mas há primitivos, usa-se a lista completa —
+  a semântica de `filterEffectPrimitives` em si não mudou (teste unitário
+  existente continua valendo).
+- **HDR/POST_PROCESS sem opacity**: o caminho de fallback do runner só
+  chamava `_updateScreenFlash` para `SCREENFLASH`; HDR ficava com
+  `opacity=1` de tela cheia (whiteout do Bishop). Corrigido + caps:
+  SCREENFLASH ×0,6, HDR/post ×0,35.
+- **LIGHT**: curvas com pico até 100 (p90=10) sob decay físico do THREE
+  estouravam; agora decay linear (intenção autoral legada) + clamp ≤8.
+- **ScreenDistortion**: cap de alpha 0,25 → 0,15 (o quad de distorção do
+  Hulk era aditivo de ~6m; sem passe de refração, mais fraco = menos branco).
+- **Thor/Storm/Daredevil**: ribbons de vida 0,2s com duty cycle baixo —
+  ausentes nos frames amostrados, mas presentes e visíveis ao redor do
+  instante certo; não era bug de render. `nanite_swarm` segue limitado pelo
+  volume de spawn do engine (ausente dos dados), documentado na §4.
+
+Suítes: runtime 126 assertions (5 novas cobrindo os 4 itens acima),
+interpretador (varredura dos 5.235) e demais verdes.
