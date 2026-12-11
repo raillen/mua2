@@ -15,8 +15,9 @@ amostragem do emissor. A especificação resultante alimenta a recriação
 documentada como aproximada no viewer (emissor pontual com as curvas
 extraídas); valores crus ficam registrados para revisão futura.
 414 arquivos com seções aninhadas não têm curvas (t, v) sob os critérios
-atuais — o payload deles sugere outro stride de registro; relaxar os
-critérios produziria curvas espúrias, então ficam sem spec.
+atuais. Sondar strides alternativos (3/4) não discrimina: todos os
+combos produzem runs monotônicas espúrias também nos arquivos já
+parseados, então ficam sem spec em vez de curvas inventadas.
 """
 
 from __future__ import annotations
