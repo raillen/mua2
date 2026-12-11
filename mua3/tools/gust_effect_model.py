@@ -12,9 +12,18 @@ contra os 105 PEFC do RomFS (70 já descompactados + os demais via split):
   vértices (vertexCount × vertexStride) e índices (idxCount × idxKind);
 - meshes[meshCount]: 6×u32 (modelID, primType, vOffset, vCount,
   idxOffset, idxCount) — faixas dentro do buffer do modelo;
-- trailer[meshCount]: 20 B por mesh (hashes + 2×u16 semântica ainda
-  desconhecida; não é índice de textura — valores sempre em
-  {13,15,17,21,29,31}).
+- trailer[meshCount]: 20 B por mesh = 4×u32 (hash de material Gust;
+  meshes do mesmo material compartilham os 16 B) + 2×u16:
+  - u16[0]: bitmask das semânticas presentes no submodelo (bit0=POSITION,
+    bit1=NORMAL, bit2=COLOR, bit3=TEXCOORD, bit4=TANGENT) — 13/15/31
+    conforme o formato de vértice, determinístico nos 5.086 meshes;
+  - u16[1]: também correlaciona com o formato (17/21/29) mas com
+    exceções não explicadas (formatos menores ocasionalmente com 29,
+    como o formato completo) — semântica fina desconhecida.
+  Os 260 u32 distintos de um PEFC não ocorrem no G1T irmão (nem bruto,
+  nem via g1t.json) nem nos G1FX: a tabela hash→textura não está no
+  pacote, portanto a textura da geometria de efeito não é resolvível
+  a partir do PEFC sem inventar vínculo.
 
 Semânticas (enum do vendor): 0 POSITION, 3 NORMAL, 5 TEXCOORD,
 6 TANGENT, 10 COLOR. ``primType`` é sempre 4 (triangle strip) nos

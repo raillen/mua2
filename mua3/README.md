@@ -246,9 +246,14 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
   foram exportados para `assets/vfx/geometry/*.glb` (índice em
   `assets/vfx/geometry/index.json`; 1.033 entradas do catálogo ligadas via
   campo `geometry`), com índices triangle-strip convertidos para lista e
-  posições em cm→m como no G1M. O trailer de 20 B/mesh segue sem semântica
-  conhecida, então as geometrias saem sem textura (o G1T irmão não é
-  resolvido) — geometria íntegra, material branco double-sided.
+  posições em cm→m como no G1M. O trailer de 20 B/mesh foi decomposto
+  (5.086 meshes): 4×u32 = hash de material (meshes do mesmo material
+  compartilham os 16 B; nenhum dos 260 hashes de um PEFC ocorre no G1T
+  irmão ou nos G1FX — a tabela hash→textura não está no pacote) + u16[0]
+  = bitmask das semânticas do submodelo (13/15/31, determinístico) +
+  u16[1] correlacionado ao formato com exceções (17/21/29). Sem a tabela
+  de materiais, as geometrias saem sem textura — geometria íntegra,
+  material branco double-sided, sem vínculo inventado.
 - War Machine é stub no ROM base E no update v524288 (modelo de 509 bytes, motion de 8 bytes); os slots DLC 0415/0416/0423/0447/0448 (Inf. Thanos, Dark Phoenix, Beast de jaleco, Professor) também seguem stubs de 497 B no update. Slots só-geometria (modelos reais sem motion próprio: God Doom, DLC 31/33/34, balões do Reed 41–43, atores ACT 16/17/21/22) foram catalogados com 1 clip bind via `--allow-no-animations`.
 - Malhas de cloth/física (tipos 1/2) são omitidas na exportação, com aviso no relatório de build. Identificação (Thor): a malha tipo 1 é a mesma submesh nos dois conjuntos de camadas (PBB/SM) de todos os LODs, com bounds assimétricos de pano e `JOINTS` referenciando paleta inexistente no esqueleto do corpo — pertence ao mesmo sistema de camadas externas das tracks não vinculadas acima.
 - O segundo conjunto de pesos (`JOINTS_1`/`WEIGHTS_1`) é mesclado ao primeiro: as influências da camada 1 entram no mesmo pool e ficam as 4 maiores por vértice (o máximo do glTF), com aviso de quantos vértices perderam influência além do top-4. 76 personagens têm pesos reais na camada 1 (varredura de todos os G1M); os GLBs existentes foram atualizados sem re-exportar texturas com `tools/merge_joints1_glb.py` (re-exporta só a geometria e copia os buffers de skin).
