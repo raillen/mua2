@@ -112,7 +112,26 @@ def parse_g1fx_particles(data: bytes) -> dict[str, Any] | None:
         return None
     curves = curves[:MAX_CURVES]
     life = max(point[0] for curve in curves for point in curve)
+    # Multi-effect files (field16>1) concatenate effect blocks: the first
+    # nested section found belongs to a later block, so the "prelude" span
+    # crosses a boundary and its slots are meaningless — only expose them
+    # for single-effect files with a sane prelude size.
+    sane_prelude = inventory.field16 == 1 and prelude_size <= 4096
     prelude: dict[str, Any] = {"size": prelude_size}
+    if not sane_prelude:
+        return {
+            "format": "mua3-g1fx-particles-v1",
+            "declared_size": inventory.declared_size,
+            "field16": inventory.field16,
+            "prelude": prelude,
+            "nested": [
+                {"offset": s.offset, "type": s.type_code, "flags": s.flags}
+                for s in nested
+            ],
+            "life": round(max(life, 0.4), 4) if life > 0 else 1.0,
+            "curves": curves,
+            "multi_effect": True,
+        }
     for slot in PRELUDE_SLOTS_F32:
         if prelude_size > slot:
             value = _f32(data, 224 + slot)
