@@ -5,6 +5,7 @@ import {
   buildAnimationCycles,
   resolveCycleId,
   mergeCycleClips,
+  correctMirrorScale,
 } from '../src/animation-cycles.js';
 
 let assertions = 0;
@@ -130,6 +131,22 @@ eq(parseClipCycleRole('idle').role, 'base');
   eq(byId.jump.end, 'jump_land', 'salto termina em jump_land');
   eq(byId.power_8, undefined, 'power_8 (só início) não vira ciclo');
   console.log(`Spider-Man: ${index.cycles.length} ciclos, ${index.consumed.size} fases consumidas de ${names.length} clips`);
+}
+
+// --- correctMirrorScale: bind espelhado do Havok vs bind (1,1,1) do GLB ---
+{
+  // Estática espelhada idêntica ao bind corrigido -> descartar (null).
+  eq(correctMirrorScale([-1, 1, 1], [1, 1, 1]), null, 'track estática espelhada do bind deve ser descartada');
+  // Dinâmica espelhada: inverte o componente espelhado em todos os keys.
+  deep(correctMirrorScale([-1, 1, 1, -2, 1, 1], [1, 1, 1]), [1, 1, 1, 2, 1, 1], 'dinâmica espelhada deve inverter o sinal');
+  // Sem espelho: valores intactos.
+  deep(correctMirrorScale([1, 2, 1, 1, 0.5, 1], [1, 1, 1]), [1, 2, 1, 1, 0.5, 1], 'sem espelho, valores passam intactos');
+  // Bind GLB também espelhado: track já está no espaço certo.
+  deep(correctMirrorScale([-1, 1, 1], [-1, 1, 1]), [-1, 1, 1], 'bind espelhado dos dois lados não mexe');
+  // Stretch legítimo (Mr. Fantastic) não é espelho: sinal positivo, intacto.
+  deep(correctMirrorScale([7.7, 1, 1], [1, 1, 1]), [7.7, 1, 1], 'escala positiva grande não é espelho');
+  // Comprimento inválido passa direto (quem chama valida o tamanho).
+  deep(correctMirrorScale([1, 2], [1, 1, 1]), [1, 2], 'valores não múltiplos de 3 passam intactos');
 }
 
 console.log(`Animation cycle suite passed (${assertions} assertions)`);

@@ -145,9 +145,15 @@ node mua2-viewer/tools/test_model_download.mjs
 - **Animações e variantes**: 180 modelos têm rota de animação autêntica; 4
   não têm (policiais ambientais sem arquivo de animação no disco e variantes
   cujos irmãos divergem — ver `tools/recover_missing_animations.py`). Alguns clipes
-  compartilhados perdem tracks de ossos ausentes em variantes específicas.
-  A Ready Room e os packages exportados relatam essas perdas em vez de gerar
-  animações substitutas.
+  compartilhados perdem tracks de ossos ausentes em variantes específicas
+  (sobretudo faciais). A Ready Room e os packages exportados relatam essas
+  perdas em vez de gerar animações substitutas. Escalas espelhadas do rig
+  Havok (bind `(-1,1,1)` vs bind `(1,1,1)` do GLB — garras do Wolverine,
+  attach bones) são corrigidas em runtime por `correctMirrorScale`
+  (`src/animation-cycles.js`) nos quatro caminhos que constroem
+  tracks/animações (viewer, MOBA, export Ready Room e download rápido);
+  transições início→loop→fim dos ciclos usam crossfade de 150ms em vez de
+  corte seco. Auditoria estrutural do catálogo: `tools/audit_animations.py`.
 - **VFX**: o intérprete reproduz o catálogo decompilado, mas shaders e
   comportamentos proprietários do motor Alchemy podem continuar aproximados.
 - **Character Packages**: partículas, áudio, camera shake e lógica de gameplay

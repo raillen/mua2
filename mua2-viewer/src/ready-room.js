@@ -2,7 +2,7 @@ import { ReadyRoomCatalogLoader } from './ready-room-loader.js';
 import { ACTION_CATEGORY_LIST, RELATIONSHIP_STATUS } from './ready-room-data.js';
 import { ActionPlaybackController } from './action-playback.js';
 import { AttachmentManager } from './attachments.js';
-import { buildCharacterPackage, downloadBlob } from './download.js?v=2';
+import { buildCharacterPackage, downloadBlob } from './download.js?v=3';
 import { buildAnimationCycles, resolveCycleId, mergeCycleClips } from './animation-cycles.js';
 
 const OVERRIDES_KEY = 'mua2_ready_room_overrides_v1';

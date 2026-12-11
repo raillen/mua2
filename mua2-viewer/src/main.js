@@ -6,13 +6,13 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { loadGameAnimations } from './animations.js';
+import { loadGameAnimations } from './animations.js?v=2';
 import { buildAnimationCycles, resolveCycleId } from './animation-cycles.js';
 import { initVfxCatalog } from './vfx.js';
 import { createNativeEffectIfNeeded } from './vfx-native.js';
 import { initReadyRoom } from './ready-room.js?v=2';
 import { initAnimationBrowser } from './animation-browser.js?v=4';
-import { downloadModelPackage } from './model-download.js';
+import { downloadModelPackage } from './model-download.js?v=2';
 
 // Lucide icon refresh helper
 function refreshIcons() {
@@ -1677,7 +1677,7 @@ function updateAnimDropdown(clips) {
 // eventos do mixer, como no jogo: com o loop ligado, o segmento de loop
 // repete indefinidamente (ação segurada) e o fim nunca é alcançado; com o
 // loop desligado, o ciclo atravessa as três fases uma vez e para na pose final.
-const CYCLE_SEGMENT_FADE = 0.08;
+const CYCLE_SEGMENT_FADE = 0.15;
 
 function cycleSegmentRole(def, segmentIndex) {
   const name = def.parts[segmentIndex];
@@ -1702,7 +1702,10 @@ function playCycleSegment(def, segmentIndex, fadeDuration) {
   const clip = animClips[def.parts[segmentIndex]];
   if (!clip || !mixer) return false;
   const action = mixer.clipAction(clip);
-  if (currentAction && currentAction !== action) currentAction.stop();
+  // Crossfade (não corte seco): fases consecutivas nem sempre são pose-contínuas
+  // osso a osso — o motor do jogo fazia blend entre estados, então a fase
+  // anterior sai em fade enquanto a próxima entra.
+  if (currentAction && currentAction !== action) currentAction.fadeOut(CYCLE_SEGMENT_FADE);
   action.reset()
     .fadeIn(segmentIndex === 0 ? fadeDuration : CYCLE_SEGMENT_FADE)
     .play();

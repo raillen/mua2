@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { correctMirrorScale } from './animation-cycles.js';
 
 /**
  * Authentic Havok animation loader for MUA2 characters.
@@ -27,16 +28,18 @@ function getManifest() {
 }
 
 /**
- * Build a map of normalized bone names -> actual bone name in model
+ * Build a map of normalized bone names -> bone object in model.
+ * The object (not just the name) lets scale tracks be corrected against the
+ * GLB bind scale (see correctMirrorScale).
  */
 function buildBoneMap(model) {
   const map = new Map();
   model.traverse((o) => {
     if (o.isBone) {
-      map.set(o.name, o.name);
+      map.set(o.name, o);
       // Also map space <-> underscore variants
-      map.set(o.name.replace(/ /g, '_'), o.name);
-      map.set(o.name.replace(/_/g, ' '), o.name);
+      map.set(o.name.replace(/ /g, '_'), o);
+      map.set(o.name.replace(/_/g, ' '), o);
     }
   });
   return map;
@@ -116,7 +119,7 @@ export async function loadGameAnimations(characterId, model) {
       if (rotTimes?.length && track.quaternions && track.quaternions.length === rotTimes.length * 4) {
         tracks.push(
           new THREE.QuaternionKeyframeTrack(
-            `${targetBone}.quaternion`,
+            `${targetBone.name}.quaternion`,
             rotTimes,
             track.quaternions
           )
@@ -127,7 +130,7 @@ export async function loadGameAnimations(characterId, model) {
       if (posTimes?.length && track.positions && track.positions.length === posTimes.length * 3) {
         tracks.push(
           new THREE.VectorKeyframeTrack(
-            `${targetBone}.position`,
+            `${targetBone.name}.position`,
             posTimes,
             track.positions
           )
@@ -136,13 +139,21 @@ export async function loadGameAnimations(characterId, model) {
 
       const sclTimes = track.sclTimes || track.times || rawClip.times;
       if (sclTimes?.length && track.scales && track.scales.length === sclTimes.length * 3) {
-        tracks.push(
-          new THREE.VectorKeyframeTrack(
-            `${targetBone}.scale`,
-            sclTimes,
-            track.scales
-          )
+        // Havok mirrored binds (-1,1,1) vs GLB bind (1,1,1): flip back or drop
+        // the static mirror track instead of mirroring the mesh.
+        const correctedScales = correctMirrorScale(
+          track.scales,
+          [targetBone.scale.x, targetBone.scale.y, targetBone.scale.z],
         );
+        if (correctedScales) {
+          tracks.push(
+            new THREE.VectorKeyframeTrack(
+              `${targetBone.name}.scale`,
+              sclTimes,
+              correctedScales
+            )
+          );
+        }
       }
     }
 

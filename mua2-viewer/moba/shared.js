@@ -2,6 +2,7 @@
 // Sem estado de UI: apenas URLs, cache de dados de animação e construção de clips.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { correctMirrorScale } from '../src/animation-cycles.js?v=2';
 
 export function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => ({
@@ -44,9 +45,9 @@ export function buildBoneMap(model) {
   const map = new Map();
   model.traverse((node) => {
     if (!node.isBone) return;
-    map.set(node.name, node.name);
-    map.set(node.name.replace(/ /g, '_'), node.name);
-    map.set(node.name.replace(/_/g, ' '), node.name);
+    map.set(node.name, node);
+    map.set(node.name.replace(/ /g, '_'), node);
+    map.set(node.name.replace(/_/g, ' '), node);
   });
   return map;
 }
@@ -63,15 +64,21 @@ export function buildClips(data, model) {
       if (!bone) continue;
       const rotationTimes = track.rotTimes || track.times || raw.times;
       if (rotationTimes && track.quaternions?.length === rotationTimes.length * 4) {
-        tracks.push(new THREE.QuaternionKeyframeTrack(`${bone}.quaternion`, rotationTimes, track.quaternions));
+        tracks.push(new THREE.QuaternionKeyframeTrack(`${bone.name}.quaternion`, rotationTimes, track.quaternions));
       }
       const positionTimes = track.posTimes || track.times || raw.times;
       if (positionTimes && track.positions?.length === positionTimes.length * 3) {
-        tracks.push(new THREE.VectorKeyframeTrack(`${bone}.position`, positionTimes, track.positions));
+        tracks.push(new THREE.VectorKeyframeTrack(`${bone.name}.position`, positionTimes, track.positions));
       }
       const scaleTimes = track.sclTimes || track.times || raw.times;
       if (scaleTimes && track.scales?.length === scaleTimes.length * 3) {
-        tracks.push(new THREE.VectorKeyframeTrack(`${bone}.scale`, scaleTimes, track.scales));
+        const correctedScales = correctMirrorScale(
+          track.scales,
+          [bone.scale.x, bone.scale.y, bone.scale.z],
+        );
+        if (correctedScales) {
+          tracks.push(new THREE.VectorKeyframeTrack(`${bone.name}.scale`, scaleTimes, correctedScales));
+        }
       }
     }
     if (tracks.length) clips[raw.name] = new THREE.AnimationClip(raw.name, raw.duration, tracks);

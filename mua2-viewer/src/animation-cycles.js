@@ -122,6 +122,38 @@ export function buildAnimationCycles(clipNames) {
   return { cycles, byId, partToCycle, consumed };
 }
 
+/**
+ * Corrige escala espelhada entre o rig Havok e o bind do GLB.
+ *
+ * Ossos espelhados do Havok (garras do Wolverine, attach bones) têm bind
+ * (-1,1,1) no Havok, mas o GLB exportado normaliza o bind para (1,1,1).
+ * Aplicar a track crua espelha a malha (faces invertidas = some/"transparente").
+ * Se o primeiro key inverte o sinal do bind com magnitude igual à do bind,
+ * o componente inteiro volta ao espaço do GLB; track estática que vira igual
+ * ao bind é desnecessária e retorna null (descartar).
+ *
+ * @param {number[]} values escala achatada (múltiplos de 3)
+ * @param {number[]} bindScale escala bind do osso no GLB [x,y,z]
+ * @returns {number[]|null} valores corrigidos, os originais ou null para descartar
+ */
+export function correctMirrorScale(values, bindScale) {
+  if (!Array.isArray(values) || values.length === 0 || values.length % 3 !== 0) return values;
+  const flipped = [false, false, false];
+  for (let c = 0; c < 3; c++) {
+    const bind = bindScale?.[c] ?? 1;
+    const first = values[c];
+    if (bind && first !== 0 && Math.sign(first) !== Math.sign(bind)
+      && Math.abs(Math.abs(first) - Math.abs(bind)) < 0.01) {
+      flipped[c] = true;
+    }
+  }
+  if (!flipped.some(Boolean)) return values;
+  const corrected = values.map((value, index) => (flipped[index % 3] ? -value : value));
+  const isBind = corrected.every((value, index) => Math.abs(value - (bindScale[index % 3] ?? 1)) < 0.01);
+  if (values.length === 3 && isBind) return null;
+  return corrected;
+}
+
 /** Resolve um nome qualquer (clip base, fase ou variante) para o ciclo, se houver. */
 export function resolveCycleId(cycleIndex, name) {
   if (!cycleIndex || !name) return null;

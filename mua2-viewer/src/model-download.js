@@ -5,6 +5,7 @@
  * animations embedded when available), every embedded texture extracted as a
  * standalone image, and the raw decoded Havok clip data.
  */
+import { correctMirrorScale } from './animation-cycles.js';
 
 const GLB_MAGIC = 0x46546c67;
 const GLB_JSON_CHUNK = 0x4e4f534a;
@@ -387,12 +388,17 @@ export function buildAnimatedGlb(parsed, animationData) {
       }
 
       const scaleTimes = track.sclTimes || clip.times;
-      if (Array.isArray(track.scales)
+      // Havok mirrored binds vs GLB bind: flip signs back or drop the static
+      // mirror channel (the GLB bind already carries the pose).
+      const correctedScales = Array.isArray(track.scales)
+        ? correctMirrorScale(track.scales, gltf.nodes[nodeIndex]?.scale || [1, 1, 1])
+        : null;
+      if (correctedScales
         && Array.isArray(scaleTimes)
-        && track.scales.length === scaleTimes.length * 3) {
+        && correctedScales.length === scaleTimes.length * 3) {
         const input = timeAccessorFor(scaleTimes);
         if (input !== null) {
-          const output = addAccessor(track.scales, 'VEC3', scaleTimes.length);
+          const output = addAccessor(correctedScales, 'VEC3', scaleTimes.length);
           samplers.push({ input, output, interpolation: 'LINEAR' });
           channels.push({
             sampler: samplers.length - 1,

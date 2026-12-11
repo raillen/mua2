@@ -2,6 +2,7 @@
 //
 // The original GLB is parsed and extended append-only. The live Three.js scene
 // is never exported because it contains viewport-only transforms and state.
+import { correctMirrorScale } from './animation-cycles.js';
 
 const GLB_MAGIC = 0x46546c67;
 const JSON_CHUNK = 0x4e4f534a;
@@ -217,9 +218,16 @@ export function injectAnimationsIntoGlb(buffer, animationData, { nodeNames = nul
         try {
           const preserved = preserveClipDuration(sourceTimes, values, channelType.items, clip.duration);
           const times = new Float32Array(preserved.times);
+          // Havok mirrored binds vs GLB bind: flip signs back or drop the
+          // static mirror channel (the GLB bind already carries the pose).
+          let scaleValues = preserved.values;
+          if (channelType.path === 'scale') {
+            scaleValues = correctMirrorScale(preserved.values, json.nodes[node]?.scale || [1, 1, 1]);
+            if (!scaleValues) continue;
+          }
           const output = channelType.path === 'rotation'
             ? normalizedQuaternions(preserved.values)
-            : new Float32Array(preserved.values);
+            : new Float32Array(scaleValues);
           const input = addAccessor(times, 'SCALAR', { minMax: true });
           const outputAccessor = addAccessor(output, channelType.type, { minMax: channelType.path !== 'rotation' });
           const sampler = { input, output: outputAccessor, interpolation: 'LINEAR' };

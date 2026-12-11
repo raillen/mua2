@@ -1,4 +1,4 @@
-import { loadAnimationSource } from './animations.js';
+import { loadAnimationSource } from './animations.js?v=2';
 import { CharacterSetResolver } from './ready-room-data.js';
 
 async function fetchJson(path) {
