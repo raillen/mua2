@@ -252934,7 +252934,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0000.g1em",
@@ -253175,7 +253176,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_00.g1fx",
@@ -253416,7 +253418,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_01.g1fx",
@@ -253657,7 +253660,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_02.g1fx",
@@ -253898,7 +253902,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_03.g1fx",
@@ -254139,7 +254144,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_04.g1fx",
@@ -254380,7 +254386,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_05.g1fx",
@@ -254621,7 +254628,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_06.g1fx",
@@ -254862,7 +254870,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_07.g1fx",
@@ -255103,7 +255112,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_08.g1fx",
@@ -255344,7 +255354,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_09.g1fx",
@@ -255585,7 +255596,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_10.g1fx",
@@ -255826,7 +255838,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_11.g1fx",
@@ -256067,7 +256080,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_12.g1fx",
@@ -256308,7 +256322,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_13.g1fx",
@@ -256549,7 +256564,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_14.g1fx",
@@ -256790,7 +256806,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/unpacked/Effect/unpacked/011_thor__0002_15.g1fx",
@@ -257031,7 +257048,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/011_thor.glb"
     },
     {
       "id": "decompiled/thor/raw/Effect/ACTION/0011_THOR_ae.bin.ZL_",
@@ -257504,7 +257522,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/000_america.glb"
     },
     {
       "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0000.g1em",
@@ -257941,7 +257960,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/000_america.glb"
     },
     {
       "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_00.g1fx",
@@ -258378,7 +258398,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/000_america.glb"
     },
     {
       "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_01.g1fx",
@@ -258815,7 +258836,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/000_america.glb"
     },
     {
       "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_02.g1fx",
@@ -259252,7 +259274,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/000_america.glb"
     },
     {
       "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_03.g1fx",
@@ -259689,7 +259712,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/000_america.glb"
     },
     {
       "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_04.g1fx",
@@ -260126,7 +260150,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/000_america.glb"
     },
     {
       "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_05.g1fx",
@@ -260563,7 +260588,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/000_america.glb"
     },
     {
       "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_06.g1fx",
@@ -261000,7 +261026,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/000_america.glb"
     },
     {
       "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_07.g1fx",
@@ -261437,7 +261464,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/000_america.glb"
     },
     {
       "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_08.g1fx",
@@ -261874,7 +261902,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/000_america.glb"
     },
     {
       "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_09.g1fx",
@@ -262311,7 +262340,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/000_america.glb"
     },
     {
       "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_10.g1fx",
@@ -262748,7 +262778,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/000_america.glb"
     },
     {
       "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_11.g1fx",
@@ -263185,7 +263216,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/000_america.glb"
     },
     {
       "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_12.g1fx",
@@ -263622,7 +263654,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/000_america.glb"
     },
     {
       "id": "decompiled/america/unpacked/Effect/unpacked/000_america__0002_13.g1fx",
@@ -264059,7 +264092,8 @@
           ]
         ],
         "member": "0002_00.g1fx"
-      }
+      },
+      "geometry": "assets/vfx/geometry/000_america.glb"
     },
     {
       "id": "decompiled/america/raw/Effect/ACTION/0000_AMERICA_ae.bin.ZL_",

@@ -61,15 +61,29 @@ def main() -> None:
     args = parser.parse_args()
 
     specs = specs_by_pefc(args.pefc_glob)
+    # Geometry links come from the exported G1EM index (91 PEFCs); attach
+    # to every catalog entry of the PEFC (member entries included).
+    geometry_index = load_json(
+        ROOT / "assets/vfx/geometry/index.json", {"geometry": []}
+    )
+    geometry_by_stem = {
+        Path(str(item.get("pefc", ""))).stem: str(item.get("file", ""))
+        for item in geometry_index.get("geometry", [])
+        if isinstance(item, dict) and item.get("file")
+    }
     curated_path = ROOT / "assets/vfx/effects_curated.json"
     curated = load_json(curated_path, {"effects": []})
     effects: list[dict[str, Any]] = curated.get("effects", [])
     attached = 0
+    linked_geometry = 0
     for entry in effects:
         path = entry.get("path")
         if not isinstance(path, str) or not path.endswith(".pefc"):
             continue
         stem = Path(path).stem
+        if stem in geometry_by_stem:
+            entry["geometry"] = geometry_by_stem[stem]
+            linked_geometry += 1
         spec = specs.get(stem)
         if spec is None:
             continue
@@ -89,7 +103,8 @@ def main() -> None:
             ensure_ascii=False,
         )
     print(
-        f"PEFCs com partículas: {len(specs)} | entradas atualizadas: {attached}",
+        f"PEFCs com partículas: {len(specs)} | entradas atualizadas: {attached}"
+        f" | geometria ligada: {linked_geometry}",
         flush=True,
     )
 

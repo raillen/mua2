@@ -74,8 +74,9 @@ Resultado do teste:
   Doom, Annihilus, Celestial e formas exclusivas) + 11 slots só-geometria
   (God Doom, robôs do Doom, balões do Reed, cabeças symbiote, atores Rocket)
   — 302 modelos com variantes (149 base + 153 trajes), 7.165 animações
-  (754.927 tracks vinculadas; zero texturas faltando) e 1.242 efeitos
-  catalogados (816 com geometria GLB ligada). 82 clips de referência (bind)
+  (754.927 tracks vinculadas; zero texturas faltando) e 1.259 efeitos
+  catalogados (833 com geometria GLB ligada e pré-visualizável no
+  viewer, 827 com partículas recriadas). 82 clips de referência (bind)
   marcados automaticamente em todos os personagens
   (`tools/tag_reference_clips.py`). Atualização v524288 e Expansion Pass
   extraídos localmente (NSP→PFS0→BKTR sobre a base; ver seção abaixo);
@@ -261,8 +262,9 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
   `vertexStride` era na verdade o segundo modelo; o campo `unk` de cada
   modelo é o tamanho do índice: 1=u16, 2=u32). Os 91 PEFCs com G1EM do RomFS
   foram exportados para `assets/vfx/geometry/*.glb` (índice em
-  `assets/vfx/geometry/index.json`; 1.033 entradas do catálogo ligadas via
-  campo `geometry`), com índices triangle-strip convertidos para lista e
+  `assets/vfx/geometry/index.json`; 833 entradas do catálogo ligadas via
+  campo `geometry` e pré-visualizadas no viewer ao selecionar o efeito),
+  com índices triangle-strip convertidos para lista e
   posições em cm→m como no G1M. O trailer de 20 B/mesh foi decomposto
   (5.086 meshes): 4×u32 = hash de material (meshes do mesmo material
   compartilham os 16 B; nenhum dos 260 hashes de um PEFC ocorre no G1T

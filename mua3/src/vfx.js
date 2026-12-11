@@ -46,6 +46,13 @@ export function normalizeEffect(raw) {
       raw.particles && typeof raw.particles === 'object' && !Array.isArray(raw.particles)
       && Array.isArray(raw.particles.curves) && raw.particles.curves.length > 0
     ) ? raw.particles : null,
+    // G1EM effect-geometry GLB (assets/vfx/geometry/<pefc>.glb), exported
+    // without texture (material hash does not resolve into the sibling G1T).
+    geometry: (
+      typeof raw.geometry === 'string'
+      && /^assets\/vfx\/geometry\/[\w.-]+\.glb$/.test(raw.geometry)
+      && !raw.geometry.split('/').includes('..')
+    ) ? raw.geometry : null,
   };
 }
 
@@ -2922,6 +2929,24 @@ export class VfxRuntime {
           this.runners.push(runner);
         }
       }
+    }
+
+    // G1EM effect geometry preview: the exported mesh (metres) joins the
+    // attachment space in the same authored-metres × worldScale convention
+    // the primitive runners use for positions. stop() clears root children
+    // on the next setEffect, and the model cache owns the geometries.
+    this.geometryPreview = null;
+    if (effect.geometry && this.root && this.THREE && typeof this.loadVfxModel === 'function') {
+      const expectedId = effect.id;
+      this.loadVfxModel(effect.geometry, (clonedScene) => {
+        if (this.activeEffect?.id !== expectedId || !this.root) return;
+        const holder = new this.THREE.Group();
+        holder.name = `EffectGeometry:${expectedId}`;
+        holder.scale.setScalar(this.worldScale || 0.0254);
+        holder.add(clonedScene);
+        this.root.add(holder);
+        this.geometryPreview = holder;
+      });
     }
 
     if (this.nativeEffect) {
