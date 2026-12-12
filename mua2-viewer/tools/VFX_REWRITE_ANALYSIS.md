@@ -196,3 +196,29 @@ Aplicado em `src/vfx.js` + snapshot em `src/main.js`:
   prim visível via polling em rAF) e `cable_energyshield` com snapshot ativo
   em todas as amostras, com e sem Bloom; nenhum erro de compilação de shader
   no console.
+
+## Adendo (2026-12-12): Fase C-1b — refração em CYLINDER/LINE/BEZIER/TRAIL
+
+Os 962 primitivos ScreenDistortion restantes com materiais próprios do runner
+(CYLINDER 625, TRAIL 232, LINE 79, BEZIER 25, LIGHTNING 1) passam a usar o
+mesmo material de refração da C-1:
+
+- Cilindro/ribbon: atributo `color` vec4 adicionado às geometrias por
+  instância; o update escreve cor/alpha por vértice (antes era
+  `material.color/opacity`, que não existe no ShaderMaterial). Cada submalha
+  é registrada individualmente no snapshot; o sync de scroll cobre todos os
+  materiais do runner (`refractionMaterials`).
+- Trail: idem na malha única (alpha uniforme; o taper existente é de largura,
+  o fade continua na textura/máscara ao longo do `v`).
+- Sprite de distorção elegível nunca cai no caminho `single_sprite`
+  (SpriteMaterial não tem shader) — vai sempre para o quad pool.
+- MODEL (227) e SCREENFLASH (12) ScreenDistortion seguem no fallback até C-2.
+
+Verificação: runtime com 169 assertions (24 novas na C-1b: materiais por
+instância, registro/desregistro de submalhas, alpha por vértice sem o teto
+aditivo, sync de scroll multi-material, fallback preservado) e demais suítes
+verdes. No browser: `jeangrey_p4_bubble` (cilindro) com 16 submalhas de
+refração e ondulação visível em frame capturado (`stillVisible`); trail em
+`captainamerica_fusionrange_power` com snapshot ativo — o wash vermelho
+desse efeito persiste ocultando as duas malhas de refração (A/B via setter de
+`visible`), ou seja, é dos primitivos MODEL pré-existentes, não da C-1b.

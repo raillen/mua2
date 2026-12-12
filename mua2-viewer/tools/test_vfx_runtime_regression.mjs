@@ -228,6 +228,101 @@ function makeRuntime(options = {}) {
   check(!distortionSceneState.meshes.has(meshRef), 'Dispose must unregister the refraction mesh');
 }
 
+// 3f. ScreenDistortion refraction Fase C-1b: CYLINDER/LINE/TRAIL quad-mesh
+// modes get per-instance refraction materials + vertex color alpha; sprites
+// that would fall to single_sprite are forced into the quad pool.
+{
+  const slots = { '0': 'textures/nextgen/distort_mask1.tga', '1': 'materials/effects/distortion/fxt_distort_ring01.tga' };
+  const setup = (prim) => {
+    const ctx = makeRuntime();
+    ctx.runtime.textureMap = {
+      'materials/effects/distortion/fxt_distort_ring01.tga': 'assets/vfx/textures/ring01.png',
+      'textures/nextgen/distort_mask1.tga': 'assets/vfx/textures/mask1.png',
+    };
+    ctx.runtime.setEffect(effect([prim]));
+    return { ...ctx, runner: ctx.runtime.runners[0] };
+  };
+
+  // CYLINDER: per-instance refraction materials, registered submeshes, scroll
+  // synced to every material, vertex-color alpha without the additive cap.
+  {
+    const { runtime, runner } = setup(primitive({
+      typeName: 'FXPRIM_TYPE_CYLINDER', count: 2, shaderName: 'ScreenDistortion',
+      shaderTextureSlots: slots, rqAlpha: [0, 0, 1, 0, 1], scrollVelocity: [0.5, 0.25, 0],
+    }));
+    check(runner.renderMode === 'cylinder', 'C-1b cylinder renderMode changed');
+    check(runner.refractionMaterials.length === 2, 'Cylinder must register one refraction material per instance');
+    check(runner.subMeshes.every((s) => s.material.isShaderMaterial), 'Cylinder submeshes must use refraction ShaderMaterial');
+    check(runner.subMeshes.every((s) => distortionSceneState.meshes.has(s)), 'Cylinder submeshes must register for the snapshot');
+    check(runner.subMeshes.every((s) => s.geometry.attributes.color?.itemSize === 4), 'Cylinder geometry must carry vec4 color');
+    runtime.update(0.1);
+    check(runner.refractionMaterials.every((m) => m.uniforms.uUvOffset.value.x > 0), 'Cylinder scroll must sync to every refraction material');
+    check(runner.subMeshes[0].geometry.attributes.color.array[3] > 0.15, 'Cylinder vertex alpha must not keep the additive cap');
+    const subs = [...runner.subMeshes];
+    runtime.stop();
+    check(subs.every((s) => !distortionSceneState.meshes.has(s)), 'Cylinder dispose must unregister submeshes');
+  }
+
+  // LINE (ribbon): same refraction wiring on ribbon submeshes.
+  {
+    const { runtime, runner } = setup(primitive({
+      typeName: 'FXPRIM_TYPE_LINE', count: 1, shaderName: 'ScreenDistortion',
+      shaderTextureSlots: slots, rqAlpha: [0, 0, 1, 0, 1],
+    }));
+    check(runner.renderMode === 'ribbon', 'C-1b ribbon renderMode changed');
+    check(runner.subMeshes[0].material.isShaderMaterial, 'Ribbon submesh must use refraction ShaderMaterial');
+    check(distortionSceneState.meshes.has(runner.subMeshes[0]), 'Ribbon submesh must register for the snapshot');
+    runtime.update(0.1);
+    check(runner.subMeshes[0].geometry.attributes.color.array[3] > 0.15, 'Ribbon vertex alpha must not keep the additive cap');
+    runtime.stop();
+  }
+
+  // TRAIL: single refraction mesh with vec4 color written from trail alpha.
+  {
+    const { runtime, runner, bone } = setup(primitive({
+      typeName: 'FXPRIM_TYPE_TRAIL', count: 1, shaderName: 'ScreenDistortion',
+      shaderTextureSlots: slots, rqAlpha: [0, 0, 1, 0, 1],
+    }));
+    check(runner.renderMode === 'trail', 'C-1b trail renderMode changed');
+    check(runner.mesh.material.isShaderMaterial, 'Trail mesh must use refraction ShaderMaterial');
+    check(runner.mesh.geometry.attributes.color?.itemSize === 4, 'Trail geometry must carry vec4 color');
+    check(distortionSceneState.meshes.has(runner.mesh), 'Trail mesh must register for the snapshot');
+    runtime.update(0.05);
+    bone.position.set(0.4, 1.1, 0); bone.updateMatrixWorld(true);
+    runtime.update(0.05);
+    bone.position.set(0.8, 1.1, 0); bone.updateMatrixWorld(true);
+    runtime.update(0.05);
+    check(runner.mesh.geometry.attributes.color.array[3] > 0.15, 'Trail vertex alpha must not keep the additive cap');
+    const meshRef = runner.mesh;
+    runtime.stop();
+    check(!distortionSceneState.meshes.has(meshRef), 'Trail dispose must unregister the mesh');
+  }
+
+  // SPRITE count=1 with distortion texture: forced to quad pool (refraction),
+  // never single_sprite.
+  {
+    const { runner } = setup(primitive({
+      count: 1, shaderName: 'ScreenDistortion', shaderTextureSlots: slots,
+      shaderTextures: ['materials/effects/misc/fxt_default_d.tga'],
+    }));
+    check(runner.renderMode === 'quad_pool', 'Distortion sprite must use quad pool for refraction');
+    check(Boolean(runner.refractionMaterial), 'Forced quad-pool sprite must get a refraction material');
+  }
+
+  // Fallback preserved: cylinder distortion without a distortion texture
+  // keeps MeshBasicMaterial, the alpha cap and no snapshot registration.
+  {
+    const { runtime, runner } = setup(primitive({
+      typeName: 'FXPRIM_TYPE_CYLINDER', count: 1, shaderName: 'ScreenDistortion', rqAlpha: [0, 0, 1, 0, 1],
+    }));
+    check(!runner.refractionMaterial, 'Cylinder without distortion texture must not refract');
+    check(runner.subMeshes[0].material.isMeshBasicMaterial, 'Cylinder fallback must keep MeshBasicMaterial');
+    check(!distortionSceneState.meshes.has(runner.subMeshes[0]), 'Cylinder fallback must not register for the snapshot');
+    check(runner._evalAlpha(0.5, 1, 0.5) <= 0.15, 'Cylinder fallback must keep the additive alpha cap');
+    runtime.stop();
+  }
+}
+
 // 4. Child effect IDs normalize and children hide recursively at completion.
 {
   const { runtime } = makeRuntime();

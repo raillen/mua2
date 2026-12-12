@@ -156,9 +156,10 @@ node mua2-viewer/tools/test_model_download.mjs
   corte seco. Auditoria estrutural do catálogo: `tools/audit_animations.py`.
 - **VFX**: o intérprete reproduz o catálogo decompilado, mas shaders e
   comportamentos proprietários do motor Alchemy podem continuar aproximados.
-  Primitivos `ScreenDistortion` de sprite/oriented (1.773) já refratam a cena
-  de verdade via passe de refração (Fase C-1, `tools/VFX_REWRITE_ANALYSIS.md`);
-  os de cilindro/linha/trail/modelo ainda usam a aproximação aditiva.
+  Primitivos `ScreenDistortion` de sprite/oriented/cilindro/linha/trail
+  (2.735) já refratam a cena de verdade via passe de refração (Fases C-1/C-1b,
+  `tools/VFX_REWRITE_ANALYSIS.md`); os de modelo e screenflash ainda usam a
+  aproximação aditiva.
 - **Character Packages**: partículas, áudio, camera shake e lógica de gameplay
   são exportados como recursos auxiliares; não são transportados automaticamente
   pelo glTF. Pacotes parciais incluem relatório de validação e não são chamados

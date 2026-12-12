@@ -262,10 +262,12 @@ export function resolveBlendMode(mode, THREE, shaderName = null) {
 // pelo alpha da curva rqAlpha (vertex color). Sem textura de distorção
 // resolvida, o runner mantém o fallback aditivo anterior.
 //
-// Escopo C-1: apenas primitivos de quad pool (SPRITE/ORIENTED_SPRITE/FLARE/
-// SCREEN_SPRITE/HAVOK_SPRITE/SPARK/CLOUD/WEATHERFX = 1.773 primitivos), que têm
-// atributo color vec4. CYLINDER/LINE/BEZIER/TRAIL/MODEL ScreenDistortion seguem
-// no fallback aditivo até C-1b/C-2.
+// Escopos: C-1 = primitivos de quad pool (SPRITE/ORIENTED_SPRITE/FLARE/
+// SCREEN_SPRITE/HAVOK_SPRITE/SPARK/CLOUD/WEATHERFX = 1.773); C-1b = CYLINDER/
+// LINE/BEZIER/LIGHTNING/TRAIL (962), com atributo color vec4 adicionado às
+// geometrias desses modos e uma malha registrada por instância/submalha no
+// snapshot. MODEL/SCREENFLASH ScreenDistortion seguem no fallback aditivo
+// até a C-2.
 export const DISTORTION_REFRACTION_STRENGTH = 0.04;
 
 export const distortionSceneState = {
@@ -980,6 +982,7 @@ class VfxPrimitiveRunner {
     this.distortionTexture = null;
     this.maskTexture = null;
     this.refractionMaterial = null;
+    this.refractionMaterials = [];
     this._refractionOffset = { x: 0, y: 0 };
     this._refractionScale = 1;
     if (this.isDistortion && typeof runtime.resolveTexturePath === 'function' && typeof runtime.loadTexture === 'function') {
@@ -1155,7 +1158,6 @@ class VfxPrimitiveRunner {
         maskTexture: this.maskTexture,
         depthTest,
       });
-      if (mat) this.refractionMaterial = mat;
     }
     if (!mat) {
       mat = new THREE.MeshBasicMaterial({
@@ -1171,7 +1173,7 @@ class VfxPrimitiveRunner {
     this.ownedGeometries.push(geom);
     this.ownedMaterials.push(mat);
     this.mesh = new THREE.Mesh(geom, mat);
-    if (this.refractionMaterial) distortionSceneState.meshes.add(this.mesh);
+    if (mat?.isShaderMaterial) this._registerRefractionMaterial(mat, this.mesh);
     this.mesh.frustumCulled = false;
     this.renderMode = isOriented ? 'oriented_pool' : 'quad_pool';
   }
@@ -1244,6 +1246,9 @@ class VfxPrimitiveRunner {
           Boolean(p.rvOrigin) ||
           Boolean(p.rvAcceleration) ||
           Boolean(p.gravity) ||
+          // C-1b: sprite de distorção com textura vetorial sempre vai para o
+          // quad pool (onde está a refração); SpriteMaterial não tem shader.
+          Boolean(this.isDistortion && this.distortionTexture && THREE.ShaderMaterial) ||
           p.typeName !== 'FXPRIM_TYPE_SPRITE'
         );
         if (needsQuadPool) {
@@ -1316,8 +1321,18 @@ class VfxPrimitiveRunner {
               uvs[s * 4 + 2] = u; uvs[s * 4 + 3] = 1;
             }
             geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+            if (this.isDistortion && this.distortionTexture) {
+              geom.setAttribute('color', new THREE.BufferAttribute(new Float32Array(verts * 4), 4));
+            }
             geom.setIndex(indices);
-            const mat = new THREE.MeshBasicMaterial({
+            const refr = this.isDistortion && this.distortionTexture
+              ? createDistortionRefractionMaterial(THREE, {
+                distortTexture: this.distortionTexture,
+                maskTexture: this.maskTexture,
+                depthTest: p.renderFlags?.depthTest !== false,
+              })
+              : null;
+            const mat = refr || new THREE.MeshBasicMaterial({
               map: this.texture,
               transparent: true,
               blending: this.blendMode,
@@ -1328,6 +1343,7 @@ class VfxPrimitiveRunner {
             this.ownedGeometries.push(geom);
             this.ownedMaterials.push(mat);
             const sub = new THREE.Mesh(geom, mat);
+            if (refr) this._registerRefractionMaterial(refr, sub);
             sub.frustumCulled = false;
             sub.visible = false;
             group.add(sub);
@@ -1367,8 +1383,18 @@ class VfxPrimitiveRunner {
               uvs[s * 4 + 2] = 1; uvs[s * 4 + 3] = v;
             }
             geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+            if (this.isDistortion && this.distortionTexture) {
+              geom.setAttribute('color', new THREE.BufferAttribute(new Float32Array(verts * 4), 4));
+            }
             geom.setIndex(indices);
-            const mat = new THREE.MeshBasicMaterial({
+            const refr = this.isDistortion && this.distortionTexture
+              ? createDistortionRefractionMaterial(THREE, {
+                distortTexture: this.distortionTexture,
+                maskTexture: this.maskTexture,
+                depthTest: p.renderFlags?.depthTest !== false,
+              })
+              : null;
+            const mat = refr || new THREE.MeshBasicMaterial({
               map: this.texture,
               transparent: true,
               blending: this.blendMode,
@@ -1379,6 +1405,7 @@ class VfxPrimitiveRunner {
             this.ownedGeometries.push(geom);
             this.ownedMaterials.push(mat);
             const sub = new THREE.Mesh(geom, mat);
+            if (refr) this._registerRefractionMaterial(refr, sub);
             sub.frustumCulled = false;
             sub.visible = false;
             group.add(sub);
@@ -1409,8 +1436,18 @@ class VfxPrimitiveRunner {
         }
         geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
         geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+        if (this.isDistortion && this.distortionTexture) {
+          geom.setAttribute('color', new THREE.BufferAttribute(new Float32Array(count * 2 * 4), 4));
+        }
         geom.setIndex(indices);
-        const mat = new THREE.MeshBasicMaterial({
+        const refr = this.isDistortion && this.distortionTexture
+          ? createDistortionRefractionMaterial(THREE, {
+            distortTexture: this.distortionTexture,
+            maskTexture: this.maskTexture,
+            depthTest: p.renderFlags?.depthTest !== false,
+          })
+          : null;
+        const mat = refr || new THREE.MeshBasicMaterial({
           map: this.texture,
           transparent: true,
           blending: this.blendMode,
@@ -1421,6 +1458,7 @@ class VfxPrimitiveRunner {
         this.ownedGeometries.push(geom);
         this.ownedMaterials.push(mat);
         this.mesh = new THREE.Mesh(geom, mat);
+        if (refr) this._registerRefractionMaterial(refr, this.mesh);
         this.mesh.frustumCulled = false;
         this.mesh.renderOrder = 10;
         this.screenSpace = true;
@@ -1595,13 +1633,27 @@ class VfxPrimitiveRunner {
   // o offset/escala são espelhados nos uniforms a cada update/reset. Quando
   // não há ownedTexture (textura principal não resolvida), o estado local
   // _refractionOffset/_refractionScale acumula o mesmo scroll no update().
+  // Registra um material de refração (C-1/C-1b): o primeiro vira
+  // this.refractionMaterial (cap de alpha, guards de update); todos entram na
+  // lista de sync de UV e têm sua malha registrada para o snapshot da cena.
+  _registerRefractionMaterial(mat, mesh) {
+    if (!mat) return;
+    if (!Array.isArray(this.refractionMaterials)) this.refractionMaterials = [];
+    this.refractionMaterials.push(mat);
+    if (!this.refractionMaterial) this.refractionMaterial = mat;
+    if (mesh) distortionSceneState.meshes.add(mesh);
+  }
+
   _syncRefractionUv() {
-    const uniforms = this.refractionMaterial?.uniforms;
-    if (!uniforms?.uUvOffset?.value) return;
+    const mats = this.refractionMaterials?.length ? this.refractionMaterials : (this.refractionMaterial ? [this.refractionMaterial] : []);
     const ownedOffset = this.ownedTexture?.offset;
-    uniforms.uUvOffset.value.x = ownedOffset ? (ownedOffset.x || 0) : (this._refractionOffset?.x || 0);
-    uniforms.uUvOffset.value.y = ownedOffset ? (ownedOffset.y || 0) : (this._refractionOffset?.y || 0);
-    if (uniforms.uUvScale) uniforms.uUvScale.value = this.ownedTexture?.repeat?.x || this._refractionScale || 1;
+    for (const mat of mats) {
+      const uniforms = mat?.uniforms;
+      if (!uniforms?.uUvOffset?.value) continue;
+      uniforms.uUvOffset.value.x = ownedOffset ? (ownedOffset.x || 0) : (this._refractionOffset?.x || 0);
+      uniforms.uUvOffset.value.y = ownedOffset ? (ownedOffset.y || 0) : (this._refractionOffset?.y || 0);
+      if (uniforms.uUvScale) uniforms.uUvScale.value = this.ownedTexture?.repeat?.x || this._refractionScale || 1;
+    }
   }
 
   _resetRefractionUv() {
@@ -2139,8 +2191,17 @@ class VfxPrimitiveRunner {
       }
       posAttr.needsUpdate = true;
 
-      sub.material.color.setRGB(c.r, c.g, c.b);
-      sub.material.opacity = alpha;
+      const colAttr = sub.geometry.attributes.color;
+      if (this.refractionMaterial && colAttr) {
+        const colors = colAttr.array;
+        for (let v = 0; v < colors.length; v += 4) {
+          colors[v] = c.r; colors[v + 1] = c.g; colors[v + 2] = c.b; colors[v + 3] = alpha;
+        }
+        colAttr.needsUpdate = true;
+      } else {
+        sub.material.color.setRGB(c.r, c.g, c.b);
+        sub.material.opacity = alpha;
+      }
       sub.visible = true;
       anyVisible = true;
     }
@@ -2269,8 +2330,17 @@ class VfxPrimitiveRunner {
       }
       posAttr.needsUpdate = true;
 
-      sub.material.color.setRGB(c.r, c.g, c.b);
-      sub.material.opacity = alpha;
+      const colAttr = sub.geometry.attributes.color;
+      if (this.refractionMaterial && colAttr) {
+        const colors = colAttr.array;
+        for (let v = 0; v < colors.length; v += 4) {
+          colors[v] = c.r; colors[v + 1] = c.g; colors[v + 2] = c.b; colors[v + 3] = alpha;
+        }
+        colAttr.needsUpdate = true;
+      } else {
+        sub.material.color.setRGB(c.r, c.g, c.b);
+        sub.material.opacity = alpha;
+      }
       sub.visible = true;
       anyVisible = true;
     }
@@ -2490,8 +2560,19 @@ class VfxPrimitiveRunner {
     posAttr.needsUpdate = true;
     if (uvAttr) uvAttr.needsUpdate = true;
     if (typeof geom.setDrawRange === 'function') geom.setDrawRange(0, (count - 1) * 6);
-    this.mesh.material.color.setRGB(color.r, color.g, color.b);
-    this.mesh.material.opacity = alpha;
+    const trailColAttr = geom.attributes.color;
+    if (this.refractionMaterial && trailColAttr) {
+      const colors = trailColAttr.array;
+      for (let i = 0; i < count; i += 1) {
+        const base = i * 8;
+        colors[base] = color.r; colors[base + 1] = color.g; colors[base + 2] = color.b; colors[base + 3] = alpha;
+        colors[base + 4] = color.r; colors[base + 5] = color.g; colors[base + 6] = color.b; colors[base + 7] = alpha;
+      }
+      trailColAttr.needsUpdate = true;
+    } else {
+      this.mesh.material.color.setRGB(color.r, color.g, color.b);
+      this.mesh.material.opacity = alpha;
+    }
     this.mesh.visible = alpha > 0.001;
   }
 
@@ -2601,6 +2682,7 @@ class VfxPrimitiveRunner {
     }
     this.childRunners = [];
     if (this.mesh) distortionSceneState.meshes.delete(this.mesh);
+    for (const sub of this.subMeshes || []) distortionSceneState.meshes.delete(sub);
     if (this.mesh && this.mesh.parent) {
       this.mesh.parent.remove(this.mesh);
     }
