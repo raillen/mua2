@@ -74,8 +74,8 @@ Resultado do teste:
   Doom, Annihilus, Celestial e formas exclusivas) + 11 slots só-geometria
   (God Doom, robôs do Doom, balões do Reed, cabeças symbiote, atores Rocket)
   — 302 modelos com variantes (149 base + 153 trajes), 7.165 animações
-  (754.927 tracks vinculadas; zero texturas faltando), 26 cenários-chunk
-  exportados (`ST###_00`–`_02`, ver abaixo) e 1.259 efeitos
+  (754.927 tracks vinculadas; zero texturas faltando), 41 cenários-chunk
+  exportados (`ST###_00`–`_04`, ver abaixo) e 1.259 efeitos
   catalogados (833 com geometria GLB ligada e pré-visualizável no
   viewer, 827 com partículas recriadas). 82 clips de referência (bind)
   marcados automaticamente em todos os personagens
