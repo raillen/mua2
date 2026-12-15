@@ -74,8 +74,8 @@ Resultado do teste:
   Doom, Annihilus, Celestial e formas exclusivas) + 11 slots só-geometria
   (God Doom, robôs do Doom, balões do Reed, cabeças symbiote, atores Rocket)
   — 302 modelos com variantes (149 base + 153 trajes), 7.165 animações
-  (754.927 tracks vinculadas; zero texturas faltando), 1 cenário de teste
-  exportado (`ST050_00`, ver abaixo) e 1.259 efeitos
+  (754.927 tracks vinculadas; zero texturas faltando), 9 cenários-chunk
+  exportados (`ST###_00`, ver abaixo) e 1.259 efeitos
   catalogados (833 com geometria GLB ligada e pré-visualizável no
   viewer, 827 com partículas recriadas). 82 clips de referência (bind)
   marcados automaticamente em todos os personagens
@@ -275,7 +275,7 @@ As chaves ficam em `_work/mua3/keys/`, fora do Git. O jogo base vem de um XCI e 
   de materiais, as geometrias saem sem textura — geometria íntegra,
   material branco double-sided, sem vínculo inventado.
 - War Machine é stub no ROM base E no update v524288 (modelo de 509 bytes, motion de 8 bytes); os slots DLC 0415/0416/0423/0447/0448 (Inf. Thanos, Dark Phoenix, Beast de jaleco, Professor) também seguem stubs de 497 B no update. Slots só-geometria (modelos reais sem motion próprio: God Doom, DLC 31/33/34, balões do Reed 41–43, atores ACT 16/17/21/22) foram catalogados com 1 clip bind via `--allow-no-animations`.
-- Cenários (`STAGE/ST###/ST###_NN.pg1m.ZL_`): formato `MDLRESPK` reverso (header 48 B, tabela de offsets u32, membros `G1M_PACK` com um `_M1G` cada; validado nos 171 `.pg1m` do RomFS base). `tools/export_scenarios.py` funde os membros de um chunk num GLB estático sem skin (`_export_static_geometries` em `gust_model.py`) usando o `.g1t.ZL_` irmão; `ST050_00` exportado e visível na aba Cenários. Posicionamento fino via `.pld` e os demais 170 chunks ainda não foram exportados.
+- Cenários (`STAGE/ST###/ST###_NN.pg1m.ZL_`): formato `MDLRESPK` reverso (header 48 B, tabela de offsets u32, membros `G1M_PACK` com um `_M1G` cada; validado nos 171 `.pg1m` do RomFS base). `tools/export_scenarios.py` funde os membros de um chunk num GLB estático sem skin (`_export_static_geometries` em `gust_model.py`) usando o `.g1t.ZL_` irmão; os 9 chunks `ST###_00` (ST010–ST081) foram exportados e são visíveis na aba Cenários. Posicionamento fino via `.pld` e os demais 162 chunks ainda não foram exportados.
 - Submeshes secundárias esparsas (Spider-Man `__0005`/`__0007` e variantes COS03/COS04): POSITIONs com volume de centenas de m³ para ~990 vértices, incompatíveis com o corpo; o exporter as omite com aviso “caixa do esqueleto” usando a caixa da primeira geometria aceita como referência congelada (bosses em dezenas de metros passam porque ficam dentro dela). A causa-raiz nos arquivos (buffer de animação/cloth vs. desalinhamento) segue não confirmada — nada foi inventado para substituí-las.
 - Malhas de cloth/física (tipos 1/2) são omitidas na exportação, com aviso no relatório de build. Identificação (Thor): a malha tipo 1 é a mesma submesh nos dois conjuntos de camadas (PBB/SM) de todos os LODs, com bounds assimétricos de pano e `JOINTS` referenciando paleta inexistente no esqueleto do corpo — pertence ao mesmo sistema de camadas externas das tracks não vinculadas acima.
 - O segundo conjunto de pesos (`JOINTS_1`/`WEIGHTS_1`) é mesclado ao primeiro: as influências da camada 1 entram no mesmo pool e ficam as 4 maiores por vértice (o máximo do glTF), com aviso de quantos vértices perderam influência além do top-4. 76 personagens têm pesos reais na camada 1 (varredura de todos os G1M); os GLBs existentes foram atualizados sem re-exportar texturas com `tools/merge_joints1_glb.py` (re-exporta só a geometria e copia os buffers de skin).
