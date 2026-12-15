@@ -1,3 +1,16 @@
 {
-  "models": []
+  "models": [
+    {
+      "id": "st050_00",
+      "name": "ST050_00",
+      "kind": "stage",
+      "category": "st050",
+      "file": "assets/scenery/st050_00.glb?v=e63521b9",
+      "source": "STAGE/ST050/ST050_00.pg1m.ZL_",
+      "members": 80,
+      "verts": 212553,
+      "tris": 160014,
+      "thumb": "assets/scenery/thumbs/st050_00.png"
+    }
+  ]
 }

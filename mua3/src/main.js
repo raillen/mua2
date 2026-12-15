@@ -215,6 +215,7 @@ viewport.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x090a0d);
+// Névoa de personagem (10–24un); frameModel a amplia para cenários grandes.
 scene.fog = new THREE.Fog(0x090a0d, 10, 24);
 
 // Environment & Lighting
@@ -283,7 +284,9 @@ ring.position.y = 0.001;
 scene.add(ring);
 
 // Camera & Controls
-const camera = new THREE.PerspectiveCamera(38, viewport.clientWidth / viewport.clientHeight, 0.05, 100);
+// far generoso: cenários ocupam dezenas de metros (bounds ~110×30) e eram
+// cortados pelo plano de fundo com far=100 antes de o framing os enquadrar.
+const camera = new THREE.PerspectiveCamera(38, viewport.clientWidth / viewport.clientHeight, 0.05, 2000);
 camera.position.set(2.4, 2.0, 3.6);
 
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -292,6 +295,7 @@ controls.enableDamping = true;
 controls.dampingFactor = 0.075;
 controls.minDistance = 1.0;
 controls.maxDistance = 10;
+// frameModel ajusta maxDistance por escala (personagem ~10, cenário ~600).
 controls.maxPolarAngle = Math.PI * 0.95;
 // Movimento reduzido do sistema desliga a auto-rotação por padrão.
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -524,16 +528,42 @@ function frameModel(model) {
   box.getCenter(center);
   if (!Number.isFinite(size.y) || size.y <= 0) return;
 
-  const target = new THREE.Vector3(0, size.y * 0.5, 0);
+  // Ambos usam o centro real da caixa (o exporter já centraliza o
+  // personagem; recenterar no prepare deslocaria o bind do skinning).
+  const isScenery = model.userData.catalogEntry?.kind === 'map'
+    || model.userData.id?.startsWith('st')
+    || (size.x > 6 || size.z > 6);
+  const target = center.clone();
   const vFov = THREE.MathUtils.degToRad(camera.fov);
   const fitHeight = (size.y * 1.24) / (2 * Math.tan(vFov / 2));
   const fitWidth = (size.x * 1.24) / (2 * Math.tan(vFov / 2) * Math.max(camera.aspect, 0.6));
-  const dist = Math.max(fitHeight, fitWidth, 2.4);
+  const fitDepth = (size.z * 1.24) / (2 * Math.tan(vFov / 2) * Math.max(camera.aspect, 0.6));
+  // Personagens: enquadramento clássico (altura+largura); cenários usam
+  // também a profundidade. A largura inflada de ossos auxiliares é um
+  // problema conhecido do rig, não do enquadramento.
+  let dist = isScenery
+    ? Math.max(fitHeight, fitWidth, fitDepth, 2.4)
+    : Math.max(fitHeight, fitWidth, 2.4);
+  if (isScenery) {
+    // Esfera envolvente pelo maior eixo: garante enquadrar o cenário
+    // inteiro sem depender da orientação da vista.
+    const radius = 0.5 * Math.max(size.x, size.y, size.z);
+    const fitRadius = (radius * 1.15) / Math.tan(vFov / 2);
+    if (Number.isFinite(fitRadius) && fitRadius > 0) dist = Math.max(dist, fitRadius);
+  }
 
   // Slightly above eye level, three-quarter view.
   const dir = new THREE.Vector3(0.58, 0.22, 0.92).normalize();
   controls.target.copy(target);
   camera.position.copy(target).addScaledVector(dir, dist);
+  // Sem isto o OrbitControls prende a câmera em maxDistance=10 (escala de
+  // personagem) e cenários grandes nunca são enquadrados.
+  controls.maxDistance = Math.max(10, dist * 3);
+  // A névoa (10–24un) apagaria cenários inteiros a essa distância.
+  if (scene.fog) {
+    scene.fog.near = Math.max(10, dist * 0.8);
+    scene.fog.far = Math.max(24, dist * 2.2);
+  }
   camera.updateProjectionMatrix();
   controls.update();
 }
@@ -579,15 +609,19 @@ function prepare(model, entry) {
     }
   });
 
-  // Center horizontally, feet on floor
+  // Center horizontally, feet on floor.
+  // ATENÇÃO: deslocar o modelo depois do bind do GLTFLoader ('attached')
+  // sem rebind distorce o skinning. O exporter já deixa o personagem
+  // centrado (pés no chão), então só recentramos se houver deslocamento
+  // relevante — e sempre rebindamos depois.
   const box = modelBox(model);
   const size = new THREE.Vector3();
   const center = new THREE.Vector3();
   box.getSize(size);
   box.getCenter(center);
-  model.position.x -= center.x;
-  model.position.z -= center.z;
-  model.position.y -= box.min.y;
+  // Não deslocamos o modelo aqui: mover depois do bind (attached) sem
+  // rebind válido distorce o skinning, e o exporter já entrega o rig
+  // centrado com pés no chão. O framing usa o centro real da caixa.
   ring.scale.setScalar(Math.max(0.9, size.x * 0.6));
 
   modelRoot.add(model);

@@ -436,8 +436,19 @@ def main() -> None:
         )
     else:
         stats = export_g1m_to_glb(model.path, texture_dir, model_out, info.bone_id_to_name)
-    if stats["meshes"] == 0 or stats["skipped_submeshes"]:
+    _skipped = int(stats.get("skipped_submeshes", 0))
+    _warnings = [str(w) for w in stats.get("warnings", [])]
+    _invalid_skips = [
+        w for w in _warnings if "caixa do esqueleto" in w
+    ]
+    if stats["meshes"] == 0 or (_skipped and len(_invalid_skips) != _skipped):
         raise ValueError(f"Exportação incompleta do modelo: {stats}")
+    if _skipped:
+        print(
+            f"Aviso: {_skipped} submesh(es) inválida(s) fora da caixa do "
+            f"esqueleto omitida(s): {_invalid_skips}",
+            flush=True,
+        )
     textures = convert_textures(texture_dir, texture_out)
     animation_out = ROOT / f"assets/animations/{character_id}.json"
     raw_offset = [float(value) for value in stats.get("rig_offset", (0.0, 0.0, 0.0))]
@@ -505,8 +516,19 @@ def main() -> None:
             cos02_stats = export_g1m_to_glb(
                 cos02_model.path, cos02_texture_dir, cos02_out, cos02_info.bone_id_to_name
             )
-        if cos02_stats["meshes"] == 0 or cos02_stats["skipped_submeshes"]:
+        _cos_skipped = int(cos02_stats.get("skipped_submeshes", 0))
+        _cos_warnings = [str(w) for w in cos02_stats.get("warnings", [])]
+        _cos_invalid = [w for w in _cos_warnings if "caixa do esqueleto" in w]
+        if cos02_stats["meshes"] == 0 or (
+            _cos_skipped and len(_cos_invalid) != _cos_skipped
+        ):
             raise ValueError(f"Exportação incompleta do COS02: {cos02_stats}")
+        if _cos_skipped:
+            print(
+                f"Aviso: {_cos_skipped} submesh(es) inválida(s) fora da caixa "
+                f"do esqueleto omitida(s) no COS02: {_cos_invalid}",
+                flush=True,
+            )
         cos02_textures = convert_textures(
             cos02_texture_dir, ROOT / "assets/models/spiderman_cos02/textures"
         )

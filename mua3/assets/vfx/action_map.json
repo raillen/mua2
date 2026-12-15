@@ -14,20 +14,14 @@
     "wolverine": {
       "representativeModel": "wolverine",
       "modelIds": [
-        "wolverine",
-        "wolverine_cos03",
-        "wolverine_cos04",
-        "wolverine_cos02"
+        "wolverine"
       ],
       "clipCount": 160
     },
     "iron_man": {
       "representativeModel": "iron_man",
       "modelIds": [
-        "iron_man",
-        "iron_man_cos03",
-        "iron_man_cos04",
-        "iron_man_cos02"
+        "iron_man"
       ],
       "clipCount": 97
     },
@@ -42,6 +36,7 @@
       "representativeModel": "hulk",
       "modelIds": [
         "hulk",
+        "hulk_cos02",
         "hulk_cos03",
         "hulk_cos04"
       ],
@@ -57,31 +52,21 @@
     "deadpool": {
       "representativeModel": "deadpool",
       "modelIds": [
-        "deadpool",
-        "deadpool_cos04",
-        "deadpool_cos05",
-        "deadpool_cos06",
-        "deadpool_cos02"
+        "deadpool"
       ],
       "clipCount": 180
     },
     "venom": {
       "representativeModel": "venom",
       "modelIds": [
-        "venom",
-        "venom_cos03",
-        "venom_cos04",
-        "venom_cos02"
+        "venom"
       ],
       "clipCount": 89
     },
     "hawkeye": {
       "representativeModel": "hawkeye",
       "modelIds": [
-        "hawkeye",
-        "hawkeye_cos03",
-        "hawkeye_cos04",
-        "hawkeye_cos02"
+        "hawkeye"
       ],
       "clipCount": 78
     },
@@ -89,9 +74,9 @@
       "representativeModel": "wasp",
       "modelIds": [
         "wasp",
+        "wasp_cos02",
         "wasp_cos03",
-        "wasp_cos04",
-        "wasp_cos02"
+        "wasp_cos04"
       ],
       "clipCount": 95
     },
@@ -106,38 +91,30 @@
       "representativeModel": "widow",
       "modelIds": [
         "widow",
+        "widow_cos02",
         "widow_cos03",
-        "widow_cos04",
-        "widow_cos02"
+        "widow_cos04"
       ],
       "clipCount": 75
     },
     "falcon": {
       "representativeModel": "falcon",
       "modelIds": [
-        "falcon",
-        "falcon_cos03",
-        "falcon_cos04",
-        "falcon_cos02"
+        "falcon"
       ],
       "clipCount": 92
     },
     "panther": {
       "representativeModel": "panther",
       "modelIds": [
-        "panther",
-        "panther_cos03",
-        "panther_cos04"
+        "panther"
       ],
       "clipCount": 85
     },
     "storm": {
       "representativeModel": "storm",
       "modelIds": [
-        "storm",
-        "storm_cos03",
-        "storm_cos04",
-        "storm_cos02"
+        "storm"
       ],
       "clipCount": 82
     },
@@ -145,49 +122,37 @@
       "representativeModel": "loki",
       "modelIds": [
         "loki",
+        "loki_cos02",
         "loki_cos03",
-        "loki_cos04",
-        "loki_cos02"
+        "loki_cos04"
       ],
       "clipCount": 105
     },
     "star_lord": {
       "representativeModel": "star_lord",
       "modelIds": [
-        "star_lord",
-        "star_lord_cos03",
-        "star_lord_cos04",
-        "star_lord_cos02"
+        "star_lord"
       ],
       "clipCount": 74
     },
     "gamora": {
       "representativeModel": "gamora",
       "modelIds": [
-        "gamora",
-        "gamora_cos03",
-        "gamora_cos04",
-        "gamora_cos02"
+        "gamora"
       ],
       "clipCount": 76
     },
     "drax": {
       "representativeModel": "drax",
       "modelIds": [
-        "drax",
-        "drax_cos03",
-        "drax_cos04",
-        "drax_cos02"
+        "drax"
       ],
       "clipCount": 85
     },
     "groot": {
       "representativeModel": "groot",
       "modelIds": [
-        "groot",
-        "groot_cos03",
-        "groot_cos04",
-        "groot_cos02"
+        "groot"
       ],
       "clipCount": 62
     },
@@ -201,39 +166,28 @@
     "ca_marvel": {
       "representativeModel": "ca_marvel",
       "modelIds": [
-        "ca_marvel",
-        "ca_marvel_cos03",
-        "ca_marvel_cos04",
-        "ca_marvel_cos02"
+        "ca_marvel"
       ],
       "clipCount": 82
     },
     "gwen": {
       "representativeModel": "gwen",
       "modelIds": [
-        "gwen",
-        "gwen_cos03",
-        "gwen_cos04",
-        "gwen_cos02"
+        "gwen"
       ],
       "clipCount": 91
     },
     "miles": {
       "representativeModel": "miles",
       "modelIds": [
-        "miles",
-        "miles_cos03",
-        "miles_cos04"
+        "miles"
       ],
       "clipCount": 81
     },
     "daredevil": {
       "representativeModel": "daredevil",
       "modelIds": [
-        "daredevil",
-        "daredevil_cos03",
-        "daredevil_cos04",
-        "daredevil_cos02"
+        "daredevil"
       ],
       "clipCount": 79
     },
@@ -241,18 +195,16 @@
       "representativeModel": "luke_cage",
       "modelIds": [
         "luke_cage",
+        "luke_cage_cos02",
         "luke_cage_cos03",
-        "luke_cage_cos04",
-        "luke_cage_cos02"
+        "luke_cage_cos04"
       ],
       "clipCount": 106
     },
     "iron_fist": {
       "representativeModel": "iron_fist",
       "modelIds": [
-        "iron_fist",
-        "iron_fist_cos03",
-        "iron_fist_cos04"
+        "iron_fist"
       ],
       "clipCount": 72
     },
@@ -260,9 +212,9 @@
       "representativeModel": "elektra",
       "modelIds": [
         "elektra",
+        "elektra_cos02",
         "elektra_cos03",
-        "elektra_cos04",
-        "elektra_cos02"
+        "elektra_cos04"
       ],
       "clipCount": 82
     },
@@ -270,19 +222,16 @@
       "representativeModel": "psylocke",
       "modelIds": [
         "psylocke",
+        "psylocke_cos02",
         "psylocke_cos03",
-        "psylocke_cos04",
-        "psylocke_cos02"
+        "psylocke_cos04"
       ],
       "clipCount": 80
     },
     "crawler": {
       "representativeModel": "crawler",
       "modelIds": [
-        "crawler",
-        "crawler_cos03",
-        "crawler_cos04",
-        "crawler_cos02"
+        "crawler"
       ],
       "clipCount": 91
     },
@@ -290,6 +239,7 @@
       "representativeModel": "magneto",
       "modelIds": [
         "magneto",
+        "magneto_cos02",
         "magneto_cos03",
         "magneto_cos04"
       ],
@@ -312,9 +262,7 @@
     "crystal": {
       "representativeModel": "crystal",
       "modelIds": [
-        "crystal",
-        "crystal_cos03",
-        "crystal_cos04"
+        "crystal"
       ],
       "clipCount": 88
     },
@@ -322,27 +270,23 @@
       "representativeModel": "ms_marvel",
       "modelIds": [
         "ms_marvel",
+        "ms_marvel_cos02",
         "ms_marvel_cos03",
-        "ms_marvel_cos04",
-        "ms_marvel_cos02"
+        "ms_marvel_cos04"
       ],
       "clipCount": 94
     },
     "strange": {
       "representativeModel": "strange",
       "modelIds": [
-        "strange",
-        "strange_cos03",
-        "strange_cos04"
+        "strange"
       ],
       "clipCount": 93
     },
     "witch": {
       "representativeModel": "witch",
       "modelIds": [
-        "witch",
-        "witch_cos03",
-        "witch_cos04"
+        "witch"
       ],
       "clipCount": 93
     },
@@ -350,29 +294,23 @@
       "representativeModel": "elsa",
       "modelIds": [
         "elsa",
+        "elsa_cos02",
         "elsa_cos03",
-        "elsa_cos04",
-        "elsa_cos02"
+        "elsa_cos04"
       ],
       "clipCount": 80
     },
     "ghost_rider": {
       "representativeModel": "ghost_rider",
       "modelIds": [
-        "ghost_rider",
-        "ghost_rider_cos03",
-        "ghost_rider_cos04",
-        "ghost_rider_cos02"
+        "ghost_rider"
       ],
       "clipCount": 78
     },
     "thanos": {
       "representativeModel": "thanos",
       "modelIds": [
-        "thanos",
-        "thanos_cos03",
-        "thanos_cos04",
-        "thanos_cos02"
+        "thanos"
       ],
       "clipCount": 90
     },
@@ -904,20 +842,14 @@
     "dlc00": {
       "representativeModel": "dlc00",
       "modelIds": [
-        "dlc00",
-        "dlc00_cos02",
-        "dlc00_cos03",
-        "dlc00_cos04"
+        "dlc00"
       ],
       "clipCount": 58
     },
     "dlc01": {
       "representativeModel": "dlc01",
       "modelIds": [
-        "dlc01",
-        "dlc01_cos02",
-        "dlc01_cos03",
-        "dlc01_cos04"
+        "dlc01"
       ],
       "clipCount": 65
     },

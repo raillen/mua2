@@ -114,8 +114,17 @@ def build_variant(
         )
     else:
         stats = export_g1m_to_glb(model.path, texture_dir, out_glb, info.bone_id_to_name)
-    if stats["meshes"] == 0 or stats["skipped_submeshes"]:
+    _skipped = int(stats.get("skipped_submeshes", 0))
+    _warnings = [str(w) for w in stats.get("warnings", [])]
+    _invalid_skips = [w for w in _warnings if "caixa do esqueleto" in w]
+    if stats["meshes"] == 0 or (_skipped and len(_invalid_skips) != _skipped):
         raise ValueError(f"Exportação incompleta de {variant_id}: {stats}")
+    if _skipped:
+        print(
+            f"Aviso: {_skipped} submesh(es) inválida(s) fora da caixa do "
+            f"esqueleto omitida(s) em {variant_id}",
+            flush=True,
+        )
     thumb = ROOT / f"assets/models/thumbs/{variant_id}.png"
     if not no_thumbnail:
         render_thumbnail(out_glb, thumb)

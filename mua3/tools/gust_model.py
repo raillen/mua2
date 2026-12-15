@@ -1228,6 +1228,257 @@ def export_g1m_bundle_to_glb(
     return _export_g1m_data(data, source_path, texture_dir, out_glb, bone_names)
 
 
+def _export_static_geometries(
+    geometry_datas: Sequence[bytes],
+    texture_dir: str | Path | None,
+    out_glb: str | Path,
+) -> ExportStats:
+    """Funde várias geometrias G1MG estáticas num único GLB sem skin.
+
+    Usado pelos cenários (STAGE): cada membro do MDLRESPK é um G1M com
+    esqueleto trivial e posições já em espaço de mundo, mas com paletas
+    próprias — fundir via ``combine_g1m_bundle`` perderia submeshes cuja
+    paleta referencia o esqueleto de outro membro. Aqui as submeshes são
+    exportadas sem JOINTS/WEIGHTS (posições já são finais), reaproveitando
+    os materiais/texturas do irmão ``.g1t``.
+    """
+    output_path = Path(out_glb)
+    textures_path = Path(texture_dir) if texture_dir is not None else None
+    context = ExportContext([], set())
+    binary = GLBBinary()
+    all_parsed = [_parse_g1m(data) for data in geometry_datas]
+    all_geometries: list[Any] = []
+    for parsed in all_parsed:
+        all_geometries.extend(parsed.geometries)
+    materials, textures, images, samplers = _build_materials(
+        all_geometries, textures_path, binary, context
+    )
+    meshes: list[JsonObject] = []
+    nodes: list[JsonObject] = []
+    root_children: list[JsonValue] = []
+    used_node_names: set[str] = set()
+    primitive_count = 0
+    vertex_count_total = 0
+    triangle_count_total = 0
+    skipped_submeshes = 0
+    material_offset = 0
+    for parsed in all_parsed:
+        for geometry in parsed.geometries:
+            selected, _lod0_only = _select_submeshes(geometry, 0, context)
+            for submesh_index, submesh, mesh_name in selected:
+                try:
+                    if submesh.vertexCount <= 0 or submesh.indexCount <= 0:
+                        raise G1MFormatError("Submesh vazio")
+                    if submesh.vertexBufferIndex >= len(geometry.vertexAttributeSets):
+                        raise G1MFormatError(
+                            "Índice de vertex attribute set fora da tabela"
+                        )
+                    attribute_set = geometry.vertexAttributeSets[submesh.vertexBufferIndex]
+                    start = submesh.vertexBufferOffset
+                    count = submesh.vertexCount
+                    semantic_values: dict[tuple[str, int], Array] = {}
+                    for attribute in attribute_set.attributes:
+                        semantic = str(attribute.semantic)
+                        key = (semantic, int(attribute.layer))
+                        if key in semantic_values:
+                            raise G1MFormatError(
+                                f"Atributo duplicado {semantic}_{attribute.layer}"
+                            )
+                        if semantic not in {
+                            "POSITION",
+                            "NORMAL",
+                            "TANGENT",
+                            "TEXCOORD",
+                            "COLOR",
+                            "JOINTS",
+                            "WEIGHTS",
+                        }:
+                            continue
+                        if semantic in {"JOINTS", "WEIGHTS"}:
+                            continue  # estático: posições já são finais
+                        if (
+                            semantic in {"POSITION", "NORMAL", "TANGENT"}
+                            and attribute.layer != 0
+                        ):
+                            continue
+                        semantic_values[key] = _read_attribute(
+                            parsed.data,
+                            attribute,
+                            attribute_set,
+                            geometry.vertex_buffers,
+                            start,
+                            count,
+                            parsed.endian,
+                        )
+                    if ("POSITION", 0) not in semantic_values:
+                        raise G1MFormatError("Submesh não contém POSITION_0")
+                    positions = semantic_values[("POSITION", 0)]
+                    if positions.shape[1] < 3:
+                        raise G1MFormatError("POSITION precisa de pelo menos 3 componentes")
+                    positions = np.ascontiguousarray(
+                        positions[:, :3] * MODEL_SCALE, dtype=np.float32
+                    )
+                    if not np.isfinite(positions).all():
+                        raise G1MFormatError("POSITION contém NaN ou infinito")
+                    raw_indices, _index_width = _read_indices(
+                        parsed.data, geometry, submesh
+                    )
+                    if submesh.indexBufferPrimType == 4:
+                        indices = triangle_strip_to_list(raw_indices)
+                    elif submesh.indexBufferPrimType == 3:
+                        indices = _triangle_list(raw_indices, start + count)
+                    else:
+                        raise G1MFormatError(
+                            f"Primitive type não suportado: {submesh.indexBufferPrimType}"
+                        )
+                    indices_array = np.asarray(indices, dtype=np.int64) - start
+                    if np.any(indices_array < 0) or np.any(indices_array >= count):
+                        raise G1MFormatError(
+                            "Índice fora do subrange vertexBufferOffset/vertexCount"
+                        )
+                    if count <= np.iinfo(np.uint16).max:
+                        output_indices = indices_array.astype(np.uint16)
+                        index_component_type = 5123
+                    else:
+                        output_indices = indices_array.astype(np.uint32)
+                        index_component_type = 5125
+                    attributes: dict[str, JsonValue] = {
+                        "POSITION": binary.add_accessor(
+                            positions, 5126, "VEC3", target=ARRAY_BUFFER
+                        )
+                    }
+                    for semantic in ("NORMAL", "TANGENT"):
+                        values = semantic_values.get((semantic, 0))
+                        if values is None:
+                            continue
+                        components = 3
+                        arr = np.ascontiguousarray(
+                            values[:, :components], dtype=np.float32
+                        )
+                        attributes[semantic] = binary.add_accessor(
+                            arr, 5126, f"VEC{components}", target=ARRAY_BUFFER
+                        )
+                    for layer in (0, 1):
+                        values = semantic_values.get(("TEXCOORD", layer))
+                        if values is None:
+                            continue
+                        components = int(values.shape[1])
+                        if components not in (2, 3, 4):
+                            continue
+                        arr = np.ascontiguousarray(
+                            values[:, :components], dtype=np.float32
+                        )
+                        attributes[f"TEXCOORD_{layer}"] = binary.add_accessor(
+                            arr, 5126, f"VEC{components}", target=ARRAY_BUFFER
+                        )
+                    for layer in (0, 1):
+                        values = semantic_values.get(("COLOR", layer))
+                        if values is None:
+                            continue
+                        arr = np.array(values[:, :4], dtype=np.float32, copy=True)
+                        if arr.shape[1] == 3:
+                            arr = np.column_stack(
+                                (arr, np.ones(count, dtype=np.float32))
+                            )
+                        attributes[f"COLOR_{layer}"] = binary.add_accessor(
+                            np.ascontiguousarray(arr, dtype=np.float32),
+                            5126,
+                            "VEC4",
+                            target=ARRAY_BUFFER,
+                        )
+                    index_accessor = binary.add_accessor(
+                        output_indices,
+                        index_component_type,
+                        "SCALAR",
+                        target=ELEMENT_ARRAY_BUFFER,
+                    )
+                    primitive: JsonObject = {
+                        "attributes": attributes,
+                        "indices": index_accessor,
+                        "mode": 4,
+                    }
+                    material_index = material_offset + submesh.materialIndex
+                    if 0 <= material_index < len(materials):
+                        primitive["material"] = material_index
+                    mesh_index = len(meshes)
+                    meshes.append(
+                        {
+                            "name": f"{mesh_name}_{submesh_index}",
+                            "primitives": [primitive],
+                        }
+                    )
+                    node_name = f"{mesh_name}_{submesh_index}"
+                    unique_name = node_name
+                    suffix = 2
+                    while unique_name in used_node_names:
+                        unique_name = f"{node_name}_{suffix}"
+                        suffix += 1
+                    used_node_names.add(unique_name)
+                    node_index = len(nodes)
+                    nodes.append({"mesh": mesh_index, "name": unique_name})
+                    root_children.append(node_index)
+                    primitive_count += 1
+                    vertex_count_total += count
+                    triangle_count_total += len(indices) // 3
+                except (G1MFormatError, IndexError, KeyError, ValueError) as error:
+                    skipped_submeshes += 1
+                    context.warn(f"Submesh {submesh_index} omitido: {error}")
+            material_offset += len(geometry.materials)
+    shifted_children: list[JsonValue] = [child + 1 if isinstance(child, int) else child for child in root_children]
+    root_node: JsonObject = {"name": ROOT_NAME, "children": shifted_children}
+    nodes.insert(0, root_node)
+    while len(binary.data) % 4:
+        binary.data.append(0)
+    if not binary.data:
+        binary.data.extend(b"\x00\x00\x00\x00")
+    document: JsonObject = {
+        "asset": {"version": "2.0", "generator": "MUA3 G1M to GLB exporter"},
+        "scene": 0,
+        "scenes": [{"nodes": [0]}],
+        "nodes": cast(list[JsonValue], nodes),
+        "meshes": cast(list[JsonValue], meshes),
+    }
+    if materials:
+        document["materials"] = cast(list[JsonValue], materials)
+    if textures:
+        document["textures"] = cast(list[JsonValue], textures)
+        document["samplers"] = cast(list[JsonValue], samplers)
+    if images:
+        document["images"] = cast(list[JsonValue], images)
+    document["accessors"] = cast(list[JsonValue], binary.accessors)
+    document["bufferViews"] = cast(list[JsonValue], binary.buffer_views)
+    document["buffers"] = [{"byteLength": len(binary.data)}]
+    glb = pack_glb(document, bytes(binary.data))
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_bytes(glb)
+    return cast(
+        ExportStats,
+        {
+            "output": str(output_path),
+            "glb_bytes": len(glb),
+            "binary_bytes": len(binary.data),
+            "geometry_chunks": len(all_geometries),
+            "skeletons": 0,
+            "joints": 0,
+            "skins": 0,
+            "meshes": len(meshes),
+            "primitives": primitive_count,
+            "vertices": vertex_count_total,
+            "triangles": triangle_count_total,
+            "materials": len(materials),
+            "textures": len(textures),
+            "images": len(images),
+            "source_submeshes": sum(len(item.submeshes) for item in all_geometries),
+            "skipped_submeshes": skipped_submeshes,
+            "lod0_only": any(item.meshGroups for item in all_geometries),
+            "rig_offset": [0.0, 0.0, 0.0],
+            "rig_roots": [],
+            "rig_rest_rotations": {},
+            "warnings": context.warnings,
+        },
+    )
+
+
 def _export_g1m_data(
     data: bytes,
     source_path: Path,
@@ -1329,6 +1580,12 @@ def _export_g1m_data(
         skins.append(skin)
         skin_cache[key] = skin_index
         return skin_index
+
+    # Caixa acumulada das submeshes já aceitas (todas as geometrias do
+    # bundle): referência corporal para detectar submeshes secundárias
+    # esparsas cujas POSITIONs estouram sozinhas (ver guarda abaixo).
+    _accepted_min: Any = None
+    _accepted_max: Any = None
 
     for geometry_index, geometry in enumerate(parsed.geometries):
         selected, _lod0_only = _select_submeshes(geometry, geometry_index, context)
@@ -1541,6 +1798,41 @@ def _export_g1m_data(
                             f"Submesh {submesh_index}: skins omitidas porque não há G1MS"
                         )
                     else:
+                        # Submeshes secundárias de alguns arquivos têm
+                        # POSITIONs esparsas/desalinhadas (ex.: Spider-Man
+                        # __0005/__0007: 990 vértices num volume de ~224-758
+                        # m³ contra ~1,5 m do corpo). Bosses legítimos são
+                        # grandes mas coerentes com o próprio esqueleto, por
+                        # isso a referência é a caixa ACUMULADA das
+                        # submeshes já aceitas do bundle (a primeira
+                        # geometria define o corpo). Omitimos apenas quando
+                        # a submesh domina essa caixa e é esparsa.
+                        _pos_min = np.min(positions, axis=0)
+                        _pos_max = np.max(positions, axis=0)
+                        if _accepted_min is not None and _accepted_max is not None:
+                            _ref_min = _accepted_min
+                            _ref_max = _accepted_max
+                            _ref_ext = np.maximum(_ref_max - _ref_min, 1e-6)
+                            _pos_ext = np.maximum(_pos_max - _pos_min, 1e-6)
+                            _vol = float(np.prod(_pos_ext))
+                            _ref_vol = float(np.prod(_ref_ext))
+                            _density = _vol / max(1, int(positions.shape[0]))
+                            _dominates = _vol > 8.0 * max(_ref_vol, 1e-9)
+                            _sparse_huge = _vol > 20.0 and _density > 0.02
+                            _ref_slack = _ref_ext * 1.5 + 0.25
+                            _lo = _ref_min - _ref_slack
+                            _hi = _ref_max + _ref_slack
+                            _inside = np.all(
+                                (positions >= _lo) & (positions <= _hi), axis=1
+                            )
+                            if _dominates and _sparse_huge and float(np.mean(_inside)) < 0.20:
+                                raise G1MFormatError(
+                                    "Submesh skinned fora da caixa do esqueleto "
+                                    f"(min={_pos_min.round(2).tolist()}, "
+                                    f"max={_pos_max.round(2).tolist()}, "
+                                    f"referência min={_ref_min.round(2).tolist()}, "
+                                    f"max={_ref_max.round(2).tolist()}); omitida"
+                                )
                         if joints.shape[1] > 4 or weights.shape[1] > joints.shape[1]:
                             raise G1MFormatError(
                                 "Número de componentes de skin inválido"
@@ -1678,6 +1970,17 @@ def _export_g1m_data(
                 primitive_count += 1
                 vertex_count_total += count
                 triangle_count_total += len(indices) // 3
+                # A caixa de referência é CONGELADA na primeira geometria
+                # aceita: se crescesse com cada submesh, a primeira
+                # inválida (aceita por volume absoluto) envenenaria a
+                # referência e a segunda escaparia. Geometrias seguintes
+                # legítimas (armas/cauda) são examinadas contra ela.
+                if _accepted_min is None or _accepted_max is None:
+                    _accepted_min = _pos_min.copy()
+                    _accepted_max = _pos_max.copy()
+                elif geometry_index == 0:
+                    _accepted_min = np.minimum(_accepted_min, _pos_min)
+                    _accepted_max = np.maximum(_accepted_max, _pos_max)
             except (G1MFormatError, IndexError, KeyError) as error:
                 skipped_submeshes += 1
                 context.warn(f"Submesh {submesh_index} omitido: {error}")

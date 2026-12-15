@@ -141,9 +141,14 @@ def main() -> None:
     center = (minimum + maximum) * 0.5
     add_camera(center, size)
     scale = max(size.length, 1.0)
-    add_light("Key", center + Vector((0.5, -0.7, 0.9)) * scale, 650, scale * 0.45)
-    add_light("Fill", center + Vector((-0.7, -0.3, 0.5)) * scale, 320, scale * 0.4)
-    add_light("Rim", center + Vector((0.0, 0.8, 0.7)) * scale, 450, scale * 0.35)
+    # Cenários são grandes e dispersos: luzes distantes com energia maior
+    # evitam que a miniatura saia quase preta (personagens seguem iguais).
+    energy_scale = 1.0
+    if scale > 8.0:
+        energy_scale = 12.0
+    add_light("Key", center + Vector((0.5, -0.7, 0.9)) * scale, 650 * energy_scale, scale * 0.45)
+    add_light("Fill", center + Vector((-0.7, -0.3, 0.5)) * scale, 320 * energy_scale, scale * 0.4)
+    add_light("Rim", center + Vector((0.0, 0.8, 0.7)) * scale, 450 * energy_scale, scale * 0.35)
 
     scene = bpy.context.scene
     engines = {
@@ -164,7 +169,7 @@ def main() -> None:
         node for node in scene.world.node_tree.nodes if node.type == "BACKGROUND"
     )
     background.inputs["Color"].default_value = (0.08, 0.08, 0.08, 1.0)
-    background.inputs["Strength"].default_value = 0.35
+    background.inputs["Strength"].default_value = 0.8 if scale > 8.0 else 0.35
     scene.render.resolution_x = 512
     scene.render.resolution_y = 512
     scene.render.resolution_percentage = 100
