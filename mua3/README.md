@@ -4,6 +4,8 @@ Viewer three.js para assets extraídos de **Marvel Ultimate Alliance 3: The Blac
 
 Este diretório é a cópia adaptada do viewer do MUA2. A interface, os controles e a estrutura de catálogos foram preservados; o pipeline e os dados são específicos do MUA3.
 
+> Continuação por outro agente: comece por [`HANDOFF.md`](HANDOFF.md) (estado Git/PR, arquivos-chave, verificação e próximos passos).
+
 ## Rodar
 
 ```bash
