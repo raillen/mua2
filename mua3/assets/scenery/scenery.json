@@ -13,6 +13,18 @@
       "thumb": "assets/scenery/thumbs/st010_00.png"
     },
     {
+      "id": "st010_02",
+      "name": "ST010_02",
+      "kind": "stage",
+      "category": "st010",
+      "file": "assets/scenery/st010_02.glb?v=10adfcfa",
+      "source": "STAGE/ST010/ST010_02.pg1m.ZL_",
+      "members": 56,
+      "verts": 183010,
+      "tris": 108225,
+      "thumb": "assets/scenery/thumbs/st010_02.png"
+    },
+    {
       "id": "st020_00",
       "name": "ST020_00",
       "kind": "stage",
@@ -23,6 +35,30 @@
       "verts": 89936,
       "tris": 75194,
       "thumb": "assets/scenery/thumbs/st020_00.png"
+    },
+    {
+      "id": "st020_01",
+      "name": "ST020_01",
+      "kind": "stage",
+      "category": "st020",
+      "file": "assets/scenery/st020_01.glb?v=1612b7ba",
+      "source": "STAGE/ST020/ST020_01.pg1m.ZL_",
+      "members": 43,
+      "verts": 110499,
+      "tris": 68535,
+      "thumb": "assets/scenery/thumbs/st020_01.png"
+    },
+    {
+      "id": "st020_02",
+      "name": "ST020_02",
+      "kind": "stage",
+      "category": "st020",
+      "file": "assets/scenery/st020_02.glb?v=687e1642",
+      "source": "STAGE/ST020/ST020_02.pg1m.ZL_",
+      "members": 33,
+      "verts": 98152,
+      "tris": 55694,
+      "thumb": "assets/scenery/thumbs/st020_02.png"
     },
     {
       "id": "st030_00",
@@ -37,6 +73,30 @@
       "thumb": "assets/scenery/thumbs/st030_00.png"
     },
     {
+      "id": "st030_01",
+      "name": "ST030_01",
+      "kind": "stage",
+      "category": "st030",
+      "file": "assets/scenery/st030_01.glb?v=52c41c92",
+      "source": "STAGE/ST030/ST030_01.pg1m.ZL_",
+      "members": 24,
+      "verts": 98907,
+      "tris": 58286,
+      "thumb": "assets/scenery/thumbs/st030_01.png"
+    },
+    {
+      "id": "st030_02",
+      "name": "ST030_02",
+      "kind": "stage",
+      "category": "st030",
+      "file": "assets/scenery/st030_02.glb?v=3f932d60",
+      "source": "STAGE/ST030/ST030_02.pg1m.ZL_",
+      "members": 23,
+      "verts": 130401,
+      "tris": 73612,
+      "thumb": "assets/scenery/thumbs/st030_02.png"
+    },
+    {
       "id": "st040_00",
       "name": "ST040_00",
       "kind": "stage",
@@ -47,6 +107,30 @@
       "verts": 198698,
       "tris": 163891,
       "thumb": "assets/scenery/thumbs/st040_00.png"
+    },
+    {
+      "id": "st040_01",
+      "name": "ST040_01",
+      "kind": "stage",
+      "category": "st040",
+      "file": "assets/scenery/st040_01.glb?v=a811393f",
+      "source": "STAGE/ST040/ST040_01.pg1m.ZL_",
+      "members": 42,
+      "verts": 113031,
+      "tris": 85449,
+      "thumb": "assets/scenery/thumbs/st040_01.png"
+    },
+    {
+      "id": "st040_02",
+      "name": "ST040_02",
+      "kind": "stage",
+      "category": "st040",
+      "file": "assets/scenery/st040_02.glb?v=f1cb3bc5",
+      "source": "STAGE/ST040/ST040_02.pg1m.ZL_",
+      "members": 27,
+      "verts": 228307,
+      "tris": 150032,
+      "thumb": "assets/scenery/thumbs/st040_02.png"
     },
     {
       "id": "st050_00",
@@ -61,6 +145,30 @@
       "thumb": "assets/scenery/thumbs/st050_00.png"
     },
     {
+      "id": "st050_01",
+      "name": "ST050_01",
+      "kind": "stage",
+      "category": "st050",
+      "file": "assets/scenery/st050_01.glb?v=0b53a4ed",
+      "source": "STAGE/ST050/ST050_01.pg1m.ZL_",
+      "members": 83,
+      "verts": 559612,
+      "tris": 511285,
+      "thumb": "assets/scenery/thumbs/st050_01.png"
+    },
+    {
+      "id": "st050_02",
+      "name": "ST050_02",
+      "kind": "stage",
+      "category": "st050",
+      "file": "assets/scenery/st050_02.glb?v=d78ce1d1",
+      "source": "STAGE/ST050/ST050_02.pg1m.ZL_",
+      "members": 35,
+      "verts": 271141,
+      "tris": 210606,
+      "thumb": "assets/scenery/thumbs/st050_02.png"
+    },
+    {
       "id": "st060_00",
       "name": "ST060_00",
       "kind": "stage",
@@ -71,6 +179,30 @@
       "verts": 57439,
       "tris": 65311,
       "thumb": "assets/scenery/thumbs/st060_00.png"
+    },
+    {
+      "id": "st060_01",
+      "name": "ST060_01",
+      "kind": "stage",
+      "category": "st060",
+      "file": "assets/scenery/st060_01.glb?v=b7ab5d86",
+      "source": "STAGE/ST060/ST060_01.pg1m.ZL_",
+      "members": 2,
+      "verts": 1368,
+      "tris": 1705,
+      "thumb": "assets/scenery/thumbs/st060_01.png"
+    },
+    {
+      "id": "st060_02",
+      "name": "ST060_02",
+      "kind": "stage",
+      "category": "st060",
+      "file": "assets/scenery/st060_02.glb?v=aa2b36b1",
+      "source": "STAGE/ST060/ST060_02.pg1m.ZL_",
+      "members": 66,
+      "verts": 179395,
+      "tris": 162727,
+      "thumb": "assets/scenery/thumbs/st060_02.png"
     },
     {
       "id": "st070_00",
@@ -85,6 +217,30 @@
       "thumb": "assets/scenery/thumbs/st070_00.png"
     },
     {
+      "id": "st070_01",
+      "name": "ST070_01",
+      "kind": "stage",
+      "category": "st070",
+      "file": "assets/scenery/st070_01.glb?v=660832e1",
+      "source": "STAGE/ST070/ST070_01.pg1m.ZL_",
+      "members": 29,
+      "verts": 188714,
+      "tris": 116780,
+      "thumb": "assets/scenery/thumbs/st070_01.png"
+    },
+    {
+      "id": "st070_02",
+      "name": "ST070_02",
+      "kind": "stage",
+      "category": "st070",
+      "file": "assets/scenery/st070_02.glb?v=a8e6ad53",
+      "source": "STAGE/ST070/ST070_02.pg1m.ZL_",
+      "members": 20,
+      "verts": 122733,
+      "tris": 83985,
+      "thumb": "assets/scenery/thumbs/st070_02.png"
+    },
+    {
       "id": "st080_00",
       "name": "ST080_00",
       "kind": "stage",
@@ -97,6 +253,30 @@
       "thumb": "assets/scenery/thumbs/st080_00.png"
     },
     {
+      "id": "st080_01",
+      "name": "ST080_01",
+      "kind": "stage",
+      "category": "st080",
+      "file": "assets/scenery/st080_01.glb?v=2072d203",
+      "source": "STAGE/ST080/ST080_01.pg1m.ZL_",
+      "members": 45,
+      "verts": 97764,
+      "tris": 110890,
+      "thumb": "assets/scenery/thumbs/st080_01.png"
+    },
+    {
+      "id": "st080_02",
+      "name": "ST080_02",
+      "kind": "stage",
+      "category": "st080",
+      "file": "assets/scenery/st080_02.glb?v=cd12c988",
+      "source": "STAGE/ST080/ST080_02.pg1m.ZL_",
+      "members": 41,
+      "verts": 111303,
+      "tris": 124772,
+      "thumb": "assets/scenery/thumbs/st080_02.png"
+    },
+    {
       "id": "st081_00",
       "name": "ST081_00",
       "kind": "stage",
@@ -107,6 +287,30 @@
       "verts": 127024,
       "tris": 110406,
       "thumb": "assets/scenery/thumbs/st081_00.png"
+    },
+    {
+      "id": "st081_01",
+      "name": "ST081_01",
+      "kind": "stage",
+      "category": "st081",
+      "file": "assets/scenery/st081_01.glb?v=3fea32e5",
+      "source": "STAGE/ST081/ST081_01.pg1m.ZL_",
+      "members": 29,
+      "verts": 53954,
+      "tris": 36792,
+      "thumb": "assets/scenery/thumbs/st081_01.png"
+    },
+    {
+      "id": "st081_02",
+      "name": "ST081_02",
+      "kind": "stage",
+      "category": "st081",
+      "file": "assets/scenery/st081_02.glb?v=1cb47e00",
+      "source": "STAGE/ST081/ST081_02.pg1m.ZL_",
+      "members": 30,
+      "verts": 77204,
+      "tris": 62325,
+      "thumb": "assets/scenery/thumbs/st081_02.png"
     }
   ]
 }

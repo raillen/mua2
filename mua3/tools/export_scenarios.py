@@ -41,6 +41,9 @@ def split_mdlrespk(data: bytes) -> list[bytes]:
     if len(data) < 48 or data[:8] != b"MDLRESPK":
         raise ValueError("Pacote MDLRESPK inválido: magic")
     header_size, total_size, count_a, count_b = struct.unpack_from("<4I", data, 12)
+    if count_a == 1 and count_b == 0 and total_size == len(data):
+        # Stub vazio (ex.: ST010_01, 128 B): pacote válido sem membros.
+        return []
     if header_size != 48 or total_size != len(data) or count_a != count_b:
         raise ValueError("Pacote MDLRESPK inválido: cabeçalho")
     table_end = 48 + count_a * 4
@@ -194,11 +197,26 @@ def main() -> None:
             entries.append(entry)
     catalog_path = ROOT / "assets/scenery/scenery.json"
     catalog_path.parent.mkdir(parents=True, exist_ok=True)
+    # Mescla com o catálogo existente: lotes parciais (--only) não podem
+    # apagar entradas exportadas antes (aconteceu com ST050_00).
+    existing: dict[str, Any] = {}
+    if catalog_path.is_file():
+        try:
+            raw = json.loads(catalog_path.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                for item in raw.get("models", []):
+                    if isinstance(item, dict) and item.get("id"):
+                        existing[str(item["id"])] = item
+        except (OSError, ValueError):
+            existing = {}
+    for entry in entries:
+        existing[str(entry["id"])] = entry
+    merged = [existing[key] for key in sorted(existing)]
     catalog_path.write_text(
-        json.dumps({"models": entries}, indent=2, ensure_ascii=False) + "\n",
+        json.dumps({"models": merged}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    print(f"Cenários exportados: {len(entries)}", flush=True)
+    print(f"Cenários exportados: {len(entries)} | catálogo total: {len(merged)}", flush=True)
 
 
 if __name__ == "__main__":
